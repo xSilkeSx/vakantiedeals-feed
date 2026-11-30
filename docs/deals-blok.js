@@ -1,0 +1,75 @@
+/* Deals van vandaag: laadt de dealkaarten in elk <div class="vvj-deals-plek">. Gemaakt voor vakantiedealsvoorjou.nl */
+(function(){
+  if (!document.getElementById('vvj-deals-css')) {
+    var st = document.createElement('style'); st.id = 'vvj-deals-css'; st.textContent = ".vvj-deals{font-family:Nunito,system-ui,sans-serif;max-width:1240px;margin:0 auto;padding:8px 0;color:#0b2236}.vvj-deals,.vvj-deals *{box-sizing:border-box!important}.vvj-deals .vvj-deals__kop{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;margin:0 0 16px!important}.vvj-deals .vvj-deals__titel{font-family:inherit!important;font-size:28px!important;line-height:1.15!important;font-weight:900!important;color:#0b3a5b!important;margin:0!important;padding:0!important;text-transform:none!important;letter-spacing:0!important}.vvj-deals .vvj-deals__alles{font-size:16px!important;font-weight:800!important;color:#0a7ea4!important;text-decoration:none!important;border:0!important;box-shadow:none!important}.vvj-deals .vvj-deals__alles:hover{text-decoration:underline!important}.vvj-deals .vvj-deals__lijst{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;list-style:none!important;margin:0!important;padding:0!important}.vvj-deals .vvj-kaart{display:flex;flex-direction:column;margin:0!important;padding:0!important;list-style:none!important;background:#fff;border:1px solid #dbe6ee;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(11,58,91,.06);transition:transform .2s,box-shadow .2s;min-width:0}.vvj-deals .vvj-kaart::before,.vvj-deals .vvj-kaart::marker{content:none!important;display:none!important}.vvj-deals .vvj-kaart:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(11,58,91,.14)}.vvj-deals .vvj-kaart__beeld{position:relative;height:170px;flex:none;background:radial-gradient(circle at 80% 28%,rgba(255,231,150,.6) 0 26px,rgba(255,231,150,.2) 27px 48px,transparent 49px),linear-gradient(150deg,var(--a,#3aa0d8),var(--b,#0b3a5b))}.vvj-deals .vvj-kaart__foto{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;object-fit:cover}.vvj-deals .vvj-label{position:absolute;top:12px;left:12px;z-index:1;font-size:13px;font-weight:900;line-height:1;padding:7px 11px;border-radius:999px;background:#ffb703;color:#0b2236}.vvj-deals .vvj-label--last{background:#d9483b;color:#fff}.vvj-deals .vvj-label--ai{background:#0a7ea4;color:#fff}.vvj-deals .vvj-cijfer{position:absolute;right:12px;bottom:12px;z-index:1;display:flex;align-items:center;gap:6px;background:#fff;border-radius:10px;padding:5px 8px;font-size:13px;font-weight:700;color:#4d6577;line-height:1}.vvj-deals .vvj-cijfer b{background:#0b3a5b;color:#fff;border-radius:6px;padding:4px 6px;font-weight:900}.vvj-deals .vvj-kaart__body{display:flex;flex-direction:column;gap:10px;flex:1;padding:16px!important;margin:0!important}.vvj-deals .vvj-kaart__titel{font-family:inherit!important;font-size:18px!important;line-height:1.25!important;font-weight:900!important;color:#0b3a5b!important;margin:0!important;padding:0!important;text-transform:none!important;letter-spacing:0!important}.vvj-deals .vvj-kaart__meta{display:grid;gap:5px;list-style:none!important;margin:0!important;padding:0!important}.vvj-deals .vvj-kaart__meta li{position:relative;margin:0!important;padding:0 0 0 24px!important;list-style:none!important;font-size:14px!important;line-height:1.35!important;color:#33495a!important}.vvj-deals .vvj-kaart__meta li::marker{content:none!important}.vvj-deals .vvj-kaart__meta li::before{content:\"\"!important;display:block!important;position:absolute;left:0;top:1px;width:17px;height:17px;background:center/17px no-repeat}.vvj-deals .vvj-m-plaats::before{background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a7ea4' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z'/%3E%3Ccircle cx='12' cy='9.5' r='2.5'/%3E%3C/svg%3E\")!important}.vvj-deals .vvj-m-datum::before{background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a7ea4' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15' rx='2'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E\")!important}.vvj-deals .vvj-m-eten::before{background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a7ea4' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 8h3.5'/%3E%3C/svg%3E\")!important}.vvj-deals .vvj-m-vlucht::before{background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a7ea4' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15.5l-8-5V5a1.5 1.5 0 0 0-3 0v5.5l-8 5v2l8-2.5V20l-2.5 1.5V23L12 22l4.5 1v-1.5L14 20v-5l7 2.5z'/%3E%3C/svg%3E\")!important}.vvj-deals .vvj-kaart__voet{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:auto!important;padding-top:10px!important;border-top:1px dashed #dbe6ee}.vvj-deals .vvj-prijs{display:flex;flex-direction:column;line-height:1.1}.vvj-deals .vvj-prijs small{font-size:13px;font-weight:700;color:#4d6577}.vvj-deals .vvj-prijs b{font-size:26px;font-weight:900;color:#d9483b;white-space:nowrap}.vvj-deals .vvj-prijs b span{font-size:13px;font-weight:700;color:#4d6577}.vvj-deals .vvj-kaart__knop{display:inline-flex!important;align-items:center;justify-content:center;flex:none;min-height:44px;padding:0 16px!important;margin:0!important;border:0!important;border-radius:10px!important;background:#ffb703!important;color:#0b2236!important;font-size:15px!important;font-weight:900!important;text-decoration:none!important;box-shadow:0 3px 0 #d99a00!important;white-space:nowrap}.vvj-deals .vvj-kaart__knop:focus-visible,.vvj-deals .vvj-deals__alles:focus-visible{outline:3px solid #0b3a5b!important;outline-offset:3px}.vvj-deals .vvj-kaart__bron{font-size:12px!important;line-height:1.3!important;color:#6b8191!important;margin:0!important;padding:0!important}.vvj-deals .vvj-sterren{position:absolute;right:12px;bottom:12px;z-index:1;background:#fff;border-radius:10px;padding:5px 8px;font-size:13px;line-height:1;color:#e98a00;letter-spacing:1px}.vvj-deals .vvj-prijs s{font-size:14px;font-weight:700;color:#7d93a3}.vvj-deals .vvj-deals__stand{font-size:13px!important;color:#6b8191!important;margin:12px 0 0!important;padding:0!important}.vvj-deals .vvj-kaart--laden .vvj-kaart__beeld{background:#e6eef4}.vvj-deals .vvj-kaart--laden .vvj-kaart__body{min-height:200px;background:linear-gradient(90deg,#f1f6f9 25%,#e6eef4 50%,#f1f6f9 75%) 0 0/200% 100%;animation:vvj-glans 1.4s linear infinite}@keyframes vvj-glans{to{background-position:-200% 0}}.vvj-deals .vvj-deals__leeg{grid-column:1/-1;font-size:16px;color:#4d6577;margin:0;padding:24px;background:#f4f8fb;border-radius:16px;text-align:center;list-style:none}@media(prefers-reduced-motion:reduce){.vvj-deals .vvj-kaart--laden .vvj-kaart__body{animation:none}}.vvj-deals br,.vvj-deals p:empty{display:none!important}@media(max-width:1000px){.vvj-deals .vvj-deals__lijst{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.vvj-deals .vvj-deals__lijst{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:0 0 12px!important;-webkit-overflow-scrolling:touch}.vvj-deals .vvj-kaart{flex:0 0 84%;scroll-snap-align:start}.vvj-deals .vvj-kaart:hover{transform:none}.vvj-deals .vvj-deals__titel{font-size:24px!important}}@media(prefers-reduced-motion:reduce){.vvj-deals .vvj-kaart{transition:none}.vvj-deals .vvj-kaart:hover{transform:none}}"; document.head.appendChild(st);
+  }
+  var BINNEN = "<div class=\"vvj-deals__kop\"><h2 class=\"vvj-deals__titel\" id=\"vvj-deals-titel\">Deals van vandaag</h2><a class=\"vvj-deals__alles\" href=\"LINK-ALLE-DEALS\">Bekijk alle deals</a></div><ul class=\"vvj-deals__lijst\" aria-busy=\"true\"><li class=\"vvj-kaart vvj-kaart--laden\" aria-hidden=\"true\"><div class=\"vvj-kaart__beeld\"></div><div class=\"vvj-kaart__body\"></div></li><li class=\"vvj-kaart vvj-kaart--laden\" aria-hidden=\"true\"><div class=\"vvj-kaart__beeld\"></div><div class=\"vvj-kaart__body\"></div></li><li class=\"vvj-kaart vvj-kaart--laden\" aria-hidden=\"true\"><div class=\"vvj-kaart__beeld\"></div><div class=\"vvj-kaart__body\"></div></li></ul><p class=\"vvj-deals__stand\"></p>";
+  document.querySelectorAll('.vvj-deals-plek:not([data-klaar])').forEach(function(plek, i){
+    plek.setAttribute('data-klaar', '1');
+    var s = document.createElement('section');
+    s.className = 'vvj-deals';
+    s.setAttribute('data-bron', 'https://xsilkesx.github.io/vakantiedeals-feed/deals.json');
+    ['aantal','thema','land','aanbieder'].forEach(function(k){ s.setAttribute('data-' + k, plek.getAttribute('data-' + k) || ''); });
+    s.innerHTML = BINNEN.replace(/vvj-deals-titel/g, 'vvj-deals-titel-' + i);
+    s.setAttribute('aria-labelledby', 'vvj-deals-titel-' + i);
+    var titel = plek.getAttribute('data-titel'), alles = plek.getAttribute('data-alles');
+    if (titel) s.querySelector('.vvj-deals__titel').textContent = titel;
+    var a = s.querySelector('.vvj-deals__alles');
+    if (alles && /^https?:\/\//.test(alles)) a.setAttribute('href', alles); else a.remove();
+    plek.appendChild(s);
+  });
+
+  var MAANDEN = ['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function url(s){ return /^https:\/\//.test(s || '') ? esc(s) : ''; }
+  function euro(n){ return '€ ' + Number(n).toLocaleString('nl-NL'); }
+  function dag(iso){ if (!iso) return ''; var d = new Date(iso + 'T12:00:00'); return isNaN(d) ? '' : d.getDate() + ' ' + MAANDEN[d.getMonth()]; }
+  var KLEUREN = [['#f08a4b','#d9483b'],['#3aa0d8','#0b3a5b'],['#2fb9a6','#0a7ea4'],['#ffb703','#e76f2c'],['#ff7a59','#c2185b']];
+  function kaart(d, i){
+    var th = d.themas || [], label = '', klasse = 'vvj-label';
+    if (th.indexOf('lastminute') > -1) { label = 'Last minute'; klasse += ' vvj-label--last'; }
+    else if (d.korting >= 15) { label = d.korting + '% korting'; }
+    else if (th.indexOf('allinclusive') > -1) { label = 'All inclusive'; klasse += ' vvj-label--ai'; }
+    else if (i === 0) { label = 'Tip!'; }
+    var k = KLEUREN[i % KLEUREN.length];
+    var plaats = [d.plaats, d.land].filter(Boolean).join(', ');
+    var duur = [d.dagen ? d.dagen + ' dagen' : '', d.vertrek ? 'vertrek ' + dag(d.vertrek) : ''].filter(Boolean).join(' · ');
+    var meta = '';
+    if (plaats) meta += '<li class="vvj-m-plaats">' + esc(plaats) + '</li>';
+    if (duur) meta += '<li class="vvj-m-datum">' + esc(duur) + '</li>';
+    if (d.verzorging) meta += '<li class="vvj-m-eten">' + esc(d.verzorging) + '</li>';
+    if (d.vlucht) meta += '<li class="vvj-m-vlucht">' + esc(d.luchthaven ? 'Inclusief vlucht vanaf ' + d.luchthaven : 'Inclusief vlucht') + '</li>';
+    return '<li class="vvj-kaart" style="--a:' + k[0] + ';--b:' + k[1] + '">'
+      + '<div class="vvj-kaart__beeld">' + (url(d.foto) ? '<img class="vvj-kaart__foto" src="' + url(d.foto) + '" alt="" loading="lazy" onerror="this.remove()">' : '')
+      + (label ? '<span class="' + klasse + '">' + esc(label) + '</span>' : '')
+      + (d.sterren ? '<span class="vvj-sterren" aria-label="' + d.sterren + ' sterren">' + '★★★★★'.slice(0, d.sterren) + '</span>' : '') + '</div>'
+      + '<div class="vvj-kaart__body"><h3 class="vvj-kaart__titel">' + esc(d.titel) + '</h3>'
+      + (meta ? '<ul class="vvj-kaart__meta">' + meta + '</ul>' : '')
+      + '<div class="vvj-kaart__voet"><span class="vvj-prijs"><small>vanaf' + (d.oud ? ' <s>' + euro(d.oud) + '</s>' : '') + '</small><b>' + euro(d.prijs) + ' <span>p.p.</span></b></span>'
+      + '<a class="vvj-kaart__knop" href="' + url(d.link) + '" rel="sponsored noopener" target="_blank">Bekijk deal</a></div>'
+      + '<p class="vvj-kaart__bron">Gevonden bij ' + esc(d.aanbieder) + '</p></div></li>';
+  }
+  document.querySelectorAll('.vvj-deals[data-bron]:not([data-geladen])').forEach(function(blok){ blok.setAttribute('data-geladen','1');
+    var lijst = blok.querySelector('.vvj-deals__lijst'), stand = blok.querySelector('.vvj-deals__stand');
+    var aantal = parseInt(blok.getAttribute('data-aantal'), 10) || 6;
+    var thema = (blok.getAttribute('data-thema') || '').toLowerCase().replace(/[\s-]/g, '');
+    var land = (blok.getAttribute('data-land') || '').toLowerCase();
+    var aanbieder = (blok.getAttribute('data-aanbieder') || '').toLowerCase();
+    fetch(blok.getAttribute('data-bron'), {cache: 'no-cache'}).then(function(r){ if (!r.ok) throw r.status; return r.json(); }).then(function(data){
+      var deals = (data.deals || []).filter(function(d){
+        return url(d.link) && (!thema || (d.themas || []).indexOf(thema) > -1)
+          && (!land || (d.land || '').toLowerCase() === land)
+          && (!aanbieder || (d.aanbieder || '').toLowerCase().indexOf(aanbieder) > -1);
+      }).slice(0, aantal);
+      lijst.removeAttribute('aria-busy');
+      if (!deals.length) { lijst.innerHTML = '<li class="vvj-deals__leeg">Er zijn op dit moment geen deals in deze categorie. Kijk morgen nog eens!</li>'; return; }
+      lijst.innerHTML = deals.map(kaart).join('');
+      var b = new Date(data.bijgewerkt);
+      if (!isNaN(b)) stand.textContent = 'Prijzen bijgewerkt op ' + b.toLocaleDateString('nl-NL', {day: 'numeric', month: 'long'}) + '. Op = op, de actuele prijs zie je bij de aanbieder.';
+    }).catch(function(){
+      lijst.removeAttribute('aria-busy');
+      lijst.innerHTML = '<li class="vvj-deals__leeg">De deals konden even niet geladen worden. Bekijk ze via de knop hierboven.</li>';
+    });
+  });
+
+})();
