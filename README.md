@@ -1,0 +1,28 @@
+# Vakantiedeals feed
+
+Haalt elke dag de Daisycon-productfeeds op en zet de beste deals in `docs/deals.json`.
+Het blok `blok/dealkaarten-live.html` op de website leest dat bestand en toont verse dealkaarten.
+
+## Hoe het werkt
+
+1. Elke ochtend rond 05:15 start GitHub Actions het script `scripts/update_deals.py`.
+2. Het script leest de feeds, gooit reizen zonder foto, prijs of met een vertrekdatum in het verleden weg,
+   en kiest per aanbieder de beste deals (korting, sterren, prijs). Per thema worden er ook een paar bewaard,
+   zodat elk thema-blok genoeg deals heeft.
+3. Het resultaat komt in `docs/deals.json`. GitHub Pages zet dat online.
+4. In `docs/rapport.json` staat per feed hoeveel regels er gelezen zijn en welke kolommen erin zitten.
+
+## Feeds toevoegen of wijzigen
+
+De feedlinks staan geheim in **Settings → Secrets and variables → Actions → FEEDS**, als JSON:
+
+```json
+[{"naam": "Prijsvrij", "url": "https://daisycon.io/datafeed/?..."}]
+```
+
+Pas je de lijst aan, start dan de update handmatig: **Actions → Deals bijwerken → Run workflow**.
+
+## Thema's
+
+Elke deal krijgt thema's waarop het blok kan filteren: `zonvakantie`, `lastminute` (vertrek binnen 3 weken),
+`allinclusive`, `wintersport`, `stedentrip`, `vakantieparken` en `luxe` (5 sterren).
