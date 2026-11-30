@@ -11,7 +11,15 @@ csv.field_size_limit(10_000_000)
 HIER = os.path.dirname(os.path.abspath(__file__))
 UIT = os.path.join(HIER, '..', 'docs')
 PER_FEED = int(os.environ.get('PER_FEED', '30'))     # max deals per aanbieder
-PER_THEMA = int(os.environ.get('PER_THEMA', '10'))   # extra deals per thema per aanbieder
+PER_THEMA = int(os.environ.get('PER_THEMA', '10'))
+def _komende_maanden(n=4):
+    d = date.today().replace(day=1)
+    uit = []
+    for _ in range(n):
+        uit.append(d.strftime('%Y-%m'))
+        d = (d.replace(day=28) + __import__('datetime').timedelta(days=4)).replace(day=1)
+    return set(uit)
+MAANDEN = _komende_maanden()   # extra deals per thema per aanbieder
 
 # Daisycon-velden kunnen per standaard iets anders heten: we proberen ze op volgorde.
 VELDEN = {
@@ -145,7 +153,7 @@ def naam_uit_link(link):
 
 def mooi(naam):
     naam = (naam or '').strip()
-    if not naam:
+    if len(naam) < 3:  # afkortingen zoals 'rr' zijn geen echte naam; dan nemen we de naam uit de link
         return ''
     return MOOIE_NAMEN.get(naam.lower().replace(' ', ''), naam[:1].upper() + naam[1:])
 
@@ -397,7 +405,11 @@ def verwerk(naam, bron):
             heapq.heappush(algemeen, item)
             if len(algemeen) > PER_FEED:
                 heapq.heappop(algemeen)
-            for t in d['themas']:
+            sleutels = list(d['themas'])
+            if d['vertrek'] and d['vertrek'][:7] in MAANDEN:
+                sleutels.append('maand-' + d['vertrek'][:7])  # zodat er per vertrekmaand genoeg deals zijn
+                sleutels += ['maand-' + d['vertrek'][:7] + '-' + t for t in d['themas']]
+            for t in sleutels:
                 h = per_thema.setdefault(t, [])
                 heapq.heappush(h, item)
                 if len(h) > PER_THEMA:
@@ -442,7 +454,7 @@ def main():
         for k in list(per):
             if per[k]:
                 gemengd.append(per[k].pop(0))
-    gemengd = gemengd[:int(os.environ.get('MAX_DEALS', '900'))]
+    gemengd = gemengd[:int(os.environ.get('MAX_DEALS', '1600'))]
     os.makedirs(UIT, exist_ok=True)
     nu = datetime.now(timezone.utc).isoformat(timespec='minutes')
     with open(os.path.join(UIT, 'deals.json'), 'w', encoding='utf-8') as fh:
