@@ -254,6 +254,14 @@ def maak_deal(rij, aanbieder):
     }
 
 
+def hotel_sleutel(titel):
+    import unicodedata
+    t = unicodedata.normalize('NFD', titel.lower())
+    t = ''.join(c for c in t if not unicodedata.combining(c))
+    t = re.sub(r'\b(hotel|resort|by|affiliated|the|appartementen|apartments)\b', '', t)
+    return re.sub(r'[^a-z0-9]', '', t)
+
+
 def score(d):
     # hoger is beter: korting telt zwaar, dan sterren en een echte vakantie (vlucht, een week of langer).
     # Een lage prijs per dag is een pluspunt, maar korte tripjes van 1-3 dagen zakken naar onderen.
@@ -424,7 +432,7 @@ def main():
     # beste deals eerst, maar aanbieders om en om zodat niet één aanbieder bovenaan alles vult
     per, uniek = {}, set()
     for d in sorted(alle, key=score, reverse=True):
-        sleutel = (d['titel'].lower(), d['aanbieder'].lower())
+        sleutel = hotel_sleutel(d['titel'])  # zelfde hotel bij twee aanbieders: alleen de beste houden
         if sleutel in uniek:
             continue
         uniek.add(sleutel)
