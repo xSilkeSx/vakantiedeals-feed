@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: '15 4 * * *'   # elke dag rond 05:15 Nederlandse tijd (06:15 in de zomer)
   workflow_dispatch: {}      # handmatig starten via het tabblad Actions
+  push:
+    branches: [main]
+    paths: ['scripts/**']    # ook draaien als het script verandert
 
 permissions:
   contents: write

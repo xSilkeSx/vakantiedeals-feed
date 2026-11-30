@@ -18,10 +18,11 @@ VELDEN = {
     'titel': ['title', 'name'],
     'hotel': ['accommodation_name'],
     'link': ['link'],
-    'foto': ['image', 'image_large', 'image_default', 'image_1'],
+    'foto': ['image_large', 'image_default', 'image_medium', 'image', 'image_1'],
     'prijs': ['price', 'accommodation_lowest_price'],
     'oud': ['price_old'],
     'korting_pct': ['discount_percentage'],
+    'korting_bedrag': ['discount_amount'],
     'land': ['destination_country'],
     'regio': ['destination_region'],
     'plaats': ['destination_city'],
@@ -49,6 +50,27 @@ STAD = re.compile(r'stedentrip|city.?trip|stedenreis', re.I)
 ZONLANDEN = {'turkije', 'spanje', 'griekenland', 'egypte', 'portugal', 'cyprus', 'bulgarije', 'tunesie', 'tunesië',
              'marokko', 'kaapverdie', 'kaapverdië', 'curacao', 'curaçao', 'aruba', 'bonaire', 'italie', 'italië',
              'kroatie', 'kroatië', 'malta', 'mexico', 'dominicaanse republiek', 'verenigde arabische emiraten', 'thailand'}
+
+
+LANDEN = {'NL': 'Nederland', 'BE': 'België', 'DE': 'Duitsland', 'FR': 'Frankrijk', 'ES': 'Spanje', 'PT': 'Portugal',
+          'IT': 'Italië', 'GR': 'Griekenland', 'TR': 'Turkije', 'EG': 'Egypte', 'CY': 'Cyprus', 'MT': 'Malta', 'HR': 'Kroatië',
+          'BG': 'Bulgarije', 'AT': 'Oostenrijk', 'CH': 'Zwitserland', 'PL': 'Polen', 'CZ': 'Tsjechië', 'HU': 'Hongarije',
+          'GB': 'Verenigd Koninkrijk', 'UK': 'Verenigd Koninkrijk', 'IE': 'Ierland', 'LU': 'Luxemburg', 'DK': 'Denemarken',
+          'SE': 'Zweden', 'NO': 'Noorwegen', 'FI': 'Finland', 'IS': 'IJsland', 'MA': 'Marokko', 'TN': 'Tunesië',
+          'CV': 'Kaapverdië', 'AE': 'Verenigde Arabische Emiraten', 'TH': 'Thailand', 'ID': 'Indonesië', 'MX': 'Mexico',
+          'DO': 'Dominicaanse Republiek', 'CW': 'Curaçao', 'AW': 'Aruba', 'BQ': 'Bonaire', 'US': 'Verenigde Staten',
+          'SI': 'Slovenië', 'SK': 'Slowakije', 'ME': 'Montenegro', 'AL': 'Albanië', 'RO': 'Roemenië', 'GE': 'Georgië',
+          'JO': 'Jordanië', 'OM': 'Oman', 'QA': 'Qatar', 'MV': 'Malediven', 'LK': 'Sri Lanka', 'GM': 'Gambia', 'ZA': 'Zuid-Afrika',
+          'KE': 'Kenia', 'TZ': 'Tanzania', 'MU': 'Mauritius', 'SC': 'Seychellen', 'CU': 'Cuba', 'JM': 'Jamaica', 'BR': 'Brazilië'}
+LUCHTHAVENS = {'AMS': 'Amsterdam', 'EIN': 'Eindhoven', 'RTM': 'Rotterdam', 'GRQ': 'Groningen', 'MST': 'Maastricht',
+               'NRN': 'Weeze', 'DUS': 'Düsseldorf', 'CGN': 'Keulen', 'DTM': 'Dortmund', 'BRE': 'Bremen', 'MSR': 'Münster',
+               'BRU': 'Brussel', 'CRL': 'Charleroi', 'ANR': 'Antwerpen', 'LGG': 'Luik', 'OST': 'Oostende'}
+ZONLANDEN_CODE = {'ES', 'PT', 'IT', 'GR', 'TR', 'EG', 'CY', 'MT', 'HR', 'BG', 'MA', 'TN', 'CV', 'AE', 'TH', 'MX', 'DO', 'CW',
+                  'AW', 'BQ', 'MV', 'GM', 'MU', 'SC', 'CU', 'JM', 'ME', 'AL', 'ID', 'LK', 'OM', 'QA', 'JO'}
+
+
+PROEF = ['star_rating', 'travel_trip_type', 'trip_holiday_type', 'discount_percentage', 'discount_amount', 'price_old',
+         'destination_country', 'duration_days', 'trip_lastminute', 'travel_transportation_type', 'accommodation_type', 'category']
 
 
 def eerste(rij, sleutels):
@@ -101,12 +123,19 @@ def maak_deal(rij, aanbieder):
     if vertrek and vertrek < vandaag:
         return None
     oud = getal(g['oud'])
+    if not oud and getal(g['korting_bedrag']):
+        oud = prijs + getal(g['korting_bedrag'])
     pct = getal(g['korting_pct'])
     if not pct and oud and oud > prijs:
         pct = round((oud - prijs) / oud * 100)
     if oud and oud <= prijs:
         oud = None
     sterren = getal(g['sterren'])
+    if sterren and sterren > 5:
+        sterren = sterren / 10 if sterren <= 50 else None  # sommige feeds gebruiken 0-50
+    land_code = g['land'].upper() if len(g['land']) == 2 else ''
+    land = LANDEN.get(land_code, g['land'])
+    luchthaven = LUCHTHAVENS.get(g['luchthaven'].upper(), g['luchthaven']) if g['luchthaven'] else ''
     dagen = getal(g['dagen']) or ((getal(g['nachten']) or 0) + 1 if g['nachten'] else None)
     verz = ''
     for patroon, naam in VERZORGING:
@@ -124,7 +153,7 @@ def maak_deal(rij, aanbieder):
         themas.append('wintersport')
     elif STAD.search(tekst):
         themas.append('stedentrip')
-    elif (g['land'] or '').lower() in ZONLANDEN or re.search(r'zon|strand|beach', tekst, re.I):
+    elif land_code in ZONLANDEN_CODE or land.lower() in ZONLANDEN or re.search(r'zon|strand|beach', tekst, re.I):
         themas.append('zonvakantie')
     if re.search(r'park|bungalow|vakantiehuis|chalet|lodge', tekst, re.I) and not g['vervoer'].upper().startswith('VL'):
         themas.append('vakantieparken')
@@ -135,14 +164,14 @@ def maak_deal(rij, aanbieder):
     return {
         'titel': titel[:110],
         'hotel': hotel[:80],
-        'land': g['land'][:40],
+        'land': land[:40],
         'plaats': (g['plaats'] or g['regio'])[:50],
         'sterren': int(sterren) if sterren and 1 <= sterren <= 5 else None,
         'dagen': int(dagen) if dagen and 1 <= dagen <= 60 else None,
         'vertrek': vertrek.isoformat() if vertrek else None,
         'verzorging': verz,
         'vlucht': g['vervoer'].upper().startswith('VL') or bool(g['luchthaven']),
-        'luchthaven': g['luchthaven'][:40],
+        'luchthaven': luchthaven[:40],
         'prijs': round(prijs),
         'oud': round(oud) if oud else None,
         'korting': int(pct) if pct and 0 < pct < 90 else None,
@@ -154,8 +183,17 @@ def maak_deal(rij, aanbieder):
 
 
 def score(d):
-    # hoger is beter: korting telt zwaar, dan sterren, goedkoper is een klein pluspunt
-    return (d['korting'] or 0) * 3 + (d['sterren'] or 3) * 4 - d['prijs'] / 150
+    # hoger is beter: korting telt zwaar, dan sterren en een echte vakantie (vlucht, een week of langer).
+    # Een lage prijs per dag is een pluspunt, maar korte tripjes van 1-3 dagen zakken naar onderen.
+    dagen = d['dagen'] or 4
+    s = (d['korting'] or 0) * 3 + (d['sterren'] or 3) * 5 - (d['prijs'] / dagen) / 8
+    if d['vlucht']:
+        s += 10
+    if dagen >= 7:
+        s += 12
+    elif dagen <= 3 and not set(d['themas']) & {'stedentrip', 'vakantieparken'}:
+        s -= 15
+    return s
 
 
 def lees_feed(naam, url):
@@ -168,8 +206,13 @@ def lees_feed(naam, url):
         kop = [k.strip().lower() for k in kop]
         lezer = csv.DictReader(tekst, fieldnames=kop, delimiter=scheiding)
         algemeen, per_thema, gezien, n = [], {}, set(), 0
+        proef = {k: {} for k in PROEF}
         for rij in lezer:
             n += 1
+            for k in PROEF:
+                v = (rij.get(k) or '').strip()[:40]
+                if v and (v in proef[k] or len(proef[k]) < 25):
+                    proef[k][v] = proef[k].get(v, 0) + 1
             d = maak_deal(rij, naam)
             if not d:
                 continue
@@ -191,7 +234,8 @@ def lees_feed(naam, url):
             for i in h:
                 gekozen[id(i[2])] = i
         deals = [i[2] for i in sorted(gekozen.values(), key=lambda i: -i[0])]
-        return deals, {'naam': naam, 'rijen': n, 'deals': len(deals), 'kolommen': kop}
+        return deals, {'naam': naam, 'rijen': n, 'deals': len(deals), 'kolommen': kop,
+                       'voorbeelden': {k: sorted(v.items(), key=lambda x: -x[1])[:12] for k, v in proef.items() if v}}
 
 
 def main():
