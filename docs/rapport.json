@@ -1,10 +1,10 @@
 {
- "bijgewerkt": "2026-11-30T18:00+00:00",
+ "bijgewerkt": "2026-11-30T18:09+00:00",
  "feeds": [
   {
    "naam": "Prijsvrij",
    "rijen": 17250,
-   "deals": 89,
+   "deals": 111,
    "kolommen": [
     "id",
     "name",
@@ -461,7 +461,7 @@
   {
    "naam": "de VakantieDiscounter",
    "rijen": 256005,
-   "deals": 94,
+   "deals": 64,
    "kolommen": [
     "id",
     "name",
