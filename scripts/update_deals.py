@@ -36,8 +36,14 @@ VELDEN = {
     'vervoer': ['travel_transportation_type'],
     'luchthaven': ['airport_departure', 'airportcode_departure'],
     'aanbieder': ['travel_tour_operator', 'brand'],
+    'acc_type': ['accommodation_type'],
+    'park': ['accommodation_on_holiday_park'],
+    'categorie': ['category'],
 }
 
+VERZORGING_CODE = {'AI': 'All inclusive', 'UAI': 'Ultra all inclusive', 'FB': 'Volpension', 'VP': 'Volpension',
+                   'HB': 'Halfpension', 'HP': 'Halfpension', 'LO': 'Logies en ontbijt', 'BB': 'Logies en ontbijt',
+                   'LG': 'Logies', 'RO': 'Logies'}
 VERZORGING = [
     (r'all.?in|alles inbegrepen|\bai\b', 'All inclusive'),
     (r'vol.?pension|full.?board|\bvp\b', 'Volpension'),
@@ -64,7 +70,7 @@ LANDEN = {'NL': 'Nederland', 'BE': 'België', 'DE': 'Duitsland', 'FR': 'Frankrij
           'KE': 'Kenia', 'TZ': 'Tanzania', 'MU': 'Mauritius', 'SC': 'Seychellen', 'CU': 'Cuba', 'JM': 'Jamaica', 'BR': 'Brazilië'}
 LUCHTHAVENS = {'AMS': 'Amsterdam', 'EIN': 'Eindhoven', 'RTM': 'Rotterdam', 'GRQ': 'Groningen', 'MST': 'Maastricht',
                'NRN': 'Weeze', 'DUS': 'Düsseldorf', 'CGN': 'Keulen', 'DTM': 'Dortmund', 'BRE': 'Bremen', 'MSR': 'Münster',
-               'BRU': 'Brussel', 'CRL': 'Charleroi', 'ANR': 'Antwerpen', 'LGG': 'Luik', 'OST': 'Oostende'}
+               'BRU': 'Brussel', 'CRL': 'Charleroi', 'LIL': 'Rijsel', 'HHN': 'Frankfurt-Hahn', 'FRA': 'Frankfurt', 'ANR': 'Antwerpen', 'LGG': 'Luik', 'OST': 'Oostende'}
 ZONLANDEN_CODE = {'ES', 'PT', 'IT', 'GR', 'TR', 'EG', 'CY', 'MT', 'HR', 'BG', 'MA', 'TN', 'CV', 'AE', 'TH', 'MX', 'DO', 'CW',
                   'AW', 'BQ', 'MV', 'GM', 'MU', 'SC', 'CU', 'JM', 'ME', 'AL', 'ID', 'LK', 'OM', 'QA', 'JO'}
 
@@ -137,26 +143,30 @@ def maak_deal(rij, aanbieder):
     land = LANDEN.get(land_code, g['land'])
     luchthaven = LUCHTHAVENS.get(g['luchthaven'].upper(), g['luchthaven']) if g['luchthaven'] else ''
     dagen = getal(g['dagen']) or ((getal(g['nachten']) or 0) + 1 if g['nachten'] else None)
-    verz = ''
-    for patroon, naam in VERZORGING:
+    verz = VERZORGING_CODE.get(g['verzorging'].upper(), '')
+    for patroon, naam in ([] if verz else VERZORGING):
         if re.search(patroon, g['verzorging'] or '', re.I):
             verz = naam
             break
-    tekst = ' '.join([g['type'], g['titel'], g['regio'], g['verzorging']])
+    vlucht = g['vervoer'].upper().startswith(('VL', 'FLIGHT')) or bool(g['luchthaven'])
+    tekst = ' '.join([g['type'], g['categorie'], g['titel'], g['regio'], g['acc_type']])
+    dagen_ruw = getal(g['dagen']) or 0
     lastminute = ja(g['lastminute']) or (vertrek is not None and (vertrek - vandaag).days <= 21)
     themas = []
-    if verz == 'All inclusive':
+    if 'all inclusive' in verz.lower():
         themas.append('allinclusive')
     if lastminute:
         themas.append('lastminute')
     if WINTER.search(tekst):
         themas.append('wintersport')
-    elif STAD.search(tekst):
+    elif STAD.search(tekst) and (not vlucht or dagen_ruw <= 5):  # sommige feeds noemen alles 'citytrip'
         themas.append('stedentrip')
     elif land_code in ZONLANDEN_CODE or land.lower() in ZONLANDEN or re.search(r'zon|strand|beach', tekst, re.I):
         themas.append('zonvakantie')
-    if re.search(r'park|bungalow|vakantiehuis|chalet|lodge', tekst, re.I) and not g['vervoer'].upper().startswith('VL'):
+    if not vlucht and (ja(g['park']) or re.search(r'vakantiepark|bungalow|vakantiehuis|chalet|lodge|camping', tekst, re.I)):
         themas.append('vakantieparken')
+    if not vlucht and (re.search(r'weekend', tekst, re.I) or 0 < dagen_ruw <= 4):
+        themas.append('weekendjeweg')
     if sterren and sterren >= 5:
         themas.append('luxe')
     titel = g['titel'] or g['hotel']
@@ -170,7 +180,7 @@ def maak_deal(rij, aanbieder):
         'dagen': int(dagen) if dagen and 1 <= dagen <= 60 else None,
         'vertrek': vertrek.isoformat() if vertrek else None,
         'verzorging': verz,
-        'vlucht': g['vervoer'].upper().startswith('VL') or bool(g['luchthaven']),
+        'vlucht': vlucht,
         'luchthaven': luchthaven[:40],
         'prijs': round(prijs),
         'oud': round(oud) if oud else None,
@@ -189,9 +199,11 @@ def score(d):
     s = (d['korting'] or 0) * 3 + (d['sterren'] or 3) * 5 - (d['prijs'] / dagen) / 8
     if d['vlucht']:
         s += 10
+        if d['luchthaven'] in ('Amsterdam', 'Eindhoven', 'Rotterdam', 'Groningen', 'Maastricht'):
+            s += 6
     if dagen >= 7:
         s += 12
-    elif dagen <= 3 and not set(d['themas']) & {'stedentrip', 'vakantieparken'}:
+    elif dagen <= 3 and not set(d['themas']) & {'stedentrip', 'vakantieparken', 'weekendjeweg'}:
         s -= 15
     return s
 
