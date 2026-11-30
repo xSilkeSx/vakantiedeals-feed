@@ -17,9 +17,9 @@ PER_THEMA = int(os.environ.get('PER_THEMA', '15'))   # extra deals per thema per
 VELDEN = {
     'titel': ['title', 'name', 'productname'],
     'hotel': ['accommodation_name', 'accommodationname', 'hotelname', 'hotel'],
-    'link': ['link', 'producturl', 'product_url', 'url', 'deeplink'],
-    'foto': ['image_large', 'image_default', 'image_medium', 'image', 'imageurl', 'image_url', 'imagelarge', 'image_1', 'images'],
-    'prijs': ['price', 'accommodation_lowest_price', 'saleprice', 'priceperperson'],
+    'link': ['link', 'producturl', 'offersproducturl', 'product_url', 'url', 'deeplink'],
+    'foto': ['productimageurl', 'imageurl', 'image_large', 'image_default', 'image_medium', 'image', 'imageurl', 'image_url', 'imagelarge', 'image_1', 'images'],
+    'prijs': ['price', 'offerspricehistorypricevalue', 'offerspricevalue', 'pricevalue', 'accommodation_lowest_price', 'saleprice', 'priceperperson'],
     'oud': ['price_old', 'oldprice', 'fromprice', 'originalprice', 'regularprice'],
     'korting_pct': ['discount_percentage', 'discountpercentage', 'discount'],
     'korting_bedrag': ['discount_amount', 'discountamount'],
@@ -35,7 +35,7 @@ VELDEN = {
     'lastminute': ['trip_lastminute', 'lastminute'],
     'vervoer': ['travel_transportation_type', 'transporttype', 'transport', 'transportation'],
     'luchthaven': ['airport_departure', 'departureairport', 'airportcode_departure', 'departure_airport', 'airport'],
-    'aanbieder': ['travel_tour_operator', 'brand', 'advertiser', 'campaignname', 'touroperator'],
+    'aanbieder': ['travel_tour_operator', 'brand', 'programname', 'offersprogramname', 'advertiser', 'campaignname', 'touroperator'],
     'acc_type': ['accommodation_type', 'accommodationtype'],
     'park': ['accommodation_on_holiday_park'],
     'categorie': ['category', 'categories', 'categorypath'],
@@ -226,6 +226,43 @@ def rijen_csv(tekst):
     yield from csv.DictReader(tekst, fieldnames=kop, delimiter=scheiding)
 
 
+def plat(rij):
+    # Tradedoubler en andere feeds gebruiken 'genestelde' kolomnamen zoals offers.0.productUrl of productImage.url.
+    # We voegen ook de korte naam (laatste deel) en de volledige naam zonder tekens toe, zodat VELDEN ze vindt.
+    extra = {}
+    for k, v in rij.items():
+        if not k or not v:
+            continue
+        if '.' in k or '_' in k:
+            extra.setdefault(re.sub(r'[^a-z]', '', k), v)
+        if '.' in k:
+            extra.setdefault(k.rsplit('.', 1)[-1], v)
+    for k, v in extra.items():
+        rij.setdefault(k, v)
+    return rij
+
+
+def rijen_tradedoubler(url, maak_req):
+    # De Tradedoubler-API geeft pagina's (page=1;pageSize=100). We halen pagina na pagina op tot hij leeg is.
+    m = re.search(r'pageSize=(\d+)', url)
+    grootte = int(m.group(1)) if m else 100
+    kop_gegeven = False
+    for pagina in range(1, int(os.environ.get('TD_MAX_PAGINAS', '200')) + 1):
+        u = re.sub(r'page=\d+', f'page={pagina}', url) if 'page=' in url else url
+        with urllib.request.urlopen(maak_req(u), timeout=120) as r:
+            bron = rijen_csv(io.TextIOWrapper(r, encoding='utf-8-sig', errors='replace', newline=''))
+            kop = next(bron, [])
+            if not kop_gegeven:
+                yield kop
+                kop_gegeven = True
+            n = 0
+            for rij in bron:
+                n += 1
+                yield rij
+        if n < grootte or 'page=' not in url:
+            break
+
+
 def rijen_xml(bron):
     # Werkt voor TradeTracker xml-v2 en de meeste andere productfeeds: elk <product> wordt een platte rij.
     import xml.etree.ElementTree as ET
@@ -256,13 +293,21 @@ def rijen_xml(bron):
 
 
 def lees_feed(naam, url):
-    req = urllib.request.Request(url, headers={'User-Agent': 'vakantiedeals-feed/1.0'})
-    with urllib.request.urlopen(req, timeout=300) as r:
+    def maak_req(u):
+        return urllib.request.Request(u, headers={'User-Agent': 'vakantiedeals-feed/1.0'})
+    if 'tradedoubler.com' in url:
+        return verwerk(naam, rijen_tradedoubler(url, maak_req))
+    with urllib.request.urlopen(maak_req(url), timeout=300) as r:
         kopje = r.peek(64) if hasattr(r, 'peek') else b''
         is_xml = 'type=xml' in url or kopje.lstrip().startswith(b'<')
         bron = rijen_xml(r) if is_xml else rijen_csv(io.TextIOWrapper(r, encoding='utf-8-sig', errors='replace', newline=''))
+        return verwerk(naam, bron)
+
+
+def verwerk(naam, bron):
+    if True:
         kop = next(bron, [])
-        lezer = bron
+        lezer = (plat(r) for r in bron)
         voorbeeld = None
         algemeen, per_thema, gezien, n = [], {}, set(), 0
         proef = {k: {} for k in PROEF}
