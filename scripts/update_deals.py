@@ -10,8 +10,8 @@ from datetime import date, datetime, timezone
 csv.field_size_limit(10_000_000)
 HIER = os.path.dirname(os.path.abspath(__file__))
 UIT = os.path.join(HIER, '..', 'docs')
-PER_FEED = int(os.environ.get('PER_FEED', '40'))     # max deals per aanbieder
-PER_THEMA = int(os.environ.get('PER_THEMA', '15'))   # extra deals per thema per aanbieder
+PER_FEED = int(os.environ.get('PER_FEED', '30'))     # max deals per aanbieder
+PER_THEMA = int(os.environ.get('PER_THEMA', '10'))   # extra deals per thema per aanbieder
 
 # Daisycon-velden kunnen per standaard iets anders heten: we proberen ze op volgorde.
 VELDEN = {
@@ -23,21 +23,25 @@ VELDEN = {
     'oud': ['price_old', 'oldprice', 'fromprice', 'originalprice', 'regularprice'],
     'korting_pct': ['discount_percentage', 'discountpercentage', 'discount'],
     'korting_bedrag': ['discount_amount', 'discountamount'],
-    'land': ['destination_country', 'country', 'destinationcountry', 'land'],
+    'land': ['destination_country', 'country', 'destinationcountry', 'land', 'isocodearrival', 'merchantcategoryname'],
     'regio': ['destination_region', 'region', 'destinationregion', 'regio', 'province'],
-    'plaats': ['destination_city', 'city', 'destinationcity', 'place', 'plaats', 'location'],
+    'plaats': ['destination_city', 'city', 'destinationcity', 'place', 'plaats', 'location', 'fielddestinationname'],
     'sterren': ['star_rating', 'accommodation_star_rating', 'stars', 'starrating', 'sterren', 'classification'],
-    'dagen': ['duration_days', 'durationdays', 'duration', 'days', 'traveldays'],
-    'nachten': ['duration_nights', 'durationnights', 'nights'],
-    'vertrek': ['departure_date', 'departuredate', 'accommodation_lowest_date', 'startdate', 'arrival_date', 'arrivaldate', 'available_from'],
-    'verzorging': ['travel_trip_type', 'board_type', 'boardtype', 'board', 'meal_type', 'mealplan', 'verzorging', 'catering'],
+    'dagen': ['duration_days', 'durationdays', 'duration', 'days', 'traveldays', 'fieldduration'],
+    'nachten': ['duration_nights', 'durationnights', 'nights', 'numberofnights'],
+    'duur_eenheid': ['durationtype'],
+    'park': ['parkname'],
+    'omschrijving': ['descriptionlong', 'description'],
+    'vertrek': ['departure_date', 'departuredate', 'accommodation_lowest_date', 'startdate', 'arrival_date', 'arrivaldate', 'fieldarrivaldate', 'available_from'],
+    'verzorging': ['travel_trip_type', 'board_type', 'boardtype', 'board', 'meal_type', 'mealplan', 'verzorging', 'catering', 'servicetype', 'accommodationtype'],
     'type': ['trip_holiday_type', 'holidaytype', 'traveltype', 'categories', 'category', 'accommodation_type', 'accommodationtype'],
     'lastminute': ['trip_lastminute', 'lastminute'],
     'vervoer': ['travel_transportation_type', 'transporttype', 'transport', 'transportation'],
-    'luchthaven': ['airport_departure', 'departureairport', 'airportcode_departure', 'departure_airport', 'airport'],
+    'vlucht_incl': ['flightincluded'],
+    'luchthaven': ['airport_departure', 'departureairport', 'iatadeparture', 'airportcode_departure', 'departure_airport', 'airport'],
     'aanbieder': ['travel_tour_operator', 'brand', 'programname', 'offersprogramname', 'advertiser', 'campaignname', 'touroperator'],
-    'acc_type': ['accommodation_type', 'accommodationtype'],
-    'park': ['accommodation_on_holiday_park'],
+    'acc_type': ['accommodation_type', 'accommodationtype', 'fieldaccommodtype', 'accommodation'],
+    'op_park': ['accommodation_on_holiday_park'],
     'categorie': ['category', 'categories', 'categorypath'],
 }
 
@@ -71,6 +75,8 @@ LANDEN = {'NL': 'Nederland', 'BE': 'België', 'DE': 'Duitsland', 'FR': 'Frankrij
 LUCHTHAVENS = {'AMS': 'Amsterdam', 'EIN': 'Eindhoven', 'RTM': 'Rotterdam', 'GRQ': 'Groningen', 'MST': 'Maastricht',
                'NRN': 'Weeze', 'DUS': 'Düsseldorf', 'CGN': 'Keulen', 'DTM': 'Dortmund', 'BRE': 'Bremen', 'MSR': 'Münster',
                'BRU': 'Brussel', 'CRL': 'Charleroi', 'LIL': 'Rijsel', 'HHN': 'Frankfurt-Hahn', 'FRA': 'Frankfurt', 'ANR': 'Antwerpen', 'LGG': 'Luik', 'OST': 'Oostende'}
+ISO3 = {'NLD': 'NL', 'BEL': 'BE', 'DEU': 'DE', 'FRA': 'FR', 'ESP': 'ES', 'PRT': 'PT', 'ITA': 'IT', 'GRC': 'GR', 'TUR': 'TR',
+        'EGY': 'EG', 'AUT': 'AT', 'CHE': 'CH', 'GBR': 'GB', 'LUX': 'LU', 'DNK': 'DK', 'CZE': 'CZ', 'HRV': 'HR', 'CYP': 'CY'}
 ZONLANDEN_CODE = {'ES', 'PT', 'IT', 'GR', 'TR', 'EG', 'CY', 'MT', 'HR', 'BG', 'MA', 'TN', 'CV', 'AE', 'TH', 'MX', 'DO', 'CW',
                   'AW', 'BQ', 'MV', 'GM', 'MU', 'SC', 'CU', 'JM', 'ME', 'AL', 'ID', 'LK', 'OM', 'QA', 'JO'}
 
@@ -105,8 +111,8 @@ def getal(s):
 def datum(s):
     if not s:
         return None
-    s = s.strip()[:10]
-    for f in ('%Y-%m-%d', '%d-%m-%Y', '%d/%m/%Y', '%Y/%m/%d'):
+    s = s.strip()[:10].strip()
+    for f in ('%Y-%m-%d', '%d-%m-%Y', '%d/%m/%Y', '%m/%d/%Y', '%Y/%m/%d', '%Y%m%d'):
         try:
             return datetime.strptime(s, f).date()
         except ValueError:
@@ -114,13 +120,42 @@ def datum(s):
     return None
 
 
+MOOIE_NAMEN = {'byjune': 'By June', 'd-reizen': 'D-reizen', 'elizawashere': 'Eliza was here', 'zoweg': 'ZoWeg',
+               'beerzebulten': 'Beerze Bulten', 'bungalowspecials': 'BungalowSpecials', '333travel': '333travel',
+               'vakantiediscounter': 'de VakantieDiscounter', 'centerparcs': 'Center Parcs'}
+TRACKERS = ('tradetracker', 'tradedoubler', 'daisycon', 'ds1.nl', 'lt45.net', 'bdt9.net', 'awin', 'tc.', 'pdt.')
+
+
 def naam_uit_link(link):
-    # TradeTracker/Daisycon-links bevatten de echte bestemming (u= of dl=); daar halen we de winkelnaam uit
+    # Haal de winkelnaam uit de bestemming (u=, r= of url=) of anders uit de link zelf, als dat geen trackingdomein is.
     from urllib.parse import urlparse, parse_qs, unquote
-    q = parse_qs(urlparse(link).query)
-    doel = unquote((q.get('u') or q.get('url') or [''])[0])
-    host = urlparse(doel).netloc.lower().removeprefix('www.')
-    return host.split('.')[0].capitalize() if host else ''
+    deel = urlparse(link)
+    q = parse_qs(deel.query)
+    kandidaten = [unquote(q[k][0]) for k in ('u', 'r', 'url') if q.get(k) and q[k][0].startswith('http')]
+    kandidaten.append(link)
+    for doel in kandidaten:
+        host = urlparse(doel).netloc.lower()
+        if not host or any(t in host for t in TRACKERS):
+            continue
+        delen = host.split('.')
+        naam = delen[-2] if len(delen) >= 2 else delen[0]
+        return MOOIE_NAMEN.get(naam, naam[:1].upper() + naam[1:])
+    return ''
+
+
+def mooi(naam):
+    naam = (naam or '').strip()
+    if not naam:
+        return ''
+    return MOOIE_NAMEN.get(naam.lower().replace(' ', ''), naam[:1].upper() + naam[1:])
+
+
+def positief(rij, sleutels):
+    for k in sleutels:
+        v = getal(rij.get(k))
+        if v and v > 0:
+            return v
+    return None
 
 
 def ja(s):
@@ -129,7 +164,13 @@ def ja(s):
 
 def maak_deal(rij, aanbieder):
     g = {k: eerste(rij, v) for k, v in VELDEN.items()}
-    prijs = getal(g['prijs'])
+    prijs = positief(rij, ['price', 'priceafterdiscount', 'saleprice', 'accommodation_lowest_price', 'priceperperson',
+                           'offerspricehistorypricevalue', 'pricevalue']) or positief(rij, ['fromprice', 'fieldfromprice'])
+    oud_kandidaat = positief(rij, ['price_old', 'oldprice', 'pricestandard', 'fromprice', 'fieldfromprice', 'originalprice', 'regularprice'])
+    if oud_kandidaat and prijs and oud_kandidaat > prijs:
+        g['oud'] = str(oud_kandidaat)
+    elif not getal(g['korting_bedrag']):
+        g['oud'] = ''
     if not g['link'] or not g['foto'] or not prijs or prijs < 50:
         return None
     if not g['link'].startswith('http') or not g['foto'].startswith('http'):
@@ -149,17 +190,26 @@ def maak_deal(rij, aanbieder):
     sterren = getal(g['sterren'])
     if sterren and sterren > 5:
         sterren = sterren / 10 if sterren <= 50 else None  # sommige feeds gebruiken 0-50
-    land_code = g['land'].upper() if len(g['land']) == 2 else ''
+    land_code = g['land'].upper() if len(g['land']) == 2 else ISO3.get(g['land'].upper(), '')
     land = LANDEN.get(land_code, g['land'])
     luchthaven = LUCHTHAVENS.get(g['luchthaven'].upper(), g['luchthaven']) if g['luchthaven'] else ''
-    dagen = getal(g['dagen']) or ((getal(g['nachten']) or 0) + 1 if g['nachten'] else None)
+    dagen = getal(g['dagen'])
+    if dagen and 'nacht' in g['duur_eenheid'].lower():
+        dagen += 1
+    if not dagen and getal(g['nachten']):
+        dagen = getal(g['nachten']) + 1
     verz = VERZORGING_CODE.get(g['verzorging'].upper(), '')
+    if not verz:
+        m = re.search(r'verzorging:\s*([^\n•|;]{2,30})', g['omschrijving'], re.I)
+        if m:
+            g['verzorging'] = m.group(1)
     for patroon, naam in ([] if verz else VERZORGING):
         if re.search(patroon, g['verzorging'] or '', re.I):
             verz = naam
             break
-    vlucht = g['vervoer'].upper().startswith(('VL', 'FLIGHT')) or bool(g['luchthaven'])
-    tekst = ' '.join([g['type'], g['categorie'], g['titel'], g['regio'], g['acc_type'], aanbieder or ''])
+    vlucht = g['vervoer'].upper().startswith(('VL', 'FLIGHT')) or ja(g['vlucht_incl']) or bool(g['luchthaven'])
+    aanbieder = aanbieder if aanbieder and aanbieder != 'auto' else mooi(g['aanbieder']) or naam_uit_link(g['link']) or 'Reisaanbieder'
+    tekst = ' '.join([g['type'], g['categorie'], g['titel'], g['regio'], g['acc_type'], aanbieder])
     dagen_ruw = getal(g['dagen']) or 0
     lastminute = ja(g['lastminute']) or (vertrek is not None and (vertrek - vandaag).days <= 21)
     themas = []
@@ -173,13 +223,15 @@ def maak_deal(rij, aanbieder):
         themas.append('stedentrip')
     elif land_code in ZONLANDEN_CODE or land.lower() in ZONLANDEN or re.search(r'zon|strand|beach', tekst, re.I):
         themas.append('zonvakantie')
-    if not vlucht and (ja(g['park']) or re.search(r'vakantiepark|bungalow|vakantiehuis|chalet|lodge|camping|center ?parcs|landal|roompot|europarcs', tekst, re.I)):
+    if not vlucht and (ja(g['op_park']) or re.search(r'vakantiepark|bungalow|vakantiehuis|chalet|lodge|camping|center ?parcs|landal|roompot|europarcs', tekst, re.I)):
         themas.append('vakantieparken')
     if not vlucht and (re.search(r'weekend', tekst, re.I) or 0 < dagen_ruw <= 4):
         themas.append('weekendjeweg')
     if sterren and sterren >= 5:
         themas.append('luxe')
     titel = g['titel'] or g['hotel']
+    if g['park'] and g['park'].lower() not in titel.lower():
+        titel = f"{g['park']}: {titel}"
     hotel = g['hotel'] if g['hotel'] and g['hotel'].lower() not in titel.lower() else ''
     return {
         'titel': titel[:110],
@@ -198,7 +250,7 @@ def maak_deal(rij, aanbieder):
         'themas': themas,
         'foto': g['foto'],
         'link': g['link'],
-        'aanbieder': aanbieder if aanbieder and aanbieder != 'auto' else (naam_uit_link(g['link']) or g['aanbieder'] or 'Reisaanbieder'),
+        'aanbieder': aanbieder,
     }
 
 
@@ -233,8 +285,8 @@ def plat(rij):
     for k, v in rij.items():
         if not k or not v:
             continue
-        if '.' in k or '_' in k:
-            extra.setdefault(re.sub(r'[^a-z]', '', k), v)
+        if re.search(r'[^a-z0-9]', k):
+            extra.setdefault(re.sub(r'[^a-z0-9]', '', k), v)
         if '.' in k:
             extra.setdefault(k.rsplit('.', 1)[-1], v)
     for k, v in extra.items():
@@ -375,7 +427,7 @@ def main():
         for k in list(per):
             if per[k]:
                 gemengd.append(per[k].pop(0))
-    gemengd = gemengd[:int(os.environ.get('MAX_DEALS', '600'))]
+    gemengd = gemengd[:int(os.environ.get('MAX_DEALS', '900'))]
     os.makedirs(UIT, exist_ok=True)
     nu = datetime.now(timezone.utc).isoformat(timespec='minutes')
     with open(os.path.join(UIT, 'deals.json'), 'w', encoding='utf-8') as fh:
