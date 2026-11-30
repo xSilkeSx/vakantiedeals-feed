@@ -4,7 +4,7 @@ De feedlinks komen uit de omgevingsvariabele FEEDS (een GitHub Secret), als JSON
   [{"naam": "Prijsvrij", "url": "https://daisycon.io/datafeed/?..."}, ...]
 Zonder FEEDS gebruikt het script feeds.example.json (handig om lokaal te testen).
 """
-import csv, heapq, io, json, os, re, sys, urllib.request
+import csv, heapq, io, json, os, re, sys, urllib.error, urllib.request
 from datetime import date, datetime, timezone
 
 csv.field_size_limit(10_000_000)
@@ -301,7 +301,14 @@ def rijen_tradedoubler(url, maak_req):
     kop_gegeven = False
     for pagina in range(1, int(os.environ.get('TD_MAX_PAGINAS', '200')) + 1):
         u = re.sub(r'page=\d+', f'page={pagina}', url) if 'page=' in url else url
-        with urllib.request.urlopen(maak_req(u), timeout=120) as r:
+        try:
+            r = urllib.request.urlopen(maak_req(u), timeout=120)
+        except urllib.error.HTTPError as e:
+            if pagina > 1:
+                print(f'  Tradedoubler stopt bij pagina {pagina} (HTTP {e.code}), de vorige pagina\'s zijn binnen.')
+                break
+            raise
+        with r:
             bron = rijen_csv(io.TextIOWrapper(r, encoding='utf-8-sig', errors='replace', newline=''))
             kop = next(bron, [])
             if not kop_gegeven:
