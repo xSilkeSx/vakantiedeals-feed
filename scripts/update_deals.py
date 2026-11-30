@@ -12,7 +12,7 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 UIT = os.path.join(HIER, '..', 'docs')
 PER_FEED = int(os.environ.get('PER_FEED', '30'))     # max deals per aanbieder
 PER_THEMA = int(os.environ.get('PER_THEMA', '10'))
-def _komende_maanden(n=4):
+def _komende_maanden(n=6):
     d = date.today().replace(day=1)
     uit = []
     for _ in range(n):
