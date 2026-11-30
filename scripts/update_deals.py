@@ -15,30 +15,30 @@ PER_THEMA = int(os.environ.get('PER_THEMA', '15'))   # extra deals per thema per
 
 # Daisycon-velden kunnen per standaard iets anders heten: we proberen ze op volgorde.
 VELDEN = {
-    'titel': ['title', 'name'],
-    'hotel': ['accommodation_name'],
-    'link': ['link'],
-    'foto': ['image_large', 'image_default', 'image_medium', 'image', 'image_1'],
-    'prijs': ['price', 'accommodation_lowest_price'],
-    'oud': ['price_old'],
-    'korting_pct': ['discount_percentage'],
-    'korting_bedrag': ['discount_amount'],
-    'land': ['destination_country'],
-    'regio': ['destination_region'],
-    'plaats': ['destination_city'],
-    'sterren': ['star_rating', 'accommodation_star_rating'],
-    'dagen': ['duration_days'],
-    'nachten': ['duration_nights'],
-    'vertrek': ['departure_date', 'accommodation_lowest_date', 'arrival_date', 'available_from'],
-    'verzorging': ['travel_trip_type', 'board_type', 'meal_type'],
-    'type': ['trip_holiday_type', 'category', 'accommodation_type'],
-    'lastminute': ['trip_lastminute'],
-    'vervoer': ['travel_transportation_type'],
-    'luchthaven': ['airport_departure', 'airportcode_departure'],
-    'aanbieder': ['travel_tour_operator', 'brand'],
-    'acc_type': ['accommodation_type'],
+    'titel': ['title', 'name', 'productname'],
+    'hotel': ['accommodation_name', 'accommodationname', 'hotelname', 'hotel'],
+    'link': ['link', 'producturl', 'product_url', 'url', 'deeplink'],
+    'foto': ['image_large', 'image_default', 'image_medium', 'image', 'imageurl', 'image_url', 'imagelarge', 'image_1', 'images'],
+    'prijs': ['price', 'accommodation_lowest_price', 'saleprice', 'priceperperson'],
+    'oud': ['price_old', 'oldprice', 'fromprice', 'originalprice', 'regularprice'],
+    'korting_pct': ['discount_percentage', 'discountpercentage', 'discount'],
+    'korting_bedrag': ['discount_amount', 'discountamount'],
+    'land': ['destination_country', 'country', 'destinationcountry', 'land'],
+    'regio': ['destination_region', 'region', 'destinationregion', 'regio', 'province'],
+    'plaats': ['destination_city', 'city', 'destinationcity', 'place', 'plaats', 'location'],
+    'sterren': ['star_rating', 'accommodation_star_rating', 'stars', 'starrating', 'sterren', 'classification'],
+    'dagen': ['duration_days', 'durationdays', 'duration', 'days', 'traveldays'],
+    'nachten': ['duration_nights', 'durationnights', 'nights'],
+    'vertrek': ['departure_date', 'departuredate', 'accommodation_lowest_date', 'startdate', 'arrival_date', 'arrivaldate', 'available_from'],
+    'verzorging': ['travel_trip_type', 'board_type', 'boardtype', 'board', 'meal_type', 'mealplan', 'verzorging', 'catering'],
+    'type': ['trip_holiday_type', 'holidaytype', 'traveltype', 'categories', 'category', 'accommodation_type', 'accommodationtype'],
+    'lastminute': ['trip_lastminute', 'lastminute'],
+    'vervoer': ['travel_transportation_type', 'transporttype', 'transport', 'transportation'],
+    'luchthaven': ['airport_departure', 'departureairport', 'airportcode_departure', 'departure_airport', 'airport'],
+    'aanbieder': ['travel_tour_operator', 'brand', 'advertiser', 'campaignname', 'touroperator'],
+    'acc_type': ['accommodation_type', 'accommodationtype'],
     'park': ['accommodation_on_holiday_park'],
-    'categorie': ['category'],
+    'categorie': ['category', 'categories', 'categorypath'],
 }
 
 VERZORGING_CODE = {'AI': 'All inclusive', 'UAI': 'Ultra all inclusive', 'FB': 'Volpension', 'VP': 'Volpension',
@@ -75,8 +75,9 @@ ZONLANDEN_CODE = {'ES', 'PT', 'IT', 'GR', 'TR', 'EG', 'CY', 'MT', 'HR', 'BG', 'M
                   'AW', 'BQ', 'MV', 'GM', 'MU', 'SC', 'CU', 'JM', 'ME', 'AL', 'ID', 'LK', 'OM', 'QA', 'JO'}
 
 
-PROEF = ['star_rating', 'travel_trip_type', 'trip_holiday_type', 'discount_percentage', 'discount_amount', 'price_old',
-         'destination_country', 'duration_days', 'trip_lastminute', 'travel_transportation_type', 'accommodation_type', 'category']
+PROEF = ['star_rating', 'stars', 'travel_trip_type', 'boardtype', 'board', 'trip_holiday_type', 'discount_percentage', 'price_old',
+         'oldprice', 'fromprice', 'destination_country', 'country', 'duration_days', 'duration', 'trip_lastminute',
+         'travel_transportation_type', 'transporttype', 'accommodation_type', 'accommodationtype', 'category', 'categories']
 
 
 def eerste(rij, sleutels):
@@ -111,6 +112,15 @@ def datum(s):
         except ValueError:
             pass
     return None
+
+
+def naam_uit_link(link):
+    # TradeTracker/Daisycon-links bevatten de echte bestemming (u= of dl=); daar halen we de winkelnaam uit
+    from urllib.parse import urlparse, parse_qs, unquote
+    q = parse_qs(urlparse(link).query)
+    doel = unquote((q.get('u') or q.get('url') or [''])[0])
+    host = urlparse(doel).netloc.lower().removeprefix('www.')
+    return host.split('.')[0].capitalize() if host else ''
 
 
 def ja(s):
@@ -188,7 +198,7 @@ def maak_deal(rij, aanbieder):
         'themas': themas,
         'foto': g['foto'],
         'link': g['link'],
-        'aanbieder': aanbieder,
+        'aanbieder': aanbieder if aanbieder and aanbieder != 'auto' else (naam_uit_link(g['link']) or g['aanbieder'] or 'Reisaanbieder'),
     }
 
 
@@ -208,19 +218,58 @@ def score(d):
     return s
 
 
+def rijen_csv(tekst):
+    eerste_regel = tekst.readline()
+    scheiding = max([';', ',', '\t', '|'], key=eerste_regel.count)
+    kop = [k.strip().lower() for k in next(csv.reader([eerste_regel], delimiter=scheiding))]
+    yield kop
+    yield from csv.DictReader(tekst, fieldnames=kop, delimiter=scheiding)
+
+
+def rijen_xml(bron):
+    # Werkt voor TradeTracker xml-v2 en de meeste andere productfeeds: elk <product> wordt een platte rij.
+    import xml.etree.ElementTree as ET
+    kop = set()
+    eerste = True
+    for _, el in ET.iterparse(bron, events=('end',)):
+        if el.tag.split('}')[-1].lower() not in ('product', 'item', 'offer'):
+            continue
+        rij = {}
+        for k, v in el.attrib.items():
+            rij.setdefault(k.lower(), v)
+        for sub in el.iter():
+            if sub is el:
+                continue
+            tag = sub.tag.split('}')[-1].lower()
+            tekst = (sub.text or '').strip()
+            if tag in ('property', 'field', 'additional') and sub.get('name'):
+                waarde = tekst or ' '.join((w.text or '').strip() for w in sub).strip()
+                rij.setdefault(sub.get('name').lower(), waarde)
+            elif tekst and len(sub) == 0:
+                rij.setdefault(tag, tekst)
+        el.clear()
+        if eerste:
+            kop = sorted(rij)
+            yield kop
+            eerste = False
+        yield rij
+
+
 def lees_feed(naam, url):
     req = urllib.request.Request(url, headers={'User-Agent': 'vakantiedeals-feed/1.0'})
     with urllib.request.urlopen(req, timeout=300) as r:
-        tekst = io.TextIOWrapper(r, encoding='utf-8-sig', errors='replace', newline='')
-        eerste_regel = tekst.readline()
-        scheiding = max([';', ',', '\t', '|'], key=eerste_regel.count)
-        kop = next(csv.reader([eerste_regel], delimiter=scheiding))
-        kop = [k.strip().lower() for k in kop]
-        lezer = csv.DictReader(tekst, fieldnames=kop, delimiter=scheiding)
+        kopje = r.peek(64) if hasattr(r, 'peek') else b''
+        is_xml = 'type=xml' in url or kopje.lstrip().startswith(b'<')
+        bron = rijen_xml(r) if is_xml else rijen_csv(io.TextIOWrapper(r, encoding='utf-8-sig', errors='replace', newline=''))
+        kop = next(bron, [])
+        lezer = bron
+        voorbeeld = None
         algemeen, per_thema, gezien, n = [], {}, set(), 0
         proef = {k: {} for k in PROEF}
         for rij in lezer:
             n += 1
+            if voorbeeld is None:
+                voorbeeld = {k: (v or '')[:80] for k, v in rij.items() if k and v}
             for k in PROEF:
                 v = (rij.get(k) or '').strip()[:40]
                 if v and (v in proef[k] or len(proef[k]) < 25):
@@ -246,7 +295,7 @@ def lees_feed(naam, url):
             for i in h:
                 gekozen[id(i[2])] = i
         deals = [i[2] for i in sorted(gekozen.values(), key=lambda i: -i[0])]
-        return deals, {'naam': naam, 'rijen': n, 'deals': len(deals), 'kolommen': kop,
+        return deals, {'naam': naam, 'rijen': n, 'deals': len(deals), 'kolommen': kop, 'voorbeeldrij': voorbeeld,
                        'voorbeelden': {k: sorted(v.items(), key=lambda x: -x[1])[:12] for k, v in proef.items() if v}}
 
 
@@ -256,26 +305,32 @@ def main():
     alle, rapport, fouten = [], [], 0
     for f in feeds:
         try:
-            deals, info = lees_feed(f['naam'], f['url'])
+            deals, info = lees_feed(f.get('naam', 'auto'), f['url'])
             alle += deals
             rapport.append(info)
-            print(f"{f['naam']}: {info['rijen']} regels gelezen, {info['deals']} deals gekozen")
+            info['label'] = f.get('label') or f.get('naam')
+            print(f"{info['label']}: {info['rijen']} regels gelezen, {info['deals']} deals gekozen")
         except Exception as e:  # een kapotte feed mag de rest niet tegenhouden
             fouten += 1
-            rapport.append({'naam': f['naam'], 'fout': str(e)[:300]})
-            print(f"{f['naam']}: FOUT {e}", file=sys.stderr)
+            rapport.append({'naam': f.get('label') or f.get('naam'), 'fout': str(e)[:300]})
+            print(f"{f.get('label') or f.get('naam')}: FOUT {e}", file=sys.stderr)
     if not alle:
         print('Geen enkele deal gevonden; deals.json blijft zoals hij was.', file=sys.stderr)
         sys.exit(1)
     # beste deals eerst, maar aanbieders om en om zodat niet één aanbieder bovenaan alles vult
-    per = {}
+    per, uniek = {}, set()
     for d in sorted(alle, key=score, reverse=True):
+        sleutel = (d['titel'].lower(), d['aanbieder'].lower())
+        if sleutel in uniek:
+            continue
+        uniek.add(sleutel)
         per.setdefault(d['aanbieder'], []).append(d)
     gemengd = []
     while any(per.values()):
         for k in list(per):
             if per[k]:
                 gemengd.append(per[k].pop(0))
+    gemengd = gemengd[:int(os.environ.get('MAX_DEALS', '600'))]
     os.makedirs(UIT, exist_ok=True)
     nu = datetime.now(timezone.utc).isoformat(timespec='minutes')
     with open(os.path.join(UIT, 'deals.json'), 'w', encoding='utf-8') as fh:

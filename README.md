@@ -20,6 +20,9 @@ De feedlinks staan geheim in **Settings → Secrets and variables → Actions �
 [{"naam": "Prijsvrij", "url": "https://daisycon.io/datafeed/?..."}]
 ```
 
+Werkt voor Daisycon en TradeTracker (CSV en XML). Zet `"naam": "auto"` om de naam van de aanbieder
+uit de link van elke deal te halen, handig voor TradeTracker.
+
 Pas je de lijst aan, start dan de update handmatig: **Actions → Deals bijwerken → Run workflow**.
 
 ## Thema's
