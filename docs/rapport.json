@@ -1,5 +1,5 @@
 {
- "bijgewerkt": "2026-11-30T18:26+00:00",
+ "bijgewerkt": "2026-11-30T18:32+00:00",
  "feeds": [
   {
    "naam": "Prijsvrij",
@@ -175,7 +175,37 @@
     "title": "The Pinnacle Athens",
     "model": "468780",
     "image_large": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/IVBLLZ989YPE00M1SCQ",
-    "image_default": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/IVBLLZ989YPE00M1SCQ"
+    "image_default": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/IVBLLZ989YPE00M1SCQ",
+    "productcount": "17250",
+    "lastmodified": "2025-08-22 13:57:10",
+    "daisyconuniqueidsince": "2025-08-22 13:57:10",
+    "daisyconuniqueidmodified": "true",
+    "daisyconuniqueid": "a0eb3536118cda9beb7a3c9182d1e082",
+    "datahash": "0000666ef5610680f2ff8a442ba3444a",
+    "insertdate": "2026-11-22 11:57:34",
+    "updatedate": "2026-11-30 11:53:37",
+    "maxnrpeople": "8",
+    "accommodationname": "The Pinnacle Athens",
+    "accommodationtype": "Hotel",
+    "durationdays": "4",
+    "airportdeparture": "CRL",
+    "departurecity": "Charleroi",
+    "destinationcity": "Athene",
+    "departurecontinent": "Europa",
+    "departurecountry": "BE",
+    "departuredate": "2027-02-13",
+    "destinationcountry": "GR",
+    "traveltransportationtype": "Flight",
+    "traveltriptype": "LG",
+    "starrating": "5",
+    "arrivaldate": "2027-02-13",
+    "tripholidaytype": "citytrip",
+    "categorypath": "Zakelijk en industrieel|Hotel en accommodatie",
+    "discountamount": "0",
+    "discountpercentage": "0",
+    "priceold": "299",
+    "imagelarge": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/IVBLLZ989YPE00M1SCQ",
+    "imagedefault": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/IVBLLZ989YPE00M1SCQ"
    },
    "voorbeelden": {
     "star_rating": [
@@ -484,6 +514,56 @@
       7
      ]
     ],
+    "accommodationtype": [
+     [
+      "Hotel",
+      14481
+     ],
+     [
+      "Appartment",
+      1211
+     ],
+     [
+      "Aparthotel",
+      888
+     ],
+     [
+      "Resort",
+      287
+     ],
+     [
+      "Bungalow",
+      142
+     ],
+     [
+      "Villa",
+      71
+     ],
+     [
+      "Camping Spot",
+      70
+     ],
+     [
+      "Hostel",
+      36
+     ],
+     [
+      "Bed & Breakfast",
+      18
+     ],
+     [
+      "Studio",
+      15
+     ],
+     [
+      "Chalet",
+      9
+     ],
+     [
+      "Pension",
+      7
+     ]
+    ],
     "category": [
      [
       "Hotel en accommodatie",
@@ -669,7 +749,34 @@
     "title": "Vila Mare Hotel",
     "model": "d9146c57-d9c0-4e87-a18a-9f4e1ae7fc37",
     "image_small": "https://tools.vakantiediscounter.nl/tools/content/images/accommodations/d9146c57",
-    "image_default": "https://tools.vakantiediscounter.nl/tools/content/images/accommodations/d9146c57"
+    "image_default": "https://tools.vakantiediscounter.nl/tools/content/images/accommodations/d9146c57",
+    "productcount": "256005",
+    "lastmodified": "2026-03-04 15:18:43",
+    "daisyconuniqueidsince": "2026-03-04 15:18:43",
+    "daisyconuniqueidmodified": "true",
+    "daisyconuniqueid": "6913e3e044a84e1dd1da1e34f35a19a2",
+    "datahash": "000008b16be1295d300cfbb0fe32e8a3",
+    "insertdate": "2026-11-13 09:44:57",
+    "updatedate": "2026-11-30 09:47:33",
+    "accommodationname": "Vila Mare Hotel",
+    "durationdays": "6",
+    "durationnights": "5",
+    "airportdeparture": "DTM",
+    "destinationcity": "Durrës",
+    "departurecountry": "DE",
+    "departuredate": "2027-04-24",
+    "destinationregion": "Qarku i Durrësit",
+    "destinationcountry": "AL",
+    "destinationcountrydescription": "Albanië",
+    "traveltransportationtype": "Flight",
+    "traveltriptype": "LO",
+    "starrating": "3",
+    "triplastminute": "false",
+    "discountamount": "0",
+    "discountpercentage": "0",
+    "priceold": "359",
+    "imagesmall": "https://tools.vakantiediscounter.nl/tools/content/images/accommodations/d9146c57",
+    "imagedefault": "https://tools.vakantiediscounter.nl/tools/content/images/accommodations/d9146c57"
    },
    "voorbeelden": {
     "star_rating": [
@@ -1013,7 +1120,23 @@
     "price_old": "229",
     "title": "Inntel Hotels Den Haag Marina Beach | Overnacht in een luxe Spa Kamer met whirlp",
     "image_large": "https://asset.vialuxury.com/assets/13edb591-9d4d-4d36-8251-33efecbf90cb",
-    "image_default": "https://asset.vialuxury.com/assets/13edb591-9d4d-4d36-8251-33efecbf90cb"
+    "image_default": "https://asset.vialuxury.com/assets/13edb591-9d4d-4d36-8251-33efecbf90cb",
+    "productcount": "521",
+    "lastmodified": "2026-02-12 16:16:52",
+    "daisyconuniqueidsince": "2026-02-12 16:16:52",
+    "daisyconuniqueidmodified": "true",
+    "daisyconuniqueid": "2717b4b9ef51cda0937df86d6a84c8e6",
+    "datahash": "000e9dfe787e8671d03964eb659c875f",
+    "insertdate": "2026-05-15 18:30:30",
+    "updatedate": "2026-10-06 20:00:55",
+    "durationdays": "2",
+    "destinationcity": "Scheveningen",
+    "destinationcountry": "NL",
+    "discountamount": "0",
+    "discountpercentage": "0",
+    "priceold": "229",
+    "imagelarge": "https://asset.vialuxury.com/assets/13edb591-9d4d-4d36-8251-33efecbf90cb",
+    "imagedefault": "https://asset.vialuxury.com/assets/13edb591-9d4d-4d36-8251-33efecbf90cb"
    },
    "voorbeelden": {
     "discount_percentage": [
