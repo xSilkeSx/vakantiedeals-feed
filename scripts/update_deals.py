@@ -159,7 +159,7 @@ def maak_deal(rij, aanbieder):
             verz = naam
             break
     vlucht = g['vervoer'].upper().startswith(('VL', 'FLIGHT')) or bool(g['luchthaven'])
-    tekst = ' '.join([g['type'], g['categorie'], g['titel'], g['regio'], g['acc_type']])
+    tekst = ' '.join([g['type'], g['categorie'], g['titel'], g['regio'], g['acc_type'], aanbieder or ''])
     dagen_ruw = getal(g['dagen']) or 0
     lastminute = ja(g['lastminute']) or (vertrek is not None and (vertrek - vandaag).days <= 21)
     themas = []
@@ -173,7 +173,7 @@ def maak_deal(rij, aanbieder):
         themas.append('stedentrip')
     elif land_code in ZONLANDEN_CODE or land.lower() in ZONLANDEN or re.search(r'zon|strand|beach', tekst, re.I):
         themas.append('zonvakantie')
-    if not vlucht and (ja(g['park']) or re.search(r'vakantiepark|bungalow|vakantiehuis|chalet|lodge|camping', tekst, re.I)):
+    if not vlucht and (ja(g['park']) or re.search(r'vakantiepark|bungalow|vakantiehuis|chalet|lodge|camping|center ?parcs|landal|roompot|europarcs', tekst, re.I)):
         themas.append('vakantieparken')
     if not vlucht and (re.search(r'weekend', tekst, re.I) or 0 < dagen_ruw <= 4):
         themas.append('weekendjeweg')
