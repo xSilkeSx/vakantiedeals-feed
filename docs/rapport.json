@@ -1,5 +1,5 @@
 {
- "bijgewerkt": "2026-12-01T21:11+00:00",
+ "bijgewerkt": "2026-12-01T21:14+00:00",
  "feeds": [
   {
    "naam": "Prijsvrij",
@@ -1559,15 +1559,15 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "12838",
-    "name": "Familiehuis de Jeneverbes",
+    "product id": "18315",
+    "name": "Wikkelhouse XL",
     "currency": "EUR",
-    "price": "1188.40",
-    "description": "Sfeervolle en moderne 16-persoons groepsaccommodatie.",
+    "price": "352.90",
+    "description": "Alle ruimte om samen te genieten!",
     "producturl": "https://www.beerzebulten.nl/tt?tt=33501_1829013_466779_productfeed&r=https%3A%2F",
-    "imageurl": "https://cdn.bookingexperts.com/uploads/image/image/205283/cover_Foto_17-06-2020_",
+    "imageurl": "https://cdn.bookingexperts.com/uploads/image/image/334409/cover_IMG_2168_Barbara",
     "categories": "Other",
-    "descriptionlong": "<p>Familiehuis de Jeneverbes is een riant nieuwbouwhuis met een grote eigen opri",
+    "descriptionlong": "<p> Wil je net dat beetje extra ruimte tijdens je vakantie? Dan is onze Wikkelho",
     "isocodedeparture": "NL",
     "isocodearrival": "NL",
     "region": "Overijssel",
@@ -1591,14 +1591,14 @@
     "wifi": "true",
     "swimmingpool": "false",
     "stars": "5",
-    "rating": "9.5",
+    "rating": "9.1",
     "lastminute": "false",
     "minpersons": "1",
-    "maxpersons": "16",
+    "maxpersons": "4",
     "pricetype": "Totaalprijs op basis van een tweepersoons bezetting",
     "durationtype": "Nachten",
     "campaignid": "33501",
-    "productid": "12838"
+    "productid": "18315"
    },
    "voorbeelden": {
     "stars": [
@@ -1963,7 +1963,7 @@
   {
    "naam": "auto",
    "rijen": 2658,
-   "deals": 184,
+   "deals": 186,
    "kolommen": [
     "product id",
     "name",
@@ -2013,64 +2013,64 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "11721",
-    "name": "Fly & Go Alaaddin Beach Alanya",
+    "product id": "14536",
+    "name": "Fly & Go Explore Viras Hotel",
     "currency": "EUR",
-    "price": "482.00",
-    "description": "Reisperiode: 05/04/2027 • 4 nachten\nVertrek: AMS → AYT\nVerzorging: Halfpension\nK",
+    "price": "709.00",
+    "description": "Reisperiode: 09/05/2027 • 7 nachten\nVertrek: AMS → BJV\nVerzorging: Logies en ont",
     "producturl": "https://referral.corendon.nl/c?c=38108&m=2315769&a=466779&r=&u=https%3A%2F%2Fwww",
-    "imageurl": "https://images.corendonresources.com/L1E11721A2W0H0.jpg?v=260213124818",
-    "accommodationcode": "ALABEF",
+    "imageurl": "https://images.corendonresources.com/L1E14536A2W0H0.jpg?v=260929100839",
+    "accommodationcode": "BOVRSY",
     "accommodationtype": "Hotel",
-    "city": "Alanya-Centrum",
+    "city": "Ortakent",
     "country": "Turkije",
-    "departuredate": "05/04/2027",
-    "descriptionlong": "Reisperiode: 05/04/2027 • 4 nachten\nVertrek: AMS → AYT\nVerzorging: Halfpension\nK",
-    "duration": "5",
+    "departuredate": "09/05/2027",
+    "descriptionlong": "Reisperiode: 09/05/2027 • 7 nachten\nVertrek: AMS → BJV\nVerzorging: Logies en ont",
+    "duration": "8",
     "durationtype": "dagen",
     "extrainfo": "2-persoonskamer Standaard",
     "flightincluded": "true",
     "iatadeparture": "AMS",
     "isocodedeparture": "NL",
-    "productimage_1": "https://images.corendonresources.com/L1E11721A3W0H0.jpg?v=260213124820",
-    "productimage_10": "https://images.corendonresources.com/L1E11721A12W0H0.jpg?v=260213124925",
-    "productimage_11": "https://images.corendonresources.com/L1E11721A13W0H0.jpg?v=260213124929",
-    "productimage_12": "https://images.corendonresources.com/L1E11721A14W0H0.jpg?v=260213124948",
-    "productimage_2": "https://images.corendonresources.com/L1E11721A4W0H0.jpg?v=260213124819",
-    "productimage_3": "https://images.corendonresources.com/L1E11721A5W0H0.jpg?v=260213124829",
-    "productimage_4": "https://images.corendonresources.com/L1E11721A6W0H0.jpg?v=260213124830",
-    "productimage_5": "https://images.corendonresources.com/L1E11721A7W0H0.jpg?v=260213124835",
-    "productimage_6": "https://images.corendonresources.com/L1E11721A8W0H0.jpg?v=260213124900",
-    "productimage_7": "https://images.corendonresources.com/L1E11721A9W0H0.jpg?v=260213124904",
-    "productimage_8": "https://images.corendonresources.com/L1E11721A10W0H0.jpg?v=260213124845",
-    "productimage_9": "https://images.corendonresources.com/L1E11721A11W0H0.jpg?v=260213124914",
-    "province": "Turkse Riviera",
-    "region": "Alanya",
-    "servicetype": "Halfpension",
-    "iataarrival": "AYT",
+    "productimage_1": "https://images.corendonresources.com/L1E14536A3W0H0.jpg?v=260929100824",
+    "productimage_10": "https://images.corendonresources.com/L1E14536A12W0H0.jpg?v=260929100847",
+    "productimage_11": "https://images.corendonresources.com/L1E14536A13W0H0.jpg?v=260929100839",
+    "productimage_12": "https://images.corendonresources.com/L1E14536A14W0H0.jpg?v=260929100844",
+    "productimage_2": "https://images.corendonresources.com/L1E14536A4W0H0.jpg?v=260929100831",
+    "productimage_3": "https://images.corendonresources.com/L1E14536A5W0H0.jpg?v=260929100826",
+    "productimage_4": "https://images.corendonresources.com/L1E14536A6W0H0.jpg?v=260929100855",
+    "productimage_5": "https://images.corendonresources.com/L1E14536A7W0H0.jpg?v=260929100840",
+    "productimage_6": "https://images.corendonresources.com/L1E14536A8W0H0.jpg?v=260929100832",
+    "productimage_7": "https://images.corendonresources.com/L1E14536A9W0H0.jpg?v=260929100835",
+    "productimage_8": "https://images.corendonresources.com/L1E14536A10W0H0.jpg?v=260929100831",
+    "productimage_9": "https://images.corendonresources.com/L1E14536A11W0H0.jpg?v=260929100835",
+    "province": "Egeische kust",
+    "region": "Bodrum",
+    "servicetype": "Logies en ontbijt",
+    "iataarrival": "BJV",
     "lastminute": "false",
-    "descriptionshort": "Waarom een Fly & Go vakantie? * Gemak voorop: pakketreis met vlucht + deze accom",
-    "latitude": "36.54935",
-    "longitude": "31.98090",
-    "onlyadult": "true",
-    "rating": "9,0",
-    "stars": "4",
+    "descriptionshort": "Zon op je gezicht, het geluid van de zee op de achtergrond en een ontspannen vak",
+    "latitude": "37.01848399751194",
+    "longitude": "27.338103424103007",
+    "onlyadult": "false",
+    "rating": "8,0",
+    "stars": "3",
     "departureairport": "AMS",
     "aquafun": "False",
     "campaignid": "38108",
-    "productid": "11721",
-    "productimage1": "https://images.corendonresources.com/L1E11721A3W0H0.jpg?v=260213124820",
-    "productimage10": "https://images.corendonresources.com/L1E11721A12W0H0.jpg?v=260213124925",
-    "productimage11": "https://images.corendonresources.com/L1E11721A13W0H0.jpg?v=260213124929",
-    "productimage12": "https://images.corendonresources.com/L1E11721A14W0H0.jpg?v=260213124948",
-    "productimage2": "https://images.corendonresources.com/L1E11721A4W0H0.jpg?v=260213124819",
-    "productimage3": "https://images.corendonresources.com/L1E11721A5W0H0.jpg?v=260213124829",
-    "productimage4": "https://images.corendonresources.com/L1E11721A6W0H0.jpg?v=260213124830",
-    "productimage5": "https://images.corendonresources.com/L1E11721A7W0H0.jpg?v=260213124835",
-    "productimage6": "https://images.corendonresources.com/L1E11721A8W0H0.jpg?v=260213124900",
-    "productimage7": "https://images.corendonresources.com/L1E11721A9W0H0.jpg?v=260213124904",
-    "productimage8": "https://images.corendonresources.com/L1E11721A10W0H0.jpg?v=260213124845",
-    "productimage9": "https://images.corendonresources.com/L1E11721A11W0H0.jpg?v=260213124914"
+    "productid": "14536",
+    "productimage1": "https://images.corendonresources.com/L1E14536A3W0H0.jpg?v=260929100824",
+    "productimage10": "https://images.corendonresources.com/L1E14536A12W0H0.jpg?v=260929100847",
+    "productimage11": "https://images.corendonresources.com/L1E14536A13W0H0.jpg?v=260929100839",
+    "productimage12": "https://images.corendonresources.com/L1E14536A14W0H0.jpg?v=260929100844",
+    "productimage2": "https://images.corendonresources.com/L1E14536A4W0H0.jpg?v=260929100831",
+    "productimage3": "https://images.corendonresources.com/L1E14536A5W0H0.jpg?v=260929100826",
+    "productimage4": "https://images.corendonresources.com/L1E14536A6W0H0.jpg?v=260929100855",
+    "productimage5": "https://images.corendonresources.com/L1E14536A7W0H0.jpg?v=260929100840",
+    "productimage6": "https://images.corendonresources.com/L1E14536A8W0H0.jpg?v=260929100832",
+    "productimage7": "https://images.corendonresources.com/L1E14536A9W0H0.jpg?v=260929100835",
+    "productimage8": "https://images.corendonresources.com/L1E14536A10W0H0.jpg?v=260929100831",
+    "productimage9": "https://images.corendonresources.com/L1E14536A11W0H0.jpg?v=260929100835"
    },
    "voorbeelden": {
     "stars": [
@@ -2133,11 +2133,11 @@
       41
      ],
      [
-      "Marokko",
+      "Bonaire",
       25
      ],
      [
-      "Bonaire",
+      "Marokko",
       25
      ],
      [
@@ -2256,7 +2256,7 @@
   {
    "naam": "auto",
    "rijen": 20742,
-   "deals": 479,
+   "deals": 478,
    "kolommen": [
     "product id",
     "name",
@@ -2298,47 +2298,47 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "25427",
-    "name": "Athena",
+    "product id": "361222",
+    "name": "Radisson Resort Phuket",
     "currency": "EUR",
-    "price": "335.00",
-    "description": "Athena Hotel in Rhodos-Stad is een 3 sterren hotel. In dit hotel kan je optimaal",
+    "price": "924.00",
+    "description": "Verblijven in een aangename accommodatie in Patong Beach? Radisson Resort and Su",
     "producturl": "https://www.d-reizen.nl/opvakantie/index.aspx/?tt=37700_2243911_466779_productfe",
-    "imageurl": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/QUDDCYGAQ240XOZA4J2",
-    "categories": "Zonvakantie",
-    "accommodationtype": "Aparthotel",
-    "departuredate": "2027-04-03T00:00:00",
-    "duration": "8",
-    "facilities": "Zwembad Restaurants Gratis wifi Discotheek Speeltuin Ligbedden Lift Receptie Win",
-    "imageurl_large": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/QUDDCYGAQ240XOZA4J2",
-    "imageurl_small": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/QUDDCYGAQ240XOZA4J2",
-    "rating": "8.3",
-    "region": "Rhodos",
-    "servicetype": "LO",
-    "stars": "3",
+    "imageurl": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/85LJLLG1IAWHSRKD5HY",
+    "categories": "Verre reizen",
+    "accommodationtype": "Hotel",
+    "departuredate": "2027-05-23T00:00:00",
+    "duration": "9",
+    "facilities": "Kinderzwembad Direct aan het zandstrand Sauna Waterglijbanen Gezinsvriendelijk F",
+    "imageurl_large": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/85LJLLG1IAWHSRKD5HY",
+    "imageurl_small": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/85LJLLG1IAWHSRKD5HY",
+    "rating": "9",
+    "region": "Phuket",
+    "servicetype": "LG",
+    "stars": "5",
     "childfriendly": "false",
     "transporttype": "vl",
-    "airport": "DUS",
-    "subsubcategories": "jongeren",
+    "airport": "AMS",
+    "subsubcategories": "verrereizen+allinclusive",
     "adultsonly": "false",
-    "allinclusive": "false",
+    "allinclusive": "true",
     "boutique": "false",
     "brandnewhotels": "false",
     "centrum": "false",
-    "jongeren": "true",
+    "jongeren": "false",
     "luxe": "false",
     "natuurvakantie": "false",
     "splashkids": "false",
     "ultimateluxury": "false",
     "waterpark": "false",
-    "features": "Voetjes van de vloer in de disco",
-    "city": "Rhodos-stad",
-    "country": "Griekenland",
-    "isocodedeparture": "DUS",
+    "features": "Mogelijkheden voor duiktrips",
+    "city": "Patong Beach",
+    "country": "Thailand",
+    "isocodedeparture": "AMS",
     "campaignid": "37700",
-    "productid": "25427",
-    "imageurllarge": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/QUDDCYGAQ240XOZA4J2",
-    "imageurlsmall": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/QUDDCYGAQ240XOZA4J2"
+    "productid": "361222",
+    "imageurllarge": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/85LJLLG1IAWHSRKD5HY",
+    "imageurlsmall": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/85LJLLG1IAWHSRKD5HY"
    },
    "voorbeelden": {
     "stars": [
@@ -2385,32 +2385,32 @@
       1027
      ],
      [
+      "Verenigde Arabische Emiraten",
+      556
+     ],
+     [
       "Thailand",
       541
      ],
      [
-      "Groot-Brittannie",
-      526
+      "Egypte",
+      445
      ],
      [
       "Oostenrijk",
       415
      ],
      [
-      "Duitsland",
-      415
-     ],
-     [
-      "Verenigde Staten",
-      410
-     ],
-     [
       "Kroatie",
       404
      ],
      [
-      "Frankrijk",
-      402
+      "Indonesie",
+      352
+     ],
+     [
+      "Marokko",
+      303
      ]
     ],
     "duration": [
@@ -2595,50 +2595,47 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "6267717",
-    "name": "Casa da Portela de Sampriz",
+    "product id": "6254117",
+    "name": "Es Corte Vell Inland Hotel",
     "currency": "EUR",
-    "price": "650.00",
+    "price": "748.00",
     "producturl": "https://www.elizawashere.nl/reizen?tt=241_2081289_466779_productfeed&r=https%3A%",
-    "imageurl": "https://static.elizawashere.nl/products/Images/Original/51100000/67000/51167504-",
-    "country": "Portugal",
-    "region": "Noord-Portugal",
-    "city": "Portela",
-    "regionurl": "https://www.elizawashere.nl/portugal/noord-portugal",
+    "imageurl": "https://static.elizawashere.nl/products/Images/Original/49000000/68000/49068826-",
+    "country": "Spanje",
+    "region": "Mallorca",
+    "city": "Bunyola",
+    "regionurl": "https://www.elizawashere.nl/spanje/mallorca",
     "stars": "4",
-    "rating": "9.8",
-    "latitude": "41.7858",
-    "longitude": "-8.38517",
-    "address": "portela, sampriz",
+    "rating": "9.2",
+    "latitude": "39.6933",
+    "longitude": "2.70206",
+    "iatadeparture": "NRN",
+    "address": "santa catalina thomàs, 67",
     "minpersons": "2",
     "servicetype": "LO",
-    "facilities": "Pools:buitenzwembad (lengte: 10; meter; breedte: 5; meter)(zout water; ligstoele",
+    "facilities": "GeneralFacility:Officiële classificatie: 4 sterren;modern ingerichte accommodati",
     "accommodationtype": "Hotel",
-    "surroundings": "afstand tot strand circa 52 kilometer",
-    "descriptionlong": "<p>Soms kom ik op een plek waar mijn mond gelijk open valt - en precies dát gebe",
-    "usps": "Authentiek landhuis met rijke historie;Zwembad met uitzicht op groene heuvels;On",
-    "departuredate": "03/10/2027",
+    "surroundings": "afstand tot strand circa 15 kilometer (zandstrand",
+    "descriptionlong": "<p>Onlangs wandelde ik door de pittoreske straatjes van Bunyola, omringd door de",
+    "usps": "Adults only (16+);Boetiekhotel;Persoonlijke gastvrijheid;Prachtige natuurlijke l",
+    "departuredate": "03/04/2027",
     "numberofdays": "8",
-    "surroundings_1": "Afstand tot strand circa 52 kilometer",
-    "surroundings_2": "Afstand tot centrum: circa 5 kilometer",
-    "surroundings_3": "Afstand tot luchthaven circa 103 kilometer",
-    "surroundings_4": "Afstand tot pinautomaat circa 5 kilometer",
+    "surroundings_1": "Afstand tot strand circa 15 kilometer (zandstrand",
+    "surroundings_4": "Afstand tot centrum: circa 450 meter",
     "price_disclaimer": "Excl. €2,50 calamiteitenfonds per boeking en evt. lokale taxen/heffingen",
-    "imageurl_small": "https://static.elizawashere.nl/products/Images/Original/51100000/67000/51167499-",
-    "imageurl_large": "https://static.elizawashere.nl/products/Images/Original/51100000/67000/51167511-",
-    "transporttype": "SelfDrive",
-    "cityurl": "https://www.elizawashere.nl/portugal/noord-portugal/portela",
-    "countryurl": "https://www.elizawashere.nl/portugal",
-    "zipcode": "4980-722",
+    "imageurl_small": "https://static.elizawashere.nl/products/Images/Original/49000000/68000/49068827-",
+    "imageurl_large": "https://static.elizawashere.nl/products/Images/Original/49000000/68000/49068869-",
+    "transporttype": "Flight",
+    "cityurl": "https://www.elizawashere.nl/spanje/mallorca/bunyola",
+    "countryurl": "https://www.elizawashere.nl/spanje",
+    "zipcode": "07110",
     "campaignid": "241",
-    "productid": "6267717",
-    "surroundings1": "Afstand tot strand circa 52 kilometer",
-    "surroundings2": "Afstand tot centrum: circa 5 kilometer",
-    "surroundings3": "Afstand tot luchthaven circa 103 kilometer",
-    "surroundings4": "Afstand tot pinautomaat circa 5 kilometer",
+    "productid": "6254117",
+    "surroundings1": "Afstand tot strand circa 15 kilometer (zandstrand",
+    "surroundings4": "Afstand tot centrum: circa 450 meter",
     "pricedisclaimer": "Excl. €2,50 calamiteitenfonds per boeking en evt. lokale taxen/heffingen",
-    "imageurlsmall": "https://static.elizawashere.nl/products/Images/Original/51100000/67000/51167499-",
-    "imageurllarge": "https://static.elizawashere.nl/products/Images/Original/51100000/67000/51167511-"
+    "imageurlsmall": "https://static.elizawashere.nl/products/Images/Original/49000000/68000/49068827-",
+    "imageurllarge": "https://static.elizawashere.nl/products/Images/Original/49000000/68000/49068869-"
    },
    "voorbeelden": {
     "stars": [
@@ -2717,11 +2714,11 @@
       2
      ],
      [
-      "Glamping",
+      "Camping",
       1
      ],
      [
-      "Camping",
+      "Glamping",
       1
      ]
     ]
@@ -2929,7 +2926,7 @@
   {
    "naam": "auto",
    "rijen": 20002,
-   "deals": 257,
+   "deals": 256,
    "kolommen": [
     "campaignid",
     "category",
@@ -2962,32 +2959,32 @@
     "value"
    ],
    "voorbeeldrij": {
-    "id": "240013",
+    "id": "201746",
     "campaignid": "36474",
-    "name": "Euphoria Club Hotel & Spa",
-    "price": "236.86",
+    "name": "Victoria Hotel Letterario",
+    "price": "259.93",
     "url": "https://reisknaller.nl/reizen/?tt=36474_2386688_466779_productfeed&r=https%3A%2F",
-    "image": "https://static.reisknaller.nl/240013/2400131975920933681029f965e0a3.18476721.jpg",
-    "description": "<span itemprop=\"description\"><h3>Ligging</h3><p>Dit hotel is gelegen in Borovets",
-    "category": "bulgarije > rila-gebirge > borovets",
-    "categorypath": "bulgarije > rila-gebirge > borovets",
-    "value": "bulgarije > rila-gebirge > borovets",
-    "city": "Borovets",
+    "image": "https://static.reisknaller.nl/201746/victoria-letterario-trieste-01.jpg",
+    "description": "<span itemprop=\"description\"><h3>Ligging</h3><p>Dit stadshotel is gelegen in het",
+    "category": "italie > adria > trieste",
+    "categorypath": "italie > adria > trieste",
+    "value": "italie > adria > trieste",
+    "city": "Trieste",
     "continent": "Europa",
-    "country": "Bulgarije",
-    "departuredate": "2027-01-12",
+    "country": "Italië",
+    "departuredate": "2027-02-01",
     "duration": "5",
     "durationtype": "dagen",
     "facilities": "Sauna",
     "flightincluded": "1",
-    "isocodearrival": "BG",
+    "isocodearrival": "IT",
     "isocodedeparture": "NL",
-    "latitude": "42.269052",
-    "longitude": "23.607202",
+    "latitude": "45.647258637533",
+    "longitude": "13.77980131048",
     "minpersons": "2",
-    "province": "Rila-Gebirge",
+    "province": "Adria",
     "rating": "9",
-    "region": "Rila-Gebirge",
+    "region": "Adria",
     "servicetype": "Unknown",
     "stars": "4",
     "transporttype": "vl"
@@ -3083,52 +3080,52 @@
     ],
     "category": [
      [
-      "verenigde-arabische-emiraten > dubai > d",
-      364
+      "turkije > istanbul-province > istanbul",
+      635
      ],
      [
-      "griekenland > attica-athene-en-omgeving ",
-      239
+      "italie > latium > rome",
+      451
      ],
      [
-      "marokko > landinwaarts > marrakech",
-      208
+      "spanje > omgeving-barcelona > barcelona",
+      340
      ],
      [
-      "italie > upper-italiaanse-lakes-lake-gar",
-      204
+      "spanje > madrid > madrid",
+      266
      ],
      [
-      "italie > lombardije > milaan",
-      191
+      "italie > veneto > venetie",
+      233
      ],
      [
-      "spanje > andalusie > sevilla",
-      106
+      "italie > tuscany > florence",
+      163
      ],
      [
-      "portugal > algarve > albufeira",
-      100
+      "bulgarije > bulgaarse-riviera-het-zuiden",
+      153
      ],
      [
-      "canarische-eilanden > tenerife > costa-a",
-      62
+      "canarische-eilanden > lanzarote > puerto",
+      77
      ],
      [
-      "albanie > albanie > saranda",
-      54
+      "italie > gulf-of-naples > sorrent-naples",
+      59
      ],
      [
-      "cyprus > zuid-cyprus > limasol",
-      21
+      "griekenland > rhodos > faliraki",
+      57
      ],
      [
-      "italie > apulia > lecce",
-      18
+      "italie > adria > rimini",
+      47
      ],
      [
-      "spanje > costa-barcelona > malgrat-de-ma",
-      17
+      "griekenland > kreta > chania",
+      30
      ]
     ]
    },
