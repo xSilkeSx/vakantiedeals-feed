@@ -1,5 +1,5 @@
 {
- "bijgewerkt": "2026-12-01T21:10+00:00",
+ "bijgewerkt": "2026-12-01T21:11+00:00",
  "feeds": [
   {
    "naam": "Prijsvrij",
@@ -1805,42 +1805,42 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "11341",
-    "name": "Bamboo Bonaire Boutique Resort",
+    "product id": "13694",
+    "name": "Hotel Relais Parco Cavalonga",
     "currency": "EUR",
-    "price": "1627.00",
-    "description": "Reisperiode: 270629 • 7 nachten\nVertrek: AMS \nVerzorging: Logies\nKamer: Deluxe C",
+    "price": "801.00",
+    "description": "Reisperiode: 271019 • 7 nachten\nVertrek: AMS \nVerzorging: Logies en ontbijt\nKame",
     "producturl": "https://referral.byjune.nl/c?c=38109&m=2315707&a=466779&r=&u=https%3A%2F%2Fwww.b",
-    "imageurl": "https://images.corendonresources.com/L1E11341A1W1600H1066.jpg?v=260724114506",
+    "imageurl": "https://images.corendonresources.com/L1E13694A1W1600H1066.jpg?v=251119122743",
     "categories": "Zonvakantie",
-    "accommodationtype": "Boutique hotel",
-    "city": "Kralendijk",
-    "country": "Bonaire",
+    "accommodationtype": "Hotel",
+    "city": "Donnafugata",
+    "country": "Italië",
     "departureairport": "AMS",
-    "departuredate": "29/06/2027",
-    "duration": "9",
+    "departuredate": "19/10/2027",
+    "duration": "8",
     "durationtype": "dagen",
     "flightincluded": "true",
     "iatadeparture": "AMS",
-    "imageurl_large": "https://images.corendonresources.com/L1E11341A1W1600H1066.jpg?v=260724114506",
-    "imageurl_small": "https://images.corendonresources.com/L1E11341A1W1024H684.jpg?v=260724114506",
-    "latitude": "12.173730",
-    "longitude": "-68.288261",
-    "province": "Kralendijk",
-    "rating": "9,0",
-    "region": "Kralendijk",
-    "servicetype": "Logies",
-    "stars": "4",
-    "accommodationcode": "BNBAM",
+    "imageurl_large": "https://images.corendonresources.com/L1E13694A1W1600H1066.jpg?v=251119122743",
+    "imageurl_small": "https://images.corendonresources.com/L1E13694A1W1024H684.jpg?v=251119122743",
+    "latitude": "36.895158700878284",
+    "longitude": "14.592590225599377",
+    "province": "Sicilië",
+    "rating": "N.A.",
+    "region": "Sicilië",
+    "servicetype": "Logies en ontbijt",
+    "stars": "3",
+    "accommodationcode": "SLRPC",
     "categorypath": "Zonvakantie",
-    "extrainfo": "Deluxe Cottage",
+    "extrainfo": "2-persoonskamer Superior",
     "lastminute": "false",
     "subcategories": "Zonvakantie",
-    "descriptionlong": "Reisperiode: 270629 • 7 nachten\nVertrek: AMS \nVerzorging: Logies\nKamer: Deluxe C",
+    "descriptionlong": "Reisperiode: 271019 • 7 nachten\nVertrek: AMS \nVerzorging: Logies en ontbijt\nKame",
     "campaignid": "38109",
-    "productid": "11341",
-    "imageurllarge": "https://images.corendonresources.com/L1E11341A1W1600H1066.jpg?v=260724114506",
-    "imageurlsmall": "https://images.corendonresources.com/L1E11341A1W1024H684.jpg?v=260724114506"
+    "productid": "13694",
+    "imageurllarge": "https://images.corendonresources.com/L1E13694A1W1600H1066.jpg?v=251119122743",
+    "imageurlsmall": "https://images.corendonresources.com/L1E13694A1W1024H684.jpg?v=251119122743"
    },
    "voorbeelden": {
     "stars": [
@@ -1963,7 +1963,7 @@
   {
    "naam": "auto",
    "rijen": 2658,
-   "deals": 186,
+   "deals": 184,
    "kolommen": [
     "product id",
     "name",
@@ -2013,64 +2013,64 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "14536",
-    "name": "Fly & Go Explore Viras Hotel",
+    "product id": "11721",
+    "name": "Fly & Go Alaaddin Beach Alanya",
     "currency": "EUR",
-    "price": "709.00",
-    "description": "Reisperiode: 09/05/2027 • 7 nachten\nVertrek: AMS → BJV\nVerzorging: Logies en ont",
+    "price": "482.00",
+    "description": "Reisperiode: 05/04/2027 • 4 nachten\nVertrek: AMS → AYT\nVerzorging: Halfpension\nK",
     "producturl": "https://referral.corendon.nl/c?c=38108&m=2315769&a=466779&r=&u=https%3A%2F%2Fwww",
-    "imageurl": "https://images.corendonresources.com/L1E14536A2W0H0.jpg?v=260929100839",
-    "accommodationcode": "BOVRSY",
+    "imageurl": "https://images.corendonresources.com/L1E11721A2W0H0.jpg?v=260213124818",
+    "accommodationcode": "ALABEF",
     "accommodationtype": "Hotel",
-    "city": "Ortakent",
+    "city": "Alanya-Centrum",
     "country": "Turkije",
-    "departuredate": "09/05/2027",
-    "descriptionlong": "Reisperiode: 09/05/2027 • 7 nachten\nVertrek: AMS → BJV\nVerzorging: Logies en ont",
-    "duration": "8",
+    "departuredate": "05/04/2027",
+    "descriptionlong": "Reisperiode: 05/04/2027 • 4 nachten\nVertrek: AMS → AYT\nVerzorging: Halfpension\nK",
+    "duration": "5",
     "durationtype": "dagen",
     "extrainfo": "2-persoonskamer Standaard",
     "flightincluded": "true",
     "iatadeparture": "AMS",
     "isocodedeparture": "NL",
-    "productimage_1": "https://images.corendonresources.com/L1E14536A3W0H0.jpg?v=260929100824",
-    "productimage_10": "https://images.corendonresources.com/L1E14536A12W0H0.jpg?v=260929100847",
-    "productimage_11": "https://images.corendonresources.com/L1E14536A13W0H0.jpg?v=260929100839",
-    "productimage_12": "https://images.corendonresources.com/L1E14536A14W0H0.jpg?v=260929100844",
-    "productimage_2": "https://images.corendonresources.com/L1E14536A4W0H0.jpg?v=260929100831",
-    "productimage_3": "https://images.corendonresources.com/L1E14536A5W0H0.jpg?v=260929100826",
-    "productimage_4": "https://images.corendonresources.com/L1E14536A6W0H0.jpg?v=260929100855",
-    "productimage_5": "https://images.corendonresources.com/L1E14536A7W0H0.jpg?v=260929100840",
-    "productimage_6": "https://images.corendonresources.com/L1E14536A8W0H0.jpg?v=260929100832",
-    "productimage_7": "https://images.corendonresources.com/L1E14536A9W0H0.jpg?v=260929100835",
-    "productimage_8": "https://images.corendonresources.com/L1E14536A10W0H0.jpg?v=260929100831",
-    "productimage_9": "https://images.corendonresources.com/L1E14536A11W0H0.jpg?v=260929100835",
-    "province": "Egeische kust",
-    "region": "Bodrum",
-    "servicetype": "Logies en ontbijt",
-    "iataarrival": "BJV",
+    "productimage_1": "https://images.corendonresources.com/L1E11721A3W0H0.jpg?v=260213124820",
+    "productimage_10": "https://images.corendonresources.com/L1E11721A12W0H0.jpg?v=260213124925",
+    "productimage_11": "https://images.corendonresources.com/L1E11721A13W0H0.jpg?v=260213124929",
+    "productimage_12": "https://images.corendonresources.com/L1E11721A14W0H0.jpg?v=260213124948",
+    "productimage_2": "https://images.corendonresources.com/L1E11721A4W0H0.jpg?v=260213124819",
+    "productimage_3": "https://images.corendonresources.com/L1E11721A5W0H0.jpg?v=260213124829",
+    "productimage_4": "https://images.corendonresources.com/L1E11721A6W0H0.jpg?v=260213124830",
+    "productimage_5": "https://images.corendonresources.com/L1E11721A7W0H0.jpg?v=260213124835",
+    "productimage_6": "https://images.corendonresources.com/L1E11721A8W0H0.jpg?v=260213124900",
+    "productimage_7": "https://images.corendonresources.com/L1E11721A9W0H0.jpg?v=260213124904",
+    "productimage_8": "https://images.corendonresources.com/L1E11721A10W0H0.jpg?v=260213124845",
+    "productimage_9": "https://images.corendonresources.com/L1E11721A11W0H0.jpg?v=260213124914",
+    "province": "Turkse Riviera",
+    "region": "Alanya",
+    "servicetype": "Halfpension",
+    "iataarrival": "AYT",
     "lastminute": "false",
-    "descriptionshort": "Zon op je gezicht, het geluid van de zee op de achtergrond en een ontspannen vak",
-    "latitude": "37.01848399751194",
-    "longitude": "27.338103424103007",
-    "onlyadult": "false",
-    "rating": "8,0",
-    "stars": "3",
+    "descriptionshort": "Waarom een Fly & Go vakantie? * Gemak voorop: pakketreis met vlucht + deze accom",
+    "latitude": "36.54935",
+    "longitude": "31.98090",
+    "onlyadult": "true",
+    "rating": "9,0",
+    "stars": "4",
     "departureairport": "AMS",
     "aquafun": "False",
     "campaignid": "38108",
-    "productid": "14536",
-    "productimage1": "https://images.corendonresources.com/L1E14536A3W0H0.jpg?v=260929100824",
-    "productimage10": "https://images.corendonresources.com/L1E14536A12W0H0.jpg?v=260929100847",
-    "productimage11": "https://images.corendonresources.com/L1E14536A13W0H0.jpg?v=260929100839",
-    "productimage12": "https://images.corendonresources.com/L1E14536A14W0H0.jpg?v=260929100844",
-    "productimage2": "https://images.corendonresources.com/L1E14536A4W0H0.jpg?v=260929100831",
-    "productimage3": "https://images.corendonresources.com/L1E14536A5W0H0.jpg?v=260929100826",
-    "productimage4": "https://images.corendonresources.com/L1E14536A6W0H0.jpg?v=260929100855",
-    "productimage5": "https://images.corendonresources.com/L1E14536A7W0H0.jpg?v=260929100840",
-    "productimage6": "https://images.corendonresources.com/L1E14536A8W0H0.jpg?v=260929100832",
-    "productimage7": "https://images.corendonresources.com/L1E14536A9W0H0.jpg?v=260929100835",
-    "productimage8": "https://images.corendonresources.com/L1E14536A10W0H0.jpg?v=260929100831",
-    "productimage9": "https://images.corendonresources.com/L1E14536A11W0H0.jpg?v=260929100835"
+    "productid": "11721",
+    "productimage1": "https://images.corendonresources.com/L1E11721A3W0H0.jpg?v=260213124820",
+    "productimage10": "https://images.corendonresources.com/L1E11721A12W0H0.jpg?v=260213124925",
+    "productimage11": "https://images.corendonresources.com/L1E11721A13W0H0.jpg?v=260213124929",
+    "productimage12": "https://images.corendonresources.com/L1E11721A14W0H0.jpg?v=260213124948",
+    "productimage2": "https://images.corendonresources.com/L1E11721A4W0H0.jpg?v=260213124819",
+    "productimage3": "https://images.corendonresources.com/L1E11721A5W0H0.jpg?v=260213124829",
+    "productimage4": "https://images.corendonresources.com/L1E11721A6W0H0.jpg?v=260213124830",
+    "productimage5": "https://images.corendonresources.com/L1E11721A7W0H0.jpg?v=260213124835",
+    "productimage6": "https://images.corendonresources.com/L1E11721A8W0H0.jpg?v=260213124900",
+    "productimage7": "https://images.corendonresources.com/L1E11721A9W0H0.jpg?v=260213124904",
+    "productimage8": "https://images.corendonresources.com/L1E11721A10W0H0.jpg?v=260213124845",
+    "productimage9": "https://images.corendonresources.com/L1E11721A11W0H0.jpg?v=260213124914"
    },
    "voorbeelden": {
     "stars": [
@@ -2133,11 +2133,11 @@
       41
      ],
      [
-      "Bonaire",
+      "Marokko",
       25
      ],
      [
-      "Marokko",
+      "Bonaire",
       25
      ],
      [
@@ -2759,29 +2759,29 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "BDN_comf4k",
-    "name": "Bos en Duin",
+    "product id": "BDM_groep12",
+    "name": "Beach Resort Brouwersdam",
     "currency": "EUR",
     "price": "0.00",
     "producturl": "https://tc.tradetracker.net/?c=20132&m=1889063&a=466779&r=productfeed&u=https%3A",
-    "imageurl": "https://mss-p-014-delivery.stylelabs.cloud/api/public/content/9456943-original",
+    "imageurl": "https://mss-p-014-delivery.stylelabs.cloud/api/public/content/9187619-original",
     "accommodationtype": "B",
     "country": "NL",
     "region": "Zeeland",
-    "accommodation": "comf4k",
-    "accommodationname": "Comfort 4K",
+    "accommodation": "groep12",
+    "accommodationname": "Family Lodge 12",
     "brand": "Landal",
     "language": "nl-NL",
-    "duration": "3",
-    "parkid": "BDN",
-    "place": "Oostkapelle",
-    "postal_code": "4356 ET",
-    "stars": "4.0",
-    "fromprice": "302.43",
+    "duration": "4",
+    "parkid": "BDM",
+    "place": "Scharendijke",
+    "postal_code": "4322 NB",
+    "stars": "4.2",
+    "fromprice": "767.80",
     "source_market": "NL",
     "campaignid": "20132",
-    "productid": "BDN_comf4k",
-    "postalcode": "4356 ET",
+    "productid": "BDM_groep12",
+    "postalcode": "4322 NB",
     "sourcemarket": "NL"
    },
    "voorbeelden": {
@@ -2825,51 +2825,51 @@
     ],
     "fromprice": [
      [
+      "433.25",
+      2
+     ],
+     [
+      "369.08",
+      2
+     ],
+     [
+      "253.93",
+      2
+     ],
+     [
       "275.92",
       2
      ],
      [
-      "194.77",
+      "255.65",
       2
      ],
      [
-      "302.43",
+      "767.80",
       1
      ],
      [
-      "291.10",
+      "361.88",
       1
      ],
      [
-      "290.50",
+      "353.79",
       1
      ],
      [
-      "402.15",
+      "795.75",
       1
      ],
      [
-      "336.62",
+      "414.00",
       1
      ],
      [
-      "387.73",
+      "282.65",
       1
      ],
      [
-      "392.72",
-      1
-     ],
-     [
-      "383.72",
-      1
-     ],
-     [
-      "507.89",
-      1
-     ],
-     [
-      "241.00",
+      "372.70",
       1
      ]
     ],
@@ -2929,7 +2929,7 @@
   {
    "naam": "auto",
    "rijen": 20002,
-   "deals": 256,
+   "deals": 257,
    "kolommen": [
     "campaignid",
     "category",
@@ -2962,32 +2962,32 @@
     "value"
    ],
    "voorbeeldrij": {
-    "id": "201746",
+    "id": "240013",
     "campaignid": "36474",
-    "name": "Victoria Hotel Letterario",
-    "price": "259.93",
+    "name": "Euphoria Club Hotel & Spa",
+    "price": "236.86",
     "url": "https://reisknaller.nl/reizen/?tt=36474_2386688_466779_productfeed&r=https%3A%2F",
-    "image": "https://static.reisknaller.nl/201746/victoria-letterario-trieste-01.jpg",
-    "description": "<span itemprop=\"description\"><h3>Ligging</h3><p>Dit stadshotel is gelegen in het",
-    "category": "italie > adria > trieste",
-    "categorypath": "italie > adria > trieste",
-    "value": "italie > adria > trieste",
-    "city": "Trieste",
+    "image": "https://static.reisknaller.nl/240013/2400131975920933681029f965e0a3.18476721.jpg",
+    "description": "<span itemprop=\"description\"><h3>Ligging</h3><p>Dit hotel is gelegen in Borovets",
+    "category": "bulgarije > rila-gebirge > borovets",
+    "categorypath": "bulgarije > rila-gebirge > borovets",
+    "value": "bulgarije > rila-gebirge > borovets",
+    "city": "Borovets",
     "continent": "Europa",
-    "country": "Italië",
-    "departuredate": "2027-02-01",
+    "country": "Bulgarije",
+    "departuredate": "2027-01-12",
     "duration": "5",
     "durationtype": "dagen",
     "facilities": "Sauna",
     "flightincluded": "1",
-    "isocodearrival": "IT",
+    "isocodearrival": "BG",
     "isocodedeparture": "NL",
-    "latitude": "45.647258637533",
-    "longitude": "13.77980131048",
+    "latitude": "42.269052",
+    "longitude": "23.607202",
     "minpersons": "2",
-    "province": "Adria",
+    "province": "Rila-Gebirge",
     "rating": "9",
-    "region": "Adria",
+    "region": "Rila-Gebirge",
     "servicetype": "Unknown",
     "stars": "4",
     "transporttype": "vl"
@@ -3083,52 +3083,52 @@
     ],
     "category": [
      [
-      "turkije > istanbul-province > istanbul",
-      635
+      "verenigde-arabische-emiraten > dubai > d",
+      364
      ],
      [
-      "italie > latium > rome",
-      451
+      "griekenland > attica-athene-en-omgeving ",
+      239
      ],
      [
-      "spanje > omgeving-barcelona > barcelona",
-      340
+      "marokko > landinwaarts > marrakech",
+      208
      ],
      [
-      "spanje > madrid > madrid",
-      266
+      "italie > upper-italiaanse-lakes-lake-gar",
+      204
      ],
      [
-      "italie > veneto > venetie",
-      233
+      "italie > lombardije > milaan",
+      191
      ],
      [
-      "italie > tuscany > florence",
-      163
+      "spanje > andalusie > sevilla",
+      106
      ],
      [
-      "bulgarije > bulgaarse-riviera-het-zuiden",
-      153
+      "portugal > algarve > albufeira",
+      100
      ],
      [
-      "canarische-eilanden > lanzarote > puerto",
-      77
+      "canarische-eilanden > tenerife > costa-a",
+      62
      ],
      [
-      "italie > gulf-of-naples > sorrent-naples",
-      59
+      "albanie > albanie > saranda",
+      54
      ],
      [
-      "griekenland > rhodos > faliraki",
-      57
+      "cyprus > zuid-cyprus > limasol",
+      21
      ],
      [
-      "italie > adria > rimini",
-      47
+      "italie > apulia > lecce",
+      18
      ],
      [
-      "griekenland > kreta > chania",
-      30
+      "spanje > costa-barcelona > malgrat-de-ma",
+      17
      ]
     ]
    },
@@ -3291,7 +3291,7 @@
   {
    "naam": "auto",
    "rijen": 2082,
-   "deals": 313,
+   "deals": 312,
    "kolommen": [
     "product id",
     "name",
@@ -3330,39 +3330,37 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "6182212",
-    "name": "Hotel H10 Lanzarote Princess",
+    "product id": "6276671",
+    "name": "Pearl Beach Suites Maleme",
     "currency": "EUR",
-    "price": "644.00",
+    "price": "609.00",
     "producturl": "https://www.sunweb.nl/vakantie/reizen?tt=1271_1785281_466779_productfeed&r=https",
-    "imageurl": "https://static.sunweb.nl/products/Images/Original/37600000/57000/37657387-Origin",
-    "departuredate": "12/08/2026",
+    "imageurl": "https://static.sunweb.nl/products/Images/Original/52800000/91000/52891667-Origin",
+    "departuredate": "05/23/2027",
     "transporttype": "Flight",
-    "country": "Spanje",
-    "region": "Lanzarote",
-    "city": "Playa Blanca",
-    "latitude": "28.8648",
-    "longitude": "-13.8254",
-    "rating": "8.2",
+    "country": "Griekenland",
+    "region": "Kreta",
+    "city": "Chania Maleme",
+    "latitude": "35.5258",
+    "longitude": "23.8475",
     "accommodationtype": "Hotel",
     "stars": "4",
-    "usps": "Modern hotel geschikt voor families;Prachtig uitzicht op de bergen van Lanzarote",
-    "countryurl": "https://www.sunweb.nl/vakantie/spanje",
-    "regionurl": "https://www.sunweb.nl/vakantie/spanje/lanzarote",
-    "descriptionlong": "<p>Hotel H10 Lanzarote Princess ligt op Lanzarote, op korte afstand van het stra",
-    "surroundings": "afstand tot strand circa 250 meter",
-    "address": "c/ la maciot, 1",
+    "usps": "Zwembad om lekker af te koelen;Rustige plek in Chania - Maleme;Kleinschalig vaka",
+    "countryurl": "https://www.sunweb.nl/vakantie/griekenland",
+    "zipcode": "43014",
+    "regionurl": "https://www.sunweb.nl/vakantie/griekenland/kreta",
+    "descriptionlong": "<p><span>Pearl Beach Suites Maleme ligt in </span><a href=\"https://www.sunweb.nl",
+    "surroundings": "afstand tot strand circa 20 meter (kiezelstrand",
+    "address": "enosis 1913 street, no. 3",
     "numberofdays": "6",
-    "servicetype": "HP",
-    "surroundings_1": "Afstand tot strand circa 250 meter",
-    "surroundings_2": "Afstand tot dichtstbijzijnde winkels circa 500 meter",
+    "servicetype": "LO",
+    "surroundings_1": "Afstand tot strand circa 20 meter (kiezelstrand",
     "price_disclaimer": "Excl. EUR 40 kosten per boeking. Evt. lokale taxen/heffingen",
-    "cityurl": "https://www.sunweb.nl/vakantie/spanje/lanzarote/playa-blanca",
-    "airport": "EIN",
+    "cityurl": "https://www.sunweb.nl/vakantie/griekenland/kreta/chania-maleme",
+    "airport": "AMS",
     "campaignid": "1271",
-    "productid": "6182212",
-    "surroundings1": "Afstand tot strand circa 250 meter",
-    "surroundings2": "Afstand tot dichtstbijzijnde winkels circa 500 meter",
+    "productid": "6276671",
+    "surroundings1": "Afstand tot strand circa 20 meter (kiezelstrand",
     "pricedisclaimer": "Excl. EUR 40 kosten per boeking. Evt. lokale taxen/heffingen"
    },
    "voorbeelden": {
