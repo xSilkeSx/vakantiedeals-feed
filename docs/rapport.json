@@ -1,5 +1,5 @@
 {
- "bijgewerkt": "2026-12-01T21:14+00:00",
+ "bijgewerkt": "2026-12-01T21:17+00:00",
  "feeds": [
   {
    "naam": "Prijsvrij",
@@ -1340,31 +1340,32 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "R-7014",
-    "name": "Cowboys en Indians Superior",
+    "product id": "T-CN-0454",
+    "name": "De wonderbaarlijke wereld van Zhangjiajie National Park",
     "currency": "EUR",
-    "price": "2482.00",
-    "description": "Een geweldige fly drive die u naar de unieke gebieden in Amerika brengt. U komt ",
+    "price": "937.00",
+    "description": "Zhangjiajie National, is vooral bekend geworden, nadat het landschap als decor h",
     "producturl": "https://merchant.333travel.nl/c?c=4015&m=1949939&a=466779&r=productfeed&u=https%",
-    "imageurl": "https://static.333travel.nl/web-images/09/2019/5d711a277ef43/amerika-yellowstone",
+    "imageurl": "https://static.333travel.nl/web-images/07/2019/5d19b51656917/china-zhangjiajie-4",
     "categories": "Verre reizen",
-    "duration": "15",
+    "duration": "4",
     "durationtype": "dagen",
-    "continent": "NA",
-    "country": "Amerika",
-    "isocodedeparture": "NL",
-    "isocodearrival": "US",
-    "accommodationtype": "LO",
+    "continent": "AS",
+    "country": "China",
+    "isocodedeparture": "CN",
+    "isocodearrival": "CN",
     "unittype": "2PK",
-    "categorypath": "Verre reizen > Rondreis > Amerika",
-    "subcategories": "Rondreis",
-    "subsubcategories": "Amerika",
+    "categorypath": "Verre reizen > Tour > China",
+    "subcategories": "Tour",
+    "subsubcategories": "China",
     "lastminute": "false",
     "flightincluded": "false",
     "unittype_1": "2PK",
     "value": "Boekingskosten a € 15,00 per persoon, met een minimum van € 30,00 per boeking",
+    "latitude": "34.266296386719",
+    "longitude": "108.95141601562",
     "campaignid": "4015",
-    "productid": "R-7014",
+    "productid": "T-CN-0454",
     "unittype1": "2PK"
    },
    "voorbeelden": {
@@ -1382,15 +1383,15 @@
       18
      ],
      [
-      "4.5",
-      1
-     ],
-     [
       "3.5",
       1
      ],
      [
       "2",
+      1
+     ],
+     [
+      "4.5",
       1
      ]
     ],
@@ -1404,12 +1405,20 @@
       53
      ],
      [
+      "Thailand",
+      41
+     ],
+     [
       "Maleisië",
       41
      ],
      [
       "Sri Lanka",
       35
+     ],
+     [
+      "Zuid Afrika",
+      33
      ],
      [
       "China",
@@ -1420,28 +1429,20 @@
       26
      ],
      [
-      "Canada",
-      24
-     ],
-     [
-      "Mexico",
-      21
-     ],
-     [
       "Cuba",
       21
+     ],
+     [
+      "India",
+      20
      ],
      [
       "IJsland",
       19
      ],
      [
-      "Mauritius",
-      15
-     ],
-     [
-      "Oman",
-      14
+      "Malediven",
+      18
      ]
     ],
     "duration": [
@@ -1474,10 +1475,6 @@
       28
      ],
      [
-      "8",
-      27
-     ],
-     [
       "22",
       27
      ],
@@ -1492,6 +1489,10 @@
      [
       "12",
       22
+     ],
+     [
+      "11",
+      18
      ]
     ],
     "accommodationtype": [
@@ -1559,15 +1560,15 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "18315",
-    "name": "Wikkelhouse XL",
+    "product id": "12838",
+    "name": "Familiehuis de Jeneverbes",
     "currency": "EUR",
-    "price": "352.90",
-    "description": "Alle ruimte om samen te genieten!",
+    "price": "1188.40",
+    "description": "Sfeervolle en moderne 16-persoons groepsaccommodatie.",
     "producturl": "https://www.beerzebulten.nl/tt?tt=33501_1829013_466779_productfeed&r=https%3A%2F",
-    "imageurl": "https://cdn.bookingexperts.com/uploads/image/image/334409/cover_IMG_2168_Barbara",
+    "imageurl": "https://cdn.bookingexperts.com/uploads/image/image/205283/cover_Foto_17-06-2020_",
     "categories": "Other",
-    "descriptionlong": "<p> Wil je net dat beetje extra ruimte tijdens je vakantie? Dan is onze Wikkelho",
+    "descriptionlong": "<p>Familiehuis de Jeneverbes is een riant nieuwbouwhuis met een grote eigen opri",
     "isocodedeparture": "NL",
     "isocodearrival": "NL",
     "region": "Overijssel",
@@ -1591,14 +1592,14 @@
     "wifi": "true",
     "swimmingpool": "false",
     "stars": "5",
-    "rating": "9.1",
+    "rating": "9.5",
     "lastminute": "false",
     "minpersons": "1",
-    "maxpersons": "4",
+    "maxpersons": "16",
     "pricetype": "Totaalprijs op basis van een tweepersoons bezetting",
     "durationtype": "Nachten",
     "campaignid": "33501",
-    "productid": "18315"
+    "productid": "12838"
    },
    "voorbeelden": {
     "stars": [
@@ -2256,7 +2257,7 @@
   {
    "naam": "auto",
    "rijen": 20742,
-   "deals": 478,
+   "deals": 479,
    "kolommen": [
     "product id",
     "name",
@@ -2298,47 +2299,47 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "361222",
-    "name": "Radisson Resort Phuket",
+    "product id": "25427",
+    "name": "Athena",
     "currency": "EUR",
-    "price": "924.00",
-    "description": "Verblijven in een aangename accommodatie in Patong Beach? Radisson Resort and Su",
+    "price": "335.00",
+    "description": "Athena Hotel in Rhodos-Stad is een 3 sterren hotel. In dit hotel kan je optimaal",
     "producturl": "https://www.d-reizen.nl/opvakantie/index.aspx/?tt=37700_2243911_466779_productfe",
-    "imageurl": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/85LJLLG1IAWHSRKD5HY",
-    "categories": "Verre reizen",
-    "accommodationtype": "Hotel",
-    "departuredate": "2027-05-23T00:00:00",
-    "duration": "9",
-    "facilities": "Kinderzwembad Direct aan het zandstrand Sauna Waterglijbanen Gezinsvriendelijk F",
-    "imageurl_large": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/85LJLLG1IAWHSRKD5HY",
-    "imageurl_small": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/85LJLLG1IAWHSRKD5HY",
-    "rating": "9",
-    "region": "Phuket",
-    "servicetype": "LG",
-    "stars": "5",
+    "imageurl": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/QUDDCYGAQ240XOZA4J2",
+    "categories": "Zonvakantie",
+    "accommodationtype": "Aparthotel",
+    "departuredate": "2027-04-03T00:00:00",
+    "duration": "8",
+    "facilities": "Zwembad Restaurants Gratis wifi Discotheek Speeltuin Ligbedden Lift Receptie Win",
+    "imageurl_large": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/QUDDCYGAQ240XOZA4J2",
+    "imageurl_small": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/QUDDCYGAQ240XOZA4J2",
+    "rating": "8.3",
+    "region": "Rhodos",
+    "servicetype": "LO",
+    "stars": "3",
     "childfriendly": "false",
     "transporttype": "vl",
-    "airport": "AMS",
-    "subsubcategories": "verrereizen+allinclusive",
+    "airport": "DUS",
+    "subsubcategories": "jongeren",
     "adultsonly": "false",
-    "allinclusive": "true",
+    "allinclusive": "false",
     "boutique": "false",
     "brandnewhotels": "false",
     "centrum": "false",
-    "jongeren": "false",
+    "jongeren": "true",
     "luxe": "false",
     "natuurvakantie": "false",
     "splashkids": "false",
     "ultimateluxury": "false",
     "waterpark": "false",
-    "features": "Mogelijkheden voor duiktrips",
-    "city": "Patong Beach",
-    "country": "Thailand",
-    "isocodedeparture": "AMS",
+    "features": "Voetjes van de vloer in de disco",
+    "city": "Rhodos-stad",
+    "country": "Griekenland",
+    "isocodedeparture": "DUS",
     "campaignid": "37700",
-    "productid": "361222",
-    "imageurllarge": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/85LJLLG1IAWHSRKD5HY",
-    "imageurlsmall": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/85LJLLG1IAWHSRKD5HY"
+    "productid": "25427",
+    "imageurllarge": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/QUDDCYGAQ240XOZA4J2",
+    "imageurlsmall": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/QUDDCYGAQ240XOZA4J2"
    },
    "voorbeelden": {
     "stars": [
@@ -2385,32 +2386,32 @@
       1027
      ],
      [
-      "Verenigde Arabische Emiraten",
-      556
-     ],
-     [
       "Thailand",
       541
      ],
      [
-      "Egypte",
-      445
+      "Groot-Brittannie",
+      526
      ],
      [
       "Oostenrijk",
       415
      ],
      [
+      "Duitsland",
+      415
+     ],
+     [
+      "Verenigde Staten",
+      410
+     ],
+     [
       "Kroatie",
       404
      ],
      [
-      "Indonesie",
-      352
-     ],
-     [
-      "Marokko",
-      303
+      "Frankrijk",
+      402
      ]
     ],
     "duration": [
@@ -2756,29 +2757,29 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "BDM_groep12",
-    "name": "Beach Resort Brouwersdam",
+    "product id": "BDN_comf4k",
+    "name": "Bos en Duin",
     "currency": "EUR",
     "price": "0.00",
     "producturl": "https://tc.tradetracker.net/?c=20132&m=1889063&a=466779&r=productfeed&u=https%3A",
-    "imageurl": "https://mss-p-014-delivery.stylelabs.cloud/api/public/content/9187619-original",
+    "imageurl": "https://mss-p-014-delivery.stylelabs.cloud/api/public/content/9456943-original",
     "accommodationtype": "B",
     "country": "NL",
     "region": "Zeeland",
-    "accommodation": "groep12",
-    "accommodationname": "Family Lodge 12",
+    "accommodation": "comf4k",
+    "accommodationname": "Comfort 4K",
     "brand": "Landal",
     "language": "nl-NL",
-    "duration": "4",
-    "parkid": "BDM",
-    "place": "Scharendijke",
-    "postal_code": "4322 NB",
-    "stars": "4.2",
-    "fromprice": "767.80",
+    "duration": "3",
+    "parkid": "BDN",
+    "place": "Oostkapelle",
+    "postal_code": "4356 ET",
+    "stars": "4.0",
+    "fromprice": "302.43",
     "source_market": "NL",
     "campaignid": "20132",
-    "productid": "BDM_groep12",
-    "postalcode": "4322 NB",
+    "productid": "BDN_comf4k",
+    "postalcode": "4356 ET",
     "sourcemarket": "NL"
    },
    "voorbeelden": {
@@ -2822,51 +2823,51 @@
     ],
     "fromprice": [
      [
-      "433.25",
-      2
-     ],
-     [
-      "369.08",
-      2
-     ],
-     [
-      "253.93",
-      2
-     ],
-     [
       "275.92",
       2
      ],
      [
-      "255.65",
+      "194.77",
       2
      ],
      [
-      "767.80",
+      "302.43",
       1
      ],
      [
-      "361.88",
+      "291.10",
       1
      ],
      [
-      "353.79",
+      "290.50",
       1
      ],
      [
-      "795.75",
+      "402.15",
       1
      ],
      [
-      "414.00",
+      "336.62",
       1
      ],
      [
-      "282.65",
+      "387.73",
       1
      ],
      [
-      "372.70",
+      "392.72",
+      1
+     ],
+     [
+      "383.72",
+      1
+     ],
+     [
+      "507.89",
+      1
+     ],
+     [
+      "241.00",
       1
      ]
     ],
@@ -3164,34 +3165,34 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "566227",
-    "name": "Familievilla 12 Luxe",
+    "product id": "560235",
+    "name": "Breeuw 4",
     "currency": "EUR",
-    "price": "824.00",
-    "description": "In deze grote bungalow kun je met maximaal 12 volwassenen logeren. Op 2 slaapkam",
+    "price": "333.00",
+    "description": "Type Breeuw heeft op de begane grond een woonkamer met openslaande tuindeuren na",
     "producturl": "https://www.roompot.nl/tradetracker/?tt=283_1868850_466779_productfeed&r=https%3",
-    "imageurl": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/zeeland/noordzee-re",
+    "imageurl": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/overijssel/waterpar",
     "categories": "accommodation",
-    "longitude": "3.39961",
-    "imageurl_small": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/zeeland/noordzee-re",
-    "city": "Cadzand-Bad",
+    "longitude": "6.09753",
+    "imageurl_small": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/overijssel/waterpar",
+    "city": "Wanneperveen",
     "country": "Nederland",
     "accommodation": "Villa",
-    "arrivaldate": "20251124",
-    "duration": "4",
-    "maxpersons": "12",
-    "numberofnights": "4",
+    "arrivaldate": "20251205",
+    "duration": "3",
+    "maxpersons": "4",
+    "numberofnights": "3",
     "subcategories": "Villa",
-    "parkname": "Noordzee Résidence Cadzand-Bad",
+    "parkname": "Waterpark Belterwiede",
     "brand": "roompot",
-    "province": "Zeeland",
-    "size": "200",
+    "province": "Overijssel",
+    "size": "95",
     "accommodationtype": "Villa",
-    "latitude": "51.3796",
-    "numberofbedrooms": "6",
+    "latitude": "52.6955",
+    "numberofbedrooms": "2",
     "campaignid": "283",
-    "productid": "566227",
-    "imageurlsmall": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/zeeland/noordzee-re"
+    "productid": "560235",
+    "imageurlsmall": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/overijssel/waterpar"
    },
    "voorbeelden": {
     "country": [
