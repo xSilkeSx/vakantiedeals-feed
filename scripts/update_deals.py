@@ -454,7 +454,7 @@ def main():
         for k in list(per):
             if per[k]:
                 gemengd.append(per[k].pop(0))
-    gemengd = gemengd[:int(os.environ.get('MAX_DEALS', '1600'))]
+    gemengd = gemengd[:int(os.environ.get('MAX_DEALS', '3000'))]
     os.makedirs(UIT, exist_ok=True)
     nu = datetime.now(timezone.utc).isoformat(timespec='minutes')
     with open(os.path.join(UIT, 'deals.json'), 'w', encoding='utf-8') as fh:
