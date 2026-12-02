@@ -1,5 +1,5 @@
 {
- "bijgewerkt": "2026-12-01T21:17+00:00",
+ "bijgewerkt": "2026-12-02T06:18+00:00",
  "feeds": [
   {
    "naam": "Prijsvrij",
@@ -1173,10 +1173,6 @@
       12
      ],
      [
-      "179",
-      12
-     ],
-     [
       "289",
       11
      ],
@@ -1191,6 +1187,10 @@
      [
       "159",
       9
+     ],
+     [
+      "359",
+      8
      ]
     ],
     "destination_country": [
@@ -1340,32 +1340,32 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "T-CN-0454",
-    "name": "De wonderbaarlijke wereld van Zhangjiajie National Park",
+    "product id": "T-MY-0572",
+    "name": "Historisch Malacca",
     "currency": "EUR",
-    "price": "937.00",
-    "description": "Zhangjiajie National, is vooral bekend geworden, nadat het landschap als decor h",
+    "price": "80.00",
+    "description": "Op slechts 2 uur rijden van Kuala Lumpur ligt de historische stad Malacca. Maak ",
     "producturl": "https://merchant.333travel.nl/c?c=4015&m=1949939&a=466779&r=productfeed&u=https%",
-    "imageurl": "https://static.333travel.nl/web-images/07/2019/5d19b51656917/china-zhangjiajie-4",
+    "imageurl": "https://static.333travel.nl/web-images/07/2019/5d23194b2b1db/maleisie-malacca-ke",
     "categories": "Verre reizen",
-    "duration": "4",
+    "duration": "1",
     "durationtype": "dagen",
     "continent": "AS",
-    "country": "China",
-    "isocodedeparture": "CN",
-    "isocodearrival": "CN",
+    "country": "Maleisië",
+    "isocodedeparture": "MY",
+    "isocodearrival": "MY",
     "unittype": "2PK",
-    "categorypath": "Verre reizen > Tour > China",
+    "categorypath": "Verre reizen > Tour > Maleisië",
     "subcategories": "Tour",
-    "subsubcategories": "China",
+    "subsubcategories": "Maleisië",
     "lastminute": "false",
     "flightincluded": "false",
     "unittype_1": "2PK",
     "value": "Boekingskosten a € 15,00 per persoon, met een minimum van € 30,00 per boeking",
-    "latitude": "34.266296386719",
-    "longitude": "108.95141601562",
+    "latitude": "3.1761674880981",
+    "longitude": "101.69494628906",
     "campaignid": "4015",
-    "productid": "T-CN-0454",
+    "productid": "T-MY-0572",
     "unittype1": "2PK"
    },
    "voorbeelden": {
@@ -1383,11 +1383,11 @@
       18
      ],
      [
-      "3.5",
+      "2",
       1
      ],
      [
-      "2",
+      "3.5",
       1
      ],
      [
@@ -1405,11 +1405,11 @@
       53
      ],
      [
-      "Thailand",
+      "Maleisië",
       41
      ],
      [
-      "Maleisië",
+      "Thailand",
       41
      ],
      [
@@ -1429,20 +1429,20 @@
       26
      ],
      [
+      "Canada",
+      24
+     ],
+     [
       "Cuba",
       21
      ],
      [
-      "India",
-      20
+      "Mexico",
+      21
      ],
      [
       "IJsland",
       19
-     ],
-     [
-      "Malediven",
-      18
      ]
     ],
     "duration": [
@@ -1479,6 +1479,10 @@
       27
      ],
      [
+      "8",
+      27
+     ],
+     [
       "3",
       26
      ],
@@ -1489,10 +1493,6 @@
      [
       "12",
       22
-     ],
-     [
-      "11",
-      18
      ]
     ],
     "accommodationtype": [
@@ -1560,15 +1560,15 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "12838",
-    "name": "Familiehuis de Jeneverbes",
+    "product id": "12849",
+    "name": "Comfortplaats met Privé Sanitair",
     "currency": "EUR",
-    "price": "1188.40",
-    "description": "Sfeervolle en moderne 16-persoons groepsaccommodatie.",
+    "price": "135.20",
+    "description": "Kamperen met ultiem comfort en gemak met eigen douche, toilet en wastafel op de ",
     "producturl": "https://www.beerzebulten.nl/tt?tt=33501_1829013_466779_productfeed&r=https%3A%2F",
-    "imageurl": "https://cdn.bookingexperts.com/uploads/image/image/205283/cover_Foto_17-06-2020_",
-    "categories": "Other",
-    "descriptionlong": "<p>Familiehuis de Jeneverbes is een riant nieuwbouwhuis met een grote eigen opri",
+    "imageurl": "https://cdn.bookingexperts.com/uploads/image/image/273108/cover_Foto_09-08-2021_",
+    "categories": "Pitch",
+    "descriptionlong": "<p><strong>Ultiem comfort<br></strong>Een eigen douche, toilet en wastafel binne",
     "isocodedeparture": "NL",
     "isocodearrival": "NL",
     "region": "Overijssel",
@@ -1577,11 +1577,11 @@
     "latitude": "52.51181880000001",
     "longitude": "6.5461196",
     "country": "Nederland",
-    "accommodationtype": "HUI",
+    "accommodationtype": "CAM",
     "unittype": "STN",
     "servicetype": "DV",
     "transporttype": "ev",
-    "categorypath": "Other",
+    "categorypath": "Pitch",
     "petsallowed": "false",
     "flightincluded": "false",
     "busincluded": "false",
@@ -1591,15 +1591,15 @@
     "childfriendly": "1",
     "wifi": "true",
     "swimmingpool": "false",
-    "stars": "5",
-    "rating": "9.5",
+    "stars": "4",
+    "rating": "8.9",
     "lastminute": "false",
     "minpersons": "1",
-    "maxpersons": "16",
+    "maxpersons": "6",
     "pricetype": "Totaalprijs op basis van een tweepersoons bezetting",
     "durationtype": "Nachten",
     "campaignid": "33501",
-    "productid": "12838"
+    "productid": "12849"
    },
    "voorbeelden": {
     "stars": [
@@ -1649,8 +1649,8 @@
   },
   {
    "naam": "auto",
-   "rijen": 1309,
-   "deals": 44,
+   "rijen": 1313,
+   "deals": 42,
    "kolommen": [
     "product id",
     "name",
@@ -1683,44 +1683,40 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "200234",
-    "name": "Arena Stupice Camping Homes",
+    "product id": "95497",
+    "name": "Pierre & Vacances Résidence Inter-Résidences",
     "currency": "EUR",
     "price": "0.00",
-    "description": "Aan de zuidpunt van Istrië ligt Arena Stupice Camping Homes direct aan het natuu",
+    "description": "De accommodatie beschikt over een ontspanningsgedeelte dat gericht is op herstel",
     "producturl": "https://www.bungalowspecials.nl/bungalow/?tt=688_2451913_466779_&r=https%3A%2F%2",
-    "imageurl": "https://www.bungalowspecials.nl/img/_/landscape-large/200234/f528b096-67d4-412f-",
-    "city": "Premantura",
-    "country": "Kroatië",
-    "pets_allowed": "pets_allowed",
-    "latitude": "44.7977368",
-    "longitude": "13.9111427",
-    "price_after_discount": "141.00",
-    "price_standard": "141.00",
-    "province_region": "Istrië",
-    "rating": "4",
-    "water_type": "sea",
-    "water_direct_access": "true",
-    "restaurant_description": "Restaurant \"Da Bruno 2\"",
+    "imageurl": "https://www.bungalowspecials.nl/img/_/landscape-large/95497/5b5f2daf-67a8-4ac4-8",
+    "chain": "Pierre & Vacances",
+    "city": "Tignes",
+    "country": "Frankrijk",
+    "pets_allowed": "no_pets",
+    "latitude": "45.458",
+    "longitude": "6.89898",
+    "price_after_discount": "319.00",
+    "price_standard": "319.00",
+    "province_region": "Rhône-Alpes",
+    "rating": "3",
+    "swimmingpool": "indoor",
     "campaignid": "688",
-    "productid": "200234",
-    "petsallowed": "pets_allowed",
-    "priceafterdiscount": "141.00",
-    "pricestandard": "141.00",
-    "provinceregion": "Istrië",
-    "watertype": "sea",
-    "waterdirectaccess": "true",
-    "restaurantdescription": "Restaurant \"Da Bruno 2\""
+    "productid": "95497",
+    "petsallowed": "no_pets",
+    "priceafterdiscount": "319.00",
+    "pricestandard": "319.00",
+    "provinceregion": "Rhône-Alpes"
    },
    "voorbeelden": {
     "country": [
      [
       "Nederland",
-      502
+      504
      ],
      [
       "Frankrijk",
-      449
+      452
      ],
      [
       "België",
@@ -1732,7 +1728,7 @@
      ],
      [
       "Italië",
-      66
+      65
      ],
      [
       "Spanje",
@@ -1759,7 +1755,7 @@
       4
      ],
      [
-      "Andorra",
+      "Zweden",
       3
      ]
     ]
@@ -1769,7 +1765,7 @@
   {
    "naam": "auto",
    "rijen": 294,
-   "deals": 112,
+   "deals": 108,
    "kolommen": [
     "product id",
     "name",
@@ -1806,42 +1802,42 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "13694",
-    "name": "Hotel Relais Parco Cavalonga",
+    "product id": "12286",
+    "name": "Boutique Hotel JT Curaçao",
     "currency": "EUR",
-    "price": "801.00",
-    "description": "Reisperiode: 271019 • 7 nachten\nVertrek: AMS \nVerzorging: Logies en ontbijt\nKame",
+    "price": "1176.00",
+    "description": "Reisperiode: 270523 • 5 nachten\nVertrek: AMS \nVerzorging: Logies en ontbijt\nKame",
     "producturl": "https://referral.byjune.nl/c?c=38109&m=2315707&a=466779&r=&u=https%3A%2F%2Fwww.b",
-    "imageurl": "https://images.corendonresources.com/L1E13694A1W1600H1066.jpg?v=251119122743",
+    "imageurl": "https://images.corendonresources.com/L1E12286A1W1600H1066.jpg?v=261126104606",
     "categories": "Zonvakantie",
-    "accommodationtype": "Hotel",
-    "city": "Donnafugata",
-    "country": "Italië",
+    "accommodationtype": "Boutique hotel",
+    "city": "Jan Thiel Baai",
+    "country": "Curaçao",
     "departureairport": "AMS",
-    "departuredate": "19/10/2027",
-    "duration": "8",
+    "departuredate": "23/05/2027",
+    "duration": "7",
     "durationtype": "dagen",
     "flightincluded": "true",
     "iatadeparture": "AMS",
-    "imageurl_large": "https://images.corendonresources.com/L1E13694A1W1600H1066.jpg?v=251119122743",
-    "imageurl_small": "https://images.corendonresources.com/L1E13694A1W1024H684.jpg?v=251119122743",
-    "latitude": "36.895158700878284",
-    "longitude": "14.592590225599377",
-    "province": "Sicilië",
-    "rating": "N.A.",
-    "region": "Sicilië",
+    "imageurl_large": "https://images.corendonresources.com/L1E12286A1W1600H1066.jpg?v=261126104606",
+    "imageurl_small": "https://images.corendonresources.com/L1E12286A1W1024H684.jpg?v=261126104606",
+    "latitude": "12.080447",
+    "longitude": "-68.872470",
+    "province": "Jan Thiel Baai",
+    "rating": "9,2",
+    "region": "Jan Thiel Baai",
     "servicetype": "Logies en ontbijt",
     "stars": "3",
-    "accommodationcode": "SLRPC",
+    "accommodationcode": "CWVET",
     "categorypath": "Zonvakantie",
-    "extrainfo": "2-persoonskamer Superior",
+    "extrainfo": "2-persoonskamer",
     "lastminute": "false",
     "subcategories": "Zonvakantie",
-    "descriptionlong": "Reisperiode: 271019 • 7 nachten\nVertrek: AMS \nVerzorging: Logies en ontbijt\nKame",
+    "descriptionlong": "Reisperiode: 270523 • 5 nachten\nVertrek: AMS \nVerzorging: Logies en ontbijt\nKame",
     "campaignid": "38109",
-    "productid": "13694",
-    "imageurllarge": "https://images.corendonresources.com/L1E13694A1W1600H1066.jpg?v=251119122743",
-    "imageurlsmall": "https://images.corendonresources.com/L1E13694A1W1024H684.jpg?v=251119122743"
+    "productid": "12286",
+    "imageurllarge": "https://images.corendonresources.com/L1E12286A1W1600H1066.jpg?v=261126104606",
+    "imageurlsmall": "https://images.corendonresources.com/L1E12286A1W1024H684.jpg?v=261126104606"
    },
    "voorbeelden": {
     "stars": [
@@ -1963,8 +1959,8 @@
   },
   {
    "naam": "auto",
-   "rijen": 2658,
-   "deals": 186,
+   "rijen": 2686,
+   "deals": 184,
    "kolommen": [
     "product id",
     "name",
@@ -2014,78 +2010,78 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "14536",
-    "name": "Fly & Go Explore Viras Hotel",
+    "product id": "4525",
+    "name": "Caribbean World Resort",
     "currency": "EUR",
-    "price": "709.00",
-    "description": "Reisperiode: 09/05/2027 • 7 nachten\nVertrek: AMS → BJV\nVerzorging: Logies en ont",
+    "price": "701.00",
+    "description": "Reisperiode: 08/12/2026 • 7 nachten\nVertrek: AMS → HRG\nVerzorging: All Inclusive",
     "producturl": "https://referral.corendon.nl/c?c=38108&m=2315769&a=466779&r=&u=https%3A%2F%2Fwww",
-    "imageurl": "https://images.corendonresources.com/L1E14536A2W0H0.jpg?v=260929100839",
-    "accommodationcode": "BOVRSY",
+    "imageurl": "https://images.corendonresources.com/L1E4525A2W0H0.jpg?v=260520163910",
+    "accommodationcode": "HUCSB",
     "accommodationtype": "Hotel",
-    "city": "Ortakent",
-    "country": "Turkije",
-    "departuredate": "09/05/2027",
-    "descriptionlong": "Reisperiode: 09/05/2027 • 7 nachten\nVertrek: AMS → BJV\nVerzorging: Logies en ont",
+    "city": "Soma Bay",
+    "country": "Egypte",
+    "departuredate": "08/12/2026",
+    "descriptionlong": "Reisperiode: 08/12/2026 • 7 nachten\nVertrek: AMS → HRG\nVerzorging: All Inclusive",
     "duration": "8",
     "durationtype": "dagen",
-    "extrainfo": "2-persoonskamer Standaard",
+    "extrainfo": "2-persoonskamer Voordeel",
     "flightincluded": "true",
     "iatadeparture": "AMS",
     "isocodedeparture": "NL",
-    "productimage_1": "https://images.corendonresources.com/L1E14536A3W0H0.jpg?v=260929100824",
-    "productimage_10": "https://images.corendonresources.com/L1E14536A12W0H0.jpg?v=260929100847",
-    "productimage_11": "https://images.corendonresources.com/L1E14536A13W0H0.jpg?v=260929100839",
-    "productimage_12": "https://images.corendonresources.com/L1E14536A14W0H0.jpg?v=260929100844",
-    "productimage_2": "https://images.corendonresources.com/L1E14536A4W0H0.jpg?v=260929100831",
-    "productimage_3": "https://images.corendonresources.com/L1E14536A5W0H0.jpg?v=260929100826",
-    "productimage_4": "https://images.corendonresources.com/L1E14536A6W0H0.jpg?v=260929100855",
-    "productimage_5": "https://images.corendonresources.com/L1E14536A7W0H0.jpg?v=260929100840",
-    "productimage_6": "https://images.corendonresources.com/L1E14536A8W0H0.jpg?v=260929100832",
-    "productimage_7": "https://images.corendonresources.com/L1E14536A9W0H0.jpg?v=260929100835",
-    "productimage_8": "https://images.corendonresources.com/L1E14536A10W0H0.jpg?v=260929100831",
-    "productimage_9": "https://images.corendonresources.com/L1E14536A11W0H0.jpg?v=260929100835",
-    "province": "Egeische kust",
-    "region": "Bodrum",
-    "servicetype": "Logies en ontbijt",
-    "iataarrival": "BJV",
-    "lastminute": "false",
-    "descriptionshort": "Zon op je gezicht, het geluid van de zee op de achtergrond en een ontspannen vak",
-    "latitude": "37.01848399751194",
-    "longitude": "27.338103424103007",
+    "productimage_1": "https://images.corendonresources.com/L1E4525A3W0H0.jpg?v=260520163859",
+    "productimage_10": "https://images.corendonresources.com/L1E4525A12W0H0.jpg?v=260520163937",
+    "productimage_11": "https://images.corendonresources.com/L1E4525A13W0H0.jpg?v=260520163928",
+    "productimage_12": "https://images.corendonresources.com/L1E4525A14W0H0.jpg?v=260520163939",
+    "productimage_2": "https://images.corendonresources.com/L1E4525A4W0H0.jpg?v=260520163901",
+    "productimage_3": "https://images.corendonresources.com/L1E4525A5W0H0.jpg?v=260520163922",
+    "productimage_4": "https://images.corendonresources.com/L1E4525A6W0H0.jpg?v=260520163911",
+    "productimage_5": "https://images.corendonresources.com/L1E4525A7W0H0.jpg?v=260520163908",
+    "productimage_6": "https://images.corendonresources.com/L1E4525A8W0H0.jpg?v=260520163926",
+    "productimage_7": "https://images.corendonresources.com/L1E4525A9W0H0.jpg?v=260520163916",
+    "productimage_8": "https://images.corendonresources.com/L1E4525A10W0H0.jpg?v=260520163919",
+    "productimage_9": "https://images.corendonresources.com/L1E4525A11W0H0.jpg?v=260520163936",
+    "province": "Rode Zee",
+    "region": "Hurghada",
+    "servicetype": "All Inclusive",
+    "iataarrival": "HRG",
+    "lastminute": "true",
+    "descriptionshort": "Caribbean World Resort in Soma Bay brengt het Caribische gevoel naar de Rode Zee",
+    "latitude": "26.832199",
+    "longitude": "33.941107",
     "onlyadult": "false",
-    "rating": "8,0",
-    "stars": "3",
+    "rating": "8,4",
+    "stars": "5",
     "departureairport": "AMS",
     "aquafun": "False",
     "campaignid": "38108",
-    "productid": "14536",
-    "productimage1": "https://images.corendonresources.com/L1E14536A3W0H0.jpg?v=260929100824",
-    "productimage10": "https://images.corendonresources.com/L1E14536A12W0H0.jpg?v=260929100847",
-    "productimage11": "https://images.corendonresources.com/L1E14536A13W0H0.jpg?v=260929100839",
-    "productimage12": "https://images.corendonresources.com/L1E14536A14W0H0.jpg?v=260929100844",
-    "productimage2": "https://images.corendonresources.com/L1E14536A4W0H0.jpg?v=260929100831",
-    "productimage3": "https://images.corendonresources.com/L1E14536A5W0H0.jpg?v=260929100826",
-    "productimage4": "https://images.corendonresources.com/L1E14536A6W0H0.jpg?v=260929100855",
-    "productimage5": "https://images.corendonresources.com/L1E14536A7W0H0.jpg?v=260929100840",
-    "productimage6": "https://images.corendonresources.com/L1E14536A8W0H0.jpg?v=260929100832",
-    "productimage7": "https://images.corendonresources.com/L1E14536A9W0H0.jpg?v=260929100835",
-    "productimage8": "https://images.corendonresources.com/L1E14536A10W0H0.jpg?v=260929100831",
-    "productimage9": "https://images.corendonresources.com/L1E14536A11W0H0.jpg?v=260929100835"
+    "productid": "4525",
+    "productimage1": "https://images.corendonresources.com/L1E4525A3W0H0.jpg?v=260520163859",
+    "productimage10": "https://images.corendonresources.com/L1E4525A12W0H0.jpg?v=260520163937",
+    "productimage11": "https://images.corendonresources.com/L1E4525A13W0H0.jpg?v=260520163928",
+    "productimage12": "https://images.corendonresources.com/L1E4525A14W0H0.jpg?v=260520163939",
+    "productimage2": "https://images.corendonresources.com/L1E4525A4W0H0.jpg?v=260520163901",
+    "productimage3": "https://images.corendonresources.com/L1E4525A5W0H0.jpg?v=260520163922",
+    "productimage4": "https://images.corendonresources.com/L1E4525A6W0H0.jpg?v=260520163911",
+    "productimage5": "https://images.corendonresources.com/L1E4525A7W0H0.jpg?v=260520163908",
+    "productimage6": "https://images.corendonresources.com/L1E4525A8W0H0.jpg?v=260520163926",
+    "productimage7": "https://images.corendonresources.com/L1E4525A9W0H0.jpg?v=260520163916",
+    "productimage8": "https://images.corendonresources.com/L1E4525A10W0H0.jpg?v=260520163919",
+    "productimage9": "https://images.corendonresources.com/L1E4525A11W0H0.jpg?v=260520163936"
    },
    "voorbeelden": {
     "stars": [
      [
       "4",
-      1150
+      1158
      ],
      [
       "5",
-      700
+      710
      ],
      [
       "3",
-      644
+      652
      ],
      [
       "2",
@@ -2093,7 +2089,7 @@
      ],
      [
       "0",
-      73
+      75
      ],
      [
       "1",
@@ -2103,7 +2099,7 @@
     "country": [
      [
       "Griekenland",
-      811
+      819
      ],
      [
       "Spanje",
@@ -2111,7 +2107,7 @@
      ],
      [
       "Turkije",
-      565
+      577
      ],
      [
       "Egypte",
@@ -2119,7 +2115,7 @@
      ],
      [
       "Portugal",
-      154
+      156
      ],
      [
       "Bulgarije",
@@ -2131,7 +2127,7 @@
      ],
      [
       "Italië",
-      41
+      47
      ],
      [
       "Bonaire",
@@ -2153,35 +2149,35 @@
     "duration": [
      [
       "8",
-      1044
+      1050
      ],
      [
       "5",
-      794
+      801
      ],
      [
       "4",
-      368
+      372
      ],
      [
       "6",
-      140
+      145
      ],
      [
       "3",
-      129
+      135
      ],
      [
       "9",
-      52
+      53
      ],
      [
       "7",
-      45
+      46
      ],
      [
       "15",
-      41
+      45
      ],
      [
       "13",
@@ -2196,34 +2192,34 @@
       7
      ],
      [
-      "14",
-      4
+      "27",
+      3
      ]
     ],
     "accommodationtype": [
      [
       "Hotel",
-      2032
+      2051
      ],
      [
       "Appartement",
-      360
+      366
      ],
      [
       "Aparthotel",
-      122
+      125
      ],
      [
       "cruise cabin",
-      91
+      89
      ],
      [
       "Villa",
-      22
+      23
      ],
      [
       "hotel",
-      15
+      16
      ],
      [
       "Vakantiewoning",
@@ -2257,7 +2253,7 @@
   {
    "naam": "auto",
    "rijen": 20742,
-   "deals": 479,
+   "deals": 477,
    "kolommen": [
     "product id",
     "name",
@@ -2299,47 +2295,47 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "25427",
-    "name": "Athena",
+    "product id": "408063",
+    "name": "Madrid Alameda Aeropuerto By Meliá",
     "currency": "EUR",
-    "price": "335.00",
-    "description": "Athena Hotel in Rhodos-Stad is een 3 sterren hotel. In dit hotel kan je optimaal",
+    "price": "313.00",
+    "description": "Op zoek naar een comfortabel verblijf dicht bij de luchthaven van Madrid? Hotel ",
     "producturl": "https://www.d-reizen.nl/opvakantie/index.aspx/?tt=37700_2243911_466779_productfe",
-    "imageurl": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/QUDDCYGAQ240XOZA4J2",
+    "imageurl": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/90GZ5WUS4OB1JA2FFXZ",
     "categories": "Zonvakantie",
-    "accommodationtype": "Aparthotel",
-    "departuredate": "2027-04-03T00:00:00",
-    "duration": "8",
-    "facilities": "Zwembad Restaurants Gratis wifi Discotheek Speeltuin Ligbedden Lift Receptie Win",
-    "imageurl_large": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/QUDDCYGAQ240XOZA4J2",
-    "imageurl_small": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/QUDDCYGAQ240XOZA4J2",
-    "rating": "8.3",
-    "region": "Rhodos",
-    "servicetype": "LO",
-    "stars": "3",
+    "accommodationtype": "Hotel",
+    "departuredate": "2027-09-01T00:00:00",
+    "duration": "4",
+    "facilities": "Animatie Fitness Restaurants Parkeergelegenheid Gratis WiFi Minibar Lift Recepti",
+    "imageurl_large": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/90GZ5WUS4OB1JA2FFXZ",
+    "imageurl_small": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/90GZ5WUS4OB1JA2FFXZ",
+    "rating": "8.2",
+    "region": "Madrid",
+    "servicetype": "LG",
+    "stars": "4",
     "childfriendly": "false",
     "transporttype": "vl",
-    "airport": "DUS",
-    "subsubcategories": "jongeren",
+    "airport": "CRL",
+    "subsubcategories": "stedentrips",
     "adultsonly": "false",
     "allinclusive": "false",
     "boutique": "false",
     "brandnewhotels": "false",
     "centrum": "false",
-    "jongeren": "true",
+    "jongeren": "false",
     "luxe": "false",
     "natuurvakantie": "false",
     "splashkids": "false",
     "ultimateluxury": "false",
     "waterpark": "false",
-    "features": "Voetjes van de vloer in de disco",
-    "city": "Rhodos-stad",
-    "country": "Griekenland",
-    "isocodedeparture": "DUS",
+    "features": "Profiteer van alle gelegenheden",
+    "city": "Madrid",
+    "country": "Spanje",
+    "isocodedeparture": "CRL",
     "campaignid": "37700",
-    "productid": "25427",
-    "imageurllarge": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/QUDDCYGAQ240XOZA4J2",
-    "imageurlsmall": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/QUDDCYGAQ240XOZA4J2"
+    "productid": "408063",
+    "imageurllarge": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/90GZ5WUS4OB1JA2FFXZ",
+    "imageurlsmall": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/90GZ5WUS4OB1JA2FFXZ"
    },
    "voorbeelden": {
     "stars": [
@@ -2382,10 +2378,6 @@
       1585
      ],
      [
-      "Portugal",
-      1027
-     ],
-     [
       "Thailand",
       541
      ],
@@ -2394,8 +2386,8 @@
       526
      ],
      [
-      "Oostenrijk",
-      415
+      "Egypte",
+      445
      ],
      [
       "Duitsland",
@@ -2412,6 +2404,10 @@
      [
       "Frankrijk",
       402
+     ],
+     [
+      "Indonesie",
+      352
      ]
     ],
     "duration": [
@@ -2596,47 +2592,45 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "6254117",
-    "name": "Es Corte Vell Inland Hotel",
+    "product id": "6218294",
+    "name": "MAKO Sea & Suites",
     "currency": "EUR",
-    "price": "748.00",
+    "price": "801.00",
     "producturl": "https://www.elizawashere.nl/reizen?tt=241_2081289_466779_productfeed&r=https%3A%",
-    "imageurl": "https://static.elizawashere.nl/products/Images/Original/49000000/68000/49068826-",
-    "country": "Spanje",
-    "region": "Mallorca",
-    "city": "Bunyola",
-    "regionurl": "https://www.elizawashere.nl/spanje/mallorca",
+    "imageurl": "https://static.elizawashere.nl/products/Images/Original/43400000/18000/43418006-",
+    "country": "Griekenland",
+    "region": "Chalkidiki",
+    "city": "Pefkohori",
+    "regionurl": "https://www.elizawashere.nl/griekenland/chalkidiki",
     "stars": "4",
-    "rating": "9.2",
-    "latitude": "39.6933",
-    "longitude": "2.70206",
+    "rating": "9",
+    "latitude": "39.9839",
+    "longitude": "23.6332",
     "iatadeparture": "NRN",
-    "address": "santa catalina thomàs, 67",
+    "address": "pefkochori, kassandra, chalkidiki",
     "minpersons": "2",
-    "servicetype": "LO",
-    "facilities": "GeneralFacility:Officiële classificatie: 4 sterren;modern ingerichte accommodati",
-    "accommodationtype": "Hotel",
-    "surroundings": "afstand tot strand circa 15 kilometer (zandstrand",
-    "descriptionlong": "<p>Onlangs wandelde ik door de pittoreske straatjes van Bunyola, omringd door de",
-    "usps": "Adults only (16+);Boetiekhotel;Persoonlijke gastvrijheid;Prachtige natuurlijke l",
-    "departuredate": "03/04/2027",
+    "servicetype": "LG",
+    "facilities": "GeneralFacility:Officiële classificatie: zonder classificatie;totaal aantal kame",
+    "accommodationtype": "Aparthotel",
+    "surroundings": "aan het strand (kiezelstrand",
+    "descriptionlong": "<p>Met een welkomstdrankje geniet ik van een prachtige zonsondergang op het stra",
+    "usps": "Geweldig plekje met tropisch tintje;Infinity pool met uitzicht op strand en zee;",
+    "departuredate": "05/04/2027",
     "numberofdays": "8",
-    "surroundings_1": "Afstand tot strand circa 15 kilometer (zandstrand",
-    "surroundings_4": "Afstand tot centrum: circa 450 meter",
+    "surroundings_4": "Afstand tot centrum: pefkochori circa 2 kilometer",
     "price_disclaimer": "Excl. €2,50 calamiteitenfonds per boeking en evt. lokale taxen/heffingen",
-    "imageurl_small": "https://static.elizawashere.nl/products/Images/Original/49000000/68000/49068827-",
-    "imageurl_large": "https://static.elizawashere.nl/products/Images/Original/49000000/68000/49068869-",
+    "imageurl_small": "https://static.elizawashere.nl/products/Images/Original/52700000/48000/52748582-",
+    "imageurl_large": "https://static.elizawashere.nl/products/Images/Original/43400000/18000/43418026-",
     "transporttype": "Flight",
-    "cityurl": "https://www.elizawashere.nl/spanje/mallorca/bunyola",
-    "countryurl": "https://www.elizawashere.nl/spanje",
-    "zipcode": "07110",
+    "cityurl": "https://www.elizawashere.nl/griekenland/chalkidiki/pefkohori",
+    "countryurl": "https://www.elizawashere.nl/griekenland",
+    "zipcode": "63085",
     "campaignid": "241",
-    "productid": "6254117",
-    "surroundings1": "Afstand tot strand circa 15 kilometer (zandstrand",
-    "surroundings4": "Afstand tot centrum: circa 450 meter",
+    "productid": "6218294",
+    "surroundings4": "Afstand tot centrum: pefkochori circa 2 kilometer",
     "pricedisclaimer": "Excl. €2,50 calamiteitenfonds per boeking en evt. lokale taxen/heffingen",
-    "imageurlsmall": "https://static.elizawashere.nl/products/Images/Original/49000000/68000/49068827-",
-    "imageurllarge": "https://static.elizawashere.nl/products/Images/Original/49000000/68000/49068869-"
+    "imageurlsmall": "https://static.elizawashere.nl/products/Images/Original/52700000/48000/52748582-",
+    "imageurllarge": "https://static.elizawashere.nl/products/Images/Original/43400000/18000/43418026-"
    },
    "voorbeelden": {
     "stars": [
@@ -2728,8 +2722,8 @@
   },
   {
    "naam": "auto",
-   "rijen": 641,
-   "deals": 40,
+   "rijen": 784,
+   "deals": 41,
    "kolommen": [
     "product id",
     "name",
@@ -2757,48 +2751,48 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "BDN_comf4k",
-    "name": "Bos en Duin",
+    "product id": "BKE_du8",
+    "name": "Vakantiepark Boomhiemke",
     "currency": "EUR",
     "price": "0.00",
     "producturl": "https://tc.tradetracker.net/?c=20132&m=1889063&a=466779&r=productfeed&u=https%3A",
-    "imageurl": "https://mss-p-014-delivery.stylelabs.cloud/api/public/content/9456943-original",
+    "imageurl": "https://mss-p-014-delivery.stylelabs.cloud/api/public/content/9230436-original",
     "accommodationtype": "B",
     "country": "NL",
-    "region": "Zeeland",
-    "accommodation": "comf4k",
-    "accommodationname": "Comfort 4K",
+    "region": "Wadden",
+    "accommodation": "du8",
+    "accommodationname": "Duyngolf 8",
     "brand": "Landal",
     "language": "nl-NL",
-    "duration": "3",
-    "parkid": "BDN",
-    "place": "Oostkapelle",
-    "postal_code": "4356 ET",
-    "stars": "4.0",
-    "fromprice": "302.43",
+    "duration": "2",
+    "parkid": "BKE",
+    "place": "Hollum",
+    "postal_code": "9161 CT",
+    "stars": "4.3",
+    "fromprice": "433.25",
     "source_market": "NL",
     "campaignid": "20132",
-    "productid": "BDN_comf4k",
-    "postalcode": "4356 ET",
+    "productid": "BKE_du8",
+    "postalcode": "9161 CT",
     "sourcemarket": "NL"
    },
    "voorbeelden": {
     "stars": [
      [
       "4.2",
-      211
+      272
      ],
      [
       "4.3",
-      172
+      238
      ],
      [
       "4.0",
-      89
+      93
      ],
      [
       "4.1",
-      63
+      71
      ],
      [
       "4.5",
@@ -2810,7 +2804,7 @@
      ],
      [
       "4.4",
-      18
+      26
      ],
      [
       "3.7",
@@ -2818,67 +2812,67 @@
      ],
      [
       "3.8",
-      12
+      8
      ]
     ],
     "fromprice": [
      [
-      "275.92",
+      "353.55",
+      3
+     ],
+     [
+      "433.25",
       2
      ],
      [
-      "194.77",
-      2
-     ],
-     [
-      "302.43",
+      "331.70",
       1
      ],
      [
-      "291.10",
+      "329.55",
       1
      ],
      [
-      "290.50",
+      "370.37",
       1
      ],
      [
-      "402.15",
+      "355.95",
       1
      ],
      [
-      "336.62",
+      "362.95",
       1
      ],
      [
-      "387.73",
+      "370.95",
       1
      ],
      [
-      "392.72",
+      "381.72",
       1
      ],
      [
-      "383.72",
+      "660.30",
       1
      ],
      [
-      "507.89",
+      "350.70",
       1
      ],
      [
-      "241.00",
+      "343.55",
       1
      ]
     ],
     "country": [
      [
       "NL",
-      553
+      679
      ],
      [
       "DE",
-      53
+      70
      ],
      [
       "BE",
@@ -2900,21 +2894,21 @@
     "duration": [
      [
       "3",
-      224
-     ],
-     [
-      "4",
-      210
+      355
      ],
      [
       "2",
-      207
+      244
+     ],
+     [
+      "4",
+      185
      ]
     ],
     "accommodationtype": [
      [
       "B",
-      637
+      780
      ],
      [
       "M",
@@ -2927,7 +2921,7 @@
   {
    "naam": "auto",
    "rijen": 20002,
-   "deals": 256,
+   "deals": 254,
    "kolommen": [
     "campaignid",
     "category",
@@ -2960,34 +2954,33 @@
     "value"
    ],
    "voorbeeldrij": {
-    "id": "201746",
+    "id": "239643",
     "campaignid": "36474",
-    "name": "Victoria Hotel Letterario",
-    "price": "259.93",
+    "name": "Captain Karas Holidays Apartments",
+    "price": "257.65",
     "url": "https://reisknaller.nl/reizen/?tt=36474_2386688_466779_productfeed&r=https%3A%2F",
-    "image": "https://static.reisknaller.nl/201746/victoria-letterario-trieste-01.jpg",
-    "description": "<span itemprop=\"description\"><h3>Ligging</h3><p>Dit stadshotel is gelegen in het",
-    "category": "italie > adria > trieste",
-    "categorypath": "italie > adria > trieste",
-    "value": "italie > adria > trieste",
-    "city": "Trieste",
+    "image": "https://static.reisknaller.nl/239643/160696187.jpg",
+    "description": "<span itemprop=\"description\"><h3>Ligging</h3><p>\n<p data-start=\"563\" data-end=\"1",
+    "category": "cyprus > zuid-cyprus > protaras",
+    "categorypath": "cyprus > zuid-cyprus > protaras",
+    "value": "cyprus > zuid-cyprus > protaras",
+    "city": "Protaras",
     "continent": "Europa",
-    "country": "Italië",
-    "departuredate": "2027-02-01",
+    "country": "Cyprus",
+    "departuredate": "2027-02-04",
     "duration": "5",
     "durationtype": "dagen",
-    "facilities": "Sauna",
     "flightincluded": "1",
-    "isocodearrival": "IT",
+    "isocodearrival": "CY",
     "isocodedeparture": "NL",
-    "latitude": "45.647258637533",
-    "longitude": "13.77980131048",
+    "latitude": "35.034354",
+    "longitude": "33.983603",
     "minpersons": "2",
-    "province": "Adria",
-    "rating": "9",
-    "region": "Adria",
+    "province": "Zuid-Cyprus",
+    "rating": "8.5",
+    "region": "Zuid-Cyprus",
     "servicetype": "Unknown",
-    "stars": "4",
+    "stars": "3",
     "transporttype": "vl"
    },
    "voorbeelden": {
@@ -3085,48 +3078,48 @@
       635
      ],
      [
-      "italie > latium > rome",
-      451
+      "turkije > turkse-riviera > alanya",
+      147
      ],
      [
-      "spanje > omgeving-barcelona > barcelona",
-      340
+      "hongarije > boedapest-surround-area > bo",
+      147
      ],
      [
-      "spanje > madrid > madrid",
-      266
+      "turkije > bodrum-schiereiland > bodrum",
+      70
      ],
      [
-      "italie > veneto > venetie",
-      233
+      "canarische-eilanden > tenerife > puerto-",
+      67
      ],
      [
-      "italie > tuscany > florence",
-      163
+      "cyprus > zuid-cyprus > protaras",
+      54
      ],
      [
-      "bulgarije > bulgaarse-riviera-het-zuiden",
-      153
+      "italie > adria > lido-di-jesolo",
+      51
      ],
      [
-      "canarische-eilanden > lanzarote > puerto",
-      77
+      "turkije > turkse-egeische-zee > fethiye",
+      48
      ],
      [
-      "italie > gulf-of-naples > sorrent-naples",
-      59
+      "turkije > turkse-riviera > okurcalar",
+      29
      ],
      [
-      "griekenland > rhodos > faliraki",
-      57
+      "griekenland > kos > kardamena",
+      28
      ],
      [
-      "italie > adria > rimini",
-      47
+      "griekenland > corfu > kavos",
+      25
      ],
      [
-      "griekenland > kreta > chania",
-      30
+      "bulgarije > pirin-gebergte > bansko",
+      20
      ]
     ]
    },
@@ -3288,8 +3281,8 @@
   },
   {
    "naam": "auto",
-   "rijen": 2082,
-   "deals": 312,
+   "rijen": 2079,
+   "deals": 313,
    "kolommen": [
     "product id",
     "name",
@@ -3328,56 +3321,59 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "6276671",
-    "name": "Pearl Beach Suites Maleme",
+    "product id": "6135447",
+    "name": "Monte Gordo Hotel & Spa - hotel",
     "currency": "EUR",
-    "price": "609.00",
+    "price": "357.00",
     "producturl": "https://www.sunweb.nl/vakantie/reizen?tt=1271_1785281_466779_productfeed&r=https",
-    "imageurl": "https://static.sunweb.nl/products/Images/Original/52800000/91000/52891667-Origin",
-    "departuredate": "05/23/2027",
+    "imageurl": "https://static.sunweb.nl/products/Images/Original/29100000/78000/29178654-Origin",
+    "departuredate": "01/18/2027",
     "transporttype": "Flight",
-    "country": "Griekenland",
-    "region": "Kreta",
-    "city": "Chania Maleme",
-    "latitude": "35.5258",
-    "longitude": "23.8475",
-    "accommodationtype": "Hotel",
+    "country": "Portugal",
+    "region": "Algarve",
+    "city": "Monte Gordo",
+    "latitude": "37.1817",
+    "longitude": "-7.44655",
+    "rating": "7.9",
+    "accommodationtype": "Aparthotel",
     "stars": "4",
-    "usps": "Zwembad om lekker af te koelen;Rustige plek in Chania - Maleme;Kleinschalig vaka",
-    "countryurl": "https://www.sunweb.nl/vakantie/griekenland",
-    "zipcode": "43014",
-    "regionurl": "https://www.sunweb.nl/vakantie/griekenland/kreta",
-    "descriptionlong": "<p><span>Pearl Beach Suites Maleme ligt in </span><a href=\"https://www.sunweb.nl",
-    "surroundings": "afstand tot strand circa 20 meter (kiezelstrand",
-    "address": "enosis 1913 street, no. 3",
+    "usps": "Nabij het strand en centrum;Opladen in de wellness;In de gezellige badplaats Mon",
+    "countryurl": "https://www.sunweb.nl/vakantie/portugal",
+    "zipcode": "8900-435",
+    "regionurl": "https://www.sunweb.nl/vakantie/portugal/algarve",
+    "descriptionlong": "<p>Monte Gordo Hotel & Spa is een comfortabel aparthotel met onder andere eenvou",
+    "surroundings": "afstand tot strand circa 300 meter (zandstrand)",
+    "address": "rua de mayorca",
     "numberofdays": "6",
     "servicetype": "LO",
-    "surroundings_1": "Afstand tot strand circa 20 meter (kiezelstrand",
+    "surroundings_1": "Afstand tot strand circa 300 meter (zandstrand)",
+    "surroundings_3": "Afstand tot luchthaven circa 60 kilometer",
     "price_disclaimer": "Excl. EUR 40 kosten per boeking. Evt. lokale taxen/heffingen",
-    "cityurl": "https://www.sunweb.nl/vakantie/griekenland/kreta/chania-maleme",
-    "airport": "AMS",
+    "cityurl": "https://www.sunweb.nl/vakantie/portugal/algarve/monte-gordo",
+    "airport": "CRL",
     "campaignid": "1271",
-    "productid": "6276671",
-    "surroundings1": "Afstand tot strand circa 20 meter (kiezelstrand",
+    "productid": "6135447",
+    "surroundings1": "Afstand tot strand circa 300 meter (zandstrand)",
+    "surroundings3": "Afstand tot luchthaven circa 60 kilometer",
     "pricedisclaimer": "Excl. EUR 40 kosten per boeking. Evt. lokale taxen/heffingen"
    },
    "voorbeelden": {
     "stars": [
      [
       "4",
-      895
+      893
      ],
      [
       "3",
-      418
+      416
      ],
      [
       "5",
-      407
+      408
      ],
      [
       "3.5",
-      175
+      176
      ],
      [
       "4.5",
@@ -3399,11 +3395,11 @@
     "country": [
      [
       "Griekenland",
-      780
+      782
      ],
      [
       "Spanje",
-      640
+      638
      ],
      [
       "Turkije",
@@ -3411,7 +3407,7 @@
      ],
      [
       "Portugal",
-      159
+      158
      ],
      [
       "Egypte",
@@ -3435,11 +3431,11 @@
      ],
      [
       "Kroatië",
-      24
+      20
      ],
      [
       "Marokko",
-      18
+      20
      ],
      [
       "Kaapverdië",
@@ -3449,21 +3445,21 @@
     "transporttype": [
      [
       "Flight",
-      2082
+      2079
      ]
     ],
     "accommodationtype": [
      [
       "Hotel",
-      1351
+      1350
      ],
      [
       "Aparthotel",
-      355
+      356
      ],
      [
       "Appartement",
-      337
+      335
      ],
      [
       "Villa",
@@ -3487,7 +3483,7 @@
   },
   {
    "naam": "auto",
-   "rijen": 194,
+   "rijen": 193,
    "deals": 37,
    "kolommen": [
     "product id",
@@ -3516,26 +3512,26 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "53f8066d0ee324572bedf696418e66cdc8be8aad",
-    "name": "Hotel Dampfmühle",
+    "product id": "a61454eb4cf847f7b2a9807729338ffd8c681690",
+    "name": "Fletcher Waldhotel Nordrhein-Westfalen",
     "currency": "EUR",
-    "price": "45.00",
-    "description": "Hotel Dampfmühle is, zoals de naam al doet vermoeden, gevestigd in een voormalig",
+    "price": "99.00",
+    "description": "Fletcher Waldhotel Nordrhein-Westfalen ligt in het prachtige landschap van Nordr",
     "producturl": "https://www.zoweg.nl/tradetracker/?tt=2301_750467_466779_productfeed&r=https%3A%",
-    "imageurl": "https://www.zoweg.nl/getimage/accommodations/202409/212/159/502_120550.jpg",
-    "productid": "502",
+    "imageurl": "https://www.zoweg.nl/getimage/accommodations/202610/212/159/1074_127740.jpg",
+    "productid": "1074",
     "price_currency": "EUR",
     "categorypath": "nl//",
     "country": "Duitsland",
-    "region": "Dortmund en omgeving",
-    "province": "Dortmund en omgeving",
+    "region": "Düsseldorf en omgeving",
+    "province": "Düsseldorf en omgeving",
     "continent": "Europa",
-    "city": "Neukirchen-Vluyn",
+    "city": "Heiligenhaus",
     "accommodationtype": "HOT",
-    "latitude": "51.445326",
-    "longitude": "6.577515",
+    "latitude": "51.333241",
+    "longitude": "6.980233",
     "isocodearrival": "DE",
-    "rating": "7.98",
+    "rating": "8.29",
     "stars": "0",
     "campaignid": "2301",
     "pricecurrency": "EUR"
@@ -3544,7 +3540,7 @@
     "stars": [
      [
       "0",
-      194
+      193
      ]
     ],
     "country": [
@@ -3554,7 +3550,7 @@
      ],
      [
       "Duitsland",
-      60
+      59
      ],
      [
       "België",
@@ -3576,7 +3572,7 @@
      ],
      [
       "BNG",
-      7
+      6
      ]
     ]
    },
@@ -3642,38 +3638,38 @@
    "voorbeeldrij": {
     "name": "Park Zandvoort",
     "productimage": "https://s3-eu-west-3.amazonaws.com/channable-pvcp-images/pvcp_images/media_CP_SU",
-    "producturl": "https://pdt.tradedoubler.com/click?a(3386041)p(275221)product(41269-ZV1623)ttid(",
+    "producturl": "https://pdt.tradedoubler.com/click?a(3386041)p(275221)product(41269-ZV1625)ttid(",
     "imageurl": "https://s3-eu-west-3.amazonaws.com/channable-pvcp-images/pvcp_images/media_CP_SU",
     "categories": "Nederland;;",
     "merchantcategoryname": "Nederland",
     "tdcategoryname": "null",
-    "tdproductid": "ZV1623",
+    "tdproductid": "ZV1625",
     "description": "Aan het brede Noordzeestrand: wandelen of duinen verkennen. 2 glijbanen, wildwat",
     "feedid": "41269",
-    "tdid": "855873ef-60d9-44a6-abc0-d52cc65c188b",
+    "tdid": "520c3c76-4331-40a4-a2f2-a288356bdbb0",
     "language": "nl",
-    "modified": "1796081232992",
-    "price": "232.0",
+    "modified": "1796166892100",
+    "price": "461.0",
     "currency": "EUR",
     "programname": "Center Parcs",
     "identifiers": "::::",
-    "instock": "24",
+    "instock": "3",
     "programlogo": "http://hst.tradedoubler.com/file/275221/Logo/cp.jpg",
-    "(field)accommod_type": "cottage",
+    "(field)accommod_type": "Beach Chilla",
     "(field)accommodation_image_800x600": "https://s3-eu-west-3.amazonaws.com/channable-pvcp-images/pvcp_images/media_CP_SU",
-    "(field)arrivaldate": "2026-12-09 00:00:00.0",
+    "(field)arrivaldate": "2027-01-15 00:00:00.0",
     "(field)destination_name": "Zandvoort",
-    "(field)duration": "2",
-    "(field)fromprice": "308",
-    "(field)max_capacity": "8",
+    "(field)duration": "3",
+    "(field)fromprice": "522",
+    "(field)max_capacity": "4",
     "dateformat": "EPOCH",
-    "fieldaccommodtype": "cottage",
+    "fieldaccommodtype": "Beach Chilla",
     "fieldaccommodationimage800x600": "https://s3-eu-west-3.amazonaws.com/channable-pvcp-images/pvcp_images/media_CP_SU",
-    "fieldarrivaldate": "2026-12-09 00:00:00.0",
+    "fieldarrivaldate": "2027-01-15 00:00:00.0",
     "fielddestinationname": "Zandvoort",
-    "fieldduration": "2",
-    "fieldfromprice": "308",
-    "fieldmaxcapacity": "8"
+    "fieldduration": "3",
+    "fieldfromprice": "522",
+    "fieldmaxcapacity": "4"
    },
    "voorbeelden": {
     "categories": [
@@ -3704,7 +3700,7 @@
   {
    "naam": "Zoover",
    "rijen": 1000,
-   "deals": 46,
+   "deals": 47,
    "kolommen": [
     "name",
     "productimage",
@@ -3766,51 +3762,51 @@
     "dateformat"
    ],
    "voorbeeldrij": {
-    "name": "Aptera Beach",
-    "productimage": "https://images.zoover.nl/31971352-0f60-45b9-86b2-237471c25f98::",
-    "producturl": "https://pdt.tradedoubler.com/click?a(3386041)p(407794)product(259663-7890)ttid(1",
-    "imageurl": "https://images.zoover.nl/31971352-0f60-45b9-86b2-237471c25f98",
+    "name": "Wellnesshotel Kendler",
+    "productimage": "https://images.zoover.nl/31ca0c53-277d-45ad-a416-49991a3abaf9::",
+    "producturl": "https://pdt.tradedoubler.com/click?a(3386041)p(407794)product(259663-188821)ttid",
+    "imageurl": "https://images.zoover.nl/31ca0c53-277d-45ad-a416-49991a3abaf9",
     "categories": "hotel;;",
     "merchantcategoryname": "hotel",
     "tdcategoryname": "null",
-    "tdproductid": "7890",
-    "description": "Bij Aptera Beach verblijf je in een hotel in Amoudara, met de kust van Kreta dic",
+    "tdproductid": "188821",
+    "description": "Bij Wellnesshotel Kendler verblijf je in een familiebestuurd viersterren superio",
     "feedid": "259663",
-    "tdid": "a39f6902-d4e0-4926-9824-f75fefe7e758",
+    "tdid": "520cc4f5-78c1-4813-bd8a-3252b3cb84bf",
     "language": "nl",
-    "modified": "1796088668096",
-    "price": "592.0",
+    "modified": "1796175670586",
+    "price": "913.0",
     "currency": "EUR",
     "programname": "Zoover",
     "identifiers": "::::",
     "programlogo": "https://hst.tradedoubler.com/file/407794/common/p-090d9aab90d3800c11c8f10b473f56",
     "(field)accommodation_type": "hotel",
-    "(field)city": "Heraklion",
-    "(field)country": "Griekenland",
-    "(field)departure_date": "2027-06-16",
+    "(field)city": "Saalbach / Hinterglemm / Leogang",
+    "(field)country": "Oostenrijk",
+    "(field)departure_date": "2027-05-30",
     "(field)duration": "8",
     "(field)duration_type": "dagen",
     "(field)flightincluded": "True",
-    "(field)latitude": "35.33881378173828",
-    "(field)longitude": "25.064111709594727",
+    "(field)latitude": "47.39358901977539",
+    "(field)longitude": "12.636770248413086",
     "(field)number_of_persons": "2",
-    "(field)region": "Kreta",
-    "(field)star_rating": "3",
+    "(field)region": "Salzburg",
+    "(field)star_rating": "5",
     "(field)theme_adult_only": "false",
     "(field)theme_child_friendly": "false",
     "dateformat": "EPOCH",
     "fieldaccommodationtype": "hotel",
-    "fieldcity": "Heraklion",
-    "fieldcountry": "Griekenland",
-    "fielddeparturedate": "2027-06-16",
+    "fieldcity": "Saalbach / Hinterglemm / Leogang",
+    "fieldcountry": "Oostenrijk",
+    "fielddeparturedate": "2027-05-30",
     "fieldduration": "8",
     "fielddurationtype": "dagen",
     "fieldflightincluded": "True",
-    "fieldlatitude": "35.33881378173828",
-    "fieldlongitude": "25.064111709594727",
+    "fieldlatitude": "47.39358901977539",
+    "fieldlongitude": "12.636770248413086",
     "fieldnumberofpersons": "2",
-    "fieldregion": "Kreta",
-    "fieldstarrating": "3",
+    "fieldregion": "Salzburg",
+    "fieldstarrating": "5",
     "fieldthemeadultonly": "false",
     "fieldthemechildfriendly": "false"
    },
