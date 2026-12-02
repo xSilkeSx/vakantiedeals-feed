@@ -11,7 +11,7 @@
     var s = document.createElement('section');
     s.className = 'vvj-deals';
     s.setAttribute('data-bron', 'https://xsilkesx.github.io/vakantiedeals-feed/deals.json');
-    ['aantal','thema','land','aanbieder','maand'].forEach(function(k){ s.setAttribute('data-' + k, plek.getAttribute('data-' + k) || ''); });
+    ['aantal','thema','land','aanbieder','maand','vanaf','tot'].forEach(function(k){ s.setAttribute('data-' + k, plek.getAttribute('data-' + k) || ''); });
     s.innerHTML = BINNEN.replace(/vvj-deals-titel/g, 'vvj-deals-titel-' + i);
     s.setAttribute('aria-labelledby', 'vvj-deals-titel-' + i);
     var titel = plek.getAttribute('data-titel'), alles = plek.getAttribute('data-alles');
@@ -72,6 +72,9 @@
       var nu = new Date(), mi = NAMEN.indexOf(maand), jaar = nu.getFullYear() + (mi < nu.getMonth() ? 1 : 0);
       maand = jaar + '-' + ('0' + (mi + 1)).slice(-2);
     }
+    /* data-vanaf / data-tot: "2027-04-24" -> alleen deals met vertrek op of na 'vanaf' en terugkomst (vertrek + dagen, onbekend = 8 dagen) op of voor 'tot' */
+    var vanaf = (blok.getAttribute('data-vanaf') || '').trim(), tot = (blok.getAttribute('data-tot') || '').trim();
+    function terug(d){ var v = new Date(String(d.vertrek || '') + 'T12:00:00'); if (isNaN(v)) return ''; v.setDate(v.getDate() + Math.max(0, (parseInt(d.dagen, 10) || 8) - 1)); return v.getFullYear() + '-' + ('0' + (v.getMonth() + 1)).slice(-2) + '-' + ('0' + v.getDate()).slice(-2); }
     var bron = blok.getAttribute('data-bron');
     window.vvjData = window.vvjData || {};
     if (!window.vvjData[bron]) window.vvjData[bron] = fetch(bron, {cache: 'no-cache'}).then(function(r){ if (!r.ok) throw r.status; return r.json(); });
@@ -80,7 +83,9 @@
         return url(d.link) && url(d.foto) && (!thema || (d.themas || []).indexOf(thema) > -1)
           && (!land || (d.land || '').toLowerCase() === land)
           && (!aanbieder || (d.aanbieder || '').toLowerCase().indexOf(aanbieder) > -1)
-          && (!maand || String(d.vertrek || '').slice(0, 7) === maand);
+          && (!maand || String(d.vertrek || '').slice(0, 7) === maand)
+          && (!vanaf || String(d.vertrek || '') >= vanaf)
+          && (!tot || (terug(d) && terug(d) <= tot));
       }).slice(0, aantal + 30);
       lijst.removeAttribute('aria-busy');
       if (!deals.length) { lijst.innerHTML = '<li class="vvj-deals__leeg">Er zijn op dit moment geen deals in deze categorie. Kijk morgen nog eens!</li>'; return; }
