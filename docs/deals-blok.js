@@ -11,7 +11,7 @@
     var s = document.createElement('section');
     s.className = 'vvj-deals';
     s.setAttribute('data-bron', 'https://xsilkesx.github.io/vakantiedeals-feed/deals.json');
-    ['aantal','thema','land','aanbieder','maand','vanaf','tot'].forEach(function(k){ s.setAttribute('data-' + k, plek.getAttribute('data-' + k) || ''); });
+    ['aantal','thema','land','continent','aanbieder','maand','vanaf','tot'].forEach(function(k){ s.setAttribute('data-' + k, plek.getAttribute('data-' + k) || ''); });
     s.innerHTML = BINNEN.replace(/vvj-deals-titel/g, 'vvj-deals-titel-' + i);
     s.setAttribute('aria-labelledby', 'vvj-deals-titel-' + i);
     var titel = plek.getAttribute('data-titel'), alles = plek.getAttribute('data-alles');
@@ -24,6 +24,17 @@
   var MAANDEN = ['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function url(s){ return /^https:\/\//.test(s || '') ? esc(s) : ''; }
+  var WERELDDELEN = {
+    'europa': ['griekenland','spanje','turkije','nederland','duitsland','portugal','italie','oostenrijk','kroatie','frankrijk','cyprus','bulgarije','belgie','albanie','tsjechie','montenegro','denemarken','polen','zwitserland','georgie','groot-brittannie','verenigd koninkrijk','engeland','schotland','ierland','mk','macedonie','noord-macedonie','lv','letland','ee','estland','litouwen','luxemburg','finland','malta','canarische eilanden','ijsland','zweden','noorwegen','slovenie','hongarije','andorra','slowakije','roemenie','servie','bosnie','monaco'],
+    'caribbean': ['curacao','bonaire','aruba','sint maarten','dominicaanse republiek','jamaica','cuba','barbados','bahamas'],
+    'afrika': ['egypte','tunesie','marokko','kaapverdie','gambia','tanzania','zanzibar','mauritius','seychellen','kenia','zuid-afrika','senegal','namibie'],
+    'azie': ['indonesie','thailand','maleisie','sri lanka','vietnam','japan','cambodja','filipijnen','malediven','india','china','singapore','laos','zuid-korea'],
+    'midden-oosten': ['verenigde arabische emiraten','dubai / emiraten','dubai','qatar','oman','jordanie','israel','bahrein','saoedi-arabie'],
+    'noord-amerika': ['amerika','vs','verenigde staten','canada','mexico']
+  };
+  var LAND_DEEL = {};
+  Object.keys(WERELDDELEN).forEach(function(w){ WERELDDELEN[w].forEach(function(l){ LAND_DEEL[l] = w; }); });
+  function werelddeel(land){ return LAND_DEEL[String(land || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim()] || ''; }
   function euro(n){ n = Number(n); return '€ ' + n.toLocaleString('nl-NL', n % 1 ? {minimumFractionDigits: 2, maximumFractionDigits: 2} : {}); }
   function dag(iso){ if (!iso) return ''; var d = new Date(iso + 'T12:00:00'); return isNaN(d) ? '' : d.getDate() + ' ' + MAANDEN[d.getMonth()]; }
   var KLEUREN = [['#f08a4b','#d9483b'],['#3aa0d8','#0b3a5b'],['#2fb9a6','#4caac9'],['#4caac9','#e76f2c'],['#ff7a59','#c2185b']];
@@ -75,6 +86,8 @@
     /* data-vanaf / data-tot: "2027-04-24" -> alleen deals met vertrek op of na 'vanaf' en terugkomst (vertrek + dagen, onbekend = 8 dagen) op of voor 'tot' */
     var vanaf = (blok.getAttribute('data-vanaf') || '').trim(), tot = (blok.getAttribute('data-tot') || '').trim();
     function terug(d){ var v = new Date(String(d.vertrek || '') + 'T12:00:00'); if (isNaN(v)) return ''; v.setDate(v.getDate() + Math.max(0, (parseInt(d.dagen, 10) || 8) - 1)); return v.getFullYear() + '-' + ('0' + (v.getMonth() + 1)).slice(-2) + '-' + ('0' + v.getDate()).slice(-2); }
+    /* data-continent: europa, caribbean, afrika, azie, midden-oosten, noord-amerika -> alleen deals uit landen in dat werelddeel */
+    var continent = (blok.getAttribute('data-continent') || '').toLowerCase().trim();
     var bron = blok.getAttribute('data-bron');
     window.vvjData = window.vvjData || {};
     if (!window.vvjData[bron]) window.vvjData[bron] = fetch(bron, {cache: 'no-cache'}).then(function(r){ if (!r.ok) throw r.status; return r.json(); });
@@ -82,6 +95,7 @@
       var deals = (data.deals || []).filter(function(d){
         return url(d.link) && url(d.foto) && (!thema || (d.themas || []).indexOf(thema) > -1)
           && (!land || (d.land || '').toLowerCase() === land)
+          && (!continent || werelddeel(d.land) === continent)
           && (!aanbieder || (d.aanbieder || '').toLowerCase().indexOf(aanbieder) > -1)
           && (!maand || String(d.vertrek || '').slice(0, 7) === maand)
           && (!vanaf || String(d.vertrek || '') >= vanaf)
