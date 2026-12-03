@@ -24,11 +24,11 @@
   var MAANDEN = ['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function url(s){ return /^https:\/\//.test(s || '') ? esc(s) : ''; }
-  function euro(n){ return '€ ' + Number(n).toLocaleString('nl-NL'); }
+  function euro(n){ n = Number(n); return '€ ' + n.toLocaleString('nl-NL', n % 1 ? {minimumFractionDigits: 2, maximumFractionDigits: 2} : {}); }
   function dag(iso){ if (!iso) return ''; var d = new Date(iso + 'T12:00:00'); return isNaN(d) ? '' : d.getDate() + ' ' + MAANDEN[d.getMonth()]; }
   var KLEUREN = [['#f08a4b','#d9483b'],['#3aa0d8','#0b3a5b'],['#2fb9a6','#4caac9'],['#4caac9','#e76f2c'],['#ff7a59','#c2185b']];
   var zichtbaar = 6;
-  var LOGOS = {'prijsvrij':['prijsvrij',32],'devakantiediscounter':['de-vakantiediscounter',23],'vakantiediscounter':['de-vakantiediscounter',23],'corendon':['corendon',18],'sunweb':['sunweb',18],'elizawashere':['eliza-was-here',30],'dreizen':['d-reizen',20],'bebsy':['bebsy',25],'centerparcs':['center-parcs',13],'landal':['landal',25],'byjune':['by-june',32],'beerzebulten':['beerze-bulten',28],'zoweg':['zoweg',28],'roompot':['roompot',32],'bungalowspecials':['bungalowspecials',16],'333travel':['333travel',32],'reisknaller':['reisknaller',19],'zoover':['zoover',20],'vialuxury':['vialuxury',32]};
+  var LOGOS = {'vakantiedealsvoorjou':['vakantiedeals-voor-jou',26],'prijsvrij':['prijsvrij',32],'devakantiediscounter':['de-vakantiediscounter',23],'vakantiediscounter':['de-vakantiediscounter',23],'corendon':['corendon',18],'sunweb':['sunweb',18],'elizawashere':['eliza-was-here',30],'dreizen':['d-reizen',20],'bebsy':['bebsy',25],'centerparcs':['center-parcs',13],'landal':['landal',25],'byjune':['by-june',32],'beerzebulten':['beerze-bulten',28],'zoweg':['zoweg',28],'roompot':['roompot',32],'bungalowspecials':['bungalowspecials',16],'333travel':['333travel',32],'reisknaller':['reisknaller',19],'zoover':['zoover',20],'vialuxury':['vialuxury',32]};
   function bron(d){
     var naam = String(d.aanbieder || ''), k = naam.toLowerCase().replace(/[^a-z0-9]/g, ''), logo = LOGOS[k];
     if (!logo) return esc(naam);
@@ -55,7 +55,7 @@
       + (d.sterren ? '<span class="vvj-sterren" aria-label="' + d.sterren + ' sterren">' + '★★★★★'.slice(0, d.sterren) + '</span>' : '') + '</div>'
       + '<div class="vvj-kaart__body"><h3 class="vvj-kaart__titel">' + esc(d.titel) + '</h3>'
       + (meta ? '<ul class="vvj-kaart__meta">' + meta + '</ul>' : '')
-      + '<div class="vvj-kaart__voet"><span class="vvj-prijs"><small>vanaf' + (d.oud ? ' <s>' + euro(d.oud) + '</s>' : '') + '</small><b>' + euro(d.prijs) + ' <span>p.p.</span></b></span>'
+      + '<div class="vvj-kaart__voet"><span class="vvj-prijs"><small>vanaf' + (d.oud ? ' <s>' + euro(d.oud) + '</s>' : '') + '</small><b>' + euro(d.prijs) + ' <span>' + esc(d.eenheid || 'p.p.') + '</span></b></span>'
       + '<a class="vvj-kaart__knop" href="' + url(d.link) + '" rel="sponsored noopener" target="_blank">Bekijk deal</a></div>'
       + '<p class="vvj-kaart__bron">Gevonden bij ' + bron(d) + '</p></div></li>';
   }

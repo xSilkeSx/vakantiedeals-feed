@@ -423,6 +423,30 @@ def verwerk(naam, bron):
                        'voorbeelden': {k: sorted(v.items(), key=lambda x: -x[1])[:12] for k, v in proef.items() if v}}
 
 
+def eigen_deals():
+    """Eigen deals uit eigen-deals.json (in de hoofdmap van de repo). Die komen altijd vooraan in deals.json.
+    Een deal zonder link of foto, of met een vertrekdatum in het verleden, wordt overgeslagen."""
+    pad = os.path.join(HIER, '..', 'eigen-deals.json')
+    if not os.path.exists(pad):
+        return []
+    try:
+        lijst = json.load(open(pad, encoding='utf-8'))
+    except Exception as e:
+        print(f'eigen-deals.json: FOUT {e}', file=sys.stderr)
+        return []
+    vandaag = date.today().isoformat()
+    uit = []
+    for d in lijst:
+        if not isinstance(d, dict) or not d.get('link') or not d.get('foto'):
+            continue
+        if d.get('vertrek') and str(d['vertrek']) < vandaag:
+            continue
+        d.setdefault('themas', [])
+        d.setdefault('aanbieder', 'Vakantiedeals voor jou')
+        uit.append(d)
+    return uit
+
+
 def main():
     feeds = os.environ.get('FEEDS')
     feeds = json.loads(feeds) if feeds else json.load(open(os.path.join(HIER, '..', 'feeds.example.json')))
@@ -455,6 +479,10 @@ def main():
             if per[k]:
                 gemengd.append(per[k].pop(0))
     gemengd = gemengd[:int(os.environ.get('MAX_DEALS', '3000'))]
+    eigen = eigen_deals()
+    if eigen:
+        print(f'{len(eigen)} eigen deals vooraan toegevoegd (eigen-deals.json).')
+    gemengd = eigen + gemengd
     os.makedirs(UIT, exist_ok=True)
     nu = datetime.now(timezone.utc).isoformat(timespec='minutes')
     with open(os.path.join(UIT, 'deals.json'), 'w', encoding='utf-8') as fh:
