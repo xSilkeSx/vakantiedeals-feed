@@ -74,7 +74,9 @@
     var lijst = blok.querySelector('.vvj-deals__lijst'), stand = blok.querySelector('.vvj-deals__stand');
     var aantal = parseInt(blok.getAttribute('data-aantal'), 10) || 12;
     var thema = (blok.getAttribute('data-thema') || '').toLowerCase().replace(/[\s-]/g, '');
-    var land = (blok.getAttribute('data-land') || '').toLowerCase();
+    /* data-land: één land of meerdere met komma's ("Engeland, Groot-Brittannie"); hoofdletters en accenten tellen niet mee */
+    function kaal(t){ return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim(); }
+    var landen = (blok.getAttribute('data-land') || '').split(',').map(kaal).filter(Boolean), land = landen.length;
     var aanbieder = (blok.getAttribute('data-aanbieder') || '').toLowerCase();
     /* data-maand: "december" (eerstvolgende december) of "2026-12" -> alleen deals met vertrek in die maand */
     var maand = (blok.getAttribute('data-maand') || '').toLowerCase().trim();
@@ -94,7 +96,7 @@
     window.vvjData[bron].then(function(data){
       var deals = (data.deals || []).filter(function(d){
         return url(d.link) && url(d.foto) && (!thema || (d.themas || []).indexOf(thema) > -1)
-          && (!land || (d.land || '').toLowerCase() === land)
+          && (!land || landen.indexOf(kaal(d.land)) > -1)
           && (!continent || werelddeel(d.land) === continent)
           && (!aanbieder || (d.aanbieder || '').toLowerCase().indexOf(aanbieder) > -1)
           && (!maand || String(d.vertrek || '').slice(0, 7) === maand)
