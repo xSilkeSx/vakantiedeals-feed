@@ -1,5 +1,5 @@
 {
- "bijgewerkt": "2026-12-06T19:25+00:00",
+ "bijgewerkt": "2026-12-06T19:27+00:00",
  "feeds": [
   {
    "naam": "Prijsvrij",
@@ -2768,17 +2768,17 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "CBD_cal4cl",
+    "product id": "CBD_cal8aluxe",
     "name": "Noordzee Résidence Cadzand-Bad",
     "currency": "EUR",
     "price": "0.00",
     "producturl": "https://tc.tradetracker.net/?c=20132&m=1889063&a=466779&r=productfeed&u=https%3A",
-    "imageurl": "https://mss-p-014-delivery.stylelabs.cloud/api/public/content/10195170-original",
+    "imageurl": "https://mss-p-014-delivery.stylelabs.cloud/api/public/content/8248620-original",
     "accommodationtype": "B",
     "country": "NL",
     "region": "Zeeland",
-    "accommodation": "cal4cl",
-    "accommodationname": "Villa 4C Luxe",
+    "accommodation": "cal8aluxe",
+    "accommodationname": "Villa 8A Luxe",
     "brand": "Landal",
     "language": "nl-NL",
     "duration": "3",
@@ -2786,10 +2786,10 @@
     "place": "Cadzand-Bad",
     "postal_code": "4506 GD",
     "stars": "4.3",
-    "fromprice": "314.03",
+    "fromprice": "473.07",
     "source_market": "NL",
     "campaignid": "20132",
-    "productid": "CBD_cal4cl",
+    "productid": "CBD_cal8aluxe",
     "postalcode": "4506 GD",
     "sourcemarket": "NL"
    },
@@ -2834,51 +2834,51 @@
     ],
     "fromprice": [
      [
+      "544.07",
+      3
+     ],
+     [
+      "476.07",
+      2
+     ],
+     [
+      "497.07",
+      2
+     ],
+     [
       "411.85",
       2
      ],
      [
-      "314.03",
+      "379.69",
+      2
+     ],
+     [
+      "491.07",
+      2
+     ],
+     [
+      "233.70",
+      2
+     ],
+     [
+      "473.07",
       1
      ],
      [
-      "342.03",
+      "467.07",
       1
      ],
      [
-      "427.15",
+      "925.55",
       1
      ],
      [
-      "379.15",
+      "364.88",
       1
      ],
      [
-      "386.15",
-      1
-     ],
-     [
-      "460.07",
-      1
-     ],
-     [
-      "407.69",
-      1
-     ],
-     [
-      "1138.34",
-      1
-     ],
-     [
-      "302.05",
-      1
-     ],
-     [
-      "240.64",
-      1
-     ],
-     [
-      "236.64",
+      "420.15",
       1
      ]
     ],
@@ -2896,11 +2896,11 @@
       8
      ],
      [
-      "BE",
+      "DEU",
       5
      ],
      [
-      "DEU",
+      "BE",
       5
      ],
      [
@@ -2938,7 +2938,7 @@
   {
    "naam": "auto",
    "rijen": 20001,
-   "deals": 365,
+   "deals": 364,
    "kolommen": [
     "campaignid",
     "category",
