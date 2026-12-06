@@ -70,6 +70,7 @@ ADULTS = re.compile(r'adults?[\s-]*only|adult[\s-]*friendly|alleen\s+(?:voor\s+)
 CRUISE = re.compile(r'cruise|riviercruise|zeereis|schiffsreise|cruiseschip|msc |costa crociere|royal caribbean|\baida\b|scheepvaart|bootreis', re.I)
 RONDREIS = re.compile(r'rondreis|round\s?trip|fly\s?(?:&|and|en)\s?drive|autorondreis|groepsreis|treinreis|island\s?hopping|eilandhoppen|safari(?![\s-]?(?:tent|lodge|resort|huis|chalet))', re.I)
 SKILANDEN = {'oostenrijk','zwitserland','frankrijk','italie','italië','andorra','slovenie','slovenië','noorwegen','zweden','finland'}
+DAGJE = re.compile(r'dagje|dagjes\s?uit|dagtocht|attractie|pretpark|dierentuin|museum|ticket|entree|toegangs|excursie|activiteit|rondvaart|escape\s?room|kerstmarkt', re.I)
 STAD = re.compile(r'stedentrip|city.?trip|stedenreis', re.I)
 ZONLANDEN = {'turkije', 'spanje', 'griekenland', 'egypte', 'portugal', 'cyprus', 'bulgarije', 'tunesie', 'tunesië',
              'marokko', 'kaapverdie', 'kaapverdië', 'curacao', 'curaçao', 'aruba', 'bonaire', 'italie', 'italië',
@@ -249,6 +250,8 @@ def maak_deal(rij, aanbieder):
         themas.append('cruises')
     elif 'vakantieparken' not in themas and RONDREIS.search(tekst + ' ' + g['hotel']):
         themas.append('rondreizen')
+    if not vlucht and (dagen_ruw or 0) <= 1 and DAGJE.search(' '.join([g['type'], g['categorie'], g['titel']])):
+        themas.append('dagjesuit')
     if 'beerze' in aanbieder.lower():  # Beerze Bulten is een vakantiepark, geen luxe reis
         if 'vakantieparken' not in themas:
             themas.append('vakantieparken')
@@ -467,6 +470,8 @@ def eigen_deals():
             continue
         d.setdefault('themas', [])
         d.setdefault('aanbieder', 'Vakantiedeals voor jou')
+        if re.search(r'/dagjes?-(?:weg|uit)/', d['link']) and 'dagjesuit' not in d['themas']:
+            d['themas'] = list(d['themas']) + ['dagjesuit']
         uit.append(d)
     return uit
 
