@@ -1,5 +1,5 @@
 {
- "bijgewerkt": "2026-12-06T19:14+00:00",
+ "bijgewerkt": "2026-12-06T19:16+00:00",
  "feeds": [
   {
    "naam": "Prijsvrij",
@@ -1313,7 +1313,7 @@
   {
    "naam": "auto",
    "rijen": 725,
-   "deals": 67,
+   "deals": 66,
    "kolommen": [
     "product id",
     "name",
@@ -1981,7 +1981,7 @@
   {
    "naam": "auto",
    "rijen": 2754,
-   "deals": 365,
+   "deals": 367,
    "kolommen": [
     "product id",
     "name",
@@ -2274,7 +2274,7 @@
   {
    "naam": "auto",
    "rijen": 20825,
-   "deals": 668,
+   "deals": 667,
    "kolommen": [
     "product id",
     "name",
@@ -2316,29 +2316,29 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "356451",
-    "name": "W Ibiza",
+    "product id": "25369",
+    "name": "Sandy Beach",
     "currency": "EUR",
-    "price": "1268.00",
-    "description": "Verblijven in een aangename accommodatie in Santa Eulalia? W Ibiza is een luxe 4",
+    "price": "384.00",
     "producturl": "https://www.d-reizen.nl/opvakantie/index.aspx/?tt=37700_2243911_466779_productfe",
-    "imageurl": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/ILJXYMXTNLYKZKK92S3",
-    "categories": "Zonvakantie",
-    "accommodationtype": "Aparthotel",
-    "departuredate": "2027-04-29T00:00:00",
+    "imageurl": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/NYF1LMDZL9F3CGE42UT",
+    "categories": "All Inclusive",
+    "accommodationtype": "Hotel",
+    "departuredate": "2027-04-07T00:00:00",
     "duration": "8",
-    "facilities": "Zwembad Apart kinderbad Direct aan het strand Pool-/snackbar Animatie Snackbar L",
-    "imageurl_large": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/ILJXYMXTNLYKZKK92S3",
-    "imageurl_small": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/ILJXYMXTNLYKZKK92S3",
+    "facilities": "Zwembad Kinderzwembad Zandstrand Poolbar Wellness Sauna Fitnessruimte Massage Tu",
+    "imageurl_large": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/NYF1LMDZL9F3CGE42UT",
+    "imageurl_small": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/NYF1LMDZL9F3CGE42UT",
     "rating": "8.7",
-    "region": "Ibiza",
-    "servicetype": "LO",
+    "region": "Turkse Riviera",
+    "servicetype": "AI",
     "stars": "4",
-    "childfriendly": "false",
+    "childfriendly": "true",
     "transporttype": "vl",
-    "airport": "BRU",
+    "airport": "DUS",
+    "subsubcategories": "kindvriendelijk+waterpark",
     "adultsonly": "false",
-    "allinclusive": "false",
+    "allinclusive": "true",
     "boutique": "false",
     "brandnewhotels": "false",
     "centrum": "false",
@@ -2347,15 +2347,15 @@
     "natuurvakantie": "false",
     "splashkids": "false",
     "ultimateluxury": "false",
-    "waterpark": "false",
-    "features": "Speciaal zwembad voor kleine kids",
-    "city": "Santa Eulalia",
-    "country": "Spanje",
-    "isocodedeparture": "BRU",
+    "waterpark": "true",
+    "features": "Profiteer van alle gelegenheden",
+    "city": "Kumkoy",
+    "country": "Turkije",
+    "isocodedeparture": "DUS",
     "campaignid": "37700",
-    "productid": "356451",
-    "imageurllarge": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/ILJXYMXTNLYKZKK92S3",
-    "imageurlsmall": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/ILJXYMXTNLYKZKK92S3"
+    "productid": "25369",
+    "imageurllarge": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/NYF1LMDZL9F3CGE42UT",
+    "imageurlsmall": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/NYF1LMDZL9F3CGE42UT"
    },
    "voorbeelden": {
     "stars": [
@@ -2390,10 +2390,6 @@
       2843
      ],
      [
-      "Italie",
-      2534
-     ],
-     [
       "Turkije",
       1592
      ],
@@ -2410,15 +2406,11 @@
       546
      ],
      [
-      "Groot-Brittannie",
-      544
+      "Egypte",
+      446
      ],
      [
       "Oostenrijk",
-      413
-     ],
-     [
-      "Duitsland",
       413
      ],
      [
@@ -2426,8 +2418,16 @@
       410
      ],
      [
-      "Verenigde Staten",
-      410
+      "Frankrijk",
+      399
+     ],
+     [
+      "Indonesie",
+      382
+     ],
+     [
+      "Marokko",
+      302
      ]
     ],
     "duration": [
@@ -2616,49 +2616,50 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "79752",
-    "name": "Paradise Island Villas",
+    "product id": "37395",
+    "name": "Xarc Agroturisme",
     "currency": "EUR",
-    "price": "1288.00",
+    "price": "923.00",
     "producturl": "https://www.elizawashere.nl/reizen?tt=241_2081289_466779_productfeed&r=https%3A%",
-    "imageurl": "https://static.elizawashere.nl/products/Images/Original/50400000/47000/50447488-",
-    "country": "Griekenland",
-    "region": "Kreta",
-    "city": "Anissaras",
-    "regionurl": "https://www.elizawashere.nl/griekenland/kreta",
-    "stars": "5",
-    "rating": "9.4",
-    "latitude": "35.3305",
-    "longitude": "25.3673",
-    "iatadeparture": "MST",
-    "address": "aristophani",
+    "imageurl": "https://static.elizawashere.nl/products/Images/Original/44200000/87000/44287396-",
+    "country": "Spanje",
+    "region": "Ibiza",
+    "city": "Santa Eularia",
+    "regionurl": "https://www.elizawashere.nl/spanje/ibiza",
+    "stars": "4",
+    "rating": "8.8",
+    "latitude": "39.0161",
+    "longitude": "1.50866",
+    "iatadeparture": "CRL",
+    "address": "poligono 12 - nº 50 santa eulalia, ibiza",
     "minpersons": "2",
-    "servicetype": "LG",
-    "facilities": "Restaurant:eetgelegenheden: restaurant (tegen bijbetaling); à-la-carterestaurant",
-    "accommodationtype": "Villa",
-    "surroundings": "afstand tot strand circa 850 meter",
-    "descriptionlong": "<p>Als je het hebt over het paradijs...' Mijn goede vriend Jorgos keek me lachen",
-    "usps": "Luxe privévilla's;Aandacht voor elke gast;Je voelt je de koning te rijk;Geniet v",
-    "departuredate": "05/04/2027",
+    "servicetype": "LO",
+    "facilities": "Regular:check in;receptie (geopend van 10:00 tot 22:00 uur);kluisje (op de kamer",
+    "accommodationtype": "Hotel",
+    "surroundings": "afstand tot strand circa 5000 meter (zandstrand)",
+    "descriptionlong": "<p>Wat een fijn adresje is Xarc Agroturisme. Deze gerenoveerde boerderij van beg",
+    "usps": "Authentieke agriturismo;Met verkoelend zwembad;Elke dag een huisgemaakt ontbijt;",
+    "departuredate": "04/15/2027",
     "numberofdays": "8",
-    "surroundings_1": "Afstand tot strand circa 850 meter",
-    "surroundings_2": "Afstand tot centrum: circa 1000 meter",
-    "surroundings_3": "Afstand tot luchthaven: Heraklion Nikos Kazantzakis Airport (HER) circa 21 kilom",
+    "surroundings_1": "Afstand tot strand circa 5000 meter (zandstrand)",
+    "surroundings_2": "Afstand tot centrum: circa 5000 meter",
+    "surroundings_3": "Afstand tot luchthaven circa 20 kilometer",
+    "surroundings_4": "Afstand tot bushalte circa 5 kilometer",
     "price_disclaimer": "Excl. €2,50 calamiteitenfonds per boeking en evt. lokale taxen/heffingen",
-    "imageurl_small": "https://static.elizawashere.nl/products/Images/Original/50400000/47000/50447489-",
-    "imageurl_large": "https://static.elizawashere.nl/products/Images/Original/50400000/47000/50447491-",
+    "imageurl_small": "https://static.elizawashere.nl/products/Images/Original/44200000/87000/44287400-",
+    "imageurl_large": "https://static.elizawashere.nl/products/Images/Original/44200000/87000/44287372-",
     "transporttype": "Flight",
-    "cityurl": "https://www.elizawashere.nl/griekenland/kreta/anissaras",
-    "countryurl": "https://www.elizawashere.nl/griekenland",
-    "zipcode": "70014",
+    "cityurl": "https://www.elizawashere.nl/spanje/ibiza/santa-eularia",
+    "countryurl": "https://www.elizawashere.nl/spanje",
     "campaignid": "241",
-    "productid": "79752",
-    "surroundings1": "Afstand tot strand circa 850 meter",
-    "surroundings2": "Afstand tot centrum: circa 1000 meter",
-    "surroundings3": "Afstand tot luchthaven: Heraklion Nikos Kazantzakis Airport (HER) circa 21 kilom",
+    "productid": "37395",
+    "surroundings1": "Afstand tot strand circa 5000 meter (zandstrand)",
+    "surroundings2": "Afstand tot centrum: circa 5000 meter",
+    "surroundings3": "Afstand tot luchthaven circa 20 kilometer",
+    "surroundings4": "Afstand tot bushalte circa 5 kilometer",
     "pricedisclaimer": "Excl. €2,50 calamiteitenfonds per boeking en evt. lokale taxen/heffingen",
-    "imageurlsmall": "https://static.elizawashere.nl/products/Images/Original/50400000/47000/50447489-",
-    "imageurllarge": "https://static.elizawashere.nl/products/Images/Original/50400000/47000/50447491-"
+    "imageurlsmall": "https://static.elizawashere.nl/products/Images/Original/44200000/87000/44287400-",
+    "imageurllarge": "https://static.elizawashere.nl/products/Images/Original/44200000/87000/44287372-"
    },
    "voorbeelden": {
     "stars": [
@@ -3182,34 +3183,34 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "566227",
-    "name": "Familievilla 12 Luxe",
+    "product id": "560235",
+    "name": "Breeuw 4",
     "currency": "EUR",
-    "price": "824.00",
-    "description": "In deze grote bungalow kun je met maximaal 12 volwassenen logeren. Op 2 slaapkam",
+    "price": "333.00",
+    "description": "Type Breeuw heeft op de begane grond een woonkamer met openslaande tuindeuren na",
     "producturl": "https://www.roompot.nl/tradetracker/?tt=283_1868850_466779_productfeed&r=https%3",
-    "imageurl": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/zeeland/noordzee-re",
+    "imageurl": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/overijssel/waterpar",
     "categories": "accommodation",
-    "longitude": "3.39961",
-    "imageurl_small": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/zeeland/noordzee-re",
-    "city": "Cadzand-Bad",
+    "longitude": "6.09753",
+    "imageurl_small": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/overijssel/waterpar",
+    "city": "Wanneperveen",
     "country": "Nederland",
     "accommodation": "Villa",
-    "arrivaldate": "20251124",
-    "duration": "4",
-    "maxpersons": "12",
-    "numberofnights": "4",
+    "arrivaldate": "20251205",
+    "duration": "3",
+    "maxpersons": "4",
+    "numberofnights": "3",
     "subcategories": "Villa",
-    "parkname": "Noordzee Résidence Cadzand-Bad",
+    "parkname": "Waterpark Belterwiede",
     "brand": "roompot",
-    "province": "Zeeland",
-    "size": "200",
+    "province": "Overijssel",
+    "size": "95",
     "accommodationtype": "Villa",
-    "latitude": "51.3796",
-    "numberofbedrooms": "6",
+    "latitude": "52.6955",
+    "numberofbedrooms": "2",
     "campaignid": "283",
-    "productid": "566227",
-    "imageurlsmall": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/zeeland/noordzee-re"
+    "productid": "560235",
+    "imageurlsmall": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/overijssel/waterpar"
    },
    "voorbeelden": {
     "country": [
