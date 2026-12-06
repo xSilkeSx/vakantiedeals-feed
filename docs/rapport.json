@@ -1,5 +1,5 @@
 {
- "bijgewerkt": "2026-12-06T19:56+00:00",
+ "bijgewerkt": "2026-12-06T19:58+00:00",
  "feeds": [
   {
    "naam": "Prijsvrij",
@@ -1313,7 +1313,7 @@
   {
    "naam": "auto",
    "rijen": 725,
-   "deals": 66,
+   "deals": 63,
    "kolommen": [
     "product id",
     "name",
@@ -1564,15 +1564,15 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "12834",
-    "name": "Bungalow",
+    "product id": "12833",
+    "name": "Youpi! Lodge",
     "currency": "EUR",
-    "price": "348.90",
-    "description": "Comfortabel verblijven in een bosrijke omgeving!",
+    "price": "320.90",
+    "description": "Een sfeervolle lodge voor het hele gezin!",
     "producturl": "https://www.beerzebulten.nl/tt?tt=33501_1829013_466779_productfeed&r=https%3A%2F",
-    "imageurl": "https://cdn.bookingexperts.com/uploads/image/image/204915/cover_b1.jpg",
+    "imageurl": "https://cdn.bookingexperts.com/uploads/image/image/283775/cover_BarbaraTrienen_I",
     "categories": "Other",
-    "descriptionlong": "<p>Onze stenen zespersoonsbungalows liggen tussen de bomen, aan de rand van ons ",
+    "descriptionlong": "<p>De Youpi! Lodge combineert de uitstraling van een tent met het comfort van ee",
     "isocodedeparture": "NL",
     "isocodearrival": "NL",
     "region": "Overijssel",
@@ -1586,7 +1586,7 @@
     "servicetype": "DV",
     "transporttype": "ev",
     "categorypath": "Other",
-    "petsallowed": "true",
+    "petsallowed": "false",
     "flightincluded": "false",
     "busincluded": "false",
     "trainincluded": "false",
@@ -1596,14 +1596,14 @@
     "wifi": "true",
     "swimmingpool": "false",
     "stars": "4",
-    "rating": "8.8",
+    "rating": "8.9",
     "lastminute": "false",
     "minpersons": "1",
     "maxpersons": "6",
     "pricetype": "Totaalprijs op basis van een tweepersoons bezetting",
     "durationtype": "Nachten",
     "campaignid": "33501",
-    "productid": "12834"
+    "productid": "12833"
    },
    "voorbeelden": {
     "stars": [
@@ -1821,42 +1821,42 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "8561",
-    "name": "Marina Appartementen",
+    "product id": "11772",
+    "name": "St. John Suites",
     "currency": "EUR",
-    "price": "482.00",
-    "description": "Reisperiode: 270417 • 5 nachten\nVertrek: AMS \nVerzorging: Logies\nKamer: 2-kamera",
+    "price": "1211.00",
+    "description": "Reisperiode: 271009 • 5 nachten\nVertrek: EIN \nVerzorging: Logies en ontbijt\nKame",
     "producturl": "https://referral.byjune.nl/c?c=38109&m=2315707&a=466779&r=&u=https%3A%2F%2Fwww.b",
-    "imageurl": "https://images.corendonresources.com/L1E8561A1W1600H1066.jpg?v=250604093713",
+    "imageurl": "https://images.corendonresources.com/L1E11772A1W1600H1066.jpg?v=250227103639",
     "categories": "Zonvakantie",
-    "accommodationtype": "Appartement",
-    "city": "Kokkari",
+    "accommodationtype": "Hotel",
+    "city": "Tsilivi",
     "country": "Griekenland",
-    "departureairport": "AMS",
-    "departuredate": "17/04/2027",
+    "departureairport": "EIN",
+    "departuredate": "09/10/2027",
     "duration": "6",
     "durationtype": "dagen",
     "flightincluded": "true",
-    "iatadeparture": "AMS",
-    "imageurl_large": "https://images.corendonresources.com/L1E8561A1W1600H1066.jpg?v=250604093713",
-    "imageurl_small": "https://images.corendonresources.com/L1E8561A1W1024H684.jpg?v=250604093713",
-    "latitude": "37.784657",
-    "longitude": "26.871720",
-    "province": "Samos",
-    "rating": "8,9",
-    "region": "Samos",
-    "servicetype": "Logies",
-    "stars": "3",
-    "accommodationcode": "SSMAR",
+    "iatadeparture": "EIN",
+    "imageurl_large": "https://images.corendonresources.com/L1E11772A1W1600H1066.jpg?v=250227103639",
+    "imageurl_small": "https://images.corendonresources.com/L1E11772A1W1024H684.jpg?v=250227103639",
+    "latitude": "37.80757474178974",
+    "longitude": "20.870128078670213",
+    "province": "Zakynthos",
+    "rating": "8,0",
+    "region": "Zakynthos",
+    "servicetype": "Logies en ontbijt",
+    "stars": "5",
+    "accommodationcode": "ZAJJS",
     "categorypath": "Zonvakantie",
-    "extrainfo": "2-kamerappartement",
+    "extrainfo": "Suite",
     "lastminute": "false",
     "subcategories": "Zonvakantie",
-    "descriptionlong": "Reisperiode: 270417 • 5 nachten\nVertrek: AMS \nVerzorging: Logies\nKamer: 2-kamera",
+    "descriptionlong": "Reisperiode: 271009 • 5 nachten\nVertrek: EIN \nVerzorging: Logies en ontbijt\nKame",
     "campaignid": "38109",
-    "productid": "8561",
-    "imageurllarge": "https://images.corendonresources.com/L1E8561A1W1600H1066.jpg?v=250604093713",
-    "imageurlsmall": "https://images.corendonresources.com/L1E8561A1W1024H684.jpg?v=250604093713"
+    "productid": "11772",
+    "imageurllarge": "https://images.corendonresources.com/L1E11772A1W1600H1066.jpg?v=250227103639",
+    "imageurlsmall": "https://images.corendonresources.com/L1E11772A1W1024H684.jpg?v=250227103639"
    },
    "voorbeelden": {
     "stars": [
@@ -2314,29 +2314,29 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "356451",
-    "name": "W Ibiza",
+    "product id": "25369",
+    "name": "Sandy Beach",
     "currency": "EUR",
-    "price": "1268.00",
-    "description": "Verblijven in een aangename accommodatie in Santa Eulalia? W Ibiza is een luxe 4",
+    "price": "384.00",
     "producturl": "https://www.d-reizen.nl/opvakantie/index.aspx/?tt=37700_2243911_466779_productfe",
-    "imageurl": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/ILJXYMXTNLYKZKK92S3",
-    "categories": "Zonvakantie",
-    "accommodationtype": "Aparthotel",
-    "departuredate": "2027-04-29T00:00:00",
+    "imageurl": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/NYF1LMDZL9F3CGE42UT",
+    "categories": "All Inclusive",
+    "accommodationtype": "Hotel",
+    "departuredate": "2027-04-07T00:00:00",
     "duration": "8",
-    "facilities": "Zwembad Apart kinderbad Direct aan het strand Pool-/snackbar Animatie Snackbar L",
-    "imageurl_large": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/ILJXYMXTNLYKZKK92S3",
-    "imageurl_small": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/ILJXYMXTNLYKZKK92S3",
+    "facilities": "Zwembad Kinderzwembad Zandstrand Poolbar Wellness Sauna Fitnessruimte Massage Tu",
+    "imageurl_large": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/NYF1LMDZL9F3CGE42UT",
+    "imageurl_small": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/NYF1LMDZL9F3CGE42UT",
     "rating": "8.7",
-    "region": "Ibiza",
-    "servicetype": "LO",
+    "region": "Turkse Riviera",
+    "servicetype": "AI",
     "stars": "4",
-    "childfriendly": "false",
+    "childfriendly": "true",
     "transporttype": "vl",
-    "airport": "BRU",
+    "airport": "DUS",
+    "subsubcategories": "kindvriendelijk+waterpark",
     "adultsonly": "false",
-    "allinclusive": "false",
+    "allinclusive": "true",
     "boutique": "false",
     "brandnewhotels": "false",
     "centrum": "false",
@@ -2345,15 +2345,15 @@
     "natuurvakantie": "false",
     "splashkids": "false",
     "ultimateluxury": "false",
-    "waterpark": "false",
-    "features": "Speciaal zwembad voor kleine kids",
-    "city": "Santa Eulalia",
-    "country": "Spanje",
-    "isocodedeparture": "BRU",
+    "waterpark": "true",
+    "features": "Profiteer van alle gelegenheden",
+    "city": "Kumkoy",
+    "country": "Turkije",
+    "isocodedeparture": "DUS",
     "campaignid": "37700",
-    "productid": "356451",
-    "imageurllarge": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/ILJXYMXTNLYKZKK92S3",
-    "imageurlsmall": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/ILJXYMXTNLYKZKK92S3"
+    "productid": "25369",
+    "imageurllarge": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/NYF1LMDZL9F3CGE42UT",
+    "imageurlsmall": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/NYF1LMDZL9F3CGE42UT"
    },
    "voorbeelden": {
     "stars": [
@@ -2388,10 +2388,6 @@
       2843
      ],
      [
-      "Italie",
-      2534
-     ],
-     [
       "Turkije",
       1592
      ],
@@ -2408,15 +2404,11 @@
       546
      ],
      [
-      "Groot-Brittannie",
-      544
+      "Egypte",
+      446
      ],
      [
       "Oostenrijk",
-      413
-     ],
-     [
-      "Duitsland",
       413
      ],
      [
@@ -2424,8 +2416,16 @@
       410
      ],
      [
-      "Verenigde Staten",
-      410
+      "Frankrijk",
+      399
+     ],
+     [
+      "Indonesie",
+      382
+     ],
+     [
+      "Marokko",
+      302
      ]
     ],
     "duration": [
@@ -2534,7 +2534,7 @@
       15
      ],
      [
-      "Chalet",
+      "Pension",
       8
      ]
     ],
@@ -2948,7 +2948,7 @@
   {
    "naam": "auto",
    "rijen": 20001,
-   "deals": 365,
+   "deals": 364,
    "kolommen": [
     "campaignid",
     "category",
@@ -3181,34 +3181,34 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "560235",
-    "name": "Breeuw 4",
+    "product id": "566227",
+    "name": "Familievilla 12 Luxe",
     "currency": "EUR",
-    "price": "333.00",
-    "description": "Type Breeuw heeft op de begane grond een woonkamer met openslaande tuindeuren na",
+    "price": "824.00",
+    "description": "In deze grote bungalow kun je met maximaal 12 volwassenen logeren. Op 2 slaapkam",
     "producturl": "https://www.roompot.nl/tradetracker/?tt=283_1868850_466779_productfeed&r=https%3",
-    "imageurl": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/overijssel/waterpar",
+    "imageurl": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/zeeland/noordzee-re",
     "categories": "accommodation",
-    "longitude": "6.09753",
-    "imageurl_small": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/overijssel/waterpar",
-    "city": "Wanneperveen",
+    "longitude": "3.39961",
+    "imageurl_small": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/zeeland/noordzee-re",
+    "city": "Cadzand-Bad",
     "country": "Nederland",
     "accommodation": "Villa",
-    "arrivaldate": "20251205",
-    "duration": "3",
-    "maxpersons": "4",
-    "numberofnights": "3",
+    "arrivaldate": "20251124",
+    "duration": "4",
+    "maxpersons": "12",
+    "numberofnights": "4",
     "subcategories": "Villa",
-    "parkname": "Waterpark Belterwiede",
+    "parkname": "Noordzee Résidence Cadzand-Bad",
     "brand": "roompot",
-    "province": "Overijssel",
-    "size": "95",
+    "province": "Zeeland",
+    "size": "200",
     "accommodationtype": "Villa",
-    "latitude": "52.6955",
-    "numberofbedrooms": "2",
+    "latitude": "51.3796",
+    "numberofbedrooms": "6",
     "campaignid": "283",
-    "productid": "560235",
-    "imageurlsmall": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/overijssel/waterpar"
+    "productid": "566227",
+    "imageurlsmall": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/zeeland/noordzee-re"
    },
    "voorbeelden": {
     "country": [
