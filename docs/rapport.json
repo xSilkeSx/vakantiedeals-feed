@@ -1,5 +1,5 @@
 {
- "bijgewerkt": "2026-12-06T19:16+00:00",
+ "bijgewerkt": "2026-12-06T19:18+00:00",
  "feeds": [
   {
    "naam": "Prijsvrij",
@@ -1344,34 +1344,32 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "H-MY-0514",
-    "name": "Nexus Resort Karambunai",
+    "product id": "T-MY-0572",
+    "name": "Historisch Malacca",
     "currency": "EUR",
-    "price": "56.00",
-    "description": "Het Nexus Resort & Spa Karambunai is een heerlijk resort heeft een adembenemende",
+    "price": "80.00",
+    "description": "Op slechts 2 uur rijden van Kuala Lumpur ligt de historische stad Malacca. Maak ",
     "producturl": "https://merchant.333travel.nl/c?c=4015&m=1949939&a=466779&r=productfeed&u=https%",
-    "imageurl": "https://static.333travel.nl/web-images/11/2024/673db16e9ad03/maleisie-kota-kinab",
+    "imageurl": "https://static.333travel.nl/web-images/07/2019/5d23194b2b1db/maleisie-malacca-ke",
     "categories": "Verre reizen",
     "duration": "1",
-    "durationtype": "nachten",
+    "durationtype": "dagen",
     "continent": "AS",
     "country": "Maleisië",
     "isocodedeparture": "MY",
     "isocodearrival": "MY",
-    "accommodationtype": "HOT",
     "unittype": "2PK",
-    "categorypath": "Verre reizen > Hotel > Maleisië",
-    "subcategories": "Hotel",
+    "categorypath": "Verre reizen > Tour > Maleisië",
+    "subcategories": "Tour",
     "subsubcategories": "Maleisië",
     "lastminute": "false",
     "flightincluded": "false",
     "unittype_1": "2PK",
     "value": "Boekingskosten a € 15,00 per persoon, met een minimum van € 30,00 per boeking",
-    "stars": "4",
-    "latitude": "5.976474",
-    "longitude": "116.115777",
+    "latitude": "3.1761674880981",
+    "longitude": "101.69494628906",
     "campaignid": "4015",
-    "productid": "H-MY-0514",
+    "productid": "T-MY-0572",
     "unittype1": "2PK"
    },
    "voorbeelden": {
@@ -1389,7 +1387,7 @@
       18
      ],
      [
-      "4.5",
+      "2",
       1
      ],
      [
@@ -1397,7 +1395,7 @@
       1
      ],
      [
-      "2",
+      "4.5",
       1
      ]
     ],
@@ -1689,45 +1687,35 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "76694",
-    "name": "La Clape Village",
+    "product id": "76548",
+    "name": "Sunêlia Camping Les Places Dorées",
     "currency": "EUR",
     "price": "0.00",
-    "description": "Midden in Cap d'Agde, op loopafstand van strand en haven, geniet u van een zonni",
+    "description": "Op slechts 800 meter van het strand en de eerste winkels ligt camping Les Places",
     "producturl": "https://www.bungalowspecials.nl/bungalow/?tt=688_2451913_466779_&r=https%3A%2F%2",
-    "imageurl": "https://www.bungalowspecials.nl/img/_/landscape-large/76694/dd54f704-ab50-414b-8",
-    "city": "Agde",
+    "imageurl": "https://www.bungalowspecials.nl/img/_/landscape-large/76548/a998f07d-a955-4258-b",
+    "city": "Saint Jean de Monts",
     "country": "Frankrijk",
-    "pets_allowed": "pets_allowed",
-    "latitude": "43.286804",
-    "longitude": "3.520428",
-    "price_after_discount": "199.00",
-    "price_promotion_percent": "50",
-    "price_standard": "406.00",
-    "province_region": "Languedoc-Roussillon",
+    "pets_allowed": "pets_on_request",
+    "latitude": "46.809796",
+    "longitude": "-2.109683",
+    "price_after_discount": "84.00",
+    "price_standard": "84.00",
+    "province_region": "Pays de la Loire",
     "rating": "5",
     "swimmingpool": "outdoor",
-    "slide_count": "0",
+    "slide_count": "4",
     "swimmingpool_waterpark": "true",
-    "swimmingpool_whirlpoolbath": "true",
-    "distance_from_acco": "0.2",
     "water_type": "sea",
-    "swimmingpool_description": "LET OP: verwarmd van 27/03 tot 30/06 en van 01/09 tot 01/11.",
-    "water_direct_access": "true",
     "campaignid": "688",
-    "productid": "76694",
-    "petsallowed": "pets_allowed",
-    "priceafterdiscount": "199.00",
-    "pricepromotionpercent": "50",
-    "pricestandard": "406.00",
-    "provinceregion": "Languedoc-Roussillon",
-    "slidecount": "0",
+    "productid": "76548",
+    "petsallowed": "pets_on_request",
+    "priceafterdiscount": "84.00",
+    "pricestandard": "84.00",
+    "provinceregion": "Pays de la Loire",
+    "slidecount": "4",
     "swimmingpoolwaterpark": "true",
-    "swimmingpoolwhirlpoolbath": "true",
-    "distancefromacco": "0.2",
-    "watertype": "sea",
-    "swimmingpooldescription": "LET OP: verwarmd van 27/03 tot 30/06 en van 01/09 tot 01/11.",
-    "waterdirectaccess": "true"
+    "watertype": "sea"
    },
    "voorbeelden": {
     "country": [
@@ -1823,42 +1811,42 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "11772",
-    "name": "St. John Suites",
+    "product id": "8561",
+    "name": "Marina Appartementen",
     "currency": "EUR",
-    "price": "1211.00",
-    "description": "Reisperiode: 271009 • 5 nachten\nVertrek: EIN \nVerzorging: Logies en ontbijt\nKame",
+    "price": "482.00",
+    "description": "Reisperiode: 270417 • 5 nachten\nVertrek: AMS \nVerzorging: Logies\nKamer: 2-kamera",
     "producturl": "https://referral.byjune.nl/c?c=38109&m=2315707&a=466779&r=&u=https%3A%2F%2Fwww.b",
-    "imageurl": "https://images.corendonresources.com/L1E11772A1W1600H1066.jpg?v=250227103639",
+    "imageurl": "https://images.corendonresources.com/L1E8561A1W1600H1066.jpg?v=250604093713",
     "categories": "Zonvakantie",
-    "accommodationtype": "Hotel",
-    "city": "Tsilivi",
+    "accommodationtype": "Appartement",
+    "city": "Kokkari",
     "country": "Griekenland",
-    "departureairport": "EIN",
-    "departuredate": "09/10/2027",
+    "departureairport": "AMS",
+    "departuredate": "17/04/2027",
     "duration": "6",
     "durationtype": "dagen",
     "flightincluded": "true",
-    "iatadeparture": "EIN",
-    "imageurl_large": "https://images.corendonresources.com/L1E11772A1W1600H1066.jpg?v=250227103639",
-    "imageurl_small": "https://images.corendonresources.com/L1E11772A1W1024H684.jpg?v=250227103639",
-    "latitude": "37.80757474178974",
-    "longitude": "20.870128078670213",
-    "province": "Zakynthos",
-    "rating": "8,0",
-    "region": "Zakynthos",
-    "servicetype": "Logies en ontbijt",
-    "stars": "5",
-    "accommodationcode": "ZAJJS",
+    "iatadeparture": "AMS",
+    "imageurl_large": "https://images.corendonresources.com/L1E8561A1W1600H1066.jpg?v=250604093713",
+    "imageurl_small": "https://images.corendonresources.com/L1E8561A1W1024H684.jpg?v=250604093713",
+    "latitude": "37.784657",
+    "longitude": "26.871720",
+    "province": "Samos",
+    "rating": "8,9",
+    "region": "Samos",
+    "servicetype": "Logies",
+    "stars": "3",
+    "accommodationcode": "SSMAR",
     "categorypath": "Zonvakantie",
-    "extrainfo": "Suite",
+    "extrainfo": "2-kamerappartement",
     "lastminute": "false",
     "subcategories": "Zonvakantie",
-    "descriptionlong": "Reisperiode: 271009 • 5 nachten\nVertrek: EIN \nVerzorging: Logies en ontbijt\nKame",
+    "descriptionlong": "Reisperiode: 270417 • 5 nachten\nVertrek: AMS \nVerzorging: Logies\nKamer: 2-kamera",
     "campaignid": "38109",
-    "productid": "11772",
-    "imageurllarge": "https://images.corendonresources.com/L1E11772A1W1600H1066.jpg?v=250227103639",
-    "imageurlsmall": "https://images.corendonresources.com/L1E11772A1W1024H684.jpg?v=250227103639"
+    "productid": "8561",
+    "imageurllarge": "https://images.corendonresources.com/L1E8561A1W1600H1066.jpg?v=250604093713",
+    "imageurlsmall": "https://images.corendonresources.com/L1E8561A1W1024H684.jpg?v=250604093713"
    },
    "voorbeelden": {
     "stars": [
@@ -2536,7 +2524,7 @@
       15
      ],
      [
-      "Chalet",
+      "Pension",
       8
      ]
     ],
@@ -2780,17 +2768,17 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "CBD_cal4cl",
+    "product id": "CBD_cal8aluxe",
     "name": "Noordzee Résidence Cadzand-Bad",
     "currency": "EUR",
     "price": "0.00",
     "producturl": "https://tc.tradetracker.net/?c=20132&m=1889063&a=466779&r=productfeed&u=https%3A",
-    "imageurl": "https://mss-p-014-delivery.stylelabs.cloud/api/public/content/10195170-original",
+    "imageurl": "https://mss-p-014-delivery.stylelabs.cloud/api/public/content/8248620-original",
     "accommodationtype": "B",
     "country": "NL",
     "region": "Zeeland",
-    "accommodation": "cal4cl",
-    "accommodationname": "Villa 4C Luxe",
+    "accommodation": "cal8aluxe",
+    "accommodationname": "Villa 8A Luxe",
     "brand": "Landal",
     "language": "nl-NL",
     "duration": "3",
@@ -2798,10 +2786,10 @@
     "place": "Cadzand-Bad",
     "postal_code": "4506 GD",
     "stars": "4.3",
-    "fromprice": "314.03",
+    "fromprice": "473.07",
     "source_market": "NL",
     "campaignid": "20132",
-    "productid": "CBD_cal4cl",
+    "productid": "CBD_cal8aluxe",
     "postalcode": "4506 GD",
     "sourcemarket": "NL"
    },
@@ -2846,51 +2834,51 @@
     ],
     "fromprice": [
      [
+      "544.07",
+      3
+     ],
+     [
+      "476.07",
+      2
+     ],
+     [
+      "497.07",
+      2
+     ],
+     [
       "411.85",
       2
      ],
      [
-      "314.03",
+      "379.69",
+      2
+     ],
+     [
+      "491.07",
+      2
+     ],
+     [
+      "233.70",
+      2
+     ],
+     [
+      "473.07",
       1
      ],
      [
-      "342.03",
+      "467.07",
       1
      ],
      [
-      "427.15",
+      "925.55",
       1
      ],
      [
-      "379.15",
+      "364.88",
       1
      ],
      [
-      "386.15",
-      1
-     ],
-     [
-      "460.07",
-      1
-     ],
-     [
-      "407.69",
-      1
-     ],
-     [
-      "1138.34",
-      1
-     ],
-     [
-      "302.05",
-      1
-     ],
-     [
-      "240.64",
-      1
-     ],
-     [
-      "236.64",
+      "420.15",
       1
      ]
     ],
@@ -2908,11 +2896,11 @@
       8
      ],
      [
-      "BE",
+      "DEU",
       5
      ],
      [
-      "DEU",
+      "BE",
       5
      ],
      [
@@ -2950,7 +2938,7 @@
   {
    "naam": "auto",
    "rijen": 20001,
-   "deals": 387,
+   "deals": 388,
    "kolommen": [
     "campaignid",
     "category",
@@ -2959,6 +2947,7 @@
     "continent",
     "country",
     "departuredate",
+    "description",
     "duration",
     "durationtype",
     "facilities",
@@ -2982,30 +2971,33 @@
     "value"
    ],
    "voorbeeldrij": {
-    "id": "39681",
+    "id": "1229777",
     "campaignid": "36474",
-    "name": "Hotel Pedra Santa",
-    "price": "0.00",
+    "name": "Madalena Beautique Hotel",
+    "price": "222.51",
     "url": "https://reisknaller.nl/reizen/?tt=36474_2386688_466779_productfeed&r=https%3A%2F",
-    "image": "https://static.reisknaller.nl/39681/pedra-santa-baia-sardinia-01.jpg",
-    "category": "italie > sardinie > baia-sardinia",
-    "categorypath": "italie > sardinie > baia-sardinia",
-    "value": "italie > sardinie > baia-sardinia",
-    "city": "Baia Sardinia",
+    "image": "https://static.reisknaller.nl/1229777/madalena-beautique-lisbon-01.jpg",
+    "description": "<span itemprop=\"description\"><h3>Ligging</h3><p>Madalena By The Beautique Hotels",
+    "category": "portugal > lissabon-regio-en-setubal > lissabon",
+    "categorypath": "portugal > lissabon-regio-en-setubal > lissabon",
+    "value": "portugal > lissabon-regio-en-setubal > lissabon",
+    "city": "Lissabon",
     "continent": "Europa",
-    "country": "Italië",
+    "country": "Portugal",
+    "departuredate": "2027-02-02",
     "duration": "5",
     "durationtype": "dagen",
     "flightincluded": "1",
-    "isocodearrival": "IT",
+    "isocodearrival": "PT",
     "isocodedeparture": "NL",
-    "latitude": "41.111130116739",
-    "longitude": "9.473185145998",
+    "latitude": "38.713218894426",
+    "longitude": "-9.136562794447",
     "minpersons": "2",
-    "province": "Sardinië",
-    "rating": "7.2",
-    "region": "Sardinië",
-    "servicetype": "Unknown",
+    "province": "Lissabon en omgeving",
+    "rating": "8.9",
+    "region": "Lissabon en omgeving",
+    "servicetype": "Logies",
+    "stars": "4",
     "transporttype": "vl"
    },
    "voorbeelden": {
@@ -3103,48 +3095,48 @@
       364
      ],
      [
+      "spanje > omgeving-barcelona > barcelona",
+      340
+     ],
+     [
       "portugal > lissabon-regio-en-setubal > l",
       271
      ],
      [
-      "griekenland > attica-athene-en-omgeving ",
-      239
+      "marokko > landinwaarts > marrakech",
+      208
      ],
      [
-      "italie > veneto > venetie",
-      233
+      "italie > lombardije > milaan",
+      191
      ],
      [
-      "italie > upper-italiaanse-lakes-lake-gar",
-      204
+      "spanje > costa-blanca > benidorm",
+      166
      ],
      [
-      "bulgarije > bulgaarse-riviera-het-zuiden",
-      153
+      "italie > gulf-of-naples > napels",
+      114
      ],
      [
-      "turkije > turkse-riviera > Side",
-      96
+      "spanje > andalusie > sevilla",
+      106
      ],
      [
-      "bulgarije > bulgaarse-riviera-het-noorde",
-      93
+      "turkije > turkse-riviera > antalya",
+      79
      ],
      [
-      "spanje > valencia > valencia",
-      90
+      "oostenrijk > wenen-en-omgeving > wenen",
+      59
      ],
      [
-      "cyprus > zuid-cyprus > ayia-napa",
-      89
+      "albanie > albanie > tirana",
+      49
      ],
      [
-      "canarische-eilanden > lanzarote > puerto",
-      77
-     ],
-     [
-      "czech-republic > praag-surround-area > p",
-      70
+      "kroatie > krk-en-northern-adriatisch-esl",
+      42
      ]
     ]
    },
@@ -3531,26 +3523,26 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "41ff3e2e42c4c46664e22b76ed9c4416dd48d73f",
-    "name": "Hotel Rheinpark Rees",
+    "product id": "ab331d7f315c8b57b74260d42b9747dfe5cd2840",
+    "name": "Mössems",
     "currency": "EUR",
-    "price": "39.95",
-    "description": "Aan de Duitse Rijn in het plaatsje Rees vind je Hotel Rheinpark Rees. Dit hotel ",
+    "price": "90.00",
+    "description": "Mössems is een kleinschalig hotel gelegen in het plaatsje Denekamp, aan de Dinke",
     "producturl": "https://www.zoweg.nl/tradetracker/?tt=2301_750467_466779_productfeed&r=https%3A%",
-    "imageurl": "https://www.zoweg.nl/getimage/accommodations/202608/212/159/565_127566.jpg",
-    "productid": "565",
+    "imageurl": "https://www.zoweg.nl/getimage/accommodations/212/159/8780_89657.jpg",
+    "productid": "666",
     "price_currency": "EUR",
     "categorypath": "nl//",
-    "country": "Duitsland",
-    "region": "Duitse Rijn",
-    "province": "Duitse Rijn",
+    "country": "Nederland",
+    "region": "Overijssel",
+    "province": "Overijssel",
     "continent": "Europa",
-    "city": "Rees",
+    "city": "Denekamp",
     "accommodationtype": "HOT",
-    "latitude": "51.757829",
-    "longitude": "6.392097",
-    "isocodearrival": "DE",
-    "rating": "8.29",
+    "latitude": "52.406277",
+    "longitude": "6.972876",
+    "isocodearrival": "NL",
+    "rating": "8.61",
     "stars": "0",
     "campaignid": "2301",
     "pricecurrency": "EUR"
