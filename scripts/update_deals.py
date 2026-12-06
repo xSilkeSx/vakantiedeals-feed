@@ -239,7 +239,10 @@ def maak_deal(rij, aanbieder):
         themas.append('weekendjeweg')
     if vlucht is not None and (land_code in VERRE_CODE or VERRE.search(land or '') or VERRE.search(g['regio'] or '')):
         themas.append('verrereizen')
-    if sterren and sterren >= 5:
+    if 'beerze' in aanbieder.lower():  # Beerze Bulten is een vakantiepark, geen luxe reis
+        if 'vakantieparken' not in themas:
+            themas.append('vakantieparken')
+    elif sterren and sterren >= 5:
         themas.append('luxe')
     titel = g['titel'] or g['hotel']
     if g['park'] and g['park'].lower() not in titel.lower():

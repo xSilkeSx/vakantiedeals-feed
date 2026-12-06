@@ -29,3 +29,6 @@ Pas je de lijst aan, start dan de update handmatig: **Actions → Deals bijwerke
 
 Elke deal krijgt thema's waarop het blok kan filteren: `zonvakantie`, `lastminute` (vertrek binnen 3 weken),
 `allinclusive`, `wintersport`, `stedentrip`, `vakantieparken`, `weekendjeweg` en `luxe` (5 sterren).
+
+## Afbeeldingen
+`docs/img/kop-strand.jpg`: foto van Sean Oulashin via Unsplash (Unsplash-licentie, vrij te gebruiken, ook commercieel).
