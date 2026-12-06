@@ -109,6 +109,7 @@
       function sleutel(d){ return String(d.titel || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\b(hotel|resort|by|affiliated|the|appartementen|apartments)\b/g, '').replace(/[^a-z0-9]/g, ''); }
       /* geen dubbele deals: niet binnen dit blok en niet als een ander blok op de pagina hem al toont */
       deals = deals.filter(function(d){ var k = sleutel(d); if (gezien[k] || opPagina[k]) return false; gezien[k] = 1; return true; });
+      if (!deals.length) { lijst.innerHTML = '<li class="vvj-deals__leeg">Er zijn op dit moment geen andere deals in deze categorie. Kijk morgen nog eens!</li>'; return; }
       deals.slice(0, aantal).forEach(function(d){ opPagina[sleutel(d)] = 1; });
       zichtbaar = aantal;
       lijst.innerHTML = deals.map(kaart).join('');
