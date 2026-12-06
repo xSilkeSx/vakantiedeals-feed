@@ -68,7 +68,7 @@ VERRE = re.compile(r'\b(?:indonesi|bali\b|thailand|curacao|curaçao|bonaire|arub
 VERRE_CODE = {'ID','TH','CW','BQ','AW','AE','QA','OM','TZ','KE','MU','SC','MV','MY','LK','IN','VN','KH','LA','PH','JP','CN','SG','ZA','NA','BW','MG','US','CA','MX','CU','JM','DO','CR','BR','PE','AR','CL','CO','AU','NZ','SR','SX','BB','BS'}
 ADULTS = re.compile(r'adults?[\s-]*only|adult[\s-]*friendly|alleen\s+(?:voor\s+)?volwassenen|volwassenenhotel|only\s+adults|\b(?:16|18)\s?\+\s?(?:hotel|resort|only)', re.I)
 CRUISE = re.compile(r'cruise|riviercruise|zeereis|schiffsreise|cruiseschip|msc |costa crociere|royal caribbean|\baida\b|scheepvaart|bootreis', re.I)
-RONDREIS = re.compile(r'rondreis|round\s?trip|fly\s?(?:&|and|en)\s?drive|autorondreis|groepsreis|treinreis|island\s?hopping|eilandhoppen|safari', re.I)
+RONDREIS = re.compile(r'rondreis|round\s?trip|fly\s?(?:&|and|en)\s?drive|autorondreis|groepsreis|treinreis|island\s?hopping|eilandhoppen|safari(?!\s?tent)', re.I)
 STAD = re.compile(r'stedentrip|city.?trip|stedenreis', re.I)
 ZONLANDEN = {'turkije', 'spanje', 'griekenland', 'egypte', 'portugal', 'cyprus', 'bulgarije', 'tunesie', 'tunesië',
              'marokko', 'kaapverdie', 'kaapverdië', 'curacao', 'curaçao', 'aruba', 'bonaire', 'italie', 'italië',
