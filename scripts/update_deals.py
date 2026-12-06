@@ -67,6 +67,8 @@ WINTER = re.compile(r'winter|ski|sneeuw|snow', re.I)
 VERRE = re.compile(r'\b(?:indonesi|bali\b|thailand|curacao|curaçao|bonaire|aruba|emiraten|dubai|abu dhabi|qatar|oman|tanzania|zanzibar|kenia|mauritius|seychellen|malediven|maleisi|sri lanka|india|vietnam|cambodja|laos|filipijnen|japan|china|singapore|zuid-afrika|namibi|botswana|madagaskar|verenigde staten|amerika|^vs$|^usa$|canada|mexico|cuba|jamaica|dominicaanse|costa rica|brazili|peru|argentini|chili|colombia|australi|nieuw-zeeland|suriname|sint maarten|barbados|bahama)', re.I)
 VERRE_CODE = {'ID','TH','CW','BQ','AW','AE','QA','OM','TZ','KE','MU','SC','MV','MY','LK','IN','VN','KH','LA','PH','JP','CN','SG','ZA','NA','BW','MG','US','CA','MX','CU','JM','DO','CR','BR','PE','AR','CL','CO','AU','NZ','SR','SX','BB','BS'}
 ADULTS = re.compile(r'adults?[\s-]*only|adult[\s-]*friendly|alleen\s+(?:voor\s+)?volwassenen|volwassenenhotel|only\s+adults|\b(?:16|18)\s?\+\s?(?:hotel|resort|only)', re.I)
+CRUISE = re.compile(r'cruise|riviercruise|zeereis|schiffsreise|cruiseschip|msc |costa crociere|royal caribbean|\baida\b|scheepvaart|bootreis', re.I)
+RONDREIS = re.compile(r'rondreis|round\s?trip|fly\s?(?:&|and|en)\s?drive|autorondreis|groepsreis|treinreis|island\s?hopping|eilandhoppen|safari', re.I)
 STAD = re.compile(r'stedentrip|city.?trip|stedenreis', re.I)
 ZONLANDEN = {'turkije', 'spanje', 'griekenland', 'egypte', 'portugal', 'cyprus', 'bulgarije', 'tunesie', 'tunesië',
              'marokko', 'kaapverdie', 'kaapverdië', 'curacao', 'curaçao', 'aruba', 'bonaire', 'italie', 'italië',
@@ -242,6 +244,10 @@ def maak_deal(rij, aanbieder):
         themas.append('verrereizen')
     if ADULTS.search(' '.join([tekst, g['hotel'], g['omschrijving'][:2000]])):
         themas.append('adultsonly')
+    if CRUISE.search(tekst + ' ' + g['hotel']):
+        themas.append('cruises')
+    elif RONDREIS.search(tekst + ' ' + g['hotel']):
+        themas.append('rondreizen')
     if 'beerze' in aanbieder.lower():  # Beerze Bulten is een vakantiepark, geen luxe reis
         if 'vakantieparken' not in themas:
             themas.append('vakantieparken')
