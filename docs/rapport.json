@@ -1,5 +1,5 @@
 {
- "bijgewerkt": "2026-12-06T19:20+00:00",
+ "bijgewerkt": "2026-12-06T19:21+00:00",
  "feeds": [
   {
    "naam": "Prijsvrij",
@@ -1313,7 +1313,7 @@
   {
    "naam": "auto",
    "rijen": 725,
-   "deals": 64,
+   "deals": 63,
    "kolommen": [
     "product id",
     "name",
@@ -1813,42 +1813,42 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "8561",
-    "name": "Marina Appartementen",
+    "product id": "11772",
+    "name": "St. John Suites",
     "currency": "EUR",
-    "price": "482.00",
-    "description": "Reisperiode: 270417 • 5 nachten\nVertrek: AMS \nVerzorging: Logies\nKamer: 2-kamera",
+    "price": "1211.00",
+    "description": "Reisperiode: 271009 • 5 nachten\nVertrek: EIN \nVerzorging: Logies en ontbijt\nKame",
     "producturl": "https://referral.byjune.nl/c?c=38109&m=2315707&a=466779&r=&u=https%3A%2F%2Fwww.b",
-    "imageurl": "https://images.corendonresources.com/L1E8561A1W1600H1066.jpg?v=250604093713",
+    "imageurl": "https://images.corendonresources.com/L1E11772A1W1600H1066.jpg?v=250227103639",
     "categories": "Zonvakantie",
-    "accommodationtype": "Appartement",
-    "city": "Kokkari",
+    "accommodationtype": "Hotel",
+    "city": "Tsilivi",
     "country": "Griekenland",
-    "departureairport": "AMS",
-    "departuredate": "17/04/2027",
+    "departureairport": "EIN",
+    "departuredate": "09/10/2027",
     "duration": "6",
     "durationtype": "dagen",
     "flightincluded": "true",
-    "iatadeparture": "AMS",
-    "imageurl_large": "https://images.corendonresources.com/L1E8561A1W1600H1066.jpg?v=250604093713",
-    "imageurl_small": "https://images.corendonresources.com/L1E8561A1W1024H684.jpg?v=250604093713",
-    "latitude": "37.784657",
-    "longitude": "26.871720",
-    "province": "Samos",
-    "rating": "8,9",
-    "region": "Samos",
-    "servicetype": "Logies",
-    "stars": "3",
-    "accommodationcode": "SSMAR",
+    "iatadeparture": "EIN",
+    "imageurl_large": "https://images.corendonresources.com/L1E11772A1W1600H1066.jpg?v=250227103639",
+    "imageurl_small": "https://images.corendonresources.com/L1E11772A1W1024H684.jpg?v=250227103639",
+    "latitude": "37.80757474178974",
+    "longitude": "20.870128078670213",
+    "province": "Zakynthos",
+    "rating": "8,0",
+    "region": "Zakynthos",
+    "servicetype": "Logies en ontbijt",
+    "stars": "5",
+    "accommodationcode": "ZAJJS",
     "categorypath": "Zonvakantie",
-    "extrainfo": "2-kamerappartement",
+    "extrainfo": "Suite",
     "lastminute": "false",
     "subcategories": "Zonvakantie",
-    "descriptionlong": "Reisperiode: 270417 • 5 nachten\nVertrek: AMS \nVerzorging: Logies\nKamer: 2-kamera",
+    "descriptionlong": "Reisperiode: 271009 • 5 nachten\nVertrek: EIN \nVerzorging: Logies en ontbijt\nKame",
     "campaignid": "38109",
-    "productid": "8561",
-    "imageurllarge": "https://images.corendonresources.com/L1E8561A1W1600H1066.jpg?v=250604093713",
-    "imageurlsmall": "https://images.corendonresources.com/L1E8561A1W1024H684.jpg?v=250604093713"
+    "productid": "11772",
+    "imageurllarge": "https://images.corendonresources.com/L1E11772A1W1600H1066.jpg?v=250227103639",
+    "imageurlsmall": "https://images.corendonresources.com/L1E11772A1W1024H684.jpg?v=250227103639"
    },
    "voorbeelden": {
     "stars": [
@@ -1971,7 +1971,7 @@
   {
    "naam": "auto",
    "rijen": 2754,
-   "deals": 365,
+   "deals": 363,
    "kolommen": [
     "product id",
     "name",
@@ -2939,7 +2939,7 @@
   {
    "naam": "auto",
    "rijen": 20001,
-   "deals": 364,
+   "deals": 363,
    "kolommen": [
     "campaignid",
     "category",
@@ -2948,7 +2948,6 @@
     "continent",
     "country",
     "departuredate",
-    "description",
     "duration",
     "durationtype",
     "facilities",
@@ -2972,33 +2971,30 @@
     "value"
    ],
    "voorbeeldrij": {
-    "id": "1229777",
+    "id": "39681",
     "campaignid": "36474",
-    "name": "Madalena Beautique Hotel",
-    "price": "222.51",
+    "name": "Hotel Pedra Santa",
+    "price": "0.00",
     "url": "https://reisknaller.nl/reizen/?tt=36474_2386688_466779_productfeed&r=https%3A%2F",
-    "image": "https://static.reisknaller.nl/1229777/madalena-beautique-lisbon-01.jpg",
-    "description": "<span itemprop=\"description\"><h3>Ligging</h3><p>Madalena By The Beautique Hotels",
-    "category": "portugal > lissabon-regio-en-setubal > lissabon",
-    "categorypath": "portugal > lissabon-regio-en-setubal > lissabon",
-    "value": "portugal > lissabon-regio-en-setubal > lissabon",
-    "city": "Lissabon",
+    "image": "https://static.reisknaller.nl/39681/pedra-santa-baia-sardinia-01.jpg",
+    "category": "italie > sardinie > baia-sardinia",
+    "categorypath": "italie > sardinie > baia-sardinia",
+    "value": "italie > sardinie > baia-sardinia",
+    "city": "Baia Sardinia",
     "continent": "Europa",
-    "country": "Portugal",
-    "departuredate": "2027-02-02",
+    "country": "Italië",
     "duration": "5",
     "durationtype": "dagen",
     "flightincluded": "1",
-    "isocodearrival": "PT",
+    "isocodearrival": "IT",
     "isocodedeparture": "NL",
-    "latitude": "38.713218894426",
-    "longitude": "-9.136562794447",
+    "latitude": "41.111130116739",
+    "longitude": "9.473185145998",
     "minpersons": "2",
-    "province": "Lissabon en omgeving",
-    "rating": "8.9",
-    "region": "Lissabon en omgeving",
-    "servicetype": "Logies",
-    "stars": "4",
+    "province": "Sardinië",
+    "rating": "7.2",
+    "region": "Sardinië",
+    "servicetype": "Unknown",
     "transporttype": "vl"
    },
    "voorbeelden": {
@@ -3096,48 +3092,48 @@
       364
      ],
      [
-      "spanje > omgeving-barcelona > barcelona",
-      340
-     ],
-     [
       "portugal > lissabon-regio-en-setubal > l",
       271
      ],
      [
-      "marokko > landinwaarts > marrakech",
-      208
+      "griekenland > attica-athene-en-omgeving ",
+      239
      ],
      [
-      "italie > lombardije > milaan",
-      191
+      "italie > veneto > venetie",
+      233
      ],
      [
-      "spanje > costa-blanca > benidorm",
-      166
+      "italie > upper-italiaanse-lakes-lake-gar",
+      204
      ],
      [
-      "italie > gulf-of-naples > napels",
-      114
+      "bulgarije > bulgaarse-riviera-het-zuiden",
+      153
      ],
      [
-      "spanje > andalusie > sevilla",
-      106
+      "turkije > turkse-riviera > Side",
+      96
      ],
      [
-      "turkije > turkse-riviera > antalya",
-      79
+      "bulgarije > bulgaarse-riviera-het-noorde",
+      93
      ],
      [
-      "oostenrijk > wenen-en-omgeving > wenen",
-      59
+      "spanje > valencia > valencia",
+      90
      ],
      [
-      "albanie > albanie > tirana",
-      49
+      "cyprus > zuid-cyprus > ayia-napa",
+      89
      ],
      [
-      "kroatie > krk-en-northern-adriatisch-esl",
-      42
+      "canarische-eilanden > lanzarote > puerto",
+      77
+     ],
+     [
+      "czech-republic > praag-surround-area > p",
+      70
      ]
     ]
    },
@@ -3339,38 +3335,41 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "6224028",
-    "name": "Alua Boccaccio",
+    "product id": "6277622",
+    "name": "Vale Del Rei Hotel & Villas - huurauto inclusief",
     "currency": "EUR",
-    "price": "450.00",
+    "price": "488.00",
     "producturl": "https://www.sunweb.nl/vakantie/reizen?tt=1271_1785281_466779_productfeed&r=https",
-    "imageurl": "https://static.sunweb.nl/products/Images/Original/35300000/17000/35317241-Origin",
-    "departuredate": "04/01/2027",
+    "imageurl": "https://static.sunweb.nl/products/Images/Original/53000000/22000/53022420-Origin",
+    "departuredate": "03/10/2027",
     "transporttype": "Flight",
-    "country": "Spanje",
-    "region": "Mallorca",
-    "city": "Alcudia",
-    "latitude": "39.8319",
-    "longitude": "3.11601",
-    "rating": "8.4",
+    "country": "Portugal",
+    "region": "Algarve",
+    "city": "Carvoeiro",
+    "latitude": "37.1155",
+    "longitude": "-8.42244",
     "accommodationtype": "Hotel",
     "stars": "4",
-    "usps": "Gratis drankjes bij de beachbar;Vermaak voor jong en oud;Wandel zo het strand op",
-    "countryurl": "https://www.sunweb.nl/vakantie/spanje",
-    "zipcode": "07408",
-    "regionurl": "https://www.sunweb.nl/vakantie/spanje/mallorca",
-    "descriptionlong": "Alua Boccaccio ligt midden in het toeristische centrum van Alcudia en op slechts",
-    "surroundings": "afstand tot strand circa 150 meter (zandstrand",
-    "address": "av. pedro mas i reus, 3",
+    "usps": "3 buitenzwembaden;Animatie voor kinderen tijdens de vakanties;Dicht bij strand e",
+    "countryurl": "https://www.sunweb.nl/vakantie/portugal",
+    "zipcode": "8400-421",
+    "regionurl": "https://www.sunweb.nl/vakantie/portugal/algarve",
+    "descriptionlong": "<p><span>Vale d'El Rei Hotel & Villas ligt in het groene deel van de Algarve, vl",
+    "surroundings": "afstand tot strand circa 4 kilometer",
+    "address": "vale d'el rei",
     "numberofdays": "6",
-    "servicetype": "HP",
-    "surroundings_1": "Afstand tot strand circa 150 meter (zandstrand",
+    "servicetype": "LO",
+    "surroundings_1": "Afstand tot strand circa 4 kilometer",
+    "surroundings_2": "Afstand tot centrum: circa 4 kilometer",
+    "surroundings_3": "Afstand tot luchthaven: circa 60 kilometer",
     "price_disclaimer": "Excl. EUR 40 kosten per boeking. Evt. lokale taxen/heffingen",
-    "cityurl": "https://www.sunweb.nl/vakantie/spanje/mallorca/alcudia",
+    "cityurl": "https://www.sunweb.nl/vakantie/portugal/algarve/carvoeiro",
     "airport": "NRN",
     "campaignid": "1271",
-    "productid": "6224028",
-    "surroundings1": "Afstand tot strand circa 150 meter (zandstrand",
+    "productid": "6277622",
+    "surroundings1": "Afstand tot strand circa 4 kilometer",
+    "surroundings2": "Afstand tot centrum: circa 4 kilometer",
+    "surroundings3": "Afstand tot luchthaven: circa 60 kilometer",
     "pricedisclaimer": "Excl. EUR 40 kosten per boeking. Evt. lokale taxen/heffingen"
    },
    "voorbeelden": {
@@ -3442,11 +3441,11 @@
       27
      ],
      [
-      "Kroatië",
+      "Marokko",
       25
      ],
      [
-      "Marokko",
+      "Kroatië",
       25
      ],
      [
@@ -3524,26 +3523,26 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "ab331d7f315c8b57b74260d42b9747dfe5cd2840",
-    "name": "Mössems",
+    "product id": "41ff3e2e42c4c46664e22b76ed9c4416dd48d73f",
+    "name": "Hotel Rheinpark Rees",
     "currency": "EUR",
-    "price": "90.00",
-    "description": "Mössems is een kleinschalig hotel gelegen in het plaatsje Denekamp, aan de Dinke",
+    "price": "39.95",
+    "description": "Aan de Duitse Rijn in het plaatsje Rees vind je Hotel Rheinpark Rees. Dit hotel ",
     "producturl": "https://www.zoweg.nl/tradetracker/?tt=2301_750467_466779_productfeed&r=https%3A%",
-    "imageurl": "https://www.zoweg.nl/getimage/accommodations/212/159/8780_89657.jpg",
-    "productid": "666",
+    "imageurl": "https://www.zoweg.nl/getimage/accommodations/202608/212/159/565_127566.jpg",
+    "productid": "565",
     "price_currency": "EUR",
     "categorypath": "nl//",
-    "country": "Nederland",
-    "region": "Overijssel",
-    "province": "Overijssel",
+    "country": "Duitsland",
+    "region": "Duitse Rijn",
+    "province": "Duitse Rijn",
     "continent": "Europa",
-    "city": "Denekamp",
+    "city": "Rees",
     "accommodationtype": "HOT",
-    "latitude": "52.406277",
-    "longitude": "6.972876",
-    "isocodearrival": "NL",
-    "rating": "8.61",
+    "latitude": "51.757829",
+    "longitude": "6.392097",
+    "isocodearrival": "DE",
+    "rating": "8.29",
     "stars": "0",
     "campaignid": "2301",
     "pricecurrency": "EUR"
