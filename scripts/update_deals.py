@@ -4,7 +4,7 @@ De feedlinks komen uit de omgevingsvariabele FEEDS (een GitHub Secret), als JSON
   [{"naam": "Prijsvrij", "url": "https://daisycon.io/datafeed/?..."}, ...]
 Zonder FEEDS gebruikt het script feeds.example.json (handig om lokaal te testen).
 """
-import csv, heapq, io, json, os, re, sys, urllib.error, urllib.request
+import csv, heapq, html, io, json, os, re, sys, urllib.error, urllib.request
 from datetime import date, datetime, timezone
 
 csv.field_size_limit(10_000_000)
@@ -254,6 +254,9 @@ def maak_deal(rij, aanbieder):
             themas.append('vakantieparken')
     elif sterren and sterren >= 5:
         themas.append('luxe')
+    for _k in ('titel', 'hotel', 'park', 'plaats', 'regio'):
+        if g.get(_k):
+            g[_k] = html.unescape(html.unescape(g[_k]))
     titel = g['titel'] or g['hotel']
     if g['park'] and g['park'].lower() not in titel.lower():
         titel = f"{g['park']}: {titel}"
