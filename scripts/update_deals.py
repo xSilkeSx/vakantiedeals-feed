@@ -69,7 +69,7 @@ VERRE_CODE = {'ID','TH','CW','BQ','AW','AE','QA','OM','TZ','KE','MU','SC','MV','
 ADULTS = re.compile(r'adults?[\s-]*only|adult[\s-]*friendly|alleen\s+(?:voor\s+)?volwassenen|volwassenenhotel|only\s+adults|\b(?:16|18)\s?\+\s?(?:hotel|resort|only)', re.I)
 CRUISE = re.compile(r'cruise|riviercruise|zeereis|schiffsreise|cruiseschip|msc |costa crociere|royal caribbean|\baida\b|scheepvaart|bootreis', re.I)
 RONDREIS = re.compile(r'rondreis|round\s?trip|fly\s?(?:&|and|en)\s?drive|autorondreis|groepsreis|treinreis|island\s?hopping|eilandhoppen|safari(?![\s-]?(?:tent|lodge|resort|huis|chalet))', re.I)
-SKILANDEN = {'oostenrijk','zwitserland','frankrijk','italie','italië','andorra','duitsland','slovenie','slovenië','noorwegen','zweden','finland','bulgarije','tsjechie','tsjechië','polen','slowakije'}
+SKILANDEN = {'oostenrijk','zwitserland','frankrijk','italie','italië','andorra','slovenie','slovenië','noorwegen','zweden','finland'}
 STAD = re.compile(r'stedentrip|city.?trip|stedenreis', re.I)
 ZONLANDEN = {'turkije', 'spanje', 'griekenland', 'egypte', 'portugal', 'cyprus', 'bulgarije', 'tunesie', 'tunesië',
              'marokko', 'kaapverdie', 'kaapverdië', 'curacao', 'curaçao', 'aruba', 'bonaire', 'italie', 'italië',
