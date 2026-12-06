@@ -32,3 +32,4 @@ Elke deal krijgt thema's waarop het blok kan filteren: `zonvakantie`, `lastminut
 
 ## Afbeeldingen
 `docs/img/kop-strand.jpg`: foto van Sean Oulashin via Unsplash (Unsplash-licentie, vrij te gebruiken, ook commercieel).
+`docs/img/vakanties/*.jpg`: kopfoto's per soort vakantie, via Unsplash (Unsplash-licentie, vrij te gebruiken, ook commercieel).
