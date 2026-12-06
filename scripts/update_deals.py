@@ -250,7 +250,7 @@ def maak_deal(rij, aanbieder):
         themas.append('cruises')
     elif 'vakantieparken' not in themas and RONDREIS.search(tekst + ' ' + g['hotel']):
         themas.append('rondreizen')
-    if not vlucht and (dagen_ruw or 0) <= 1 and DAGJE.search(' '.join([g['type'], g['categorie'], g['titel']])):
+    if not vlucht and (dagen_ruw or 0) <= 1 and land.lower() in ('nederland', 'belgie', 'belgië', 'duitsland', 'nl', 'be', 'de') and DAGJE.search(' '.join([g['type'], g['categorie'], g['titel']])):
         themas.append('dagjesuit')
     if 'beerze' in aanbieder.lower():  # Beerze Bulten is een vakantiepark, geen luxe reis
         if 'vakantieparken' not in themas:
