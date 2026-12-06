@@ -1,5 +1,5 @@
 {
- "bijgewerkt": "2026-12-06T19:54+00:00",
+ "bijgewerkt": "2026-12-06T19:56+00:00",
  "feeds": [
   {
    "naam": "Prijsvrij",
@@ -2778,17 +2778,17 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "CBD_cal8aluxe",
+    "product id": "CBD_cal4cl",
     "name": "Noordzee Résidence Cadzand-Bad",
     "currency": "EUR",
     "price": "0.00",
     "producturl": "https://tc.tradetracker.net/?c=20132&m=1889063&a=466779&r=productfeed&u=https%3A",
-    "imageurl": "https://mss-p-014-delivery.stylelabs.cloud/api/public/content/8248620-original",
+    "imageurl": "https://mss-p-014-delivery.stylelabs.cloud/api/public/content/10195170-original",
     "accommodationtype": "B",
     "country": "NL",
     "region": "Zeeland",
-    "accommodation": "cal8aluxe",
-    "accommodationname": "Villa 8A Luxe",
+    "accommodation": "cal4cl",
+    "accommodationname": "Villa 4C Luxe",
     "brand": "Landal",
     "language": "nl-NL",
     "duration": "3",
@@ -2796,10 +2796,10 @@
     "place": "Cadzand-Bad",
     "postal_code": "4506 GD",
     "stars": "4.3",
-    "fromprice": "473.07",
+    "fromprice": "314.03",
     "source_market": "NL",
     "campaignid": "20132",
-    "productid": "CBD_cal8aluxe",
+    "productid": "CBD_cal4cl",
     "postalcode": "4506 GD",
     "sourcemarket": "NL"
    },
@@ -2844,51 +2844,51 @@
     ],
     "fromprice": [
      [
-      "544.07",
-      3
-     ],
-     [
-      "476.07",
-      2
-     ],
-     [
-      "497.07",
-      2
-     ],
-     [
       "411.85",
       2
      ],
      [
-      "379.69",
-      2
-     ],
-     [
-      "491.07",
-      2
-     ],
-     [
-      "233.70",
-      2
-     ],
-     [
-      "473.07",
+      "314.03",
       1
      ],
      [
-      "467.07",
+      "342.03",
       1
      ],
      [
-      "925.55",
+      "427.15",
       1
      ],
      [
-      "364.88",
+      "379.15",
       1
      ],
      [
-      "420.15",
+      "386.15",
+      1
+     ],
+     [
+      "460.07",
+      1
+     ],
+     [
+      "407.69",
+      1
+     ],
+     [
+      "1138.34",
+      1
+     ],
+     [
+      "302.05",
+      1
+     ],
+     [
+      "240.64",
+      1
+     ],
+     [
+      "236.64",
       1
      ]
     ],
@@ -2906,11 +2906,11 @@
       8
      ],
      [
-      "DEU",
+      "BE",
       5
      ],
      [
-      "BE",
+      "DEU",
       5
      ],
      [
@@ -2957,7 +2957,6 @@
     "continent",
     "country",
     "departuredate",
-    "description",
     "duration",
     "durationtype",
     "facilities",
@@ -2981,33 +2980,30 @@
     "value"
    ],
    "voorbeeldrij": {
-    "id": "1229777",
+    "id": "39681",
     "campaignid": "36474",
-    "name": "Madalena Beautique Hotel",
-    "price": "222.51",
+    "name": "Hotel Pedra Santa",
+    "price": "0.00",
     "url": "https://reisknaller.nl/reizen/?tt=36474_2386688_466779_productfeed&r=https%3A%2F",
-    "image": "https://static.reisknaller.nl/1229777/madalena-beautique-lisbon-01.jpg",
-    "description": "<span itemprop=\"description\"><h3>Ligging</h3><p>Madalena By The Beautique Hotels",
-    "category": "portugal > lissabon-regio-en-setubal > lissabon",
-    "categorypath": "portugal > lissabon-regio-en-setubal > lissabon",
-    "value": "portugal > lissabon-regio-en-setubal > lissabon",
-    "city": "Lissabon",
+    "image": "https://static.reisknaller.nl/39681/pedra-santa-baia-sardinia-01.jpg",
+    "category": "italie > sardinie > baia-sardinia",
+    "categorypath": "italie > sardinie > baia-sardinia",
+    "value": "italie > sardinie > baia-sardinia",
+    "city": "Baia Sardinia",
     "continent": "Europa",
-    "country": "Portugal",
-    "departuredate": "2027-02-02",
+    "country": "Italië",
     "duration": "5",
     "durationtype": "dagen",
     "flightincluded": "1",
-    "isocodearrival": "PT",
+    "isocodearrival": "IT",
     "isocodedeparture": "NL",
-    "latitude": "38.713218894426",
-    "longitude": "-9.136562794447",
+    "latitude": "41.111130116739",
+    "longitude": "9.473185145998",
     "minpersons": "2",
-    "province": "Lissabon en omgeving",
-    "rating": "8.9",
-    "region": "Lissabon en omgeving",
-    "servicetype": "Logies",
-    "stars": "4",
+    "province": "Sardinië",
+    "rating": "7.2",
+    "region": "Sardinië",
+    "servicetype": "Unknown",
     "transporttype": "vl"
    },
    "voorbeelden": {
@@ -3105,48 +3101,48 @@
       364
      ],
      [
-      "spanje > omgeving-barcelona > barcelona",
-      340
-     ],
-     [
       "portugal > lissabon-regio-en-setubal > l",
       271
      ],
      [
-      "marokko > landinwaarts > marrakech",
-      208
+      "griekenland > attica-athene-en-omgeving ",
+      239
      ],
      [
-      "italie > lombardije > milaan",
-      191
+      "italie > veneto > venetie",
+      233
      ],
      [
-      "spanje > costa-blanca > benidorm",
-      166
+      "italie > upper-italiaanse-lakes-lake-gar",
+      204
      ],
      [
-      "italie > gulf-of-naples > napels",
-      114
+      "bulgarije > bulgaarse-riviera-het-zuiden",
+      153
      ],
      [
-      "spanje > andalusie > sevilla",
-      106
+      "turkije > turkse-riviera > Side",
+      96
      ],
      [
-      "turkije > turkse-riviera > antalya",
-      79
+      "bulgarije > bulgaarse-riviera-het-noorde",
+      93
      ],
      [
-      "oostenrijk > wenen-en-omgeving > wenen",
-      59
+      "spanje > valencia > valencia",
+      90
      ],
      [
-      "albanie > albanie > tirana",
-      49
+      "cyprus > zuid-cyprus > ayia-napa",
+      89
      ],
      [
-      "kroatie > krk-en-northern-adriatisch-esl",
-      42
+      "canarische-eilanden > lanzarote > puerto",
+      77
+     ],
+     [
+      "czech-republic > praag-surround-area > p",
+      70
      ]
     ]
    },
