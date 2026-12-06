@@ -69,6 +69,7 @@ VERRE_CODE = {'ID','TH','CW','BQ','AW','AE','QA','OM','TZ','KE','MU','SC','MV','
 ADULTS = re.compile(r'adults?[\s-]*only|adult[\s-]*friendly|alleen\s+(?:voor\s+)?volwassenen|volwassenenhotel|only\s+adults|\b(?:16|18)\s?\+\s?(?:hotel|resort|only)', re.I)
 CRUISE = re.compile(r'cruise|riviercruise|zeereis|schiffsreise|cruiseschip|msc |costa crociere|royal caribbean|\baida\b|scheepvaart|bootreis', re.I)
 RONDREIS = re.compile(r'rondreis|round\s?trip|fly\s?(?:&|and|en)\s?drive|autorondreis|groepsreis|treinreis|island\s?hopping|eilandhoppen|safari(?![\s-]?(?:tent|lodge|resort|huis|chalet))', re.I)
+SKILANDEN = {'oostenrijk','zwitserland','frankrijk','italie','italië','andorra','duitsland','slovenie','slovenië','noorwegen','zweden','finland','bulgarije','tsjechie','tsjechië','polen','slowakije'}
 STAD = re.compile(r'stedentrip|city.?trip|stedenreis', re.I)
 ZONLANDEN = {'turkije', 'spanje', 'griekenland', 'egypte', 'portugal', 'cyprus', 'bulgarije', 'tunesie', 'tunesië',
              'marokko', 'kaapverdie', 'kaapverdië', 'curacao', 'curaçao', 'aruba', 'bonaire', 'italie', 'italië',
@@ -230,7 +231,7 @@ def maak_deal(rij, aanbieder):
         themas.append('allinclusive')
     if lastminute:
         themas.append('lastminute')
-    if WINTER.search(tekst):
+    if WINTER.search(tekst) or (re.search(r'\bwinter\b', tekst, re.I) and land.lower() in SKILANDEN and not vlucht_zon(tekst)):
         themas.append('wintersport')
     elif STAD.search(tekst) and (not vlucht or dagen_ruw <= 5):  # sommige feeds noemen alles 'citytrip'
         themas.append('stedentrip')
@@ -393,6 +394,10 @@ def lees_feed(naam, url):
         is_xml = 'type=xml' in url or kopje.lstrip().startswith(b'<')
         bron = rijen_xml(r) if is_xml else rijen_csv(io.TextIOWrapper(r, encoding='utf-8-sig', errors='replace', newline=''))
         return verwerk(naam, bron)
+
+
+def vlucht_zon(t):
+    return bool(re.search(r'winterzon|strand|beach', t, re.I))
 
 
 def verwerk(naam, bron):
