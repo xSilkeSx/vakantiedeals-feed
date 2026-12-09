@@ -263,30 +263,10 @@ def teksten(d, vergelijking, variant=0, totaal_deals=0):
 
     mediaan, aantal, niveau = vergelijking
     ppd = d['prijs'] / dagen
-    totaal = f'ruim {afgerond(totaal_deals)}' if totaal_deals >= 100 else 'alle'
     if niveau and ppd < mediaan:
-        wat = {3: f'een {sterren}-sterrenreis van {dagen} dagen naar {land}',
-               2: f'een {sterren}-sterrenreis naar {land}', 1: f'een reis naar {land}'}[niveau]
-        pct = round((1 - ppd / mediaan) * 100)
-        opties = [
-            f'Dit is echt een knaller! We hebben vandaag {totaal} vakanties voor je doorgespit en deze sprong er met '
-            f'kop en schouders bovenuit. Normaal betaal je voor {wat} gemiddeld {euro(mediaan)} per persoon per dag. '
-            f'Bij deze deal is dat maar {euro(ppd)}. Dat is {pct}% voordeliger! Wacht niet te lang, want zo\'n prijs '
-            f'is vaak snel weg.',
-            f'Jackpot! Uit {totaal} vakanties hebben we vandaag de allerbeste voor je gevist. Waar je voor {wat} '
-            f'normaal zo\'n {euro(mediaan)} per persoon per dag kwijt bent, betaal je hier slechts {euro(ppd)}. '
-            f'Dat scheelt maar liefst {pct}%! Zulke deals zijn zeldzaam, dus ben er snel bij.',
-            f'Deze wil je niet missen! Vandaag vergeleken we {totaal} vakanties en deze is de onbetwiste winnaar. '
-            f'{wat[0].upper() + wat[1:]} kost gemiddeld {euro(mediaan)} per persoon per dag, maar met deze deal ben je '
-            f'uit voor {euro(ppd)} per dag. Dat is {pct}% goedkoper! Op = op, dus boek op tijd.',
-        ]
-        waarom = opties[variant % len(opties)]
+        waarom = f'Dit is de beste deal van vandaag: {round((1 - ppd / mediaan) * 100)}% goedkoper dan vergelijkbare reizen!'
     else:
-        waarom = (f'Dit is onze topper van vandaag! We hebben {totaal} vakanties voor je doorgespit en op prijs, '
-                  f'sterren, verzorging en reisduur kwam deze reis als absolute winnaar uit de bus. Ben er snel bij, '
-                  f'want zulke deals blijven niet lang staan.')
-    if d.get('korting'):
-        waarom += f' En de kers op de taart: {d["aanbieder"]} geeft er nu ook nog {d["korting"]}% korting op!'
+        waarom = 'Dit is de beste deal van vandaag!'
 
     boeken = ('Wil je meer weten over deze aanbieding of ben je benieuwd naar de foto\'s van de accommodatie? Klik dan op '
               'de knop hieronder om naar de website van ' + d['aanbieder'] + ' te gaan. Let op: prijzen en '
