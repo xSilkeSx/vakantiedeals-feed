@@ -22,6 +22,10 @@ Elke deal blijft daarna online: per dag een bestand in `docs/deal-van-de-dag/` p
 deals onder de deal van vandaag; met `?datum=JJJJ-MM-DD` achter de paginalink zie je de deal van die dag.
 De pagina `blok/deal-van-de-dag-pagina.html` (plakken in een Embed code element) toont de deal in de layout van een dealpagina.
 
+Elke ochtend maakt `scripts/maak_story.py` er ook een Instagram story van (1080x1920):
+https://xsilkesx.github.io/vakantiedeals-feed/deal-van-de-dag/story.jpg (de laatste 14 dagen blijven als `story-<datum>.jpg` bewaard).
+Lettertype: Outfit (SIL Open Font License, `docs/fonts/OFL.txt`).
+
 ## Feeds toevoegen of wijzigen
 
 De feedlinks staan geheim in **Settings → Secrets and variables → Actions → FEEDS**, als JSON:
