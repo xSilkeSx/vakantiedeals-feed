@@ -12,6 +12,14 @@ Het blok `blok/dealkaarten-live.html` op de website leest dat bestand en toont v
 3. Het resultaat komt in `docs/deals.json`. GitHub Pages zet dat online.
 4. In `docs/rapport.json` staat per feed hoeveel regels er gelezen zijn en welke kolommen erin zitten.
 
+## Deal van de dag
+
+Na de update kiest `scripts/deal_van_de_dag.py` uit alle vakanties de beste deal en zet die in `docs/deal-van-de-dag.json`.
+Alleen reizen met vlucht, 4 tot 16 dagen en minimaal 3 sterren doen mee. Elke deal wordt vergeleken met vergelijkbare reizen
+(zelfde land, sterren en reisduur): hoe goedkoper per dag, hoe beter, met pluspunten voor korting, all inclusive en vertrek
+vanaf een Nederlandse luchthaven. Prijzen die te mooi zijn om waar te zijn vallen af, en hetzelfde hotel komt 30 dagen niet terug.
+De pagina `blok/deal-van-de-dag-pagina.html` (plakken in een Embed code element) toont de deal in de layout van een dealpagina.
+
 ## Feeds toevoegen of wijzigen
 
 De feedlinks staan geheim in **Settings → Secrets and variables → Actions → FEEDS**, als JSON:

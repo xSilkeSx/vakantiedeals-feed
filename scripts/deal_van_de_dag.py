@@ -1,0 +1,321 @@
+"""Kiest elke dag de deal van de dag uit docs/deals.json en schrijft docs/deal-van-de-dag.json.
+
+Hoe de keuze werkt:
+1. Alleen echte vakanties tellen mee: met vlucht, 4 tot 16 dagen, minimaal 3 sterren, met foto, prijs en link,
+   en een vertrekdatum die nog niet voorbij is. Eigen deals (eigen-deals.json) doen niet mee.
+2. Prijzen die veel te mooi zijn om waar te zijn (minder dan 40% van vergelijkbare reizen) zijn meestal een
+   fout in de feed en vallen af.
+3. Per deal kijken we wat een dag kost (prijs p.p. / dagen) en vergelijken dat met vergelijkbare reizen in de feed:
+   zelfde land, zelfde aantal sterren en ongeveer dezelfde reisduur. Hoe verder onder dat gemiddelde, hoe beter.
+4. Daar komen pluspunten bij voor korting, sterren, all inclusive/halfpension, vertrek vanaf een Nederlandse
+   luchthaven en een reis van een week of langer.
+5. Hetzelfde hotel komt de komende 30 dagen niet terug, en de landen van de afgelopen 3 dagen slaan we over, zodat de pagina
+   elke dag iets anders laat zien. Draait het script vaker op één dag, dan blijft de deal van die dag staan.
+"""
+import json
+import os
+import re
+import statistics
+import sys
+import unicodedata
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+
+HIER = os.path.dirname(os.path.abspath(__file__))
+DOCS = os.path.join(HIER, '..', 'docs')
+NL = ZoneInfo('Europe/Amsterdam')
+NL_LUCHTHAVENS = {'Amsterdam', 'Eindhoven', 'Rotterdam', 'Groningen', 'Maastricht'}
+MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober',
+           'november', 'december']
+DAGNAMEN = ['maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag', 'zondag']
+
+# schrijfwijzen in de feeds gelijktrekken
+LAND_ALIAS = {
+    'Italie': 'Italië', 'Tsjechie': 'Tsjechië', 'Tunesie': 'Tunesië', 'Indonesie': 'Indonesië', 'Curacao': 'Curaçao',
+    'Albanie': 'Albanië', 'VS': 'Verenigde Staten', 'Amerika': 'Verenigde Staten', 'Groot-Brittannie': 'Verenigd Koninkrijk',
+    'Engeland': 'Verenigd Koninkrijk', 'LV': 'Letland', 'MK': 'Noord-Macedonië', 'Macedonië': 'Noord-Macedonië',
+    'Dubai / Emiraten': 'Verenigde Arabische Emiraten', 'Ijsland': 'IJsland', 'Canarische Eilanden': 'Spanje',
+    'AN': 'Curaçao', 'SX': 'Sint Maarten', 'LT': 'Litouwen', 'Kaapverdie': 'Kaapverdië', 'Kroatie': 'Kroatië',
+}
+
+# Een korte tekst per land voor het blok "Jouw bestemming". {plaats} wordt de plaats uit de deal.
+BESTEMMING = {
+    'Griekenland': 'Griekenland is een van de fijnste zonbestemmingen van Europa. Denk aan witte dorpjes, helderblauw water, '
+                   'verse vis aan de haven en eeuwenoude tempels. In {plaats} kun je heerlijk aan het strand liggen, en '
+                   's avonds eet je souvlaki of moussaka op een gezellig terras.',
+    'Spanje': 'Spanje heeft voor iedereen iets: zonnige stranden, levendige boulevards, tapasbars en mooie oude stadjes. '
+              'In {plaats} geniet je van veel zonuren en een relaxte sfeer. Overdag naar het strand of het zwembad, '
+              "'s avonds lekker laat uit eten, zoals de Spanjaarden dat doen.",
+    'Egypte': 'Egypte is in de winter een topbestemming: ook dan is het lekker warm. Langs de Rode Zee vind je prachtige '
+              'koraalriffen om te snorkelen en te duiken. Vanuit {plaats} kun je ook een excursie maken naar de piramides '
+              'of de tempels van Luxor.',
+    'Turkije': 'Turkije is bekend om zijn gastvrijheid, goede hotels en uitstekende prijs-kwaliteitverhouding. In {plaats} '
+               'liggen mooie stranden en is de zee heerlijk warm. Bezoek een bazaar, proef echte Turkse thee en ontdek de '
+               'antieke ruïnes in de omgeving.',
+    'Verenigde Arabische Emiraten': 'De Emiraten combineren luxe, zon en spectaculaire architectuur. In {plaats} vind je '
+                                    'witte stranden, enorme malls en woestijnsafari\'s. Van oktober tot april is het er '
+                                    'ideaal weer: warm, maar niet te heet.',
+    'Italië': 'Italië staat voor lekker eten, mooie natuur en veel cultuur. In {plaats} proef je echte pasta, pizza en '
+              'gelato, en ontdek je oude stadjes en mooie uitzichten. La dolce vita in optima forma!',
+    'Thailand': 'Thailand is het land van de glimlach. Denk aan tropische stranden, kleurrijke tempels, drijvende markten '
+                'en heerlijk straateten. In {plaats} kom je helemaal tot rust onder de palmbomen.',
+    'Oostenrijk': 'Oostenrijk is in de winter een paradijs voor wintersporters, met goed onderhouden pistes en gezellige '
+                  'après-ski. In de zomer kun je er prachtig wandelen. Vanuit {plaats} heb je de bergen letterlijk voor '
+                  'de deur.',
+    'Curaçao': 'Curaçao heeft het hele jaar door tropisch weer, kleurrijke huisjes in Willemstad en idyllische baaitjes. '
+               'Rond {plaats} snorkel je tussen schildpadden en tropische vissen. En Nederlands spreken ze er ook nog!',
+    'Portugal': 'Portugal is ontspannen, betaalbaar en zonnig. Rond {plaats} vind je goudgele stranden, indrukwekkende '
+                'kliffen en gezellige visrestaurantjes. Vergeet niet een pastel de nata te proberen!',
+    'Indonesië': 'Indonesië is een land vol afwisseling: rijstvelden, vulkanen, tempels en tropische stranden. In {plaats} '
+                 'beleef je de warme gastvrijheid en de heerlijke Indonesische keuken.',
+    'Oman': 'Oman is de rustige, authentieke parel van het Midden-Oosten. Denk aan woestijnen, bergen, wadi\'s en mooie '
+            'stranden. In {plaats} geniet je van rust, zon en oosterse sfeer.',
+    'Tunesië': 'Tunesië is een betaalbare zonbestemming met lange zandstranden en een rijke geschiedenis. Rond {plaats} '
+               'bezoek je oude medina\'s en souks, en geniet je van de Noord-Afrikaanse keuken.',
+    'Marokko': 'Marokko is kleurrijk en sfeervol: drukke souks, prachtige riads, de woestijn en het Atlasgebergte. In '
+               '{plaats} proef je tajine en muntthee en dompel je je onder in een andere wereld, op maar een paar uur vliegen.',
+    'Bulgarije': 'Bulgarije is een van de voordeligste zonbestemmingen van Europa. Aan de Zwarte Zee vind je brede '
+                 'zandstranden en een levendige sfeer. In {plaats} krijg je veel vakantie voor weinig geld.',
+    'Bonaire': 'Bonaire is een duikersparadijs met het hele jaar door zon. Het eiland is rustig en ongerept, met flamingo\'s, '
+               'zoutpannen en kristalhelder water. In {plaats} kom je helemaal tot rust.',
+    'Cyprus': 'Cyprus heeft de meeste zonuren van Europa. Rond {plaats} vind je mooie stranden, oude kloosters en '
+              'Griekse en Romeinse ruïnes. Ook in het voor- en najaar is het er heerlijk warm.',
+    'Dominicaanse Republiek': 'De Dominicaanse Republiek is pure Caribische vakantie: palmbomen, witte stranden en '
+                              'turquoise zee. In {plaats} ga je all inclusive helemaal los, of je ontdekt watervallen en '
+                              'tropische natuur.',
+    'Albanië': 'Albanië is de verrassing van Europa: ongerepte stranden, helder water en nog lekker betaalbaar. Rond '
+               '{plaats} ontdek je mooie baaien, bergen en historische stadjes.',
+    'Montenegro': 'Montenegro is klein, maar wat een natuur! Denk aan de Baai van Kotor, hoge bergen en mooie stranden. In '
+                  '{plaats} combineer je zon en zee met oude stadjes vol sfeer.',
+    'Kroatië': 'Kroatië heeft een prachtige kust met honderden eilanden, helder water en historische steden. Rond {plaats} '
+               'geniet je van de zon, verse vis en de mooie Adriatische Zee.',
+    'Malta': 'Malta is klein, zonnig en vol geschiedenis. Rond {plaats} vind je mooie baaien, eeuwenoude vestingsteden en '
+             'helder water om in te snorkelen.',
+    'Duitsland': 'Duitsland ligt dichtbij en is verrassend veelzijdig: gezellige steden, mooie natuur en uitstekende '
+                 'wellnesshotels. In {plaats} heb je alles voor een ontspannen trip.',
+    'Tsjechië': 'Tsjechië is bekend om het sprookjesachtige Praag, goed bier en lage prijzen. In {plaats} wandel je door '
+                'historische straatjes en geniet je van de Boheemse keuken.',
+    'Verenigde Staten': 'De Verenigde Staten zijn groots in alles: wereldsteden, nationale parken en eindeloze stranden. '
+                        'In {plaats} beleef je de echte American way of life.',
+    'Sri Lanka': 'Sri Lanka is een tropisch eiland vol theeplantages, olifanten, tempels en mooie stranden. In {plaats} '
+                 'beleef je de warme gastvrijheid van de Sri Lankanen.',
+    'Tanzania': 'Tanzania is het land van de safari en van het paradijselijke Zanzibar. Rond {plaats} vind je witte '
+                'stranden, turquoise water en een ontspannen eilandsfeer.',
+    'Malediven': 'De Malediven zijn het ultieme tropische paradijs: witte stranden, palmbomen en het helderste water dat je '
+                 'ooit hebt gezien. In {plaats} draait alles om rust en luxe.',
+    'Mauritius': 'Mauritius is een tropisch eiland in de Indische Oceaan met witte stranden, lagunes en groene bergen. In '
+                 '{plaats} geniet je van luxe, rust en een mix van culturen.',
+    'Kaapverdië': 'Kaapverdië heeft het hele jaar door zon, op maar zes uur vliegen. Rond {plaats} vind je eindeloze '
+                  'zandstranden en een relaxte, Afrikaanse sfeer.',
+    'Gambia': 'Gambia is de vriendelijke kust van West-Afrika: brede stranden, kleurrijke markten en veel vogels. Rond '
+              '{plaats} beleef je een vakantie met zon en een echt Afrikaans tintje.',
+    'Aruba': 'Aruba is het zonnigste eiland van de Cariben, met witte stranden en altijd een verkoelende passaatwind. In '
+             '{plaats} geniet je van zon, zee en Caribische sfeer.',
+    'Jamaica': 'Jamaica staat voor reggae, relaxte vibes en prachtige stranden. Rond {plaats} vind je watervallen, '
+               'tropische natuur en de heerlijke jerk-keuken.',
+    'Mexico': 'Mexico heeft witte stranden, Maya-tempels en een kleurrijke cultuur. In {plaats} geniet je van de Caribische '
+              'zee en echte Mexicaanse taco\'s.',
+    'Zwitserland': 'Zwitserland is het land van indrukwekkende bergen, heldere meren en gezellige dorpjes. In {plaats} '
+                   'geniet je van de frisse berglucht en de prachtige natuur.',
+    'Georgië': 'Georgië is een verborgen parel tussen Europa en Azië: hoge bergen, oude kloosters, lekkere wijn en een '
+               'bijzondere keuken. In {plaats} ontdek je een land dat nog lekker onbekend is.',
+    'Frankrijk': 'Frankrijk staat voor goed eten, mooie wijnen en heel veel afwisseling. In {plaats} geniet je van het '
+                 'savoir-vivre: een croissant bij het ontbijt en een goed glas wijn bij het diner.',
+}
+ALGEMEEN = ('{land} is een heerlijke bestemming om er even helemaal tussenuit te gaan. In {plaats} kun je genieten van de '
+            'omgeving, de lokale keuken en natuurlijk van een welverdiende vakantie.')
+
+VERZORGING_UITLEG = {
+    'all inclusive': 'Je verblijft op basis van all inclusive: ontbijt, lunch, diner, snacks en lokale drankjes zijn bij '
+                     'de prijs inbegrepen. Zo weet je vooraf precies waar je aan toe bent.',
+    'ultra all inclusive': 'Je verblijft op basis van ultra all inclusive: alle maaltijden, snacks en ook veel '
+                           'internationale drankjes zijn inbegrepen.',
+    'volpension': 'Je verblijft op basis van volpension: ontbijt, lunch en diner zijn bij de prijs inbegrepen.',
+    'halfpension': 'Je verblijft op basis van halfpension: ontbijt en diner zijn bij de prijs inbegrepen. Overdag ben je '
+                   'vrij om de omgeving te ontdekken en ergens een hapje te eten.',
+    'logies en ontbijt': 'Je verblijft op basis van logies en ontbijt, zodat je elke dag goed begint. Lunch en diner kies '
+                         'je zelf, in het hotel of in een van de restaurantjes in de buurt.',
+    'logies': 'Je verblijft op basis van logies, dus zonder maaltijden. Zo ben je helemaal vrij om te eten waar en '
+              'wanneer je wilt.',
+}
+
+
+def sleutel(titel):
+    t = unicodedata.normalize('NFD', (titel or '').lower())
+    t = ''.join(c for c in t if not unicodedata.combining(c))
+    t = re.sub(r'\b(hotel|resort|by|affiliated|the|appartementen|apartments|wellness|spa|en|and|amp)\b', '', t)
+    return re.sub(r'[^a-z0-9]', '', t)
+
+
+def land_van(d):
+    land = (d.get('land') or '').strip()
+    return LAND_ALIAS.get(land, land)
+
+
+def duur_groep(dagen):
+    return 'kort' if dagen <= 6 else ('week' if dagen <= 9 else 'lang')
+
+
+def verzorging_van(d):
+    v = (d.get('verzorging') or '').strip().lower()
+    return 'logies en ontbijt' if v == 'logies ontbijt' else v
+
+
+def geschikt(d, morgen):
+    if d.get('eigen') or not d.get('vlucht') or not d.get('foto') or not d.get('link'):
+        return False
+    dagen, sterren, prijs = d.get('dagen') or 0, d.get('sterren') or 0, d.get('prijs') or 0
+    if not (4 <= dagen <= 16) or sterren < 3 or prijs < 99:
+        return False
+    land = land_van(d)
+    if len(land) < 4 or land.lower() == 'hotel':  # rare landnamen uit de feed (codes, 'hotel') overslaan
+        return False
+    if d.get('vertrek') and d['vertrek'] < morgen:
+        return False
+    return True
+
+
+def kies(deals, vandaag, geschiedenis):
+    morgen = (vandaag + timedelta(days=1)).isoformat()
+    kandidaten = [d for d in deals if geschikt(d, morgen)]
+    if not kandidaten:
+        return None, None
+
+    # gemiddelde dagprijs per groep vergelijkbare reizen (mediaan, zodat uitschieters niet meetellen)
+    groepen = {}
+    for d in kandidaten:
+        ppd = d['prijs'] / d['dagen']
+        groepen.setdefault((land_van(d), d['sterren'], duur_groep(d['dagen'])), []).append(ppd)
+        groepen.setdefault((land_van(d), d['sterren']), []).append(ppd)
+        groepen.setdefault((land_van(d),), []).append(ppd)
+    alles = statistics.median(d['prijs'] / d['dagen'] for d in kandidaten)
+
+    def vergelijk(d):
+        for k in ((land_van(d), d['sterren'], duur_groep(d['dagen'])), (land_van(d), d['sterren']), (land_van(d),)):
+            if len(groepen.get(k, [])) >= 6:
+                return statistics.median(groepen[k]), len(groepen[k]), len(k)
+        return alles, len(kandidaten), 0
+
+    recent = {g.get('sleutel') for g in geschiedenis[:30]}
+    recente_landen = {g.get('land') for g in geschiedenis[:3]}
+
+    def te_mooi(d):
+        # veel te goedkoop vergeleken met de rest is meestal een fout in de feed (verkeerde prijs of reisduur)
+        ppd = d['prijs'] / d['dagen']
+        return ppd < 18 or ppd < vergelijk(d)[0] * 0.4
+
+    def score(d):
+        ppd = d['prijs'] / d['dagen']
+        mediaan, _, _ = vergelijk(d)
+        s = min((1 - ppd / mediaan) * 100, 55)     # 30% goedkoper dan vergelijkbaar = 30 punten
+        s += (d.get('korting') or 0) * 1.5
+        s += d['sterren'] * 4
+        v = verzorging_van(d)
+        s += {'all inclusive': 12, 'ultra all inclusive': 14, 'volpension': 8, 'halfpension': 6,
+              'logies en ontbijt': 3}.get(v, 0)
+        if d.get('luchthaven') in NL_LUCHTHAVENS:
+            s += 6
+        if d['dagen'] >= 7:
+            s += 8
+        return s
+
+    volgorde = sorted((d for d in kandidaten if not te_mooi(d)), key=score, reverse=True) or kandidaten
+    for d in volgorde:
+        if sleutel(d['titel']) in recent or land_van(d) in recente_landen:
+            continue
+        return d, vergelijk(d)
+    return volgorde[0], vergelijk(volgorde[0])
+
+
+def datum_nl(iso):
+    j, m, dg = (int(x) for x in iso[:10].split('-'))
+    return f'{dg} {MAANDEN[m - 1]} {j}'
+
+
+def euro(n):
+    return f'€{round(n):,}'.replace(',', '.') + ',-'
+
+
+def teksten(d, vergelijking):
+    land, plaats = land_van(d), (d.get('plaats') or '').strip() or land_van(d)
+    naam = (d.get('hotel') or '').strip() or d['titel']
+    sterren, dagen = d['sterren'], d['dagen']
+    v = verzorging_van(d)
+
+    acc = (f'{naam} is een {sterren}-sterrenaccommodatie in {plaats}' + (f', {land}' if plaats != land else '') +
+           f'. Je verblijft hier {dagen} dagen' + (f' met vertrek op {datum_nl(d["vertrek"])}' if d.get('vertrek') else '') +
+           '. ')
+    acc += VERZORGING_UITLEG.get(v, 'Bekijk bij de aanbieder welke verzorging bij deze reis hoort.')
+
+    if d.get('luchthaven'):
+        vervoer = f'De vluchten zijn bij de prijs inbegrepen. Je vertrekt vanaf {d["luchthaven"]}. '
+    else:
+        vervoer = 'De vluchten zijn bij de prijs inbegrepen. Bij de aanbieder zie je vanaf welke luchthavens je kunt vertrekken. '
+    vervoer += ('Of de transfer van het vliegveld naar je accommodatie erbij zit, verschilt per reis: dat zie je bij het '
+                'boeken. Anders kun je die vaak als extra bijboeken, of een taxi of het openbaar vervoer nemen.')
+
+    bestemming = BESTEMMING.get(land, ALGEMEEN).format(plaats=plaats, land=land)
+
+    mediaan, aantal, niveau = vergelijking
+    ppd = d['prijs'] / dagen
+    if niveau and ppd < mediaan:
+        wat = {3: f'{sterren}-sterrenreizen van ongeveer {dagen} dagen naar {land}',
+               2: f'{sterren}-sterrenreizen naar {land}', 1: f'reizen naar {land}'}[niveau]
+        waarom = (f'We hebben vandaag alle vakanties in onze feed doorgespit. Vergelijkbare {wat} kosten gemiddeld '
+                  f'{euro(mediaan)} per persoon per dag. Bij deze deal betaal je {euro(ppd)} per dag: '
+                  f'{round((1 - ppd / mediaan) * 100)}% minder.')
+    else:
+        waarom = ('We hebben vandaag alle vakanties in onze feed doorgespit. Op prijs, sterren, verzorging en reisduur '
+                  'kwam deze reis er als beste uit.')
+    if d.get('korting'):
+        waarom += f' Daarbovenop geeft {d["aanbieder"]} nu {d["korting"]}% korting.'
+
+    boeken = ('Wil je meer weten over deze aanbieding of ben je benieuwd naar de foto\'s van de accommodatie? Klik dan op '
+              'de knop hieronder om naar de website van ' + d['aanbieder'] + ' te gaan. Let op: prijzen en '
+              'beschikbaarheid kunnen snel veranderen.')
+    return {'waarom': waarom, 'accommodatie': acc, 'vervoer': vervoer, 'bestemming': bestemming, 'boeken': boeken}
+
+
+def main():
+    nu = datetime.now(NL)
+    vandaag = nu.date()
+    pad_in, pad_uit = os.path.join(DOCS, 'deals.json'), os.path.join(DOCS, 'deal-van-de-dag.json')
+    deals = json.load(open(pad_in, encoding='utf-8'))['deals']
+    oud = {}
+    if os.path.exists(pad_uit):
+        try:
+            oud = json.load(open(pad_uit, encoding='utf-8'))
+        except Exception:
+            oud = {}
+    geschiedenis = oud.get('geschiedenis', [])
+
+    # al een deal gekozen vandaag en staat hij nog in de feed? dan laten we hem staan
+    links = {d['link'] for d in deals}
+    if oud.get('datum') == vandaag.isoformat() and oud.get('deal', {}).get('link') in links:
+        print(f"Deal van de dag stond al: {oud['deal']['titel']}")
+        return
+    if geschiedenis and geschiedenis[0].get('datum') == vandaag.isoformat():
+        geschiedenis = geschiedenis[1:]  # keuze van vandaag opnieuw maken (deal was uit de feed verdwenen)
+
+    deal, vergelijking = kies(deals, vandaag, geschiedenis)
+    if not deal:
+        print('Geen geschikte deal gevonden; deal-van-de-dag.json blijft zoals hij was.', file=sys.stderr)
+        return
+    deal = dict(deal, land=land_van(deal), verzorging=deal.get('verzorging') or '')
+    uit = {
+        'datum': vandaag.isoformat(),
+        'datum_tekst': f'{DAGNAMEN[vandaag.weekday()]} {vandaag.day} {MAANDEN[vandaag.month - 1]}',
+        'bijgewerkt': datetime.now(timezone.utc).isoformat(timespec='minutes'),
+        'deal': deal,
+        'teksten': teksten(deal, vergelijking),
+        'geschiedenis': ([{'datum': vandaag.isoformat(), 'titel': deal['titel'], 'land': deal['land'],
+                           'sleutel': sleutel(deal['titel']), 'prijs': deal['prijs'], 'link': deal['link']}]
+                         + geschiedenis)[:60],
+    }
+    with open(pad_uit, 'w', encoding='utf-8') as fh:
+        json.dump(uit, fh, ensure_ascii=False, indent=1)
+    print(f"Deal van de dag: {deal['titel']} ({deal['land']}) {euro(deal['prijs'])} bij {deal['aanbieder']}")
+
+
+if __name__ == '__main__':
+    main()
