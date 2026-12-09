@@ -1,4 +1,4 @@
-"""Maakt van de deal van de dag een Instagram story (1080x1920) in de huisstijl.
+"""Maakt van de deal van de dag een Instagram story (1080x1920) in de stijl van de eigen stories.
 
 Leest docs/deal-van-de-dag.json en schrijft:
 - docs/deal-van-de-dag/story.jpg            (altijd de story van vandaag)
@@ -24,7 +24,10 @@ MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augu
 
 
 def font(dik, grootte):
-    return ImageFont.truetype(os.path.join(DOCS, 'fonts', 'Oxygen-Bold.ttf' if dik else 'Oxygen-Regular.ttf'), grootte)
+    """Nunito (variabel lettertype): Black voor koppen, ExtraBold voor de rest."""
+    f = ImageFont.truetype(os.path.join(DOCS, 'fonts', 'Nunito.ttf'), grootte)
+    f.set_variation_by_name('Black' if dik else 'ExtraBold')
+    return f
 
 
 def haal_foto(url):
@@ -82,90 +85,80 @@ def euro(n):
     return f'€{round(n):,}'.replace(',', '.') + ',-'
 
 
+def schaduwtekst(doek, xy, tekst, f, kleur='white', blur=10, sterkte=150):
+    """Witte tekst met een zachte schaduw, zodat hij op elke foto leesbaar is."""
+    laag = Image.new('RGBA', doek.size, (0, 0, 0, 0))
+    ImageDraw.Draw(laag).text((xy[0] + 3, xy[1] + 5), tekst, font=f, fill=(0, 0, 0, sterkte))
+    laag = laag.filter(ImageFilter.GaussianBlur(blur))
+    doek.paste(laag, (0, 0), laag)
+    ImageDraw.Draw(doek).text(xy, tekst, font=f, fill=kleur)
+
+
+def passend(draw, tekst, dik, start, breed, minimaal=70):
+    g = start
+    while g > minimaal and draw.textlength(tekst, font=font(dik, g)) > breed:
+        g -= 4
+    return font(dik, g)
+
+
 def maak(j):
+    """Stijl zoals de eigen Bonaire-story: foto over het hele scherm, grote witte bestemming in het midden,
+    korte subregel, blauwe prijsbalk en onderin veel ruimte voor de linksticker."""
     d = j['deal']
-    naam = d.get('hotel') or d['titel']
-    plaats = d.get('plaats') or d['land']
-    m = re.search(r'(\d+)% goedkoper', j.get('teksten', {}).get('waarom', ''))
-    korting = d.get('korting') or (int(m.group(1)) if m else None)
+    plaats = (d.get('plaats') or d['land']).strip()
+    doek = vul(haal_foto(d['foto']), B, H).convert('RGBA')
 
-    doek = Image.new('RGB', (B, H), DONKER)
-    foto_h = 1180
-    doek.paste(vul(haal_foto(d['foto']), B, foto_h), (0, 0))
-
-    # zachte overgang van foto naar donkerblauw, en een donker randje bovenaan voor het logo
-    verloop = Image.new('L', (1, H), 0)
+    # lichte donkere waas achter de tekst (midden) en bovenin voor het 'via'-regeltje
+    waas = Image.new('L', (1, H), 0)
     for y in range(H):
-        if y < 260:
-            verloop.putpixel((0, y), int(150 * (1 - y / 260)))
-        elif y > foto_h - 420:
-            verloop.putpixel((0, y), min(255, int(255 * (y - (foto_h - 420)) / 420)))
-    doek.paste(Image.new('RGB', (B, H), DONKER), (0, 0), verloop.resize((B, H)))
-
+        midden = max(0, 1 - abs(y - 760) / 520)
+        boven = max(0, 1 - y / 300)
+        waas.putpixel((0, y), int(95 * midden ** 1.3 + 90 * boven))
+    zwart = Image.new('RGBA', (B, H), (0, 0, 0, 255))
+    doek.paste(zwart, (0, 0), waas.resize((B, H)))
     draw = ImageDraw.Draw(doek)
-    logo = Image.open(os.path.join(HIER, 'story', 'logo-wit.png')).convert('RGBA')
-    logo = logo.resize((420, round(logo.height * 420 / logo.width)), Image.LANCZOS)
-    doek.paste(logo, ((B - logo.width) // 2, 70), logo)
 
-    # label "Deal van de dag" + datum
-    j_, mnd, dag = (int(x) for x in j['datum'].split('-'))
-    y = 860
-    x2, y2 = pil(draw, (70, y), 'DEAL VAN DE DAG', font(True, 44), GEEL, DONKER)
-    draw.text((x2 + 24, y + 22), f'{dag} {MAANDEN[mnd - 1]}', font=font(True, 40), fill='white')
+    # klein regeltje rechtsboven, zoals "Via de VakantieDiscounter"
+    via = f'Via {d["aanbieder"]}'
+    f_via = font(False, 38)
+    schaduwtekst(doek, (B - 60 - draw.textlength(via, font=f_via), 230), via, f_via, blur=6, sterkte=170)
 
-    # hotelnaam (max 3 regels), sterren, plaats
-    y = y2 + 40
-    f_naam = font(True, 84 if len(naam) < 26 else 70)
-    for r in regels(draw, naam, f_naam, B - 140)[:3]:
-        draw.text((70, y), r, font=f_naam, fill='white')
-        y += f_naam.size + 14
-    y += 6
-    if d.get('sterren'):
-        for i in range(d['sterren']):
-            ster(draw, 70 + 26 + i * 58, y + 26, 26, GEEL)
-        y += 70
-    draw.text((70, y), f'{plaats}, {d["land"]}' if plaats != d['land'] else plaats, font=font(False, 46),
-              fill=(220, 236, 243))
-    y += 80
+    # label
+    f_label = font(False, 40)
+    label = 'DEAL VAN DE DAG'
+    lw = draw.textlength(label, font=f_label) + 56
+    pil(draw, ((B - lw) / 2, 470), label, f_label, GEEL, DONKER, px=28, py=14)
 
-    # feiten in pillen
-    feiten = [f'{d["dagen"]} dagen']
+    # bestemming groot in hoofdletters (zo nodig over twee regels)
+    titel = plaats.upper()
+    f_titel = passend(draw, titel, True, 170, B - 120, minimaal=110)
+    rijen = [titel] if draw.textlength(titel, font=f_titel) <= B - 120 else regels(draw, titel, f_titel, B - 120)[:2]
+    y = 590
+    for r in rijen:
+        schaduwtekst(doek, ((B - draw.textlength(r, font=f_titel)) / 2, y), r, f_titel)
+        y += int(f_titel.size * 1.05)
+
+    # subregel: land + verzorging, of het hotel
+    stukken = [d['land']] if plaats.lower() != d['land'].lower() else []
     if d.get('verzorging'):
-        feiten.append(d['verzorging'])
-    if d.get('vlucht'):
-        feiten.append('incl. vlucht' + (f' vanaf {d["luchthaven"]}' if d.get('luchthaven') and len(feiten) < 2 else ''))
-    x = 70
-    for f_ in feiten:
-        w = draw.textlength(f_, font=font(True, 38)) + 56
-        if x + w > B - 70:
-            x, y = 70, y + 96
-        x, _ = pil(draw, (x, y), f_, font(True, 38), (255, 255, 255), DONKER, px=28, py=16)
-        x += 16
-    y += 140
+        stukken.append(d['verzorging'].lower() if stukken else d['verzorging'])
+    sub = ', '.join(stukken) + (' incl. vlucht' if d.get('vlucht') else '') if stukken else (d.get('hotel') or d['titel'])
+    sub = sub[0].upper() + sub[1:]
+    f_sub = passend(draw, sub, False, 66, B - 140, minimaal=44)
+    y += 10
+    schaduwtekst(doek, ((B - draw.textlength(sub, font=f_sub)) / 2, y), sub, f_sub, blur=8)
+    y += f_sub.size + 50
 
-    # prijs
-    draw.text((70, y), 'vanaf', font=font(False, 44), fill=(220, 236, 243))
-    f_prijs = font(True, 150)
-    draw.text((66, y + 40), euro(d['prijs']), font=f_prijs, fill='white')
-    pw = draw.textlength(euro(d['prijs']), font=f_prijs)
-    draw.text((86 + pw, y + 118), 'p.p.', font=font(True, 50), fill='white')
-    if korting:
-        # ronde sticker met het voordeel
-        cx, cy, r = B - 200, y + 120, 130
-        draw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=GEEL)
-        for t, f_, dy in ((f'-{korting}%', font(True, 76), -48), ('voordeel', font(True, 36), 38)):
-            w = draw.textlength(t, font=f_)
-            draw.text((cx - w / 2, cy + dy), t, font=f_, fill=DONKER)
-
-    # onderbalk
-    f_onder = font(True, 46)
-    t = 'Boek via de link in onze bio'
-    w = draw.textlength(t, font=f_onder) + 80
-    pil(draw, ((B - w) // 2, H - 250), t, f_onder, BLAUW, 'white', px=40, py=24)
-    t2 = 'vakantiedealsvoorjou.nl/deal-van-de-dag'
-    f2 = font(False, 36)
-    draw.text(((B - draw.textlength(t2, font=f2)) / 2, H - 110), t2, font=f2, fill=(200, 222, 232))
-    return doek
+    # blauwe prijsbalk
+    prijs = f'{d["dagen"]} dagen voor {euro(d["prijs"])}'
+    f_prijs = font(False, 76)
+    pw = draw.textlength(prijs, font=f_prijs)
+    a, dd = f_prijs.getmetrics()
+    x0, x1 = (B - pw) / 2 - 36, (B + pw) / 2 + 36
+    draw.rounded_rectangle((x0, y, x1, y + a + dd + 40), radius=18, fill=(25, 150, 230))
+    draw.text(((B - pw) / 2, y + 20), prijs, font=f_prijs, fill='white')
+    # onderste helft blijft leeg voor de linksticker
+    return doek.convert('RGB')
 
 
 def main():
