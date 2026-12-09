@@ -28,11 +28,13 @@ jobs:
         env:
           FEEDS: ${{ secrets.FEEDS }}
         run: python scripts/update_deals.py
+      - name: Deal van de dag kiezen
+        run: python scripts/deal_van_de_dag.py
       - name: Opslaan als er iets veranderd is
         run: |
           git config user.name "deals-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/deals.json docs/rapport.json
+          git add docs/deals.json docs/rapport.json docs/deal-van-de-dag.json
           if git diff --cached --quiet; then echo "Geen wijzigingen"; exit 0; fi
           git commit -m "Deals bijgewerkt $(date -u +%Y-%m-%d)"
           for poging in 1 2 3; do git pull --rebase -X theirs origin main && git push && exit 0; sleep 5; done
