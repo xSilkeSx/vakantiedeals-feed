@@ -1,5 +1,5 @@
 {
- "bijgewerkt": "2026-12-09T20:42+00:00",
+ "bijgewerkt": "2026-12-09T20:48+00:00",
  "feeds": [
   {
    "naam": "Prijsvrij",
@@ -1315,7 +1315,7 @@
   {
    "naam": "auto",
    "rijen": 725,
-   "deals": 64,
+   "deals": 63,
    "kolommen": [
     "product id",
     "name",
@@ -1346,34 +1346,32 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "H-MY-0514",
-    "name": "Nexus Resort Karambunai",
+    "product id": "T-MY-0572",
+    "name": "Historisch Malacca",
     "currency": "EUR",
-    "price": "56.00",
-    "description": "Het Nexus Resort & Spa Karambunai is een heerlijk resort heeft een adembenemende",
+    "price": "80.00",
+    "description": "Op slechts 2 uur rijden van Kuala Lumpur ligt de historische stad Malacca. Maak ",
     "producturl": "https://merchant.333travel.nl/c?c=4015&m=1949939&a=466779&r=productfeed&u=https%",
-    "imageurl": "https://static.333travel.nl/web-images/11/2024/673db16e9ad03/maleisie-kota-kinab",
+    "imageurl": "https://static.333travel.nl/web-images/07/2019/5d23194b2b1db/maleisie-malacca-ke",
     "categories": "Verre reizen",
     "duration": "1",
-    "durationtype": "nachten",
+    "durationtype": "dagen",
     "continent": "AS",
     "country": "Maleisië",
     "isocodedeparture": "MY",
     "isocodearrival": "MY",
-    "accommodationtype": "HOT",
     "unittype": "2PK",
-    "categorypath": "Verre reizen > Hotel > Maleisië",
-    "subcategories": "Hotel",
+    "categorypath": "Verre reizen > Tour > Maleisië",
+    "subcategories": "Tour",
     "subsubcategories": "Maleisië",
     "lastminute": "false",
     "flightincluded": "false",
     "unittype_1": "2PK",
     "value": "Boekingskosten a € 15,00 per persoon, met een minimum van € 30,00 per boeking",
-    "stars": "4",
-    "latitude": "5.976474",
-    "longitude": "116.115777",
+    "latitude": "3.1761674880981",
+    "longitude": "101.69494628906",
     "campaignid": "4015",
-    "productid": "H-MY-0514",
+    "productid": "T-MY-0572",
     "unittype1": "2PK"
    },
    "voorbeelden": {
@@ -1391,7 +1389,7 @@
       18
      ],
      [
-      "4.5",
+      "2",
       1
      ],
      [
@@ -1399,7 +1397,7 @@
       1
      ],
      [
-      "2",
+      "4.5",
       1
      ]
     ],
@@ -1691,32 +1689,31 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "200060",
-    "name": "Camping Le Hameau de l&apos;Ourthe",
+    "product id": "95177",
+    "name": "Summio Duc De Brabant",
     "currency": "EUR",
     "price": "0.00",
-    "description": "Camping Floreal Le Hameau de l'Ourthe ligt in Houffalize, midden in de Belgische",
+    "description": "Summio Duc De Brabant, gelegen in het Brabantse Land van de Hilver in Diessen-Ba",
     "producturl": "https://www.bungalowspecials.nl/bungalow/?tt=688_2451913_466779_&r=https%3A%2F%2",
-    "imageurl": "https://www.bungalowspecials.nl/img/_/landscape-large/200060/ea80e76b-d015-44a7-",
-    "city": "Houffalize",
-    "country": "België",
+    "imageurl": "https://www.bungalowspecials.nl/img/_/landscape-large/95177/f4b96688-0f60-42f6-a",
+    "chain": "Summio Parcs",
+    "city": "Diessen-Baarschot",
+    "country": "Nederland",
     "pets_allowed": "pets_allowed",
-    "latitude": "50.1296053",
-    "longitude": "5.6985726",
-    "price_after_discount": "69.00",
-    "price_standard": "69.00",
-    "province_region": "Wallonië",
-    "rating": "4",
-    "distance_from_acco": "0.1",
-    "water_type": "river",
+    "latitude": "51.4508",
+    "longitude": "5.19896",
+    "price_after_discount": "224.60",
+    "price_promotion_percent": "0",
+    "price_standard": "224.60",
+    "province_region": "Noord-Brabant",
+    "swimmingpool": "outdoor",
     "campaignid": "688",
-    "productid": "200060",
+    "productid": "95177",
     "petsallowed": "pets_allowed",
-    "priceafterdiscount": "69.00",
-    "pricestandard": "69.00",
-    "provinceregion": "Wallonië",
-    "distancefromacco": "0.1",
-    "watertype": "river"
+    "priceafterdiscount": "224.60",
+    "pricepromotionpercent": "0",
+    "pricestandard": "224.60",
+    "provinceregion": "Noord-Brabant"
    },
    "voorbeelden": {
     "country": [
@@ -1765,7 +1762,7 @@
       4
      ],
      [
-      "Andorra",
+      "Zweden",
       3
      ]
     ]
@@ -1812,15 +1809,15 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "14410",
-    "name": "Villa Mina",
+    "product id": "13155",
+    "name": "Boutique Fuik",
     "currency": "EUR",
-    "price": "1350.00",
+    "price": "1167.00",
     "producturl": "https://referral.byjune.nl/c?c=38109&m=2315707&a=466779&r=&u=https%3A%2F%2Fwww.b",
-    "imageurl": "https://images.corendonresources.com/L1E14410A1W1600H1066.jpg?v=260807111435",
+    "imageurl": "https://images.corendonresources.com/L1E13155A1W1600H1066.jpg?v=260513085026",
     "categories": "Zonvakantie",
-    "accommodationtype": "Villa",
-    "city": "Jan Thiel Baai",
+    "accommodationtype": "Appartement",
+    "city": "Willemstad",
     "country": "Curaçao",
     "departureairport": "AMS",
     "departuredate": "23/05/2027",
@@ -1828,24 +1825,24 @@
     "durationtype": "dagen",
     "flightincluded": "true",
     "iatadeparture": "AMS",
-    "imageurl_large": "https://images.corendonresources.com/L1E14410A1W1600H1066.jpg?v=260807111435",
-    "imageurl_small": "https://images.corendonresources.com/L1E14410A1W1024H684.jpg?v=260807111435",
-    "latitude": "12.084868434332996",
-    "longitude": "-68.86694715090582",
-    "province": "Jan Thiel Baai",
-    "rating": "9,0",
-    "region": "Jan Thiel Baai",
+    "imageurl_large": "https://images.corendonresources.com/L1E13155A1W1600H1066.jpg?v=260513085026",
+    "imageurl_small": "https://images.corendonresources.com/L1E13155A1W1024H684.jpg?v=260513085026",
+    "latitude": "12.097330653117515",
+    "longitude": "-68.84862893914745",
+    "province": "Willemstad",
+    "rating": "9,5",
+    "region": "Willemstad",
     "servicetype": "Logies",
     "stars": "4",
-    "accommodationcode": "CWMIN",
+    "accommodationcode": "CWBOU",
     "categorypath": "Zonvakantie",
-    "extrainfo": "3-kamervilla Privézwembad (Luxe)",
+    "extrainfo": "Studio Deluxe (Fuik 1-4-6-7-8-9)",
     "lastminute": "false",
     "subcategories": "Zonvakantie",
     "campaignid": "38109",
-    "productid": "14410",
-    "imageurllarge": "https://images.corendonresources.com/L1E14410A1W1600H1066.jpg?v=260807111435",
-    "imageurlsmall": "https://images.corendonresources.com/L1E14410A1W1024H684.jpg?v=260807111435"
+    "productid": "13155",
+    "imageurllarge": "https://images.corendonresources.com/L1E13155A1W1600H1066.jpg?v=260513085026",
+    "imageurlsmall": "https://images.corendonresources.com/L1E13155A1W1024H684.jpg?v=260513085026"
    },
    "voorbeelden": {
     "stars": [
@@ -1910,11 +1907,11 @@
       15
      ],
      [
-      "4",
+      "5",
       1
      ],
      [
-      "5",
+      "4",
       1
      ]
     ],
@@ -2766,29 +2763,29 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "BLE_4pr2",
-    "name": "Lakeside Resort Brielle",
+    "product id": "CUS_fv14comfort",
+    "name": "Cape Helius",
     "currency": "EUR",
     "price": "0.00",
     "producturl": "https://tc.tradetracker.net/?c=20132&m=1889063&a=466779&r=productfeed&u=https%3A",
-    "imageurl": "https://mss-p-014-delivery.stylelabs.cloud/api/public/content/9200536-original",
+    "imageurl": "https://mss-p-014-delivery.stylelabs.cloud/api/public/content/9087699-original",
     "accommodationtype": "B",
     "country": "NL",
     "region": "South_Holland",
-    "accommodation": "4pr2",
-    "accommodationname": "Sunset 4",
+    "accommodation": "fv14comfort",
+    "accommodationname": "FV14 Comfort",
     "brand": "Landal",
     "language": "nl-NL",
-    "duration": "2",
-    "parkid": "BLE",
-    "place": "Zwartewaal",
-    "postal_code": "3238 LZ",
-    "stars": "4.0",
-    "fromprice": "371.97",
+    "duration": "4",
+    "parkid": "CUS",
+    "place": "Hellevoetsluis",
+    "postal_code": "3221 LZ",
+    "stars": "4.2",
+    "fromprice": "711.65",
     "source_market": "NL",
     "campaignid": "20132",
-    "productid": "BLE_4pr2",
-    "postalcode": "3238 LZ",
+    "productid": "CUS_fv14comfort",
+    "postalcode": "3221 LZ",
     "sourcemarket": "NL"
    },
    "voorbeelden": {
@@ -2828,51 +2825,51 @@
     ],
     "fromprice": [
      [
-      "287.68",
+      "317.40",
       2
      ],
      [
-      "313.23",
-      2
-     ],
-     [
-      "477.27",
-      2
-     ],
-     [
-      "371.97",
+      "711.65",
       1
      ],
      [
-      "351.55",
+      "236.10",
       1
      ],
      [
-      "427.00",
+      "252.10",
       1
      ],
      [
-      "359.55",
+      "292.10",
       1
      ],
      [
-      "400.55",
+      "308.22",
       1
      ],
      [
-      "331.57",
+      "363.80",
       1
      ],
      [
-      "289.97",
+      "319.15",
       1
      ],
      [
-      "291.50",
+      "517.45",
       1
      ],
      [
-      "244.60",
+      "344.25",
+      1
+     ],
+     [
+      "372.90",
+      1
+     ],
+     [
+      "322.41",
       1
      ]
     ],
@@ -2924,7 +2921,7 @@
   {
    "naam": "auto",
    "rijen": 20083,
-   "deals": 361,
+   "deals": 360,
    "kolommen": [
     "campaignid",
     "category",
@@ -2957,33 +2954,32 @@
     "value"
    ],
    "voorbeeldrij": {
-    "id": "12166",
+    "id": "536539",
     "campaignid": "36474",
-    "name": "Eresin Hotels Sultanahmet",
-    "price": "255.04",
+    "name": "Oskars Studios",
+    "price": "0.00",
     "url": "https://reisknaller.nl/reizen/?tt=36474_2386688_466779_productfeed&r=https%3A%2F",
-    "image": "https://static.reisknaller.nl/12166/eresin-sultanahmet-istanbul-01.jpg",
-    "description": "<span itemprop=\"description\"><h3>Ligging</h3><p>Dit hotel ligt midden in het cen",
-    "category": "turkije > istanbul-province > istanbul",
-    "categorypath": "turkije > istanbul-province > istanbul",
-    "value": "turkije > istanbul-province > istanbul",
-    "city": "Istanbul",
+    "image": "https://static.reisknaller.nl/536539/oskars-studios-lassi-01.jpg",
+    "description": "<span itemprop=\"description\"><h3>Ligging</h3><p>Dit aparthotel ligt direct aan h",
+    "category": "griekenland > kefalonia > lassi",
+    "categorypath": "griekenland > kefalonia > lassi",
+    "value": "griekenland > kefalonia > lassi",
+    "city": "Lassi",
     "continent": "Europa",
-    "country": "Turkije",
-    "departuredate": "2027-01-22",
+    "country": "Griekenland",
     "duration": "5",
     "durationtype": "dagen",
     "flightincluded": "1",
-    "isocodearrival": "TR",
+    "isocodearrival": "GR",
     "isocodedeparture": "NL",
-    "latitude": "41.003584203797",
-    "longitude": "28.974735885858",
+    "latitude": "38.17586258",
+    "longitude": "20.48066675",
     "minpersons": "2",
-    "province": "Istanbul",
-    "rating": "9.3",
-    "region": "Istanbul",
-    "servicetype": "Logies/Ontbijt",
-    "stars": "5",
+    "province": "Kefalonia",
+    "rating": "9",
+    "region": "Kefalonia",
+    "servicetype": "Unknown",
+    "stars": "3",
     "transporttype": "vl"
    },
    "voorbeelden": {
@@ -3055,12 +3051,12 @@
       460
      ],
      [
-      "Cyprus",
-      326
+      "Marokko",
+      425
      ],
      [
-      "Bulgarije",
-      316
+      "Cyprus",
+      326
      ]
     ],
     "duration": [
@@ -3081,48 +3077,48 @@
       654
      ],
      [
-      "italie > latium > rome",
-      451
-     ],
-     [
       "spanje > omgeving-barcelona > barcelona",
       340
      ],
      [
-      "portugal > lissabon-regio-en-setubal > l",
-      271
+      "spanje > madrid > madrid",
+      266
      ],
      [
-      "italie > veneto > venetie",
-      233
+      "marokko > landinwaarts > marrakech",
+      208
      ],
      [
       "italie > upper-italiaanse-lakes-lake-gar",
       204
      ],
      [
-      "italie > tuscany > florence",
-      163
+      "italie > lombardije > milaan",
+      191
      ],
      [
-      "canarische-eilanden > gran-canaria > pla",
-      106
+      "spanje > costa-blanca > benidorm",
+      166
      ],
      [
-      "oostenrijk > wenen-en-omgeving > wenen",
-      59
+      "bulgarije > bulgaarse-riviera-het-zuiden",
+      153
      ],
      [
-      "egypte > cairo > cairo",
-      45
+      "turkije > turkse-riviera > alanya",
+      148
      ],
      [
-      "spanje > mallorca > puerto-de-pollensa",
-      31
+      "egypte > rode-zee > hurghada",
+      90
      ],
      [
-      "griekenland > rhodos > kolymbia",
-      22
+      "spanje > costa-dorada > salou",
+      88
+     ],
+     [
+      "griekenland > kreta > rethimnon",
+      66
      ]
     ]
    },
@@ -3506,26 +3502,26 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "d497fd00d0df35ecbe6dabf64eb2dc65a4a65def",
-    "name": "Fletcher Parkhotel Olsberg-Winterberg",
+    "product id": "a2079f2b42231e2db3366623afb001c6dc31df1e",
+    "name": "Hey Lou Hotel Monheim am Rhein",
     "currency": "EUR",
-    "price": "62.50",
-    "description": "Fletcher Parkhotel Olsberg-Winterberg ligt in het groene Sauerland, tussen de sf",
+    "price": "44.23",
+    "description": "Met een ideale ligging tussen Düsseldorf en Keulen vind je het Hey Lou Hotel Mon",
     "producturl": "https://www.zoweg.nl/tradetracker/?tt=2301_750467_466779_productfeed&r=https%3A%",
-    "imageurl": "https://www.zoweg.nl/getimage/accommodations/202610/212/159/1160_127755.jpg",
-    "productid": "1160",
+    "imageurl": "https://www.zoweg.nl/getimage/accommodations/202609/212/159/1029_127592.jpg",
+    "productid": "1029",
     "price_currency": "EUR",
     "categorypath": "nl//",
     "country": "Duitsland",
-    "region": "Noord-Rijnland Westfalen",
-    "province": "Noord-Rijnland Westfalen",
+    "region": "Düsseldorf en omgeving",
+    "province": "Düsseldorf en omgeving",
     "continent": "Europa",
-    "city": "Olsberg",
+    "city": "Monheim am Rhein",
     "accommodationtype": "HOT",
-    "latitude": "51.355449",
-    "longitude": "8.485989",
+    "latitude": "51.100789",
+    "longitude": "6.885693",
     "isocodearrival": "DE",
-    "rating": "7.97",
+    "rating": "8.45",
     "stars": "0",
     "campaignid": "2301",
     "pricecurrency": "EUR"
