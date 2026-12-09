@@ -1,13 +1,33 @@
-/* Deal van de dag: vult elk element met class "vdd" met docs/deal-van-de-dag.json. */
+/* Deal van de dag: vult elk element met class "vdd" met docs/deal-van-de-dag.json.
+   Met ?datum=JJJJ-MM-DD in de link toont hij de deal van die dag uit het archief (docs/deal-van-de-dag/). */
 (function(){
 var BASIS='https://xsilkesx.github.io/vakantiedeals-feed/';
 var LOGOS={'vakantiedealsvoorjou':'vakantiedeals-voor-jou','prijsvrij':'prijsvrij','devakantiediscounter':'de-vakantiediscounter','vakantiediscounter':'de-vakantiediscounter','corendon':'corendon','sunweb':'sunweb','elizawashere':'eliza-was-here','dreizen':'d-reizen','bebsy':'bebsy','centerparcs':'center-parcs','landal':'landal','byjune':'by-june','beerzebulten':'beerze-bulten','zoweg':'zoweg','roompot':'roompot','bungalowspecials':'bungalowspecials','333travel':'333travel','reisknaller':'reisknaller','zoover':'zoover','vialuxury':'vialuxury'};
 var MAANDEN=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+var CSS='.vdd .vdd-oud{margin:0 0 18px!important;padding:12px 16px!important;border-radius:12px;background:#fff3d6;color:#6b4300;font-size:15px!important}.vdd .vdd-oud a{color:#2b7f9c!important;font-weight:700}.vdd .vdd-archief{margin:44px 0 0!important;padding:28px 0 0!important;border-top:1px solid #dbe6ee}.vdd .vdd-archief h2{font-family:inherit!important;font-size:26px!important;line-height:1.2!important;font-weight:700!important;color:#4caac9!important;margin:0 0 16px!important;padding:0!important}.vdd .vdd-raster{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;list-style:none!important;margin:0!important;padding:0!important}.vdd .vdd-raster li{margin:0!important;padding:0!important;list-style:none!important}.vdd .vdd-raster li::before,.vdd .vdd-raster li::marker{content:none!important;display:none!important}.vdd .vdd-kaart{display:flex!important;flex-direction:column;height:100%;border:1px solid #dbe6ee!important;border-radius:14px;overflow:hidden;background:#fff;color:#0b2236!important;text-decoration:none!important;box-shadow:0 4px 14px rgba(11,58,91,.06);transition:transform .2s,box-shadow .2s}.vdd .vdd-kaart:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(11,58,91,.14)}.vdd .vdd-kaart__beeld{position:relative;height:130px;background:#e6eef4}.vdd .vdd-kaart__beeld img{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;margin:0!important;object-fit:cover;border:0!important;border-radius:0!important}.vdd .vdd-kaart__datum{position:absolute;top:10px;left:10px;padding:5px 10px;border-radius:99px;background:#fff;color:#0b2236;font-size:12px;font-weight:700;line-height:1}.vdd .vdd-kaart__body{display:flex;flex-direction:column;gap:4px;padding:12px 14px 14px!important;flex:1}.vdd .vdd-kaart__titel{font-size:16px;font-weight:700;line-height:1.25;color:#111}.vdd .vdd-kaart__info{font-size:13px;color:#4d6577;line-height:1.35}.vdd .vdd-kaart__prijs{margin-top:auto;padding-top:6px;font-size:18px;font-weight:700;color:#4caac9}.vdd .vdd-kaart__prijs small{font-size:12px;color:#4d6577}.vdd .vdd-kaart--weg{opacity:.6}.vdd .vdd-meer{text-align:center;margin:18px 0 0!important}@media(max-width:640px){.vdd .vdd-raster{grid-template-columns:1fr 1fr;gap:10px}.vdd .vdd-kaart__beeld{height:95px}.vdd .vdd-kaart__titel{font-size:14px}}';
+if(!document.getElementById('vdd-css2')){var st=document.createElement('style');st.id='vdd-css2';st.textContent=CSS;document.head.appendChild(st)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function euro(n){return '\u20ac'+String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+',-'}
 function datum(iso){var p=String(iso).split('-');return (+p[2])+' '+MAANDEN[+p[1]-1]+' '+p[0]}
 function icoon(pad){return '<svg viewBox="0 0 24 24" fill="none" stroke="#4caac9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+pad+'</svg>'}
 var I={dagen:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',eten:'<path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 8h3.5"/>',vlucht:'<path d="M21 15.5l-8-5V5a1.5 1.5 0 0 0-3 0v5.5l-8 5v2l8-2.5V20l-2.5 1.5V23L12 22l4.5 1v-1.5L14 20v-5l7 2.5z"/>',plaats:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'};
+function nlDatum(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+var vandaag=nlDatum();
+var gekozen=(function(){var m=/[?&]datum=(\d{4}-\d{2}-\d{2})/.exec(location.search);return m&&m[1]<=vandaag?m[1]:null})();
+function hier(){return location.pathname}
+function archiefHtml(lijst,toonDatum){
+  var rest=lijst.filter(function(a){return a.datum!==toonDatum});
+  if(!rest.length)return '';
+  var kaarten=rest.map(function(a,i){
+    var weg=a.vertrek&&a.vertrek<vandaag;
+    return '<li'+(i>=12?' class="vdd-extra" hidden':'')+'><a class="vdd-kaart'+(weg?' vdd-kaart--weg':'')+'" href="'+hier()+'?datum='+esc(a.datum)+'" target="_top">'+
+      '<span class="vdd-kaart__beeld"><img src="'+esc(a.foto)+'" alt="" loading="lazy" onerror="this.remove()"><span class="vdd-kaart__datum">'+(a.datum===vandaag?'Vandaag':datum(a.datum))+'</span></span>'+
+      '<span class="vdd-kaart__body"><span class="vdd-kaart__titel">'+esc(a.titel)+'</span><span class="vdd-kaart__info">'+esc(a.plaats)+(a.plaats!==a.land?', '+esc(a.land):'')+' &middot; '+esc(a.dagen)+' dagen'+(a.verzorging?' &middot; '+esc(a.verzorging):'')+'</span>'+
+      '<span class="vdd-kaart__prijs">'+euro(a.prijs)+' <small>p.p.'+(weg?' &middot; vertrokken':'')+'</small></span></span></a></li>';
+  }).join('');
+  return '<section class="vdd-archief"><h2>Eerdere deals van de dag</h2><ul class="vdd-raster">'+kaarten+'</ul>'+
+    (rest.length>12?'<p class="vdd-meer"><a href="#" class="vdd-knop vdd-toonmeer">Toon alle '+rest.length+' deals</a></p>':'')+'</section>';
+}
 function toon(el,j){
   var d=j.deal,t=j.teksten,link=esc(d.link),naam=d.hotel||d.titel,plaats=d.plaats||d.land;
   var a='<a href="'+link+'" target="_blank" rel="sponsored noopener"';
@@ -16,7 +36,9 @@ function toon(el,j){
     '<li>'+icoon(I.dagen)+'<span><b>'+esc(d.dagen)+' dagen</b>'+(d.vertrek?', vertrek '+datum(d.vertrek):'')+'</span></li>'+
     (d.verzorging?'<li>'+icoon(I.eten)+'<span>'+esc(d.verzorging)+'</span></li>':'')+
     '<li>'+icoon(I.vlucht)+'<span>Incl. vluchten'+(d.luchthaven?' vanaf <b>'+esc(d.luchthaven)+'</b>':'')+'</span></li>';
-  var h='<p class="vdd-label">\u2b50 Deal van de dag &middot; '+esc(j.datum_tekst)+'</p>'+
+  var oud=j.datum<vandaag,weg=d.vertrek&&d.vertrek<vandaag;
+  var h=(oud?'<p class="vdd-oud">Dit was de deal van de dag op '+datum(j.datum)+'. '+(weg?'Deze reis is inmiddels vertrokken. ':'Prijs en beschikbaarheid kunnen sindsdien veranderd zijn. ')+'<a href="'+hier()+'" target="_top">Bekijk de deal van vandaag &rarr;</a></p>':'')+
+    '<p class="vdd-label">\u2b50 Deal van de dag &middot; '+(oud?datum(j.datum):esc(j.datum_tekst))+'</p>'+
     '<h1 class="vdd-titel">'+esc(naam)+' | '+esc(d.dagen)+' dagen naar '+esc(plaats)+'</h1>'+
     '<h2 class="vdd-prijskop">'+euro(d.prijs)+' p.p.'+(d.oud&&d.oud>d.prijs?'<s>'+euro(d.oud)+'</s>':'')+'</h2>'+
     '<div class="vdd-top">'+a+' class="vdd-foto"><img src="'+esc(d.foto)+'" alt="'+esc(naam)+'" loading="eager">'+(d.korting?'<em class="vdd-korting">-'+esc(d.korting)+'%</em>':'')+'<span>Bekijk deze deal &rarr;</span></a>'+
@@ -30,11 +52,14 @@ function toon(el,j){
     '<div class="vdd-blok"><h3>Jouw bestemming: '+esc(plaats)+'</h3><p>'+esc(t.bestemming)+'</p></div>'+
     '<div class="vdd-blok"><h3>Boeken?</h3><p>'+esc(t.boeken)+'</p></div>'+
     '<p class="vdd-eind">'+a+' class="vdd-knop">Bekijk deze aanbieding</a></p>'+
-    '<p class="vdd-stand">Elke dag een nieuwe deal van de dag. Prijs gecontroleerd op '+esc(j.datum_tekst)+'.</p>';
+    '<p class="vdd-stand">Elke dag een nieuwe deal van de dag. Prijs gecontroleerd op '+(oud?datum(j.datum):esc(j.datum_tekst))+'.</p>'+
+    archiefHtml(archief,j.datum);
   el.innerHTML=h;
+  var knop=el.querySelector('.vdd-toonmeer');
+  if(knop)knop.addEventListener('click',function(e){e.preventDefault();el.querySelectorAll('.vdd-extra').forEach(function(li){li.hidden=false});knop.parentNode.remove()});
 }
 function plekken(){return Array.prototype.slice.call(document.querySelectorAll('.vdd')).filter(function(e){return !e.getAttribute('data-klaar')})}
-var data=null,fout=false,pogingen=0;
+var data=null,fout=false,pogingen=0,archief=[];
 function vul(){
   plekken().forEach(function(el){
     if(data){try{toon(el,data);el.setAttribute('data-klaar','1')}catch(e){el.innerHTML='<div class="vdd-laden">De deal van de dag kon even niet getoond worden.</div>';el.setAttribute('data-klaar','1')}}
@@ -42,8 +67,10 @@ function vul(){
   });
   if((data||fout)&&plekken().length&&++pogingen<40)setTimeout(vul,250);
 }
-var vandaag=new Date().toISOString().slice(0,10);
-fetch(BASIS+'deal-van-de-dag.json?d='+vandaag).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){data=j;vul()}).catch(function(){fout=true;vul()});
+function haal(pad){return fetch(BASIS+pad+'?d='+vandaag).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
+var hoofd=gekozen?haal('deal-van-de-dag/'+gekozen+'.json').catch(function(){return haal('deal-van-de-dag.json')}):haal('deal-van-de-dag.json');
+Promise.all([hoofd,haal('deal-van-de-dag/archief.json').then(function(a){return a.dagen||[]},function(){return []})])
+  .then(function(r){archief=r[1];data=r[0];vul()}).catch(function(){fout=true;vul()});
 /* JouwWeb kan het blok later in de pagina zetten: blijf even kijken of er een lege plek bij komt */
 var t=0;(function kijk(){if(data||fout)vul();if(++t<40)setTimeout(kijk,250)})();
 })();

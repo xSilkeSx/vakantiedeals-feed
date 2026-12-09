@@ -11,6 +11,7 @@ Hoe de keuze werkt:
    luchthaven en een reis van een week of langer.
 5. Hetzelfde hotel komt de komende 30 dagen niet terug, en de landen van de afgelopen 3 dagen slaan we over, zodat de pagina
    elke dag iets anders laat zien. Draait het script vaker op één dag, dan blijft de deal van die dag staan.
+6. Elke deal blijft daarna online: docs/deal-van-de-dag/<datum>.json, met een lijst van alle dagen in archief.json.
 """
 import json
 import os
@@ -276,6 +277,30 @@ def teksten(d, vergelijking):
     return {'waarom': waarom, 'accommodatie': acc, 'vervoer': vervoer, 'bestemming': bestemming, 'boeken': boeken}
 
 
+def archiveer(uit):
+    """Elke deal van de dag blijft voor altijd online: een eigen bestand per dag plus een lijst van alle dagen."""
+    if not uit.get('deal'):
+        return
+    map_ = os.path.join(DOCS, 'deal-van-de-dag')
+    os.makedirs(map_, exist_ok=True)
+    dag = {k: uit[k] for k in ('datum', 'datum_tekst', 'deal', 'teksten') if k in uit}
+    with open(os.path.join(map_, uit['datum'] + '.json'), 'w', encoding='utf-8') as fh:
+        json.dump(dag, fh, ensure_ascii=False, indent=1)
+    pad = os.path.join(map_, 'archief.json')
+    try:
+        archief = json.load(open(pad, encoding='utf-8'))['dagen']
+    except Exception:
+        archief = []
+    d = uit['deal']
+    regel = {'datum': uit['datum'], 'titel': d.get('hotel') or d['titel'], 'plaats': d.get('plaats') or d['land'],
+             'land': d['land'], 'prijs': d['prijs'], 'dagen': d['dagen'], 'sterren': d['sterren'],
+             'verzorging': d.get('verzorging') or '', 'vertrek': d.get('vertrek'), 'foto': d['foto']}
+    archief = [regel] + [a for a in archief if a.get('datum') != uit['datum']]
+    archief.sort(key=lambda a: a['datum'], reverse=True)
+    with open(pad, 'w', encoding='utf-8') as fh:
+        json.dump({'aantal': len(archief), 'dagen': archief}, fh, ensure_ascii=False, indent=1)
+
+
 def main():
     nu = datetime.now(NL)
     vandaag = nu.date()
@@ -293,6 +318,7 @@ def main():
     links = {d['link'] for d in deals}
     if oud.get('datum') == vandaag.isoformat() and oud.get('deal', {}).get('link') in links:
         print(f"Deal van de dag stond al: {oud['deal']['titel']}")
+        archiveer(oud)
         return
     if geschiedenis and geschiedenis[0].get('datum') == vandaag.isoformat():
         geschiedenis = geschiedenis[1:]  # keuze van vandaag opnieuw maken (deal was uit de feed verdwenen)
@@ -314,6 +340,7 @@ def main():
     }
     with open(pad_uit, 'w', encoding='utf-8') as fh:
         json.dump(uit, fh, ensure_ascii=False, indent=1)
+    archiveer(uit)
     print(f"Deal van de dag: {deal['titel']} ({deal['land']}) {euro(deal['prijs'])} bij {deal['aanbieder']}")
 
 
