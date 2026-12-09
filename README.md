@@ -18,6 +18,8 @@ Na de update kiest `scripts/deal_van_de_dag.py` uit alle vakanties de beste deal
 Alleen reizen met vlucht, 4 tot 16 dagen en minimaal 3 sterren doen mee. Elke deal wordt vergeleken met vergelijkbare reizen
 (zelfde land, sterren en reisduur): hoe goedkoper per dag, hoe beter, met pluspunten voor korting, all inclusive en vertrek
 vanaf een Nederlandse luchthaven. Prijzen die te mooi zijn om waar te zijn vallen af, en hetzelfde hotel komt 30 dagen niet terug.
+Elke deal blijft daarna online: per dag een bestand in `docs/deal-van-de-dag/` plus `archief.json`. Op de pagina staan de eerdere
+deals onder de deal van vandaag; met `?datum=JJJJ-MM-DD` achter de paginalink zie je de deal van die dag.
 De pagina `blok/deal-van-de-dag-pagina.html` (plakken in een Embed code element) toont de deal in de layout van een dealpagina.
 
 ## Feeds toevoegen of wijzigen

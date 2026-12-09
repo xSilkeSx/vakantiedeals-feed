@@ -1,0 +1,17 @@
+{
+ "aantal": 1,
+ "dagen": [
+  {
+   "datum": "2026-12-09",
+   "titel": "JAZ Neo Sharks Bay",
+   "plaats": "Sharks Bay",
+   "land": "Egypte",
+   "prijs": 283,
+   "dagen": 8,
+   "sterren": 4,
+   "verzorging": "All inclusive",
+   "vertrek": "2027-01-23",
+   "foto": "https://images.corendonresources.com/L1E14507A2W0H0.jpg?v=260915123459"
+  }
+ ]
+}
