@@ -237,7 +237,11 @@ def euro(n):
     return f'€{round(n):,}'.replace(',', '.') + ',-'
 
 
-def teksten(d, vergelijking):
+def afgerond(n):
+    return f'{(n // 100) * 100:,}'.replace(',', '.')
+
+
+def teksten(d, vergelijking, variant=0, totaal_deals=0):
     land, plaats = land_van(d), (d.get('plaats') or '').strip() or land_van(d)
     naam = (d.get('hotel') or '').strip() or d['titel']
     sterren, dagen = d['sterren'], d['dagen']
@@ -259,17 +263,30 @@ def teksten(d, vergelijking):
 
     mediaan, aantal, niveau = vergelijking
     ppd = d['prijs'] / dagen
+    totaal = f'ruim {afgerond(totaal_deals)}' if totaal_deals >= 100 else 'alle'
     if niveau and ppd < mediaan:
-        wat = {3: f'{sterren}-sterrenreizen van ongeveer {dagen} dagen naar {land}',
-               2: f'{sterren}-sterrenreizen naar {land}', 1: f'reizen naar {land}'}[niveau]
-        waarom = (f'We hebben vandaag alle vakanties in onze feed doorgespit. Vergelijkbare {wat} kosten gemiddeld '
-                  f'{euro(mediaan)} per persoon per dag. Bij deze deal betaal je {euro(ppd)} per dag: '
-                  f'{round((1 - ppd / mediaan) * 100)}% minder.')
+        wat = {3: f'een {sterren}-sterrenreis van {dagen} dagen naar {land}',
+               2: f'een {sterren}-sterrenreis naar {land}', 1: f'een reis naar {land}'}[niveau]
+        pct = round((1 - ppd / mediaan) * 100)
+        opties = [
+            f'Dit is echt een knaller! We hebben vandaag {totaal} vakanties voor je doorgespit en deze sprong er met '
+            f'kop en schouders bovenuit. Normaal betaal je voor {wat} gemiddeld {euro(mediaan)} per persoon per dag. '
+            f'Bij deze deal is dat maar {euro(ppd)}. Dat is {pct}% voordeliger! Wacht niet te lang, want zo\'n prijs '
+            f'is vaak snel weg.',
+            f'Jackpot! Uit {totaal} vakanties hebben we vandaag de allerbeste voor je gevist. Waar je voor {wat} '
+            f'normaal zo\'n {euro(mediaan)} per persoon per dag kwijt bent, betaal je hier slechts {euro(ppd)}. '
+            f'Dat scheelt maar liefst {pct}%! Zulke deals zijn zeldzaam, dus ben er snel bij.',
+            f'Deze wil je niet missen! Vandaag vergeleken we {totaal} vakanties en deze is de onbetwiste winnaar. '
+            f'{wat[0].upper() + wat[1:]} kost gemiddeld {euro(mediaan)} per persoon per dag, maar met deze deal ben je '
+            f'uit voor {euro(ppd)} per dag. Dat is {pct}% goedkoper! Op = op, dus boek op tijd.',
+        ]
+        waarom = opties[variant % len(opties)]
     else:
-        waarom = ('We hebben vandaag alle vakanties in onze feed doorgespit. Op prijs, sterren, verzorging en reisduur '
-                  'kwam deze reis er als beste uit.')
+        waarom = (f'Dit is onze topper van vandaag! We hebben {totaal} vakanties voor je doorgespit en op prijs, '
+                  f'sterren, verzorging en reisduur kwam deze reis als absolute winnaar uit de bus. Ben er snel bij, '
+                  f'want zulke deals blijven niet lang staan.')
     if d.get('korting'):
-        waarom += f' Daarbovenop geeft {d["aanbieder"]} nu {d["korting"]}% korting.'
+        waarom += f' En de kers op de taart: {d["aanbieder"]} geeft er nu ook nog {d["korting"]}% korting op!'
 
     boeken = ('Wil je meer weten over deze aanbieding of ben je benieuwd naar de foto\'s van de accommodatie? Klik dan op '
               'de knop hieronder om naar de website van ' + d['aanbieder'] + ' te gaan. Let op: prijzen en '
@@ -333,7 +350,7 @@ def main():
         'datum_tekst': f'{DAGNAMEN[vandaag.weekday()]} {vandaag.day} {MAANDEN[vandaag.month - 1]}',
         'bijgewerkt': datetime.now(timezone.utc).isoformat(timespec='minutes'),
         'deal': deal,
-        'teksten': teksten(deal, vergelijking),
+        'teksten': teksten(deal, vergelijking, vandaag.toordinal(), len(deals)),
         'geschiedenis': ([{'datum': vandaag.isoformat(), 'titel': deal['titel'], 'land': deal['land'],
                            'sleutel': sleutel(deal['titel']), 'prijs': deal['prijs'], 'link': deal['link']}]
                          + geschiedenis)[:60],
