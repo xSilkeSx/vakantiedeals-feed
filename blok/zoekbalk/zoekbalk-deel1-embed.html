@@ -1,0 +1,92 @@
+<!-- Zoekbalk Vakantiedeals voor jou: deel 1 (HTML + opmaak). Plak dit in een JouwWeb Embed Code-element. Het script (deel 2) staat in Instellingen > Geavanceerd. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oxygen:wght@400;700&display=swap" rel="stylesheet">
+<div id="vdj-zoek" class="vdj">
+  <form class="vdj-bar" role="search" aria-label="Zoek een deal">
+    <div class="vdj-f vdj-fq">
+      <label for="vdj-q">Bestemming of deal</label>
+      <input id="vdj-q" type="search" list="vdj-sug" placeholder="Bijv. Malta, Caribbean of kerstmarkt" autocomplete="off" enterkeyhint="search">
+      <datalist id="vdj-sug"></datalist>
+      <button type="button" class="vdj-x" aria-label="Zoekveld wissen">✕</button>
+    </div>
+    <div class="vdj-f">
+      <label for="vdj-type">Soort reis</label>
+      <select id="vdj-type"></select>
+    </div>
+    <div class="vdj-f">
+      <label for="vdj-max">Budget p.p.</label>
+      <select id="vdj-max">
+        <option value="0">Geen limiet</option><option value="100">Tot €100</option><option value="250">Tot €250</option>
+        <option value="500">Tot €500</option><option value="750">Tot €750</option><option value="1000">Tot €1.000</option>
+      </select>
+    </div>
+    <button class="vdj-go" type="submit">Zoek deals</button>
+  </form>
+  <div class="vdj-pop"><span>Populair:</span></div>
+  <div class="vdj-chips" hidden style="display:none" aria-hidden="true"></div>
+  <div class="vdj-tools">
+    <div><span class="vdj-count" aria-live="polite"></span><button class="vdj-wis" type="button" hidden>✕ Wis filters</button></div>
+    <label class="vdj-sort">Sorteer
+      <select id="vdj-sort">
+        <option value="rec">Nieuwste eerst</option><option value="asc">Prijs: laag naar hoog</option><option value="desc">Prijs: hoog naar laag</option>
+      </select>
+    </label>
+  </div>
+  <div class="vdj-grid"></div>
+  <button class="vdj-more" type="button" hidden></button>
+</div>
+
+<style>
+.vdj [hidden]{display:none!important}
+.vdj-chips{display:none!important}
+.vdj{--vdj-navy:#1d3a5f;--vdj-teal:#2f97bd;--vdj-green:#6cbd45;--vdj-line:#e2e8ee;--vdj-muted:#5f6f7c;font-family:'Oxygen',system-ui,-apple-system,'Segoe UI',sans-serif;color:#1f2a33;text-align:left}
+/* breder dan de tekstkolom: maximaal 1440px, op kleinere schermen bijna de hele breedte */
+.vdj{width:min(1440px,calc(100vw - 32px))!important;max-width:none!important;margin-left:50%!important;margin-right:0!important;transform:translateX(-50%)}
+.vdj *{box-sizing:border-box;min-width:0}
+.vdj-bar{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) auto;gap:4px;background:var(--vdj-navy);padding:8px;border-radius:16px;box-shadow:0 14px 30px -16px rgba(16,40,70,.6)}
+.vdj-f{position:relative;display:flex;flex-direction:column;background:#fff;border-radius:11px;padding:8px 14px}
+.vdj-f label{font-size:13px;font-weight:700;color:var(--vdj-muted);margin:0}
+.vdj-f input,.vdj-f select{border:0;background:transparent;font:inherit;font-size:16px;color:#1f2a33;padding:3px 0;min-height:32px;width:100%;outline:none;-webkit-appearance:none;appearance:none;box-shadow:none}
+.vdj-f select{cursor:pointer;padding-right:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235f6f7c' stroke-width='2'/%3E%3C/svg%3E") right 2px center no-repeat}
+.vdj-f:focus-within{box-shadow:0 0 0 3px var(--vdj-green)}
+.vdj-x{display:none;position:absolute;right:10px;bottom:12px;width:24px;height:24px;border:0;border-radius:50%;background:var(--vdj-line);color:#1f2a33;cursor:pointer;font-size:12px;padding:0;line-height:24px}
+.vdj-fq.vdj-has .vdj-x{display:block}
+.vdj-go{border:0;border-radius:11px;background:#4caac9;color:#fff;font:inherit;font-size:17px;font-weight:700;padding:0 26px;min-height:58px;cursor:pointer}
+.vdj-go:hover{background:#3d9bba}
+.vdj button:focus-visible,.vdj select:focus-visible,.vdj a:focus-visible{outline:3px solid var(--vdj-green);outline-offset:2px}
+.vdj-pop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 18px;font-size:14px;color:var(--vdj-muted)}
+.vdj-pop button{border:1px solid var(--vdj-line);background:#fff;color:var(--vdj-navy);border-radius:99px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:36px}
+.vdj-pop button:hover{border-color:var(--vdj-teal);color:var(--vdj-teal)}
+.vdj-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid var(--vdj-line);padding-top:14px;margin-bottom:20px}
+.vdj-count{font-weight:700}
+.vdj-laden{font-size:14px;color:var(--vdj-muted);margin-left:8px}
+.vdj-laden::before{content:'';display:inline-block;width:10px;height:10px;margin-right:6px;border:2px solid var(--vdj-teal);border-right-color:transparent;border-radius:50%;animation:vdjspin .8s linear infinite;vertical-align:-1px}
+@keyframes vdjspin{to{transform:rotate(360deg)}}
+.vdj-count small{font-weight:400;color:var(--vdj-muted);margin-left:6px;font-size:14px}
+.vdj-wis{margin-left:10px;border:1px solid var(--vdj-line);background:#fff;color:#1f2a33;border-radius:99px;padding:6px 13px;font:inherit;font-size:14px;cursor:pointer;min-height:36px}
+.vdj-sort{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--vdj-muted);margin:0}
+.vdj-sort select{font:inherit;font-size:16px;color:#1f2a33;background:#fff;border:1px solid var(--vdj-line);border-radius:10px;padding:8px 12px;min-height:44px}
+.vdj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.vdj-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--vdj-line);border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+.vdj-card:hover{transform:translateY(-2px);box-shadow:0 12px 24px -14px rgba(16,40,70,.45)}
+/* eigen dealafbeelding (800x1200): alleen de foto bovenaan; foto's van aanbieders vullen het hele vlak */
+.vdj-art{position:relative;aspect-ratio:800/592;background:linear-gradient(135deg,#bfe3ef,#4caac9);display:flex;align-items:flex-end;padding:12px;overflow:hidden}
+.vdj-art img{position:absolute;left:0;top:0;width:100%;height:auto;display:block;margin:0;border:0;max-width:none}
+.vdj-art img.vdj-vol{height:100%!important;object-fit:cover}
+.vdj-tag{background:rgba(255,255,255,.94);color:var(--vdj-navy);font-size:13px;font-weight:700;border-radius:99px;padding:3px 10px;position:relative}
+.vdj-body{display:flex;flex-direction:column;gap:6px;padding:14px 16px 16px;flex:1;text-align:center}
+.vdj-where{font-size:13px;color:var(--vdj-muted)}
+.vdj-card h3{margin:0;font:inherit;font-size:19px;font-weight:700;line-height:1.3;color:var(--vdj-teal)}
+.vdj-meta{font-size:15px;color:#1f2a33}
+.vdj-meta b{white-space:nowrap}
+.vdj-van{font-size:13px;color:var(--vdj-muted)}
+.vdj-cta{margin-top:auto;align-self:center;background:var(--vdj-teal);color:#fff;border-radius:8px;padding:9px 18px;font-weight:700;font-size:15px}
+.vdj-empty{grid-column:1/-1;text-align:center;padding:40px 16px;border:1px dashed var(--vdj-line);border-radius:14px}
+.vdj-empty h3{margin:0 0 6px;font:inherit;font-size:20px;font-weight:700}
+.vdj-empty p{margin:0 0 14px;color:var(--vdj-muted)}
+.vdj-more{display:block;margin:26px auto 0;border:1px solid var(--vdj-line);background:#fff;color:#1f2a33;border-radius:10px;padding:12px 24px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;min-height:48px}
+@media (prefers-reduced-motion:reduce){.vdj-card{transition:none}.vdj-card:hover{transform:none}}
+@media (max-width:860px){.vdj-bar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vdj-fq{grid-column:1/-1}.vdj-go{grid-column:1/-1}}
+@media (max-width:520px){.vdj-bar{grid-template-columns:minmax(0,1fr)}.vdj-tools{flex-direction:column;align-items:flex-start}}
+</style>

@@ -1,0 +1,440 @@
+<!-- Zoekbalk Vakantiedeals voor jou: deel 2 (script). Plaats dit in Instellingen > Geavanceerd > Aangepaste HTML-code (onderaan de body), en vervang daarmee het oude zoekbalk-script. Doet niets op pagina's zonder zoekbalk. -->
+<script>
+(function(){
+function vdjStart(){
+  /* =====================================================================
+     ZOEKBALK VAKANTIEDEALS VOOR JOU
+     Waar komen de deals vandaan?
+       1. De dagelijkse dealfeed (deals.json op GitHub). Die wordt elke ochtend
+          vernieuwd en bevat ALLE deals die op de site staan: je eigen deals
+          (eigen-deals.json) en alle deals van de aanbieders.
+       2. Je eigen dealkaarten die los op JouwWeb-pagina's staan (bijv. kerstmarkten).
+          Die leest de zoekbalk uit je menu en pagina's, en voegt ze toe als ze nog
+          niet in de feed zitten.
+     De feed wordt bij elk bezoek opnieuw opgehaald (hooguit een uur oud).
+     Het uitlezen van de site wordt 3 uur bewaard.
+     ===================================================================== */
+  var FEED = 'https://xsilkesx.github.io/vakantiedeals-feed/deals.json';
+  var CACHE_UREN = 3;
+  var BREEDTE = 1440;   // maximale breedte van de zoekbalk en de deals (in pixels)
+  var GROEPEN = {vakanties:'Vakanties', vertrekmaand:'Vertrekmaand', 'dagje-weg':'Dagje weg', dagjeweg:'Dagje weg'};
+  var GROEP_VOLGORDE = ['Vakanties','Vertrekmaand','Dagje weg'];
+  var POPULAIR = ['Caribbean','Spanje','Stedentrip','Kerstmarkt'];
+
+  var B = 'https://primary.jwwb.nl/public/y/a/d/temp-gccdabcixfrfiqwezxvg/';
+  var K = {lm:'/vakanties/last-minutes', zon:'/vakanties/zonvakanties', stad:'/vakanties/stedentrips', examen:'/vakanties/examenreis',
+           ver:'/vakanties/verre-reizen', ai:'/vakanties/all-inclusives', adults:'/vakanties/adults-only', rond:'/vakanties/rondreizen',
+           park:'/vakanties/vakantieparken', weekend:'/vakanties/weekendje-weg', ws:'/vakanties/wintersport', cruise:'/vakanties/cruises',
+           luxe:'/vakanties/luxe-vakanties', dagje:'/dagje-weg', kerst:'/dagje-weg/kerstmarkten',
+           dier:'/dagjeweg/dierentuinen', musea:'/dagjeweg/musea', natuur:'/dagjeweg/natuur', pret:'/dagjeweg/pretparken'};
+  var VASTE_KOPJES = [[K.lm,'Last minutes','Vakanties'],[K.zon,'Zonvakanties','Vakanties'],[K.stad,'Stedentrips','Vakanties'],[K.ver,'Verre reizen','Vakanties'],
+    [K.ai,'All inclusives','Vakanties'],[K.adults,'Adults only','Vakanties'],[K.luxe,'Luxe vakanties','Vakanties'],[K.rond,'Rondreizen','Vakanties'],
+    [K.cruise,'Cruises','Vakanties'],[K.ws,'Wintersport','Vakanties'],[K.park,'Vakantieparken','Vakanties'],[K.weekend,'Weekendje weg','Vakanties'],
+    [K.examen,'Examenreis','Vakanties'],[K.dagje,'Alle uitjes','Dagje weg'],[K.kerst,'Kerstmarkten','Dagje weg'],
+    [K.dier,'Dierentuinen','Dagje weg'],[K.musea,'Musea','Dagje weg'],[K.natuur,'Natuur','Dagje weg'],[K.pret,'Pretparken','Dagje weg']];
+  /* thema in de feed -> kopje in de zoekbalk */
+  var THEMA = {lastminute:K.lm, zonvakantie:K.zon, stedentrip:K.stad, verrereizen:K.ver, allinclusive:K.ai, adultsonly:K.adults, luxe:K.luxe,
+               rondreizen:K.rond, cruises:K.cruise, wintersport:K.ws, vakantieparken:K.park, weekendjeweg:K.weekend, dagjesuit:K.dagje};
+
+  /* RESERVE: wordt alleen gebruikt als de feed niet laadt, en vult gegevens aan van
+     dealkaarten op je site. k = kopjes (afkortingen hierboven), img = bestandsnaam van de afbeelding */
+  var RESERVE = [
+    {titel:'Goedkoop naar Center Parcs in de kerstvakantie | 4 dagen', k:'park', prijs:30, eenheid:'p.p.p.n.', dagen:4, basis:'Logies', waar:'Center Parcs, Nederland', vertrek:'2027-01-02', url:'/vakanties/vakantieparken/goedkoop-naar-center-parcs-in-de-kerstvakantie-4-dagen', img:'goedkoop-naar-center-parcs-in-de-kerstvakantie-4-dagen-standard.png'},
+    {titel:'Naar de kerstmarkt in Brugge | 2 dagen', k:'kerst dagje', prijs:51.5, sterren:3, dagen:2, basis:'Logies', waar:'Brugge, Belgi\u00eb', url:'/dagje-weg/kerstmarkten/naar-de-kerstmarkt-in-brugge-2-dagen', img:'naar-de-kerstmarkt-in-brugge-2-dagen-standard.png'},
+    {titel:'Mega deal Antwerpen | 2 dagen', k:'kerst', prijs:40, sterren:4, dagen:2, basis:'Logies ontbijt', waar:'Antwerpen, Belgi\u00eb', url:'/dagje-weg/kerstmarkten/mega-deal-antwerpen', img:'mega-deal-antwerpen-standard.png'},
+    {titel:'Gratis midweek bij Center Parcs bij boeking herfst- of kerstvakantie', k:'park', prijs:null, waar:'Center Parcs', url:'/vakanties/vakantieparken/gratis-midweek-bij-center-parcs-bij-boeking-herfst-of-kerstvakantie', img:'gratis-midweek-bij-center-parcs-bij-boeking-herfst-of-kerstvakantie-standard-gukkc1.png'},
+    {titel:'Wellness voucher Thermen Holiday incl. overnachting', k:'dagje', prijs:89.5, sterren:4, dagen:2, basis:'Logies ontbijt', waar:'Thermen Holiday, Nederland', url:'/vakanties/weekendje-weg/wellness-voucher-thermen-holiday-incl-overnachting', img:'thermen-holiday-standard.png'},
+    {titel:'Naar de kerstmarkt in D\u00fcsseldorf | 2 dagen', k:'kerst', prijs:59.5, sterren:4, dagen:2, basis:'Logies ontbijt', url:'/bestemmingen/europa/duitsland/naar-de-kerstmarkt-in-duesseldorf-2-dagen', img:'naar-de-kerstmarkt-in-d-sseldorf-2-dagen-standard.png'},
+    {titel:'Kerstmis vieren in het prachtige Londen | 3 dagen', k:'kerst', prijs:69, sterren:3, dagen:3, basis:'Logies', url:'/bestemmingen/europa/engeland/kerst-vieren-in-het-prachtige-londen-3-dagen', img:'kerst-vieren-in-het-prachtige-londen-standard.png'},
+    {titel:'Mega Disneyland Parijs deal', k:'park weekend', prijs:null, waar:'Parijs, Frankrijk', url:'/vakanties/weekendje-weg/mega-disneyland-parijs-deal', img:'disneyland-parijs-standard.png'},
+    {titel:'Mega Movie Park Germany deal', k:'park weekend', prijs:null, waar:'Bottrop, Duitsland', url:'/vakanties/weekendje-weg/mega-movie-park-germany', img:'movie-park-germany-1-standard.png'},
+    {titel:'Mega Walibi deal', k:'park weekend', prijs:null, waar:'Biddinghuizen, Nederland', url:'/vakanties/weekendje-weg/mega-walibi-deal', img:'walibi-standard.png'}
+  ];
+  /* ===== EINDE INSTELLINGEN ===== */
+
+  var root = document.getElementById('vdj-zoek'); if(!root || !root.querySelector('.vdj-grid')) return false;
+  if(root.getAttribute('data-vdj-ok')) return true; root.setAttribute('data-vdj-ok','1');
+  var $ = function(s){return root.querySelector(s)};
+
+  // breder dan de tekstkolom van JouwWeb, en foto's uit de feed vullen de hele kaartfoto
+  if(!document.getElementById('vdj-extra-css')){
+    var css = document.createElement('style'); css.id = 'vdj-extra-css';
+    css.textContent = '.vdj{width:min(' + BREEDTE + 'px,calc(100vw - 32px))!important;max-width:none!important;margin-left:50%!important;margin-right:0!important;transform:translateX(-50%)}' +
+      '.vdj-art img.vdj-vol{height:100%!important;object-fit:cover}.vdj-van{font-size:13px;color:var(--vdj-muted)}';
+    document.head.appendChild(css);
+  }
+
+  var MOBIEL = 6, LAPTOP = 15;   // aantal deals per keer
+  function perKeer(){ try{ return window.matchMedia('(max-width: 767px)').matches ? MOBIEL : LAPTOP; }catch(e){ return LAPTOP; } }
+  var PAGE = perKeer(), ORIGIN = location.origin;
+  var NETJES = {europa:'Europa',caribbean:'Caribbean',afrika:'Afrika',azie:'Azi\u00eb','midden-oosten':'Midden-Oosten','noord-amerika':'Noord-Amerika',spanje:'Spanje',malta:'Malta',griekenland:'Griekenland',italie:'Itali\u00eb',kroatie:'Kroati\u00eb',duitsland:'Duitsland',engeland:'Engeland',marokko:'Marokko',tanzania:'Tanzania',bonaire:'Bonaire',curacao:'Cura\u00e7ao',aruba:'Aruba',turkije:'Turkije',portugal:'Portugal',cyprus:'Cyprus',egypte:'Egypte',thailand:'Thailand',indonesie:'Indonesi\u00eb',mexico:'Mexico',tsjechie:'Tsjechi\u00eb',hongarije:'Hongarije',kaapverdie:'Kaapverdi\u00eb',tunesie:'Tunesi\u00eb','gran-canaria':'Gran Canaria',corfu:'Corfu',kreta:'Kreta',tenerife:'Tenerife',ibiza:'Ibiza',sevilla:'Sevilla',venetie:'Veneti\u00eb',sardinie:'Sardini\u00eb',zakynthos:'Zakynthos',hurghada:'Hurghada',milaan:'Milaan',marrakech:'Marrakech','pineda-de-mar':'Pineda de Mar','verenigde-arabische-emiraten':'Ver. Arab. Emiraten'};
+  /* landnamen uit de feed netjes maken */
+  var LAND = {'italie':'Itali\u00eb','tsjechie':'Tsjechi\u00eb','tunesie':'Tunesi\u00eb','indonesie':'Indonesi\u00eb','vs':'Verenigde Staten','amerika':'Verenigde Staten',
+    'groot-brittannie':'Verenigd Koninkrijk','dubai / emiraten':'Verenigde Arabische Emiraten','lv':'Letland','ee':'Estland','mk':'Noord-Macedoni\u00eb','hotel':''};
+  var WERELDDELEN = {
+    'Europa': ['griekenland','spanje','turkije','nederland','duitsland','portugal','italie','oostenrijk','kroatie','frankrijk','cyprus','bulgarije','belgie','albanie','tsjechie','montenegro','denemarken','polen','zwitserland','georgie','groot-brittannie','verenigd koninkrijk','engeland','schotland','ierland','noord-macedonie','macedonie','letland','estland','litouwen','luxemburg','finland','malta','canarische eilanden','ijsland','zweden','noorwegen','slovenie','hongarije','andorra','slowakije','roemenie','servie','bosnie','monaco'],
+    'Caribbean': ['curacao','bonaire','aruba','sint maarten','dominicaanse republiek','jamaica','cuba','barbados','bahamas'],
+    'Afrika': ['egypte','tunesie','marokko','kaapverdie','gambia','tanzania','zanzibar','mauritius','seychellen','kenia','zuid-afrika','senegal','namibie'],
+    'Azi\u00eb': ['indonesie','thailand','maleisie','sri lanka','vietnam','japan','cambodja','filipijnen','malediven','india','china','singapore','laos','zuid-korea'],
+    'Midden-Oosten': ['verenigde arabische emiraten','dubai','qatar','oman','jordanie','israel','bahrein','saoedi-arabie'],
+    'Noord-Amerika': ['verenigde staten','canada','mexico']
+  };
+  var esc = function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+  var norm = function(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()};
+  var LAND_DEEL = {}; Object.keys(WERELDDELEN).forEach(function(w){ WERELDDELEN[w].forEach(function(l){ LAND_DEEL[l] = w; }); });
+  var eur = function(n){ n = Number(n); return '\u20ac' + (n % 1 ? n.toFixed(2).replace('.',',') : n.toLocaleString('nl-NL')) + ',-'; };
+  var bestand = function(src){try{return decodeURIComponent(new URL(src, ORIGIN).pathname.split('/').pop()).toLowerCase()}catch(e){return ''}};
+  var mooi = function(slug){return NETJES[slug] || slug.replace(/-/g,' ').replace(/^./,function(c){return c.toUpperCase()})};
+  var MAANDEN = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+
+  /* ---------- kopjes ---------- */
+  var KOPJES = VASTE_KOPJES.map(function(k){return {path:k[0], naam:k[1], groep:k[2]}});
+  var ALIAS = {};   // kopje uit je menu -> kopje uit de zoekbalk met dezelfde betekenis
+  function kopjeNaam(path){for(var i=0;i<KOPJES.length;i++) if(KOPJES[i].path===path) return KOPJES[i].naam; return ''}
+  function maandKopje(iso){   // '2026-12-14' -> kopje 'December 2026'
+    if(!iso) return null; var y = iso.slice(0,4), m = +iso.slice(5,7); if(!m) return null;
+    var path = '/vertrekmaand/' + MAANDEN[m-1] + '-' + y;
+    if(!KOPJES.some(function(k){return k.path===path})) KOPJES.push({path:path, naam:MAANDEN[m-1].replace(/^./,function(c){return c.toUpperCase()}) + ' ' + y, groep:'Vertrekmaand', sort:iso.slice(0,7)});
+    return path;
+  }
+  function voegMenuKopjeToe(mk){
+    var seg = mk.path.split('/').pop(), n = norm(mk.naam).replace(/s$/,'');
+    var gevonden = KOPJES.filter(function(k){ return k.path===mk.path || k.path.split('/').pop()===seg || norm(k.naam).replace(/s$/,'')===n; })[0];
+    if(!gevonden && mk.groep==='Vertrekmaand'){
+      var m = norm(mk.naam + ' ' + seg).match(new RegExp('(' + MAANDEN.join('|') + ')\\D*(20\\d{2})?'));
+      if(m) gevonden = KOPJES.filter(function(k){ return k.groep==='Vertrekmaand' && norm(k.naam).indexOf(m[1])===0 && (!m[2] || k.naam.indexOf(m[2])>-1); })
+        .sort(function(a,b){return (a.sort||'') < (b.sort||'') ? -1 : 1})[0];
+    }
+    if(gevonden){ if(gevonden.path!==mk.path) ALIAS[mk.path] = gevonden.path; }
+    else KOPJES.push(mk);
+  }
+  function sorteerKopjes(){
+    var vast = VASTE_KOPJES.map(function(k){return k[0]});
+    KOPJES.sort(function(a,b){
+      var ga = GROEP_VOLGORDE.indexOf(a.groep), gb = GROEP_VOLGORDE.indexOf(b.groep); if(ga!==gb) return ga - gb;
+      if(a.sort || b.sort) return (a.sort||'9') < (b.sort||'9') ? -1 : 1;
+      var va = vast.indexOf(a.path), vb = vast.indexOf(b.path); return (va<0?99:va) - (vb<0?99:vb);
+    });
+  }
+
+  /* ---------- deals uit de feed ---------- */
+  function sleutel(url){   // zelfde deal = zelfde sleutel
+    try{ var u = new URL(url, ORIGIN); if(/vakantiedealsvoorjou\.nl$/i.test(u.hostname) || u.origin===ORIGIN) return u.pathname.replace(/\/+$/,'').toLowerCase(); return u.href; }catch(e){ return String(url); }
+  }
+  function eigenUrl(url){   // link naar je eigen site -> pad, zodat hij in hetzelfde tabblad opent
+    try{ var u = new URL(url, ORIGIN); if(/vakantiedealsvoorjou\.nl$/i.test(u.hostname)) return u.pathname + u.search; }catch(e){}
+    return url;
+  }
+  function vanFeed(f){
+    var land = String(f.land||'').trim(), ln = norm(land); if(ln in LAND) land = LAND[ln];
+    var plaats = String(f.plaats||'').trim(), deel = LAND_DEEL[norm(land)] || '';
+    var waar = [plaats && norm(plaats)!==norm(land) ? plaats + (land ? ', ' + land : '') : land, deel].filter(Boolean).join(' \u00b7 ');
+    var kopjes = (f.themas||[]).map(function(t){return THEMA[t]}).filter(Boolean);
+    if(/kerstmarkt/i.test(f.titel)) kopjes.push(K.kerst);
+    var e = EXTRA['u:'+sleutel(f.link)]; if(e) e.kopjes.forEach(function(k){ if(kopjes.indexOf(k)<0) kopjes.push(k); });
+    var mk = maandKopje(f.vertrek); if(mk) kopjes.push(mk);
+    return {titel:f.titel, hotel:f.hotel, url:eigenUrl(f.link), img:f.foto, prijs:f.prijs, sterren:f.sterren ? Math.round(f.sterren) : null, dagen:f.dagen,
+      basis:f.verzorging, vertrek:f.vertrek, waar:waar, land:land, plaats:plaats, deel:deel, aanbieder:f.eigen ? '' : f.aanbieder, feed:1, kopjes:kopjes};
+  }
+  function haalFeed(){
+    var uur = new Date().toISOString().slice(0,13);   // elk uur een verse versie
+    return fetch(FEED + '?v=' + uur).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(j){ return (j.deals||[]).filter(function(f){return f.link && f.titel}).map(vanFeed); });
+  }
+
+  /* ---------- reservelijst ---------- */
+  var EXTRA = {};   // gegevens uit RESERVE, op url en op afbeelding
+  RESERVE.forEach(function(r){
+    var d = Object.assign({}, r, {kopjes: r.k ? r.k.split(' ').map(function(x){return K[x]}) : [], img: r.img ? B + r.img : ''});
+    delete d.k; EXTRA['u:'+sleutel(d.url)] = d; if(r.img) EXTRA['i:'+r.img.toLowerCase()] = d;
+  });
+  var FEEDDEALS = [], SITEDEALS = [], laden = 0;
+
+  function waarVan(d){
+    if(d.waar) return d.waar;
+    var p = String(d.url||'').split('?')[0].split('/').filter(Boolean);
+    if(p[0]==='bestemmingen'){
+      var regio = mooi(p[1]||''), land = mooi(p[2]||''), plaats = p.length>4 ? mooi(p[3]) : '';
+      return [plaats ? plaats + ', ' + land : land, regio].filter(Boolean).join(' \u00b7 ');
+    }
+    try{ var dl = new URL(d.url).searchParams.get('dl'); if(dl){ var q = dl.split('?')[0].split('/').filter(function(x){return x && x!=='vakanties'}); if(q.length) return mooi(q[0].replace(/_/g,'-')); } }catch(e){}
+    return '';
+  }
+  function titelVanSlug(url){
+    var s = String(url).split('?')[0].split('/').filter(Boolean).pop() || '';
+    return mooi(s.replace(/-incl-vluchten(-\d+)?$/,'').replace(/-(\d+)-dagen$/,' | $1 dagen').replace(/-/g,' ').replace(/ \| /,'-|-').replace(/-\|-/,' | '));
+  }
+  /* ---------- vertrekdatum: alleen deals vanaf de 1e van deze maand ---------- */
+  function grens(){ var n = new Date(); return n.getFullYear() + '-' + ('0' + (n.getMonth()+1)).slice(-2) + '-01'; }
+  function iso(y,m,d){ y = +y; m = +m; d = +d; if(y<2015 || y>2100 || m<1 || m>12 || d<1 || d>31) return null; return y + '-' + ('0'+m).slice(-2) + '-' + ('0'+d).slice(-2); }
+  function datums(str){
+    var uit = [], s = String(str||''), r, k;
+    for(k=0;k<3;k++){ try{ var dec = decodeURIComponent(s); if(dec===s) break; s = dec; }catch(e){ break; } }
+    var re1 = /(?:vertrekdatum|departuredate|departure_date|aankomstdatum|arrivaldate|checkin|check_in|startdate|month)\s*[=:]\s*(\d{4})-?(\d{2})-?(\d{2})/gi;
+    while((r = re1.exec(s))) uit.push(iso(r[1],r[2],r[3]));
+    var re2 = /\b(\d{2})-(\d{2})-(20\d{2})\b/g;
+    while((r = re2.exec(s))) uit.push(iso(r[3],r[2],r[1]));
+    var re3 = new RegExp('\\b(\\d{1,2})\\s+(' + MAANDEN.join('|') + ')\\s+(20\\d{2})\\b', 'gi');
+    while((r = re3.exec(s))) uit.push(iso(r[3], MAANDEN.indexOf(r[2].toLowerCase())+1, r[1]));
+    return uit.filter(Boolean);
+  }
+  function laatste(lijst){ return lijst.filter(Boolean).sort().pop() || null; }
+  function actueel(d){
+    var vertrek = d.feed ? d.vertrek : laatste([d.vertrek].concat(datums(/^https?:/.test(d.url) ? d.url : '')));
+    return !vertrek || vertrek >= grens();
+  }
+  var LIVE = [];
+  function prep(){
+    var gezien = {}, lijst = [];
+    // feed eerst (eigen deals staan daar vooraan), daarna losse dealkaarten van de site die niet in de feed zitten
+    FEEDDEALS.concat(SITEDEALS).forEach(function(d){ var s = sleutel(d.url); if(gezien[s]) return; gezien[s] = 1; lijst.push(d); });
+    LIVE = lijst.filter(actueel).map(function(d,i){
+      d = Object.assign({}, d); d.i = i; d.waar = waarVan(d);
+      d.kopjes = (d.kopjes||[]).map(function(p){return ALIAS[p] || p});
+      if(!d.titel) d.titel = titelVanSlug(d.url);
+      d.hay = norm([d.titel, d.hotel||'', d.waar, d.basis||'', d.aanbieder||'', d.kopjes.map(kopjeNaam).join(' '),
+        d.feed ? '' : String(d.url).split('?')[0].replace(/[\/_-]/g,' ')].join(' '));
+      return d;
+    });
+  }
+
+  /* ---------- losse dealkaarten op je site uitlezen ---------- */
+  var CACHE_KEY = 'vdj-zoek-cache-v3';
+  function leesCache(){try{return JSON.parse(localStorage.getItem(CACHE_KEY)||'null')}catch(e){return null}}
+  function bewaarCache(o){try{localStorage.setItem(CACHE_KEY, JSON.stringify(o))}catch(e){}}
+  function pad(href){
+    try{ var u = new URL(href, ORIGIN); if(u.origin!==ORIGIN) return null; return u.pathname.replace(/\/+$/,'') || '/'; }catch(e){ return null; }
+  }
+  function haal(path){
+    return fetch(path, {credentials:'same-origin'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function(t){ return new DOMParser().parseFromString(t, 'text/html'); });
+  }
+  function pool(items, n, fn){
+    var i = 0; function next(){ if(i>=items.length) return Promise.resolve(); var it = items[i++]; return Promise.resolve().then(function(){return fn(it)}).catch(function(){}).then(next); }
+    var w = []; for(var k=0;k<Math.min(n,items.length);k++) w.push(next()); return Promise.all(w);
+  }
+  function imgSrc(img){ return img.getAttribute('src') || img.getAttribute('data-src') || (img.getAttribute('srcset')||'').split(/\s+/)[0] || ''; }
+  function isExterneDeal(href){
+    try{ var u = new URL(href); if(!/^https?:$/.test(u.protocol)) return false; if(!u.search) return true;
+      var q = u.searchParams; return !!(q.get('dl') || (q.get('r')||'').length>1 || (q.get('u')||'').length>1); }catch(e){ return false; }
+  }
+  function kaarten(doc, skip){
+    var main = doc.querySelector('main') || doc.body, uit = [], gezien = {};
+    Array.prototype.forEach.call(main.querySelectorAll('a[href]'), function(a){
+      if(a.closest('header,footer,nav,[role=banner],[role=contentinfo],#vdj-zoek,.vvj-deals-plek,.vvj-deals')) return;
+      var img = a.querySelector('img'); if(!img) return;
+      var src = imgSrc(img); if(!/jwwb\.nl/.test(src)) return;
+      var href = a.getAttribute('href'), p = pad(href), url;
+      if(p){ var seg = p.split('/').filter(Boolean); if(skip[p] || seg.length < (seg[0]==='bestemmingen' ? 4 : 3)) return; url = p; }
+      else { if(!isExterneDeal(href)) return; url = href; }
+      if(gezien[url]) return; gezien[url] = 1;
+      uit.push({url:url, img:new URL(src, ORIGIN).href, alt:(img.getAttribute('alt')||'').trim()});
+    });
+    return uit;
+  }
+  function menuKopjes(doc){
+    var uit = [], bronnen = [], gezien = {};
+    Array.prototype.forEach.call(doc.querySelectorAll('header a[href], nav a[href]'), function(a){
+      var p = pad(a.getAttribute('href')); if(!p || gezien[p]) return; gezien[p] = 1;
+      var seg = p.split('/').filter(Boolean), g = GROEPEN[seg[0]];
+      if(g && seg.length===2) uit.push({path:p, naam:a.textContent.replace(/[\u25be\u25b8]/g,'').replace(/\s+/g,' ').trim() || mooi(seg[1]), groep:g});
+      else if(seg.length>=1) bronnen.push(p);
+    });
+    return {kopjes:uit, overig:bronnen, alles:gezien};
+  }
+  function details(doc){
+    var main = doc.querySelector('main') || doc.body, txt = (main.textContent||'').replace(/\s+/g,' ');
+    var t = ((doc.querySelector('title')||{}).textContent||'').replace(/\s*[-\u2013|]\s*Vakantiedeals voor jou.*$/i,'').trim();
+    if(!t){ var h = main.querySelector('h1,h2'); t = h ? h.textContent.trim() : ''; }
+    var o = {titel:t};
+    var m = txt.match(/\u20ac\s?(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d{1,2}))?(?:,-)?\s*(p\.?\s?p\.?\s?p\.?\s?n\.?|p\.?\s?p\.?|per persoon)?/i);
+    if(m){ o.prijs = parseFloat(m[1].replace(/\./g,'') + (m[2] ? '.' + m[2] : '')); if(m[3] && /n/i.test(m[3])) o.eenheid = 'p.p.p.n.'; }
+    var sterren = (txt.match(/\u2605{1,5}/g)||[]).reduce(function(a,s){return Math.max(a,s.length)},0);
+    if(!sterren){ var sm = txt.match(/([1-5])[- ]?sterren/i); if(sm) sterren = +sm[1]; }
+    if(sterren) o.sterren = sterren;
+    var dm = t.match(/(\d+)\s*dagen/i) || t.match(/(\d+)-daagse/i); if(dm) o.dagen = +dm[1];
+    var begin = txt.slice(0, 300), best = 1e9;
+    [[/all[- ]?inclusive/i,'All inclusive'],[/logies\s*(en|&)?\s*ontbijt/i,'Logies ontbijt'],[/halfpension/i,'Halfpension'],[/volpension/i,'Volpension']].forEach(function(x){
+      var i = begin.search(x[0]); if(i>-1 && i<best){ best = i; o.basis = x[1]; } });
+    var bronnen = [txt];
+    Array.prototype.forEach.call(main.querySelectorAll('a[href]'), function(a){ bronnen.push(a.getAttribute('href')); });
+    o.vertrek = laatste(datums(bronnen.join(' ')));
+    o.aantalKaarten = kaarten(doc, {}).length;
+    return o;
+  }
+  function inFeed(url){ var s = sleutel(url); return FEEDDEALS.some(function(d){return sleutel(d.url)===s}); }
+
+  function uitlezen(){
+    var map = {}, volgorde = [], skip = {}, menuK = [];
+    function voegToe(k, kopje){
+      var e = EXTRA['u:'+sleutel(k.url)] || EXTRA['i:'+bestand(k.img)] || {};
+      var d = map[k.url];
+      if(!d){ d = map[k.url] = Object.assign({}, e, {url:k.url, img:k.img, kopjes:(e.kopjes||[]).slice()}); if(!d.titel && k.alt && k.alt.length>8) d.titel = k.alt; volgorde.push(k.url); }
+      if(kopje && d.kopjes.indexOf(kopje)<0) d.kopjes.push(kopje);
+    }
+    var bronnenGedaan = {};
+    function bron(path, kopje){
+      if(bronnenGedaan[path+'|'+kopje]) return Promise.resolve(); bronnenGedaan[path+'|'+kopje] = 1;
+      return haal(path).then(function(doc){ kaarten(doc, skip).forEach(function(k){voegToe(k, kopje)}); });
+    }
+    return haal('/').then(function(home){
+      var menu = menuKopjes(home); menuK = menu.kopjes;
+      Object.keys(menu.alles).forEach(function(p){skip[p] = 1}); skip['/'] = 1;
+      kaarten(home, skip).forEach(function(k){voegToe(k, '')});
+      var taken = menu.kopjes.map(function(k){return [k.path, k.path]})
+        .concat(menu.overig.filter(function(p){return !menu.kopjes.some(function(k){return k.path===p})}).map(function(p){return [p, '']}));
+      return pool(taken, 4, function(t){return bron(t[0], t[1])});
+    }).then(function(){
+      // alleen dealpagina's uitlezen die nog niet in de feed staan
+      var gedaan = {};
+      function ronde(){
+        var intern = volgorde.filter(function(u){return u.charAt(0)==='/' && !gedaan[u] && !inFeed(u)});
+        intern.forEach(function(u){gedaan[u] = 1});
+        return pool(intern, 4, detail);
+      }
+      function detail(u){
+        return haal(u).then(function(doc){
+          var o = details(doc), d = map[u];
+          if(o.aantalKaarten >= 2 && o.prijs == null){ skip[u] = 1; var kop = d.kopjes[0] || ''; delete map[u]; volgorde.splice(volgorde.indexOf(u),1);
+            kaarten(doc, skip).forEach(function(k){voegToe(k, kop)}); return; }
+          ['titel','prijs','eenheid','dagen','vertrek'].forEach(function(f){ if(o[f] != null && o[f] !== '') d[f] = o[f]; });
+          if(o.sterren && !d.sterren) d.sterren = o.sterren;
+          if(o.basis && !d.basis) d.basis = o.basis;
+        });
+      }
+      return ronde().then(ronde);
+    }).then(function(){
+      var deals = volgorde.map(function(u){return map[u]}).filter(function(d){return d && !inFeed(d.url)});
+      bewaarCache({t:Date.now(), menu:menuK, deals:deals});
+      zetSite(menuK, deals);
+    }).catch(function(){});
+  }
+  function zetSite(menuK, deals){
+    (menuK||[]).forEach(voegMenuKopjeToe); sorteerKopjes();
+    SITEDEALS = deals || []; prep(); kiesSoort(); vulKeuzes(); sync(); render();
+  }
+
+  /* ---------- weergave ---------- */
+  var st = {q:'', type:'all', max:0, sort:'rec', shown:PAGE};
+  var woorden = function(){return norm(st.q).split(/\s+/).filter(Boolean)};
+  function past(d,w){
+    for(var k=0;k<w.length;k++){ if(d.hay.indexOf(w[k])<0) return false; }
+    if(st.max && (d.prijs==null || d.prijs>st.max)) return false;
+    return true;
+  }
+  function hl(text,w){ return esc(text); }
+  function kaart(d,w){
+    var bits = [d.prijs==null ? 'Bekijk prijs' : '<b>' + esc(eur(d.prijs)) + ' ' + esc(d.eenheid||'p.p.') + '<\/b>'];
+    if(d.sterren) bits.push('<span aria-label="' + d.sterren + ' sterren">' + '\u2605\u2605\u2605\u2605\u2605'.slice(0,d.sterren) + '<\/span>');
+    if(d.dagen) bits.push(d.dagen + ' dagen');
+    if(d.basis) bits.push(esc(d.basis));
+    var lm = (d.kopjes||[]).indexOf(K.lm)>-1 || /last.minute/i.test(d.titel);
+    var extern = String(d.url).charAt(0)!=='/';
+    var vol = d.img && !/jwwb\.nl/.test(d.img);   // foto van een aanbieder: hele vlak vullen
+    return '<a class="vdj-card" href="' + esc(d.url) + '"' + (extern ? ' target="_blank" rel="noopener sponsored"' : '') + '>' +
+      '<div class="vdj-art">' + (d.img ? '<img' + (vol ? ' class="vdj-vol"' : '') + ' src="' + esc(d.img) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
+      (lm ? '<span class="vdj-tag">Last minute<\/span>' : '') + '<\/div>' +
+      '<div class="vdj-body"><span class="vdj-where">' + hl(d.waar,w) + '<\/span><h3>' + hl(d.titel,w) + '<\/h3>' +
+      '<span class="vdj-meta">' + bits.join(' | ') + '<\/span>' + (d.aanbieder ? '<span class="vdj-van">via ' + esc(d.aanbieder) + '<\/span>' : '') +
+      '<span class="vdj-cta">' + (extern ? 'Bekijk deal' : 'Meer info') + '<\/span><\/div><\/a>';
+  }
+  function zichtbareKopjes(){
+    var tel = {}; LIVE.forEach(function(d){ d.kopjes.forEach(function(p){ tel[p] = (tel[p]||0) + 1; }); });
+    return KOPJES.filter(function(k){return tel[k.path]});
+  }
+  function vulKeuzes(){
+    var ks = zichtbareKopjes(), html = '<option value="all">Alle deals<\/option>';
+    GROEP_VOLGORDE.forEach(function(g){
+      var in_g = ks.filter(function(k){return k.groep===g}); if(!in_g.length) return;
+      html += '<optgroup label="' + esc(g) + '">' + in_g.map(function(k){return '<option value="' + esc(k.path) + '">' + esc(k.naam) + '<\/option>'}).join('') + '<\/optgroup>';
+    });
+    $('#vdj-type').innerHTML = html;
+    if(st.type!=='all' && !ks.some(function(k){return k.path===st.type})){ if(!laden) st.type = 'all'; }
+    $('#vdj-type').value = st.type;
+    var sug = {};
+    LIVE.forEach(function(d){
+      if(d.feed){ [d.land, d.plaats, d.deel].forEach(function(x){ if(x && x.length>2) sug[x] = 1; }); }
+      else d.waar.split(/ \u00b7 |, /).forEach(function(x){if(x) sug[x]=1});
+    });
+    $('#vdj-sug').innerHTML = Object.keys(sug).sort(function(a,b){return a.localeCompare(b,'nl')}).map(function(x){return '<option value="' + esc(x) + '">'}).join('');
+  }
+  function render(){
+    var w = woorden();
+    var basis = LIVE.filter(function(d){return past(d,w)});
+    var lijst = basis.filter(function(d){return st.type==='all' || d.kopjes.indexOf(st.type)>-1});
+    if(st.sort!=='rec') lijst = lijst.slice().sort(function(a,b){
+      if(a.prijs==null || b.prijs==null) return (a.prijs==null) - (b.prijs==null) || a.i - b.i;
+      return st.sort==='asc' ? a.prijs - b.prijs : b.prijs - a.prijs;
+    });
+    var gefilterd = st.q || st.max || st.type!=='all';
+    $('.vdj-count').innerHTML = (LIVE.length || !laden ? lijst.length.toLocaleString('nl-NL') + (lijst.length===1 ? ' deal' : ' deals') + ' gevonden' : '') +
+      (gefilterd ? '<small>van ' + LIVE.length.toLocaleString('nl-NL') + '<\/small>' : '') + (laden ? '<span class="vdj-laden">deals laden<\/span>' : '');
+    $('.vdj-wis').hidden = !gefilterd;
+    $('.vdj-grid').innerHTML = lijst.length ? lijst.slice(0,st.shown).map(function(d){return kaart(d,w)}).join('')
+      : (laden ? '' : '<div class="vdj-empty"><h3>Geen deals gevonden<\/h3><p>Probeer een andere bestemming of een ruimer budget.<\/p><button class="vdj-wis" type="button" data-reset>Wis alle filters<\/button><\/div>');
+    var rest = lijst.length - st.shown;
+    $('.vdj-more').hidden = rest <= 0;
+    $('.vdj-more').textContent = 'Toon meer deals (nog ' + rest.toLocaleString('nl-NL') + ')';
+    $('.vdj-fq').classList.toggle('vdj-has', !!st.q);
+    try{
+      var u = new URL(location.href);
+      ['zoek','soort','max'].forEach(function(k){u.searchParams.delete(k)});
+      if(st.q) u.searchParams.set('zoek', st.q);
+      if(st.type!=='all') u.searchParams.set('soort', st.type.split('/').pop());
+      if(st.max) u.searchParams.set('max', st.max);
+      history.replaceState(history.state, '', u.toString());
+    }catch(e){}
+  }
+  function sync(){$('#vdj-q').value=st.q;$('#vdj-type').value=st.type;$('#vdj-max').value=String(st.max);$('#vdj-sort').value=st.sort}
+  function reset(){st.q='';st.type='all';st.max=0;st.shown=PAGE;sync();render()}
+
+  // Zoekopdracht uit de link: ?zoek=malta&soort=stedentrips&max=500
+  var gevraagdeSoort = '';
+  try{
+    var p = new URL(location.href).searchParams;
+    st.q = (p.get('zoek')||'').slice(0,80);
+    gevraagdeSoort = p.get('soort') || '';
+    if([100,250,500,750,1000].indexOf(+p.get('max'))>-1) st.max = +p.get('max');
+  }catch(e){}
+  function kiesSoort(){ if(!gevraagdeSoort) return; var k = KOPJES.filter(function(k){return k.path.split('/').pop()===gevraagdeSoort})[0]; if(k) st.type = k.path; }
+
+  $('.vdj-pop').insertAdjacentHTML('beforeend', POPULAIR.map(function(x){return '<button type="button" data-q="' + esc(x) + '">' + esc(x) + '<\/button>'}).join(''));
+  var timer;
+  $('#vdj-q').addEventListener('input', function(e){clearTimeout(timer); timer = setTimeout(function(){st.q = e.target.value; st.shown = PAGE; render()}, 150)});
+  $('#vdj-type').addEventListener('change', function(e){st.type = e.target.value; gevraagdeSoort=''; st.shown = PAGE; render()});
+  $('#vdj-max').addEventListener('change', function(e){st.max = +e.target.value; st.shown = PAGE; render()});
+  $('#vdj-sort').addEventListener('change', function(e){st.sort = e.target.value; render()});
+  $('.vdj-bar').addEventListener('submit', function(e){e.preventDefault(); clearTimeout(timer); st.q = $('#vdj-q').value; st.shown = PAGE; render(); $('.vdj-tools').scrollIntoView({behavior:'smooth', block:'start'})});
+  $('.vdj-x').addEventListener('click', function(){st.q=''; $('#vdj-q').value=''; $('#vdj-q').focus(); render()});
+  $('.vdj-pop').addEventListener('click', function(e){var b = e.target.closest('[data-q]'); if(!b) return; st.q = b.getAttribute('data-q'); st.shown = PAGE; sync(); render()});
+  $('.vdj-wis').addEventListener('click', reset);
+  $('.vdj-grid').addEventListener('click', function(e){if(e.target.closest('[data-reset]')) reset()});
+  $('.vdj-more').addEventListener('click', function(){st.shown += PAGE; render()});
+  try{ window.matchMedia('(max-width: 767px)').addEventListener('change', function(){ var n = perKeer(); if(n!==PAGE){ PAGE = n; st.shown = n; render(); } }); }catch(e){}
+
+  /* ---------- start ---------- */
+  sorteerKopjes(); sync(); render();
+  // 1. losse dealkaarten van de site: uit het geheugen, of opnieuw uitlezen
+  var c = leesCache();
+  if(c && c.deals){ zetSite(c.menu, c.deals); }
+  // 2. de dagelijkse feed met alle deals
+  laden++; render();
+  haalFeed().then(function(lijst){ FEEDDEALS = lijst; })
+    .catch(function(){   // feed niet bereikbaar: reservelijst tonen
+      if(!SITEDEALS.length) SITEDEALS = RESERVE.map(function(r){return Object.assign({}, EXTRA['u:'+sleutel(r.url)])});
+    })
+    .then(function(){
+      laden--; sorteerKopjes(); prep(); kiesSoort(); vulKeuzes(); sync(); render();
+      if(!c || Date.now() - c.t > CACHE_UREN*3600e3) uitlezen();
+    });
+  return true;
+}
+// JouwWeb kan het script uitvoeren voordat het zoekblok op de pagina staat: dan even wachten
+var pogingen = 0;
+(function probeer(){
+  try{ if(vdjStart()) return; }
+  catch(e){ var r = document.getElementById('vdj-zoek'), c = r && r.querySelector('.vdj-count'); if(c) c.textContent = 'Fout in zoekbalk: ' + (e && e.message); return; }
+  if(pogingen++ < 200) setTimeout(probeer, 100);
+})();
+})();
+</script>
