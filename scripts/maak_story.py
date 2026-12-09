@@ -18,7 +18,7 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 DOCS = os.path.join(HIER, '..', 'docs')
 MAP = os.path.join(DOCS, 'deal-van-de-dag')
 B, H = 1080, 1920
-BLAUW, DONKER, GEEL = (76, 170, 201), (11, 34, 54), (255, 205, 60)
+BLAUW, DONKER, GEEL = (76, 170, 201), (11, 34, 54), (255, 205, 60)  # GEEL wordt niet meer gebruikt
 MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober',
            'november', 'december']
 
@@ -103,7 +103,7 @@ def passend(draw, tekst, dik, start, breed, minimaal=70):
 
 def maak(j):
     """Stijl zoals de eigen Bonaire-story: foto over het hele scherm, grote witte bestemming in het midden,
-    korte subregel, blauwe prijsbalk en onderin veel ruimte voor de linksticker."""
+    korte subregel, blauwe prijsbalk (geen geel) en onderin veel ruimte voor de linksticker."""
     d = j['deal']
     plaats = (d.get('plaats') or d['land']).strip()
     doek = vul(haal_foto(d['foto']), B, H).convert('RGBA')
@@ -123,26 +123,18 @@ def maak(j):
     f_via = font(False, 38)
     schaduwtekst(doek, (B - 60 - draw.textlength(via, font=f_via), 230), via, f_via, blur=6, sterkte=170)
 
-    # label
-    f_label = font(False, 40)
-    label = 'DEAL VAN DE DAG'
-    lw = draw.textlength(label, font=f_label) + 56
-    pil(draw, ((B - lw) / 2, 470), label, f_label, GEEL, DONKER, px=28, py=14)
-
     # bestemming groot in hoofdletters (zo nodig over twee regels)
-    titel = plaats.upper()
+    titel = d['land'].upper()
     f_titel = passend(draw, titel, True, 170, B - 120, minimaal=110)
     rijen = [titel] if draw.textlength(titel, font=f_titel) <= B - 120 else regels(draw, titel, f_titel, B - 120)[:2]
-    y = 590
+    y = 560
     for r in rijen:
         schaduwtekst(doek, ((B - draw.textlength(r, font=f_titel)) / 2, y), r, f_titel)
         y += int(f_titel.size * 1.05)
 
-    # subregel: land + verzorging, of het hotel
-    stukken = [d['land']] if plaats.lower() != d['land'].lower() else []
-    if d.get('verzorging'):
-        stukken.append(d['verzorging'].lower() if stukken else d['verzorging'])
-    sub = ', '.join(stukken) + (' incl. vlucht' if d.get('vlucht') else '') if stukken else (d.get('hotel') or d['titel'])
+    # subregel: verzorging + vlucht (de bestemming staat al groot)
+    v = (d.get('verzorging') or '').strip()
+    sub = (v + (' incl. vlucht' if d.get('vlucht') else '')) if v else ('Incl. vlucht' if d.get('vlucht') else plaats)
     sub = sub[0].upper() + sub[1:]
     f_sub = passend(draw, sub, False, 66, B - 140, minimaal=44)
     y += 10
