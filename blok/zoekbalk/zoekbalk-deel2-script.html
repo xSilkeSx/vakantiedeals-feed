@@ -55,6 +55,9 @@ function vdjStart(){
   var root = document.getElementById('vdj-zoek'); if(!root || !root.querySelector('.vdj-grid')) return false;
   if(root.getAttribute('data-vdj-ok')) return true; root.setAttribute('data-vdj-ok','1');
   var $ = function(s){return root.querySelector(s)};
+  // geen zoeksuggesties onder het zoekveld
+  var qv = root.querySelector('#vdj-q'); if(qv){ qv.removeAttribute('list'); qv.setAttribute('autocomplete','off'); }
+  var dl = root.querySelector('#vdj-sug'); if(dl) dl.remove();
 
   // breder dan de tekstkolom van JouwWeb, en foto's uit de feed vullen de hele kaartfoto
   if(!document.getElementById('vdj-extra-css')){
@@ -356,7 +359,7 @@ function vdjStart(){
       if(d.feed){ [d.land, d.plaats, d.deel].forEach(function(x){ if(x && x.length>2) sug[x] = 1; }); }
       else d.waar.split(/ \u00b7 |, /).forEach(function(x){if(x) sug[x]=1});
     });
-    $('#vdj-sug').innerHTML = Object.keys(sug).sort(function(a,b){return a.localeCompare(b,'nl')}).map(function(x){return '<option value="' + esc(x) + '">'}).join('');
+    if($('#vdj-sug')) $('#vdj-sug').innerHTML = Object.keys(sug).sort(function(a,b){return a.localeCompare(b,'nl')}).map(function(x){return '<option value="' + esc(x) + '">'}).join('');
   }
   function render(){
     var w = woorden();
