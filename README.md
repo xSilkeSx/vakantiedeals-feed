@@ -24,7 +24,7 @@ De pagina `blok/deal-van-de-dag-pagina.html` (plakken in een Embed code element)
 
 Elke ochtend maakt `scripts/maak_story.py` er ook een Instagram story van (1080x1920):
 https://xsilkesx.github.io/vakantiedeals-feed/deal-van-de-dag/story.jpg (de laatste 14 dagen blijven als `story-<datum>.jpg` bewaard).
-Lettertype: Nunito (SIL Open Font License, `docs/fonts/OFL.txt`).
+Lettertype: Outfit (SIL Open Font License, `docs/fonts/OFL.txt`).
 
 ## Feeds toevoegen of wijzigen
 

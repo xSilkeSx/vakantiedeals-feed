@@ -24,9 +24,10 @@ MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augu
 
 
 def font(dik, grootte):
-    """Nunito (variabel lettertype): Black voor koppen, ExtraBold voor de rest."""
-    f = ImageFont.truetype(os.path.join(DOCS, 'fonts', 'Nunito.ttf'), grootte)
-    f.set_variation_by_name('Black' if dik else 'ExtraBold')
+    """Outfit (variabel lettertype, lijkt op de strakke letter uit de voorbeeldstories): Bold voor koppen,
+    SemiBold voor de rest."""
+    f = ImageFont.truetype(os.path.join(DOCS, 'fonts', 'Outfit.ttf'), grootte)
+    f.set_variation_by_name('Bold' if dik else 'SemiBold')
     return f
 
 
@@ -108,20 +109,14 @@ def maak(j):
     plaats = (d.get('plaats') or d['land']).strip()
     doek = vul(haal_foto(d['foto']), B, H).convert('RGBA')
 
-    # lichte donkere waas achter de tekst (midden) en bovenin voor het 'via'-regeltje
+    # lichte donkere waas achter de tekst (midden)
     waas = Image.new('L', (1, H), 0)
     for y in range(H):
         midden = max(0, 1 - abs(y - 760) / 520)
-        boven = max(0, 1 - y / 300)
-        waas.putpixel((0, y), int(95 * midden ** 1.3 + 90 * boven))
+        waas.putpixel((0, y), int(95 * midden ** 1.3))
     zwart = Image.new('RGBA', (B, H), (0, 0, 0, 255))
     doek.paste(zwart, (0, 0), waas.resize((B, H)))
     draw = ImageDraw.Draw(doek)
-
-    # klein regeltje rechtsboven, zoals "Via de VakantieDiscounter"
-    via = f'Via {d["aanbieder"]}'
-    f_via = font(False, 38)
-    schaduwtekst(doek, (B - 60 - draw.textlength(via, font=f_via), 230), via, f_via, blur=6, sterkte=170)
 
     # bestemming groot in hoofdletters (zo nodig over twee regels)
     titel = d['land'].upper()
