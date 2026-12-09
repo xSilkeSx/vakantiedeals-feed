@@ -30,6 +30,8 @@ jobs:
         run: python scripts/update_deals.py
       - name: Deal van de dag kiezen
         run: python scripts/deal_van_de_dag.py
+      - name: Instagram story van de deal maken
+        run: pip install --quiet pillow && python scripts/maak_story.py
       - name: Opslaan als er iets veranderd is
         run: |
           git config user.name "deals-bot"
