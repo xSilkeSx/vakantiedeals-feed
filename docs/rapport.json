@@ -1,5 +1,5 @@
 {
- "bijgewerkt": "2026-12-09T19:58+00:00",
+ "bijgewerkt": "2026-12-09T20:42+00:00",
  "feeds": [
   {
    "naam": "Prijsvrij",
@@ -1568,15 +1568,15 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "12838",
-    "name": "Familiehuis de Jeneverbes",
+    "product id": "12847",
+    "name": "Comfortplaats Royaal",
     "currency": "EUR",
-    "price": "1188.40",
-    "description": "Een groots familiehuis voor 16 personen",
+    "price": "111.20",
+    "description": "Genieten van een royale kampeerplaats (140 m2)",
     "producturl": "https://www.beerzebulten.nl/tt?tt=33501_1829013_466779_productfeed&r=https%3A%2F",
-    "imageurl": "https://cdn.bookingexperts.com/uploads/image/image/205283/cover_Foto_17-06-2020_",
-    "categories": "Other",
-    "descriptionlong": "<p>Met de hele familie of een grote groep vrienden op vakantie? Familiehuis De J",
+    "imageurl": "https://cdn.bookingexperts.com/uploads/image/image/572605/cover_BarbaraTrienenPh",
+    "categories": "Pitch",
+    "descriptionlong": "<p>Op zoek naar net dat beetje extra ruimte tijdens je kampeervakantie? Onze Com",
     "isocodedeparture": "NL",
     "isocodearrival": "NL",
     "region": "Overijssel",
@@ -1585,11 +1585,11 @@
     "latitude": "52.51181880000001",
     "longitude": "6.5461196",
     "country": "Nederland",
-    "accommodationtype": "HUI",
+    "accommodationtype": "CAM",
     "unittype": "STN",
     "servicetype": "DV",
     "transporttype": "ev",
-    "categorypath": "Other",
+    "categorypath": "Pitch",
     "petsallowed": "false",
     "flightincluded": "false",
     "busincluded": "false",
@@ -1599,15 +1599,15 @@
     "childfriendly": "1",
     "wifi": "true",
     "swimmingpool": "false",
-    "stars": "5",
-    "rating": "9.3",
+    "stars": "4",
+    "rating": "9.0",
     "lastminute": "false",
     "minpersons": "1",
-    "maxpersons": "16",
+    "maxpersons": "6",
     "pricetype": "Totaalprijs op basis van een tweepersoons bezetting",
     "durationtype": "Nachten",
     "campaignid": "33501",
-    "productid": "12838"
+    "productid": "12847"
    },
    "voorbeelden": {
     "stars": [
@@ -2307,27 +2307,26 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "31468",
-    "name": "Kolovare",
+    "product id": "377994",
+    "name": "UK Blue Coast",
     "currency": "EUR",
-    "price": "458.00",
-    "description": "Verblijven in een aangename accommodatie in Zadar? Kolovare is een luxe 4-sterre",
+    "price": "271.00",
+    "description": "Verblijven in een aangename accommodatie in Alanya? UK Blue Coast is een comfort",
     "producturl": "https://www.d-reizen.nl/opvakantie/index.aspx/?tt=37700_2243911_466779_productfe",
-    "imageurl": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/N4EEV1AM1G3TCE4LGL1",
+    "imageurl": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/P7I59USJHH5XNR7V00H",
     "categories": "Zonvakantie",
     "accommodationtype": "Hotel",
-    "departuredate": "2027-04-20T00:00:00",
+    "departuredate": "2027-04-07T00:00:00",
     "duration": "8",
-    "facilities": "Zwembad Kinderzwembad Massage 2 restaurants Parkeerplaats WiFi Ligbedden Lift Ba",
-    "imageurl_large": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/N4EEV1AM1G3TCE4LGL1",
-    "imageurl_small": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/N4EEV1AM1G3TCE4LGL1",
-    "rating": "8.1",
-    "region": "Noord-Dalmatie",
-    "servicetype": "LO",
-    "stars": "4",
+    "imageurl_large": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/P7I59USJHH5XNR7V00H",
+    "imageurl_small": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/P7I59USJHH5XNR7V00H",
+    "rating": "7.3",
+    "region": "Turkse Riviera",
+    "servicetype": "AI",
+    "stars": "3",
     "childfriendly": "false",
     "transporttype": "vl",
-    "airport": "NRN",
+    "airport": "DUS",
     "adultsonly": "false",
     "allinclusive": "false",
     "boutique": "false",
@@ -2339,14 +2338,14 @@
     "splashkids": "false",
     "ultimateluxury": "false",
     "waterpark": "false",
-    "features": "Speciaal zwembad voor kleine kids",
-    "city": "Zadar",
-    "country": "Kroatie",
-    "isocodedeparture": "NRN",
+    "features": "Geniet van alle hotelfaciliteiten",
+    "city": "Alanya",
+    "country": "Turkije",
+    "isocodedeparture": "DUS",
     "campaignid": "37700",
-    "productid": "31468",
-    "imageurllarge": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/N4EEV1AM1G3TCE4LGL1",
-    "imageurlsmall": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/N4EEV1AM1G3TCE4LGL1"
+    "productid": "377994",
+    "imageurllarge": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/P7I59USJHH5XNR7V00H",
+    "imageurlsmall": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/P7I59USJHH5XNR7V00H"
    },
    "voorbeelden": {
     "stars": [
@@ -2393,10 +2392,6 @@
       1028
      ],
      [
-      "Verenigde Arabische Emiraten",
-      552
-     ],
-     [
       "Thailand",
       546
      ],
@@ -2405,19 +2400,23 @@
       541
      ],
      [
-      "Kroatie",
-      411
+      "Egypte",
+      446
      ],
      [
       "Oostenrijk",
       411
      ],
      [
-      "Duitsland",
-      410
+      "Kroatie",
+      411
      ],
      [
       "Verenigde Staten",
+      410
+     ],
+     [
+      "Duitsland",
       410
      ]
     ],
@@ -2527,7 +2526,7 @@
       15
      ],
      [
-      "Chalet",
+      "Pension",
       8
      ]
     ],
@@ -2767,29 +2766,29 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "CUS_fv14comfort",
-    "name": "Cape Helius",
+    "product id": "BLE_4pr2",
+    "name": "Lakeside Resort Brielle",
     "currency": "EUR",
     "price": "0.00",
     "producturl": "https://tc.tradetracker.net/?c=20132&m=1889063&a=466779&r=productfeed&u=https%3A",
-    "imageurl": "https://mss-p-014-delivery.stylelabs.cloud/api/public/content/9087699-original",
+    "imageurl": "https://mss-p-014-delivery.stylelabs.cloud/api/public/content/9200536-original",
     "accommodationtype": "B",
     "country": "NL",
     "region": "South_Holland",
-    "accommodation": "fv14comfort",
-    "accommodationname": "FV14 Comfort",
+    "accommodation": "4pr2",
+    "accommodationname": "Sunset 4",
     "brand": "Landal",
     "language": "nl-NL",
-    "duration": "4",
-    "parkid": "CUS",
-    "place": "Hellevoetsluis",
-    "postal_code": "3221 LZ",
-    "stars": "4.2",
-    "fromprice": "711.65",
+    "duration": "2",
+    "parkid": "BLE",
+    "place": "Zwartewaal",
+    "postal_code": "3238 LZ",
+    "stars": "4.0",
+    "fromprice": "371.97",
     "source_market": "NL",
     "campaignid": "20132",
-    "productid": "CUS_fv14comfort",
-    "postalcode": "3221 LZ",
+    "productid": "BLE_4pr2",
+    "postalcode": "3238 LZ",
     "sourcemarket": "NL"
    },
    "voorbeelden": {
@@ -2829,51 +2828,51 @@
     ],
     "fromprice": [
      [
-      "317.40",
+      "287.68",
       2
      ],
      [
-      "711.65",
+      "313.23",
+      2
+     ],
+     [
+      "477.27",
+      2
+     ],
+     [
+      "371.97",
       1
      ],
      [
-      "236.10",
+      "351.55",
       1
      ],
      [
-      "252.10",
+      "427.00",
       1
      ],
      [
-      "292.10",
+      "359.55",
       1
      ],
      [
-      "308.22",
+      "400.55",
       1
      ],
      [
-      "363.80",
+      "331.57",
       1
      ],
      [
-      "319.15",
+      "289.97",
       1
      ],
      [
-      "517.45",
+      "291.50",
       1
      ],
      [
-      "344.25",
-      1
-     ],
-     [
-      "372.90",
-      1
-     ],
-     [
-      "322.41",
+      "244.60",
       1
      ]
     ],
@@ -2925,7 +2924,7 @@
   {
    "naam": "auto",
    "rijen": 20083,
-   "deals": 360,
+   "deals": 361,
    "kolommen": [
     "campaignid",
     "category",
@@ -2958,32 +2957,33 @@
     "value"
    ],
    "voorbeeldrij": {
-    "id": "536539",
+    "id": "12166",
     "campaignid": "36474",
-    "name": "Oskars Studios",
-    "price": "0.00",
+    "name": "Eresin Hotels Sultanahmet",
+    "price": "255.04",
     "url": "https://reisknaller.nl/reizen/?tt=36474_2386688_466779_productfeed&r=https%3A%2F",
-    "image": "https://static.reisknaller.nl/536539/oskars-studios-lassi-01.jpg",
-    "description": "<span itemprop=\"description\"><h3>Ligging</h3><p>Dit aparthotel ligt direct aan h",
-    "category": "griekenland > kefalonia > lassi",
-    "categorypath": "griekenland > kefalonia > lassi",
-    "value": "griekenland > kefalonia > lassi",
-    "city": "Lassi",
+    "image": "https://static.reisknaller.nl/12166/eresin-sultanahmet-istanbul-01.jpg",
+    "description": "<span itemprop=\"description\"><h3>Ligging</h3><p>Dit hotel ligt midden in het cen",
+    "category": "turkije > istanbul-province > istanbul",
+    "categorypath": "turkije > istanbul-province > istanbul",
+    "value": "turkije > istanbul-province > istanbul",
+    "city": "Istanbul",
     "continent": "Europa",
-    "country": "Griekenland",
+    "country": "Turkije",
+    "departuredate": "2027-01-22",
     "duration": "5",
     "durationtype": "dagen",
     "flightincluded": "1",
-    "isocodearrival": "GR",
+    "isocodearrival": "TR",
     "isocodedeparture": "NL",
-    "latitude": "38.17586258",
-    "longitude": "20.48066675",
+    "latitude": "41.003584203797",
+    "longitude": "28.974735885858",
     "minpersons": "2",
-    "province": "Kefalonia",
-    "rating": "9",
-    "region": "Kefalonia",
-    "servicetype": "Unknown",
-    "stars": "3",
+    "province": "Istanbul",
+    "rating": "9.3",
+    "region": "Istanbul",
+    "servicetype": "Logies/Ontbijt",
+    "stars": "5",
     "transporttype": "vl"
    },
    "voorbeelden": {
@@ -3055,12 +3055,12 @@
       460
      ],
      [
-      "Marokko",
-      425
-     ],
-     [
       "Cyprus",
       326
+     ],
+     [
+      "Bulgarije",
+      316
      ]
     ],
     "duration": [
@@ -3081,48 +3081,48 @@
       654
      ],
      [
+      "italie > latium > rome",
+      451
+     ],
+     [
       "spanje > omgeving-barcelona > barcelona",
       340
      ],
      [
-      "spanje > madrid > madrid",
-      266
+      "portugal > lissabon-regio-en-setubal > l",
+      271
      ],
      [
-      "marokko > landinwaarts > marrakech",
-      208
+      "italie > veneto > venetie",
+      233
      ],
      [
       "italie > upper-italiaanse-lakes-lake-gar",
       204
      ],
      [
-      "italie > lombardije > milaan",
-      191
+      "italie > tuscany > florence",
+      163
      ],
      [
-      "spanje > costa-blanca > benidorm",
-      166
+      "canarische-eilanden > gran-canaria > pla",
+      106
      ],
      [
-      "bulgarije > bulgaarse-riviera-het-zuiden",
-      153
+      "oostenrijk > wenen-en-omgeving > wenen",
+      59
      ],
      [
-      "turkije > turkse-riviera > alanya",
-      148
+      "egypte > cairo > cairo",
+      45
      ],
      [
-      "egypte > rode-zee > hurghada",
-      90
+      "spanje > mallorca > puerto-de-pollensa",
+      31
      ],
      [
-      "spanje > costa-dorada > salou",
-      88
-     ],
-     [
-      "griekenland > kreta > rethimnon",
-      66
+      "griekenland > rhodos > kolymbia",
+      22
      ]
     ]
    },
@@ -3161,34 +3161,34 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "560235",
-    "name": "Breeuw 4",
+    "product id": "566227",
+    "name": "Familievilla 12 Luxe",
     "currency": "EUR",
-    "price": "333.00",
-    "description": "Type Breeuw heeft op de begane grond een woonkamer met openslaande tuindeuren na",
+    "price": "824.00",
+    "description": "In deze grote bungalow kun je met maximaal 12 volwassenen logeren. Op 2 slaapkam",
     "producturl": "https://www.roompot.nl/tradetracker/?tt=283_1868850_466779_productfeed&r=https%3",
-    "imageurl": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/overijssel/waterpar",
+    "imageurl": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/zeeland/noordzee-re",
     "categories": "accommodation",
-    "longitude": "6.09753",
-    "imageurl_small": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/overijssel/waterpar",
-    "city": "Wanneperveen",
+    "longitude": "3.39961",
+    "imageurl_small": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/zeeland/noordzee-re",
+    "city": "Cadzand-Bad",
     "country": "Nederland",
     "accommodation": "Villa",
-    "arrivaldate": "20251205",
-    "duration": "3",
-    "maxpersons": "4",
-    "numberofnights": "3",
+    "arrivaldate": "20251124",
+    "duration": "4",
+    "maxpersons": "12",
+    "numberofnights": "4",
     "subcategories": "Villa",
-    "parkname": "Waterpark Belterwiede",
+    "parkname": "Noordzee Résidence Cadzand-Bad",
     "brand": "roompot",
-    "province": "Overijssel",
-    "size": "95",
+    "province": "Zeeland",
+    "size": "200",
     "accommodationtype": "Villa",
-    "latitude": "52.6955",
-    "numberofbedrooms": "2",
+    "latitude": "51.3796",
+    "numberofbedrooms": "6",
     "campaignid": "283",
-    "productid": "560235",
-    "imageurlsmall": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/overijssel/waterpar"
+    "productid": "566227",
+    "imageurlsmall": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/zeeland/noordzee-re"
    },
    "voorbeelden": {
     "country": [
