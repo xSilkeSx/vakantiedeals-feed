@@ -11,7 +11,7 @@
     var s = document.createElement('section');
     s.className = 'vvj-deals';
     s.setAttribute('data-bron', 'https://xsilkesx.github.io/vakantiedeals-feed/deals.json');
-    ['aantal','thema','land','continent','aanbieder','maand','vanaf','tot'].forEach(function(k){ s.setAttribute('data-' + k, plek.getAttribute('data-' + k) || ''); });
+    ['aantal','thema','land','continent','aanbieder','maand','vanaf','tot','volgorde'].forEach(function(k){ s.setAttribute('data-' + k, plek.getAttribute('data-' + k) || ''); });
     s.innerHTML = BINNEN.replace(/vvj-deals-titel/g, 'vvj-deals-titel-' + i);
     s.setAttribute('aria-labelledby', 'vvj-deals-titel-' + i);
     var titel = plek.getAttribute('data-titel'), alles = plek.getAttribute('data-alles');
@@ -70,6 +70,25 @@
       + '<a class="vvj-kaart__knop" href="' + url(d.link) + '" rel="sponsored noopener" target="_blank">Bekijk deal</a></div>'
       + '<p class="vvj-kaart__bron">Gevonden bij ' + bron(d) + '</p></div></li>';
   }
+  /* Elke dag een andere selectie: de eigen deals (eigen-deals.json) staan altijd vooraan in deals.json,
+     dus zonder dit toonde het blok elke dag dezelfde kaarten. Nu: per dag een andere volgorde,
+     ongeveer 1 op de 3 kaarten een eigen deal, de rest uit de beste ~150 deals van de feeds.
+     Wie de vaste volgorde van deals.json wil: data-volgorde="vast" op de plek-div. */
+  function dagVolgorde(lijst, aantal, volgorde){
+    if (String(volgorde || '').toLowerCase() === 'vast') return lijst;
+    var n = new Date(), zaad = n.getFullYear() * 10000 + (n.getMonth() + 1) * 100 + n.getDate();
+    function rnd(){ zaad = (zaad + 0x6D2B79F5) | 0; var t = Math.imul(zaad ^ (zaad >>> 15), 1 | zaad); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
+    function schud(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+    var eigen = [], feed = [];
+    lijst.forEach(function(d){ (d.aanbieder === 'Vakantiedeals voor jou' ? eigen : feed).push(d); });
+    var top = Math.max(150, aantal * 4);
+    eigen = schud(eigen); feed = schud(feed.slice(0, top)).concat(feed.slice(top));
+    var uit = [];
+    while (eigen.length || feed.length) {
+      if (eigen.length && (uit.length % 3 === 0 || !feed.length)) uit.push(eigen.shift()); else uit.push(feed.shift());
+    }
+    return uit;
+  }
   document.querySelectorAll('.vvj-deals[data-bron]:not([data-geladen])').forEach(function(blok){ blok.setAttribute('data-geladen','1');
     var lijst = blok.querySelector('.vvj-deals__lijst'), stand = blok.querySelector('.vvj-deals__stand');
     var aantal = parseInt(blok.getAttribute('data-aantal'), 10) || 12;
@@ -102,7 +121,8 @@
           && (!maand || String(d.vertrek || '').slice(0, 7) === maand)
           && (!vanaf || String(d.vertrek || '') >= vanaf)
           && (!tot || (terug(d) && terug(d) <= tot));
-      }).slice(0, aantal + 30);
+      });
+      deals = dagVolgorde(deals, aantal, blok.getAttribute('data-volgorde')).slice(0, aantal + 30);
       lijst.removeAttribute('aria-busy');
       if (!deals.length) { lijst.innerHTML = '<li class="vvj-deals__leeg">Er zijn op dit moment geen deals in deze categorie. Kijk morgen nog eens!</li>'; return; }
       var gezien = {}, opPagina = window.vvjGetoond = window.vvjGetoond || {};
