@@ -1,0 +1,19 @@
+{
+  "account": "vakantiedeals.voorjou",
+  "uitleg": "Nieuwste filmpje bovenaan. Nieuw filmpje toevoegen: zet een regel bovenaan met id (het nummer uit de TikTok-link), titel en datum, en zet de cover in docs/tiktok/<id>.jpg. Zonder cover-bestand toont het blok een blauwe kaart.",
+  "videos": [
+    {"id": "7715167514283560231", "titel": "Van 16 vakantiedagen naar 35 vrije dagen in 2027 😍", "datum": "2026-12-04", "foto": true},
+    {"id": "7713321436584217889", "titel": "8 dagen Gran Canaria in een 4-sterren hotel voor €420 ☀️", "datum": "2026-11-28"},
+    {"id": "7712508002946845991", "titel": "9 dagen naar Bonaire voor nog geen €800 🦩", "datum": "2026-11-26"},
+    {"id": "7711714162287643943", "titel": "Kerstmarkten in Duitsland 2026: alle data op een rij 🎅", "datum": "2026-11-24"},
+    {"id": "7707311607390424352", "titel": "12 dagen Zanzibar incl. vluchten voor €1049 🌴", "datum": "2026-11-12"},
+    {"id": "7698381427703958817", "titel": "Kerstmarkten in België 2026: alle data op een rij ❄️", "datum": "2026-10-19"},
+    {"id": "7693989188248669473", "titel": "Kerstvakantie bij Center Parcs vanaf €30 p.p.p.n. 🎄", "datum": "2026-10-07"},
+    {"id": "7689902616733666593", "titel": "8 dagen Gran Canaria met ontbijt voor €562 😍", "datum": "2026-09-26"},
+    {"id": "7688809556947782945", "titel": "7 dagen naar Malta voor maar €186 😱", "datum": "2026-09-23"},
+    {"id": "7688061416665812257", "titel": "Kerstmarkt Brugge: hotel in het centrum voor €51,50 🎄", "datum": "2026-09-21"},
+    {"id": "7544733452780817697", "titel": "Mega deal Antwerpen: hotel met ontbijt voor €37,50 😱", "datum": "2025-08-31"},
+    {"id": "7515796938684484886", "titel": "Voor €25 uit eten in een wijngaard op Zakynthos 🍇", "datum": "2025-06-14"},
+    {"id": "7548480113885711648", "titel": "Kerstmarkten in Nederland: alle data op een rij 🎄", "datum": "2025-09-10"}
+  ]
+}
