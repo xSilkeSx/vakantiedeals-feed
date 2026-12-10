@@ -32,6 +32,12 @@ jobs:
         run: python scripts/deal_van_de_dag.py
       - name: Instagram story van de deal maken
         run: pip install --quiet pillow && python scripts/maak_story.py
+      - name: TikTok-video / Instagram reel van de deal maken
+        env:
+          PEXELS_KEY: ${{ secrets.PEXELS_KEY }}
+        run: |
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          python scripts/maak_reel.py
       - name: Opslaan als er iets veranderd is
         run: |
           git config user.name "deals-bot"
