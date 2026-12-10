@@ -1,6 +1,18 @@
 {
- "aantal": 1,
+ "aantal": 2,
  "dagen": [
+  {
+   "datum": "2026-12-10",
+   "titel": "Miarosa Incekum Beach",
+   "plaats": "Alanya",
+   "land": "Turkije",
+   "prijs": 284,
+   "dagen": 8,
+   "sterren": 5,
+   "verzorging": "All inclusive",
+   "vertrek": "2027-03-13",
+   "foto": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/CDRD5O36XDDF56YWZI7J9EG8OKSAYK8L3BP6SRSS.jpg"
+  },
   {
    "datum": "2026-12-09",
    "titel": "JAZ Neo Sharks Bay",

@@ -1,37 +1,46 @@
 {
- "datum": "2026-12-09",
- "datum_tekst": "woensdag 9 december",
- "bijgewerkt": "2026-12-09T19:47+00:00",
+ "datum": "2026-12-10",
+ "datum_tekst": "donderdag 10 december",
+ "bijgewerkt": "2026-12-10T05:58+00:00",
  "deal": {
-  "titel": "JAZ Neo Sharks Bay",
+  "titel": "Miarosa Incekum Beach",
   "hotel": "",
-  "land": "Egypte",
-  "plaats": "Sharks Bay",
-  "sterren": 4,
+  "land": "Turkije",
+  "plaats": "Alanya",
+  "sterren": 5,
   "dagen": 8,
-  "vertrek": "2027-01-23",
+  "vertrek": "2027-03-13",
   "verzorging": "All inclusive",
   "vlucht": true,
-  "luchthaven": "Amsterdam",
-  "prijs": 283,
+  "luchthaven": "Keulen",
+  "prijs": 284,
   "oud": null,
   "korting": null,
   "themas": [
    "allinclusive",
-   "zonvakantie"
+   "zonvakantie",
+   "luxe"
   ],
-  "foto": "https://images.corendonresources.com/L1E14507A2W0H0.jpg?v=260915123459",
-  "link": "https://referral.corendon.nl/c?c=38108&m=2315769&a=466779&r=&u=https%3A%2F%2Fwww.corendon.nl%2Fegypte%2Frode-zee%2Fsharm-el-sheikh%2Fsharks-bay%2Fjaz-neo-sharks-bay%2314507.SHJNE.AMSSSH.230127.7.DZP-A..",
-  "aanbieder": "Corendon"
+  "foto": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/CDRD5O36XDDF56YWZI7J9EG8OKSAYK8L3BP6SRSS.jpg",
+  "link": "https://ds1.nl/c/?si=2916&li=1483032&wi=396378&pid=4f3388b0e1ec3d3f7ec2be7d5adb6a8a&dl=vakanties%2Fturkije%2Fturkse-riviera%2Falanya%2Fmiarosa-incekum-beach&ws=productfeed",
+  "aanbieder": "Prijsvrij"
  },
  "teksten": {
-  "waarom": "Dit is de beste deal van vandaag: 52% goedkoper dan vergelijkbare reizen!",
-  "accommodatie": "JAZ Neo Sharks Bay is een 4-sterrenaccommodatie in Sharks Bay, Egypte. Je verblijft hier 8 dagen met vertrek op 23 januari 2027. Je verblijft op basis van all inclusive: ontbijt, lunch, diner, snacks en lokale drankjes zijn bij de prijs inbegrepen. Zo weet je vooraf precies waar je aan toe bent.",
-  "vervoer": "De vluchten zijn bij de prijs inbegrepen. Je vertrekt vanaf Amsterdam. Of de transfer van het vliegveld naar je accommodatie erbij zit, verschilt per reis: dat zie je bij het boeken. Anders kun je die vaak als extra bijboeken, of een taxi of het openbaar vervoer nemen.",
-  "bestemming": "Egypte is in de winter een topbestemming: ook dan is het lekker warm. Langs de Rode Zee vind je prachtige koraalriffen om te snorkelen en te duiken. Vanuit Sharks Bay kun je ook een excursie maken naar de piramides of de tempels van Luxor.",
-  "boeken": "Wil je meer weten over deze aanbieding of ben je benieuwd naar de foto's van de accommodatie? Klik dan op de knop hieronder om naar de website van Corendon te gaan. Let op: prijzen en beschikbaarheid kunnen snel veranderen."
+  "waarom": "Dit is de beste deal van vandaag: 49% goedkoper dan vergelijkbare reizen!",
+  "accommodatie": "Miarosa Incekum Beach is een 5-sterrenaccommodatie in Alanya, Turkije. Je verblijft hier 8 dagen met vertrek op 13 maart 2027. Je verblijft op basis van all inclusive: ontbijt, lunch, diner, snacks en lokale drankjes zijn bij de prijs inbegrepen. Zo weet je vooraf precies waar je aan toe bent.",
+  "vervoer": "De vluchten zijn bij de prijs inbegrepen. Je vertrekt vanaf Keulen. Of de transfer van het vliegveld naar je accommodatie erbij zit, verschilt per reis: dat zie je bij het boeken. Anders kun je die vaak als extra bijboeken, of een taxi of het openbaar vervoer nemen.",
+  "bestemming": "Turkije is bekend om zijn gastvrijheid, goede hotels en uitstekende prijs-kwaliteitverhouding. In Alanya liggen mooie stranden en is de zee heerlijk warm. Bezoek een bazaar, proef echte Turkse thee en ontdek de antieke ruïnes in de omgeving.",
+  "boeken": "Wil je meer weten over deze aanbieding of ben je benieuwd naar de foto's van de accommodatie? Klik dan op de knop hieronder om naar de website van Prijsvrij te gaan. Let op: prijzen en beschikbaarheid kunnen snel veranderen."
  },
  "geschiedenis": [
+  {
+   "datum": "2026-12-10",
+   "titel": "Miarosa Incekum Beach",
+   "land": "Turkije",
+   "sleutel": "miarosaincekumbeach",
+   "prijs": 284,
+   "link": "https://ds1.nl/c/?si=2916&li=1483032&wi=396378&pid=4f3388b0e1ec3d3f7ec2be7d5adb6a8a&dl=vakanties%2Fturkije%2Fturkse-riviera%2Falanya%2Fmiarosa-incekum-beach&ws=productfeed"
+  },
   {
    "datum": "2026-12-09",
    "titel": "JAZ Neo Sharks Bay",
