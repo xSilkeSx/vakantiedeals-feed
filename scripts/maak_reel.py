@@ -1,7 +1,9 @@
 """Maakt van de deal van de dag een korte TikTok-video / Instagram reel (1080x1920, MP4, ca. 14 sec.).
 
-Stijl zoals de eigen reels: foto van de deal over het hele beeld die langzaam in- en uitzoomt, met
-blauwe tekstblokjes (witte letters) die na elkaar in beeld komen. Er zit een stil geluidsspoor onder:
+Stijl zoals de eigen reels: echte videobeelden van de bestemming over het hele beeld (gratis stockvideo's
+van Pexels, mag zonder naamsvermelding gebruikt worden), met blauwe tekstblokjes (witte letters) die na
+elkaar in beeld komen. Zonder Pexels-sleutel (geheim PEXELS_KEY) of als er niets gevonden wordt, valt hij
+terug op de foto van de deal die langzaam inzoomt. Er zit een stil geluidsspoor onder:
 muziek voeg je zelf toe in TikTok of Instagram.
 
 Leest docs/deal-van-de-dag.json en schrijft:
@@ -14,8 +16,12 @@ import json
 import math
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
+import urllib.parse
+import urllib.request
 
 from PIL import Image, ImageDraw, ImageFilter
 
@@ -167,16 +173,127 @@ def achtergronden(foto):
     return beeld
 
 
+# ---------- stockvideo's (Pexels) ----------
+
+GEBRUIKT = os.path.join(MAP, 'reel-videos.json')   # recent gebruikte video's, zodat ze niet steeds terugkomen
+ENGELS = {'turkije': 'turkey', 'spanje': 'spain', 'griekenland': 'greece', 'egypte': 'egypt', 'italie': 'italy',
+          'italië': 'italy', 'portugal': 'portugal', 'kroatie': 'croatia', 'kroatië': 'croatia', 'cyprus': 'cyprus',
+          'tunesie': 'tunisia', 'tunesië': 'tunisia', 'marokko': 'morocco', 'kaapverdie': 'cape verde',
+          'kaapverdië': 'cape verde', 'frankrijk': 'france', 'oostenrijk': 'austria', 'duitsland': 'germany',
+          'nederland': 'netherlands', 'engeland': 'england', 'hongarije': 'hungary', 'tsjechie': 'prague',
+          'tsjechië': 'prague', 'thailand': 'thailand', 'indonesie': 'bali', 'indonesië': 'bali', 'malediven': 'maldives',
+          'curacao': 'curacao', 'curaçao': 'curacao', 'dominicaanse republiek': 'dominican republic',
+          'verenigde arabische emiraten': 'dubai', 'mexico': 'cancun', 'verenigde staten': 'usa', 'japan': 'japan',
+          'vietnam': 'vietnam', 'sri lanka': 'sri lanka', 'mauritius': 'mauritius', 'gambia': 'gambia',
+          'oman': 'oman', 'qatar': 'doha', 'malta': 'malta', 'bonaire': 'bonaire', 'aruba': 'aruba'}
+
+
+def pexels(zoek, sleutel):
+    url = 'https://api.pexels.com/videos/search?' + urllib.parse.urlencode(
+        {'query': zoek, 'orientation': 'portrait', 'size': 'medium', 'per_page': 15})
+    req = urllib.request.Request(url, headers={'Authorization': sleutel, 'User-Agent': 'deal-van-de-dag reel'})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r).get('videos', [])
+
+
+def kies_videos(d, aantal=3):
+    """Zoekt staande video's van de plaats, anders van het land. Geeft een lijst lokale bestanden."""
+    sleutel = os.environ.get('PEXELS_KEY', '').strip()
+    if not sleutel:
+        print('Geen PEXELS_KEY: reel met de foto van de deal.', file=sys.stderr)
+        return []
+    try:
+        gebruikt = json.load(open(GEBRUIKT, encoding='utf-8'))
+    except Exception:
+        gebruikt = []
+    plaats = (d.get('plaats') or '').strip()
+    land = ENGELS.get(d['land'].strip().lower(), d['land'].strip())
+    zoektermen = [f'{plaats} beach', plaats, f'{land} beach', f'{land} travel', land] if plaats else \
+                 [f'{land} beach', f'{land} travel', land]
+    gekozen, ids = [], set()
+    for zoek in dict.fromkeys(z for z in zoektermen if z):
+        try:
+            videos = pexels(zoek, sleutel)
+        except Exception as e:
+            print(f'Pexels-zoekopdracht "{zoek}" mislukt: {e}', file=sys.stderr)
+            continue
+        for v in videos:
+            if v['id'] in ids or v['id'] in gebruikt or v.get('duration', 0) < 4:
+                continue
+            files = [f for f in v.get('video_files', []) if f.get('height') and f.get('width')
+                     and f['height'] > f['width'] and f.get('file_type') == 'video/mp4']
+            if not files:
+                continue
+            # het kleinste bestand dat nog minstens 1920 hoog is, anders het grootste
+            groot = [f for f in files if f['height'] >= 1920]
+            f = min(groot, key=lambda f: f['height']) if groot else max(files, key=lambda f: f['height'])
+            gekozen.append((v['id'], f['link']))
+            ids.add(v['id'])
+            if len(gekozen) >= aantal:
+                break
+        if len(gekozen) >= aantal:
+            break
+    paden = []
+    for i, (vid, link) in enumerate(gekozen):
+        pad = os.path.join(tempfile.gettempdir(), f'reel-{vid}.mp4')
+        try:
+            req = urllib.request.Request(link, headers={'User-Agent': 'Mozilla/5.0 (deal-van-de-dag reel)'})
+            with urllib.request.urlopen(req, timeout=120) as r, open(pad, 'wb') as fh:
+                shutil.copyfileobj(r, fh)
+            paden.append(pad)
+            gebruikt.append(vid)
+        except Exception as e:
+            print(f'Video {vid} niet te downloaden: {e}', file=sys.stderr)
+    if paden:
+        with open(GEBRUIKT, 'w', encoding='utf-8') as fh:
+            json.dump(gebruikt[-200:], fh)
+    print(f'{len(paden)} stockvideo(s) gebruikt van Pexels.')
+    return paden
+
+
+def video_frames(paden, duur):
+    """Leest de video's na elkaar in als 1080x1920 beelden (bijgesneden), samen precies 'duur' seconden."""
+    per = duur / len(paden)
+    invoer, filters = [], []
+    for i, p in enumerate(paden):
+        invoer += ['-stream_loop', '-1', '-t', f'{per:.3f}', '-i', p]
+        filters.append(f'[{i}:v]scale={B}:{H}:force_original_aspect_ratio=increase,crop={B}:{H},'
+                       f'fps={FPS},setsar=1,format=rgb24[v{i}]')
+    filters.append(''.join(f'[v{i}]' for i in range(len(paden))) + f'concat=n={len(paden)}:v=1:a=0[uit]')
+    proc = subprocess.Popen(['ffmpeg', '-loglevel', 'error', *invoer, '-filter_complex', ';'.join(filters),
+                             '-map', '[uit]', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
+                            stdout=subprocess.PIPE)
+    grootte = B * H * 3
+    laatste = None
+    try:
+        while True:
+            buf = proc.stdout.read(grootte)
+            if len(buf) < grootte:
+                break
+            laatste = Image.frombytes('RGB', (B, H), buf)
+            yield laatste
+        while laatste is not None:   # mocht de video iets te kort zijn: laatste beeld vasthouden
+            yield laatste
+    finally:
+        proc.kill()
+        proc.wait()
+
+
 def maak(j, uit):
     d = j['deal']
-    foto = haal_foto(d['foto'])
-    beeld = achtergronden(foto)
     blokken = scenes(d)
     duur = [3.5] * len(blokken)
     duur[-1] = 3.0
     totaal = sum(duur)
     lagen = [tekstblok(b, groot=(i == len(blokken) - 2)) for i, b in enumerate(blokken)]
     starts = [sum(duur[:i]) for i in range(len(duur))]
+    videos = kies_videos(d)
+    if videos:
+        bron = video_frames(videos, totaal)
+        volgende = lambda i, n: next(bron)
+    else:
+        beeld = achtergronden(haal_foto(d['foto']))
+        volgende = lambda i, n: beeld(i / (n - 1))
 
     proc = subprocess.Popen(
         ['ffmpeg', '-y', '-loglevel', 'error',
@@ -188,7 +305,7 @@ def maak(j, uit):
     n = int(totaal * FPS)
     for i in range(n):
         t = i / FPS
-        doek = beeld(i / (n - 1)).convert('RGBA')
+        doek = volgende(i, n).convert('RGBA')
         k = max(x for x in range(len(starts)) if starts[x] <= t)
         laag = lagen[k]
         # kort 'ploppen': klein beginnen en net iets te groot, dan op maat
@@ -203,6 +320,8 @@ def maak(j, uit):
         y = int(H * 0.40) - laag_s.height // 2
         doek.alpha_composite(laag_s, (x, y))
         proc.stdin.write(doek.convert('RGB').tobytes())
+    if videos:
+        bron.close()
     proc.stdin.close()
     if proc.wait() != 0:
         raise SystemExit('ffmpeg is mislukt')
@@ -216,7 +335,6 @@ def main():
         print('Reel van vandaag bestaat al.')
         return
     maak(j, pad_dag)
-    import shutil
     shutil.copyfile(pad_dag, os.path.join(MAP, 'reel.mp4'))
     with open(os.path.join(MAP, 'reel-tekst.txt'), 'w', encoding='utf-8') as fh:
         fh.write(bijschrift(j['deal']))

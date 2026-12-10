@@ -52,10 +52,12 @@ Elke deal krijgt thema's waarop het blok kan filteren: `zonvakantie`, `lastminut
 ## TikTok-video / Instagram reel van de deal van de dag
 
 `scripts/maak_reel.py` maakt elke ochtend (na de story) een video van ca. 14 seconden (1080x1920, MP4):
-de foto van de deal die langzaam inzoomt, met blauwe tekstblokjes zoals in de eigen reels
+echte videobeelden van de bestemming (gratis stockvideo's van Pexels), met blauwe tekstblokjes zoals in de eigen reels
 (dagen + sterren + plaats, verzorging + vlucht, prijs, "Comment LINK"). Er zit een stil geluidsspoor onder;
 voeg zelf muziek toe in TikTok of Instagram.
 
 - Video van vandaag: https://xsilkesx.github.io/vakantiedeals-feed/deal-van-de-dag/reel.mp4
 - Bijschrift met hashtags: https://xsilkesx.github.io/vakantiedeals-feed/deal-van-de-dag/reel-tekst.txt
+- Voor de videobeelden is een gratis Pexels API-sleutel nodig (https://www.pexels.com/api/), opgeslagen als
+  repository secret `PEXELS_KEY`. Zonder sleutel gebruikt het script de foto van de deal.
 - De laatste 7 dagen blijven bewaard als `reel-<datum>.mp4`. Opnieuw maken: `OPNIEUW=1 python scripts/maak_reel.py`.
