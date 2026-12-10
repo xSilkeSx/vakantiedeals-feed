@@ -1,0 +1,31 @@
+name: Reel voorbeeld (tijdelijk)
+on:
+  push:
+    branches: [claude/reel-voorbeeld-1796896810]
+    paths: ['.github/workflows/reel-voorbeeld.yml']
+permissions:
+  contents: write
+jobs:
+  voorbeeld:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Voorbeeldreel maken met Alanya-video's van Pexels
+        env:
+          REEL_VIDEOS: https://www.pexels.com/download/video/40897239/,https://www.pexels.com/download/video/30583362/,https://www.pexels.com/download/video/40897205/
+          OPNIEUW: '1'
+        run: |
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          pip install --quiet pillow
+          python scripts/maak_reel.py
+          mkdir -p voorbeeld && cp docs/deal-van-de-dag/reel.mp4 voorbeeld/reel-voorbeeld-video.mp4
+      - name: Opslaan op deze branch
+        run: |
+          git config user.name "deals-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add voorbeeld/
+          git commit -m "Voorbeeldreel met videobeelden"
+          git push

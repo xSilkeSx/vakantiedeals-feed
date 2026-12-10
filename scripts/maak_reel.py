@@ -198,6 +198,9 @@ def pexels(zoek, sleutel):
 
 def kies_videos(d, aantal=3):
     """Zoekt staande video's van de plaats, anders van het land. Geeft een lijst lokale bestanden."""
+    eigen = [u.strip() for u in os.environ.get('REEL_VIDEOS', '').split(',') if u.strip()]
+    if eigen:   # zelf gekozen video's (links naar mp4-bestanden), bijv. voor een voorbeeld
+        return download([(f'eigen{i}', u) for i, u in enumerate(eigen)], None)
     sleutel = os.environ.get('PEXELS_KEY', '').strip()
     if not sleutel:
         print('Geen PEXELS_KEY: reel met de foto van de deal.', file=sys.stderr)
@@ -233,6 +236,10 @@ def kies_videos(d, aantal=3):
                 break
         if len(gekozen) >= aantal:
             break
+    return download(gekozen, gebruikt)
+
+
+def download(gekozen, gebruikt):
     paden = []
     for i, (vid, link) in enumerate(gekozen):
         pad = os.path.join(tempfile.gettempdir(), f'reel-{vid}.mp4')
@@ -241,13 +248,14 @@ def kies_videos(d, aantal=3):
             with urllib.request.urlopen(req, timeout=120) as r, open(pad, 'wb') as fh:
                 shutil.copyfileobj(r, fh)
             paden.append(pad)
-            gebruikt.append(vid)
+            if gebruikt is not None:
+                gebruikt.append(vid)
         except Exception as e:
             print(f'Video {vid} niet te downloaden: {e}', file=sys.stderr)
-    if paden:
+    if paden and gebruikt is not None:
         with open(GEBRUIKT, 'w', encoding='utf-8') as fh:
             json.dump(gebruikt[-200:], fh)
-    print(f'{len(paden)} stockvideo(s) gebruikt van Pexels.')
+    print(f'{len(paden)} video(s) gebruikt.')
     return paden
 
 
