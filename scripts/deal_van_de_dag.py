@@ -6,9 +6,9 @@ Hoe de keuze werkt:
 2. Prijzen die veel te mooi zijn om waar te zijn (minder dan 40% van vergelijkbare reizen) zijn meestal een
    fout in de feed en vallen af.
 3. Per deal kijken we wat een dag kost (prijs p.p. / dagen) en vergelijken dat met vergelijkbare reizen in de feed:
-   zelfde land, zelfde aantal sterren en ongeveer dezelfde reisduur. Hoe verder onder dat gemiddelde, hoe beter.
-4. Daar komen pluspunten bij voor korting, sterren, all inclusive/halfpension, vertrek vanaf een Nederlandse
-   luchthaven en een reis van een week of langer.
+   zelfde land, sterren, reisduur en verzorging. Dat voordeel telt mee tot 40%, zodat niet altijd de goedkoopste wint.
+4. Sterren (kwaliteit) tellen flink mee, plus kleine pluspunten voor korting, een Nederlandse luchthaven en 7+ dagen.
+   All inclusive krijgt geen voorrang meer, en na twee dagen dezelfde verzorging is iets anders aan de beurt.
 5. Hetzelfde hotel komt de komende 30 dagen niet terug, en de landen van de afgelopen 3 dagen slaan we over, zodat de pagina
    elke dag iets anders laat zien. Draait het script vaker op één dag, dan blijft de deal van die dag staan.
 6. Elke deal blijft daarna online: docs/deal-van-de-dag/<datum>.json, met een lijst van alle dagen in archief.json.
@@ -162,6 +162,15 @@ def verzorging_van(d):
     return 'logies en ontbijt' if v == 'logies ontbijt' else v
 
 
+def vz_groep(d):
+    v = verzorging_van(d)
+    if 'all inclusive' in v:
+        return 'ai'
+    if v in ('halfpension', 'volpension'):
+        return 'hp'
+    return 'lo'
+
+
 def geschikt(d, morgen):
     if d.get('eigen') or not d.get('vlucht') or not d.get('foto') or not d.get('link'):
         return False
@@ -182,47 +191,54 @@ def kies(deals, vandaag, geschiedenis):
     if not kandidaten:
         return None, None
 
-    # gemiddelde dagprijs per groep vergelijkbare reizen (mediaan, zodat uitschieters niet meetellen)
+    # Gemiddelde dagprijs per groep vergelijkbare reizen (mediaan, zodat uitschieters niet meetellen).
+    # Een reis wordt vergeleken met reizen met dezelfde verzorging: all inclusive met all inclusive,
+    # logies met logies. Zo wint de beste prijs-kwaliteitverhouding, niet automatisch de goedkoopste of all inclusive.
+    def sleutels(d):
+        l, st, vz = land_van(d), d['sterren'], vz_groep(d)
+        return ((l, st, duur_groep(d['dagen']), vz), (l, st, vz), (l, st), (l,))
+
     groepen = {}
     for d in kandidaten:
-        ppd = d['prijs'] / d['dagen']
-        groepen.setdefault((land_van(d), d['sterren'], duur_groep(d['dagen'])), []).append(ppd)
-        groepen.setdefault((land_van(d), d['sterren']), []).append(ppd)
-        groepen.setdefault((land_van(d),), []).append(ppd)
+        for k in sleutels(d):
+            groepen.setdefault(k, []).append(d['prijs'] / d['dagen'])
     alles = statistics.median(d['prijs'] / d['dagen'] for d in kandidaten)
+    NIVEAU = {4: 3, 3: 2, 2: 2, 1: 1}  # voor de tekst: hoe precies de vergelijking was
 
     def vergelijk(d):
-        for k in ((land_van(d), d['sterren'], duur_groep(d['dagen'])), (land_van(d), d['sterren']), (land_van(d),)):
+        for k in sleutels(d):
             if len(groepen.get(k, [])) >= 6:
-                return statistics.median(groepen[k]), len(groepen[k]), len(k)
+                return statistics.median(groepen[k]), len(groepen[k]), NIVEAU[len(k)]
         return alles, len(kandidaten), 0
 
     recent = {g.get('sleutel') for g in geschiedenis[:30]}
     recente_landen = {g.get('land') for g in geschiedenis[:3]}
+    recente_plaatsen = {(g.get('land'), g.get('plaats')) for g in geschiedenis[:14] if g.get('plaats')}
+    recente_vz = [g.get('vz') for g in geschiedenis[:2]]
 
     def te_mooi(d):
         # veel te goedkoop vergeleken met de rest is meestal een fout in de feed (verkeerde prijs of reisduur)
         ppd = d['prijs'] / d['dagen']
-        return ppd < 18 or ppd < vergelijk(d)[0] * 0.4
+        return ppd < 18 or ppd < vergelijk(d)[0] * 0.45
 
     def score(d):
         ppd = d['prijs'] / d['dagen']
         mediaan, _, _ = vergelijk(d)
-        s = min((1 - ppd / mediaan) * 100, 55)     # 30% goedkoper dan vergelijkbaar = 30 punten
-        s += (d.get('korting') or 0) * 1.5
-        s += d['sterren'] * 4
-        v = verzorging_van(d)
-        s += {'all inclusive': 12, 'ultra all inclusive': 14, 'volpension': 8, 'halfpension': 6,
-              'logies en ontbijt': 3}.get(v, 0)
+        s = max(-20, min((1 - ppd / mediaan) * 100, 40))  # voordeel t.o.v. vergelijkbaar, begrensd
+        s += d['sterren'] * 6                               # kwaliteit telt flink mee
+        s += (d.get('korting') or 0)
         if d.get('luchthaven') in NL_LUCHTHAVENS:
-            s += 6
+            s += 5
         if d['dagen'] >= 7:
-            s += 8
+            s += 5
+        if len(recente_vz) == 2 and all(v == vz_groep(d) for v in recente_vz):
+            s -= 15                                         # afwisseling: niet drie dagen dezelfde verzorging
         return s
 
     volgorde = sorted((d for d in kandidaten if not te_mooi(d)), key=score, reverse=True) or kandidaten
     for d in volgorde:
-        if sleutel(d['titel']) in recent or land_van(d) in recente_landen:
+        if (sleutel(d['titel']) in recent or land_van(d) in recente_landen
+                or (land_van(d), d.get('plaats')) in recente_plaatsen):
             continue
         return d, vergelijk(d)
     return volgorde[0], vergelijk(volgorde[0])
@@ -332,7 +348,7 @@ def main():
         'deal': deal,
         'teksten': teksten(deal, vergelijking, vandaag.toordinal(), len(deals)),
         'geschiedenis': ([{'datum': vandaag.isoformat(), 'titel': deal['titel'], 'land': deal['land'],
-                           'sleutel': sleutel(deal['titel']), 'prijs': deal['prijs'], 'link': deal['link']}]
+                           'sleutel': sleutel(deal['titel']), 'vz': vz_groep(deal), 'plaats': deal.get('plaats'), 'prijs': deal['prijs'], 'link': deal['link']}]
                          + geschiedenis)[:60],
     }
     with open(pad_uit, 'w', encoding='utf-8') as fh:
