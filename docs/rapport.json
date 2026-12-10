@@ -1,5 +1,5 @@
 {
- "bijgewerkt": "2026-12-10T09:55+00:00",
+ "bijgewerkt": "2026-12-10T09:57+00:00",
  "feeds": [
   {
    "naam": "Prijsvrij",
@@ -1315,7 +1315,7 @@
   {
    "naam": "auto",
    "rijen": 725,
-   "deals": 64,
+   "deals": 63,
    "kolommen": [
     "product id",
     "name",
@@ -1346,34 +1346,32 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "H-MY-0514",
-    "name": "Nexus Resort Karambunai",
+    "product id": "T-MY-0572",
+    "name": "Historisch Malacca",
     "currency": "EUR",
-    "price": "56.00",
-    "description": "Het Nexus Resort & Spa Karambunai is een heerlijk resort heeft een adembenemende",
+    "price": "80.00",
+    "description": "Op slechts 2 uur rijden van Kuala Lumpur ligt de historische stad Malacca. Maak ",
     "producturl": "https://merchant.333travel.nl/c?c=4015&m=1949939&a=466779&r=productfeed&u=https%",
-    "imageurl": "https://static.333travel.nl/web-images/11/2024/673db16e9ad03/maleisie-kota-kinab",
+    "imageurl": "https://static.333travel.nl/web-images/07/2019/5d23194b2b1db/maleisie-malacca-ke",
     "categories": "Verre reizen",
     "duration": "1",
-    "durationtype": "nachten",
+    "durationtype": "dagen",
     "continent": "AS",
     "country": "Maleisië",
     "isocodedeparture": "MY",
     "isocodearrival": "MY",
-    "accommodationtype": "HOT",
     "unittype": "2PK",
-    "categorypath": "Verre reizen > Hotel > Maleisië",
-    "subcategories": "Hotel",
+    "categorypath": "Verre reizen > Tour > Maleisië",
+    "subcategories": "Tour",
     "subsubcategories": "Maleisië",
     "lastminute": "false",
     "flightincluded": "false",
     "unittype_1": "2PK",
     "value": "Boekingskosten a € 15,00 per persoon, met een minimum van € 30,00 per boeking",
-    "stars": "4",
-    "latitude": "5.976474",
-    "longitude": "116.115777",
+    "latitude": "3.1761674880981",
+    "longitude": "101.69494628906",
     "campaignid": "4015",
-    "productid": "H-MY-0514",
+    "productid": "T-MY-0572",
     "unittype1": "2PK"
    },
    "voorbeelden": {
@@ -1391,7 +1389,7 @@
       18
      ],
      [
-      "4.5",
+      "2",
       1
      ],
      [
@@ -1399,7 +1397,7 @@
       1
      ],
      [
-      "2",
+      "4.5",
       1
      ]
     ],
@@ -1691,41 +1689,42 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "76672",
-    "name": "Camping Le Mas des Lavandes",
+    "product id": "76537",
+    "name": "Camping Club Navarrosse Plage 4* - MS VACANCES",
     "currency": "EUR",
     "price": "0.00",
-    "description": "Camping Mas Des Lavandes ligt bij de ingang van Valras, in Sérignan. De camping ",
+    "description": "Camping Navarosse Plage (4 sterren) biedt directe toegang tot het zandstrand aan",
     "producturl": "https://www.bungalowspecials.nl/bungalow/?tt=688_2451913_466779_&r=https%3A%2F%2",
-    "imageurl": "https://www.bungalowspecials.nl/img/_/landscape-large/76672/f92720a4-ad0d-4d02-8",
-    "city": "Serignan",
+    "imageurl": "https://www.bungalowspecials.nl/img/_/landscape-large/76537/ae081019-7a54-4f49-a",
+    "chain": "MS Vacances",
+    "city": "Biscarrosse",
     "country": "Frankrijk",
-    "pets_allowed": "pets_on_request",
-    "latitude": "43.257517",
-    "longitude": "3.282814",
-    "price_after_discount": "160.00",
-    "price_standard": "160.00",
-    "province_region": "Languedoc-Roussillon",
+    "pets_allowed": "pets_allowed",
+    "latitude": "44.43164",
+    "longitude": "-1.171028",
+    "price_after_discount": "112.00",
+    "price_standard": "112.00",
+    "province_region": "Aquitanië",
     "rating": "4",
     "swimmingpool": "outdoor",
-    "slide_count": "3",
-    "swimmingpool_waterpark": "true",
     "swimmingpool_whirlpoolbath": "true",
-    "distance_from_acco": "1.5",
-    "water_type": "sea",
-    "swimmingpool_description": "Ter plaatse kunt u genieten van een groot, verwarmd zwemcomplex met een groot zw",
+    "distance_from_acco": "0",
+    "water_type": "lake",
+    "swimmingpool_description": "480m² zwembad\nLagune\nWandelrivier\nDraaikolk\nAnatomische banken\nPierenbad met gli",
+    "water_direct_access": "true",
+    "restaurant_description": "Voor degenen die er het beste van willen maken en geen minuut willen verspillen.",
     "campaignid": "688",
-    "productid": "76672",
-    "petsallowed": "pets_on_request",
-    "priceafterdiscount": "160.00",
-    "pricestandard": "160.00",
-    "provinceregion": "Languedoc-Roussillon",
-    "slidecount": "3",
-    "swimmingpoolwaterpark": "true",
+    "productid": "76537",
+    "petsallowed": "pets_allowed",
+    "priceafterdiscount": "112.00",
+    "pricestandard": "112.00",
+    "provinceregion": "Aquitanië",
     "swimmingpoolwhirlpoolbath": "true",
-    "distancefromacco": "1.5",
-    "watertype": "sea",
-    "swimmingpooldescription": "Ter plaatse kunt u genieten van een groot, verwarmd zwemcomplex met een groot zw"
+    "distancefromacco": "0",
+    "watertype": "lake",
+    "swimmingpooldescription": "480m² zwembad\nLagune\nWandelrivier\nDraaikolk\nAnatomische banken\nPierenbad met gli",
+    "waterdirectaccess": "true",
+    "restaurantdescription": "Voor degenen die er het beste van willen maken en geen minuut willen verspillen."
    },
    "voorbeelden": {
     "country": [
