@@ -79,7 +79,8 @@
   }
 
   function render(plek, data){
-    var titel = plek.getAttribute('data-titel') || "Video's: Goedkope vakanties & inspiratie";
+    var titel = plek.getAttribute('data-titel') || '';
+    if (!titel || /^Video's: Goedkope vakanties/.test(titel)) titel = 'Nog meer leuke deals';
     var max = parseInt(plek.getAttribute('data-aantal'), 10) || 20;
     var vids = (data.videos || []).slice(0, max);
     var html = '<div class="vvj-tt"><div class="vvj-tt__kop"><h2 class="vvj-tt__titel">' + esc(titel) + '</h2>' +
