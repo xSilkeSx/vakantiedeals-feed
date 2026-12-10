@@ -49,6 +49,10 @@ Elke deal krijgt thema's waarop het blok kan filteren: `zonvakantie`, `lastminut
 ## Afbeeldingen
 `docs/img/kop-strand.jpg`: foto van Sean Oulashin via Unsplash (Unsplash-licentie, vrij te gebruiken, ook commercieel).
 `docs/img/vakanties/*.jpg`: kopfoto's per soort vakantie, via Unsplash (Unsplash-licentie, vrij te gebruiken, ook commercieel).
+`docs/img/bestemmingen/*.jpg`: foto's voor het blok populaire bestemmingen, via Unsplash (Unsplash-licentie, vrij te gebruiken, ook commercieel).
+
+## Blok populaire bestemmingen
+`docs/bestemmingen-blok.js` toont in elk `<div class="vvj-populair">` de kop "Deze bestemmingen zijn nu populair" met 5 fotokaarten die doorlinken naar de bestemmingspagina's. Zonder opties wisselt de keuze vanzelf per seizoen (lijst `SEIZOEN` in het script); met `data-bestemmingen="egypte,spanje,..."` kies je zelf. Een nieuwe bestemming: foto in `docs/img/bestemmingen/` en een regel in `BESTEMMINGEN`.
 
 
 ## TikTok-video / Instagram reel van de deal van de dag
