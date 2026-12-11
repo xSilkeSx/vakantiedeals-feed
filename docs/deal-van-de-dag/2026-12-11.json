@@ -2,32 +2,35 @@
  "datum": "2026-12-11",
  "datum_tekst": "vrijdag 11 december",
  "deal": {
-  "titel": "Noverian Scenic Malia Hilltop",
+  "titel": "Kura Botanica",
   "hotel": "",
-  "land": "Griekenland",
-  "plaats": "Malia",
+  "land": "Curaçao",
+  "plaats": "Willemstad",
   "sterren": 5,
-  "dagen": 8,
-  "vertrek": "2027-03-17",
-  "verzorging": "Logies",
+  "dagen": 7,
+  "vertrek": "2026-12-15",
+  "verzorging": "Logies en ontbijt",
   "vlucht": true,
   "luchthaven": "Amsterdam",
-  "prijs": 368,
+  "prijs": 900,
   "oud": null,
   "korting": null,
   "themas": [
+   "lastminute",
    "zonvakantie",
+   "verrereizen",
    "luxe"
   ],
-  "foto": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/2T4UOOV8LLIHUK4VT00IZJWJ9CNJDUDMC8IJO955.jpg",
-  "link": "https://www.d-reizen.nl/opvakantie/index.aspx/?tt=37700_2243911_466779_productfeed&r=https%3A%2F%2Fwww.d-reizen.nl%2Fvakantie%2Fgriekenland%2Fkreta%2Fmalia%2Fthe-noverian-scenic-malia-hilltop-villa-resort",
-  "aanbieder": "D-reizen"
+  "foto": "https://images.corendonresources.com/L1E10369A2W0H0.jpg?v=260812080104",
+  "link": "https://referral.corendon.nl/c?c=38108&m=2315769&a=466779&r=&u=https%3A%2F%2Fwww.corendon.nl%2Fcuracao%2Fwillemstad%2Fkura-botanica%2310369.CWBOT.AMSCUR.151226.5.DD-F..",
+  "aanbieder": "Corendon",
+  "prijs_gecontroleerd": "2026-12-11T10:08+00:00"
  },
  "teksten": {
-  "waarom": "Dit is de beste deal van vandaag: 41% goedkoper dan vergelijkbare reizen!",
-  "accommodatie": "Noverian Scenic Malia Hilltop is een 5-sterrenaccommodatie in Malia, Griekenland. Je verblijft hier 8 dagen met vertrek op 17 maart 2027. Je verblijft op basis van logies, dus zonder maaltijden. Zo ben je helemaal vrij om te eten waar en wanneer je wilt.",
+  "waarom": "Dit is de beste deal van vandaag: 39% goedkoper dan vergelijkbare reizen!",
+  "accommodatie": "Kura Botanica is een 5-sterrenaccommodatie in Willemstad, Curaçao. Je verblijft hier 7 dagen met vertrek op 15 december 2026. Je verblijft op basis van logies en ontbijt, zodat je elke dag goed begint. Lunch en diner kies je zelf, in het hotel of in een van de restaurantjes in de buurt.",
   "vervoer": "De vluchten zijn bij de prijs inbegrepen. Je vertrekt vanaf Amsterdam. Of de transfer van het vliegveld naar je accommodatie erbij zit, verschilt per reis: dat zie je bij het boeken. Anders kun je die vaak als extra bijboeken, of een taxi of het openbaar vervoer nemen.",
-  "bestemming": "Griekenland is een van de fijnste zonbestemmingen van Europa. Denk aan witte dorpjes, helderblauw water, verse vis aan de haven en eeuwenoude tempels. In Malia kun je heerlijk aan het strand liggen, en s avonds eet je souvlaki of moussaka op een gezellig terras.",
-  "boeken": "Wil je meer weten over deze aanbieding of ben je benieuwd naar de foto's van de accommodatie? Klik dan op de knop hieronder om naar de website van D-reizen te gaan. Let op: prijzen en beschikbaarheid kunnen snel veranderen."
+  "bestemming": "Curaçao heeft het hele jaar door tropisch weer, kleurrijke huisjes in Willemstad en idyllische baaitjes. Rond Willemstad snorkel je tussen schildpadden en tropische vissen. En Nederlands spreken ze er ook nog!",
+  "boeken": "Wil je meer weten over deze aanbieding of ben je benieuwd naar de foto's van de accommodatie? Klik dan op de knop hieronder om naar de website van Corendon te gaan. Let op: prijzen en beschikbaarheid kunnen snel veranderen."
  }
 }

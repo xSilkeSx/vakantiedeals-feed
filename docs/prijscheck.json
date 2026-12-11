@@ -1,0 +1,61 @@
+{
+ "datum": "2026-12-11",
+ "gekozen": "Kura Botanica",
+ "controles": [
+  {
+   "status": "anders",
+   "url": "https://www.d-reizen.nl/vakantie/griekenland/kreta/malia/the-noverian-scenic-malia-hilltop-villa-resort",
+   "prijzen_op_site": [
+    337
+   ],
+   "titel": "Noverian Scenic Malia Hilltop",
+   "aanbieder": "D-reizen",
+   "feedprijs": 368,
+   "vertrek": "2027-03-17",
+   "dagen": 8
+  },
+  {
+   "status": "weg",
+   "url": "https://www.vakantiediscounter.nl/oostenrijk/tirol/westendorf/residenz_illyrica_tirol?departuredate=2027-04-24&room=2_0_0&transporttype=VL&departureairport=AMS&boardingtype=LG&trip_duration=8",
+   "titel": "Residenz Illyrica Tirol",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 516,
+   "vertrek": "2027-04-24",
+   "dagen": 8
+  },
+  {
+   "status": "anders",
+   "url": "https://www.prijsvrij.nl/vakanties/griekenland/kreta/malia/the-noverian-scenic-malia-hilltop-villa-resort",
+   "prijzen_op_site": [
+    337
+   ],
+   "titel": "The Noverian Scenic Malia Hilltop Villa Resort",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 368,
+   "vertrek": "2027-03-17",
+   "dagen": 8
+  },
+  {
+   "status": "anders",
+   "url": "https://www.prijsvrij.nl/vakanties/curacao/curacao/willemstad/majestic-city-suites-hotel",
+   "prijzen_op_site": [
+    936
+   ],
+   "titel": "Majestic City Suites Hotel",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 930,
+   "vertrek": "2027-09-13",
+   "dagen": 9
+  },
+  {
+   "status": "ok",
+   "url": "https://www.corendon.nl/curacao/willemstad/kura-botanica#10369.CWBOT.AMSCUR.151226.5.DD-F..",
+   "prijs_op_site": 900,
+   "titel": "Kura Botanica",
+   "aanbieder": "Corendon",
+   "feedprijs": 900,
+   "vertrek": "2026-12-15",
+   "dagen": 7
+  }
+ ]
+}
