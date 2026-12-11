@@ -128,8 +128,10 @@ class Controleur:
                 if el and el.get_attribute('content'):
                     foto = urljoin(url, el.get_attribute('content').strip())
                     break
-            if foto and (not foto.startswith('http') or re.search(r'logo|favicon|icon|placeholder', foto, re.I)):
+            if foto and (not foto.startswith('http') or re.search(r'logo|favicon|icon|placeholder|thumbnail', foto, re.I)):
                 foto = None
+            if foto:
+                foto = foto.replace('fm=webp', 'fm=jpg')  # jpg werkt overal (story, reel, oude browsers)
             return tekst, foto
         finally:
             pagina.close()
