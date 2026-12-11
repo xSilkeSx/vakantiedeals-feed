@@ -1,6 +1,18 @@
 {
- "aantal": 2,
+ "aantal": 3,
  "dagen": [
+  {
+   "datum": "2026-12-11",
+   "titel": "Noverian Scenic Malia Hilltop",
+   "plaats": "Malia",
+   "land": "Griekenland",
+   "prijs": 368,
+   "dagen": 8,
+   "sterren": 5,
+   "verzorging": "Logies",
+   "vertrek": "2027-03-17",
+   "foto": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/2T4UOOV8LLIHUK4VT00IZJWJ9CNJDUDMC8IJO955.jpg"
+  },
   {
    "datum": "2026-12-10",
    "titel": "Miarosa Incekum Beach",

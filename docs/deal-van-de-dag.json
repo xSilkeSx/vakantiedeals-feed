@@ -1,38 +1,47 @@
 {
- "datum": "2026-12-10",
- "datum_tekst": "donderdag 10 december",
- "bijgewerkt": "2026-12-10T05:58+00:00",
+ "datum": "2026-12-11",
+ "datum_tekst": "vrijdag 11 december",
+ "bijgewerkt": "2026-12-11T05:56+00:00",
  "deal": {
-  "titel": "Miarosa Incekum Beach",
+  "titel": "Noverian Scenic Malia Hilltop",
   "hotel": "",
-  "land": "Turkije",
-  "plaats": "Alanya",
+  "land": "Griekenland",
+  "plaats": "Malia",
   "sterren": 5,
   "dagen": 8,
-  "vertrek": "2027-03-13",
-  "verzorging": "All inclusive",
+  "vertrek": "2027-03-17",
+  "verzorging": "Logies",
   "vlucht": true,
-  "luchthaven": "Keulen",
-  "prijs": 284,
+  "luchthaven": "Amsterdam",
+  "prijs": 368,
   "oud": null,
   "korting": null,
   "themas": [
-   "allinclusive",
    "zonvakantie",
    "luxe"
   ],
-  "foto": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/CDRD5O36XDDF56YWZI7J9EG8OKSAYK8L3BP6SRSS.jpg",
-  "link": "https://ds1.nl/c/?si=2916&li=1483032&wi=396378&pid=4f3388b0e1ec3d3f7ec2be7d5adb6a8a&dl=vakanties%2Fturkije%2Fturkse-riviera%2Falanya%2Fmiarosa-incekum-beach&ws=productfeed",
-  "aanbieder": "Prijsvrij"
+  "foto": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/2T4UOOV8LLIHUK4VT00IZJWJ9CNJDUDMC8IJO955.jpg",
+  "link": "https://www.d-reizen.nl/opvakantie/index.aspx/?tt=37700_2243911_466779_productfeed&r=https%3A%2F%2Fwww.d-reizen.nl%2Fvakantie%2Fgriekenland%2Fkreta%2Fmalia%2Fthe-noverian-scenic-malia-hilltop-villa-resort",
+  "aanbieder": "D-reizen"
  },
  "teksten": {
-  "waarom": "Dit is de beste deal van vandaag: 49% goedkoper dan vergelijkbare reizen!",
-  "accommodatie": "Miarosa Incekum Beach is een 5-sterrenaccommodatie in Alanya, Turkije. Je verblijft hier 8 dagen met vertrek op 13 maart 2027. Je verblijft op basis van all inclusive: ontbijt, lunch, diner, snacks en lokale drankjes zijn bij de prijs inbegrepen. Zo weet je vooraf precies waar je aan toe bent.",
-  "vervoer": "De vluchten zijn bij de prijs inbegrepen. Je vertrekt vanaf Keulen. Of de transfer van het vliegveld naar je accommodatie erbij zit, verschilt per reis: dat zie je bij het boeken. Anders kun je die vaak als extra bijboeken, of een taxi of het openbaar vervoer nemen.",
-  "bestemming": "Turkije is bekend om zijn gastvrijheid, goede hotels en uitstekende prijs-kwaliteitverhouding. In Alanya liggen mooie stranden en is de zee heerlijk warm. Bezoek een bazaar, proef echte Turkse thee en ontdek de antieke ruïnes in de omgeving.",
-  "boeken": "Wil je meer weten over deze aanbieding of ben je benieuwd naar de foto's van de accommodatie? Klik dan op de knop hieronder om naar de website van Prijsvrij te gaan. Let op: prijzen en beschikbaarheid kunnen snel veranderen."
+  "waarom": "Dit is de beste deal van vandaag: 41% goedkoper dan vergelijkbare reizen!",
+  "accommodatie": "Noverian Scenic Malia Hilltop is een 5-sterrenaccommodatie in Malia, Griekenland. Je verblijft hier 8 dagen met vertrek op 17 maart 2027. Je verblijft op basis van logies, dus zonder maaltijden. Zo ben je helemaal vrij om te eten waar en wanneer je wilt.",
+  "vervoer": "De vluchten zijn bij de prijs inbegrepen. Je vertrekt vanaf Amsterdam. Of de transfer van het vliegveld naar je accommodatie erbij zit, verschilt per reis: dat zie je bij het boeken. Anders kun je die vaak als extra bijboeken, of een taxi of het openbaar vervoer nemen.",
+  "bestemming": "Griekenland is een van de fijnste zonbestemmingen van Europa. Denk aan witte dorpjes, helderblauw water, verse vis aan de haven en eeuwenoude tempels. In Malia kun je heerlijk aan het strand liggen, en s avonds eet je souvlaki of moussaka op een gezellig terras.",
+  "boeken": "Wil je meer weten over deze aanbieding of ben je benieuwd naar de foto's van de accommodatie? Klik dan op de knop hieronder om naar de website van D-reizen te gaan. Let op: prijzen en beschikbaarheid kunnen snel veranderen."
  },
  "geschiedenis": [
+  {
+   "datum": "2026-12-11",
+   "titel": "Noverian Scenic Malia Hilltop",
+   "land": "Griekenland",
+   "sleutel": "noverianscenicmaliahilltop",
+   "vz": "lo",
+   "plaats": "Malia",
+   "prijs": 368,
+   "link": "https://www.d-reizen.nl/opvakantie/index.aspx/?tt=37700_2243911_466779_productfeed&r=https%3A%2F%2Fwww.d-reizen.nl%2Fvakantie%2Fgriekenland%2Fkreta%2Fmalia%2Fthe-noverian-scenic-malia-hilltop-villa-resort"
+  },
   {
    "datum": "2026-12-10",
    "titel": "Miarosa Incekum Beach",
