@@ -357,9 +357,10 @@ def main():
             oud = {}
     geschiedenis = oud.get('geschiedenis', [])
 
-    # al een deal gekozen vandaag en staat hij nog in de feed? dan laten we hem staan
+    # al een (gecontroleerde) deal gekozen vandaag en staat hij nog in de feed? dan laten we hem staan
     links = {d['link'] for d in deals}
-    if oud.get('datum') == vandaag.isoformat() and oud.get('deal', {}).get('link') in links:
+    if (oud.get('datum') == vandaag.isoformat() and oud.get('deal', {}).get('link') in links
+            and oud['deal'].get('prijs_gecontroleerd')):
         print(f"Deal van de dag stond al: {oud['deal']['titel']}")
         archiveer(oud)
         return
