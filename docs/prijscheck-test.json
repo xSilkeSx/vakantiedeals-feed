@@ -1,0 +1,408 @@
+[
+ {
+  "status": "ok",
+  "url": "https://www.bungalowspecials.nl/bungalows/camping-tikayan-la-vallee-du-paradis-76674.html",
+  "prijs_op_site": 229,
+  "aanbieder": "BungalowSpecials",
+  "titel": "Camping Tikayan la Vallée du Paradis",
+  "prijs": 229,
+  "vertrek": null,
+  "dagen": null
+ },
+ {
+  "status": "anders",
+  "url": "https://www.centerparcs.nl/nl-nl/nederland/fp_LH_vakantiepark-limburgse-peel/cottage/LH841",
+  "prijzen_op_site": [
+   176,
+   150,
+   306,
+   267,
+   183,
+   273,
+   317,
+   485
+  ],
+  "aanbieder": "Center Parcs",
+  "titel": "Limburgse Peel",
+  "prijs": 144,
+  "vertrek": "2027-11-24",
+  "dagen": 2
+ },
+ {
+  "status": "anders",
+  "url": "https://www.d-reizen.nl/vakantie/portugal/algarve/carvoeiro/vale-d-oliveiras-quinta-resort-en-spa",
+  "prijzen_op_site": [
+   291
+  ],
+  "aanbieder": "D-reizen",
+  "titel": "Vale D Oliveiras Quinta",
+  "prijs": 282,
+  "vertrek": "2027-01-21",
+  "dagen": 9
+ },
+ {
+  "status": "anders",
+  "url": "https://www.prijsvrij.nl/vakanties/albanie/albanie/orikum/oricon-coast-luxury-resort",
+  "prijzen_op_site": [
+   384
+  ],
+  "aanbieder": "Prijsvrij",
+  "titel": "Oricon Coast Luxury Resort",
+  "prijs": 378,
+  "vertrek": "2027-01-13",
+  "dagen": 9
+ },
+ {
+  "status": "ok",
+  "url": "https://www.corendon.nl/egypte/rode-zee/marsa-alam/pickalbatros-sea-world-resort#9367.HUASW.AMSHRG.121226.7.DE-A..",
+  "prijs_op_site": 370,
+  "foto_site": "https://images.ctfassets.net/g8yn6gjj7q12/ef64be43-6046-42cd-9bfe-3e2dec77d462/45c67c70f5d9771f60bd7c47a46ad44d/001.png?w=1600&fm=webp&q=80",
+  "aanbieder": "Corendon",
+  "titel": "Pickalbatros Sea World Resort",
+  "prijs": 370,
+  "vertrek": "2026-12-12",
+  "dagen": 8
+ },
+ {
+  "status": "weg",
+  "url": "https://www.vakantiediscounter.nl/oostenrijk/tirol/westendorf/residenz_illyrica_tirol?departuredate=2027-04-24&room=2_0_0&transporttype=VL&departureairport=AMS&boardingtype=LG&trip_duration=8",
+  "aanbieder": "de VakantieDiscounter",
+  "titel": "Residenz Illyrica Tirol",
+  "prijs": 516,
+  "vertrek": "2027-04-24",
+  "dagen": 8
+ },
+ {
+  "status": "ok",
+  "url": "https://www.byjune.nl/griekenland/samos/pythagorion/electra-luxury-apartments#13360.SSELL.AMSSMI.170427.7.S1-U..",
+  "prijs_op_site": 465,
+  "foto_site": "https://images.ctfassets.net/g8yn6gjj7q12/514d48b1-0af5-4171-925c-da38b8891651/6860df0bbc02400a0c32670f5b836bda/001.png?w=1600&fm=webp&q=80",
+  "aanbieder": "By June",
+  "titel": "Electra Luxury Apartments",
+  "prijs": 465,
+  "vertrek": "2027-04-17",
+  "dagen": 8
+ },
+ {
+  "status": "anders",
+  "url": "https://reisknaller.nl/vakantie/marokko/landinwaarts/marrakech/qodwa-palace-riad-spa",
+  "prijzen_op_site": [
+   450
+  ],
+  "aanbieder": "Reisknaller",
+  "titel": "Qodwa Palace Riad & SPA",
+  "prijs": 102,
+  "vertrek": "2027-01-12",
+  "dagen": 5
+ },
+ {
+  "status": "ok",
+  "url": "https://www.333travel.nl/thailand/strandvakantie/putahracsa",
+  "prijs_op_site": 693,
+  "foto_site": "https://static.333travel.nl/web-images/06/2019/5d0b88ce9f364/thailand-hua-hin-putahracsa-silk-sand-buitenkant-1600.jpeg",
+  "aanbieder": "333travel",
+  "titel": "Putahracsa",
+  "prijs": 693,
+  "vertrek": null,
+  "dagen": 10
+ },
+ {
+  "status": "anders",
+  "url": "https://www.sunweb.nl/vakantie/griekenland/lefkas/nidri/kalesma-luxury-suites?Duration[0]=6&TransportType[0]=Flight&Mealplan[0]=LO&DepartureAirport[0]=AMS&DepartureDate[0]=2027-04-17&Participants[0][0]=1996-12-10&Participants[0][1]=1996-12-10",
+  "prijzen_op_site": [
+   345,
+   50,
+   295,
+   418,
+   368,
+   324,
+   274,
+   497
+  ],
+  "aanbieder": "Sunweb",
+  "titel": "Kalesma Luxury Suites",
+  "prijs": 314,
+  "vertrek": "2027-04-17",
+  "dagen": null
+ },
+ {
+  "status": "ok",
+  "url": "https://www.elizawashere.nl/griekenland/lefkas/agios-ioannis/my-citrus-retreat?Duration[0]=8&TransportType[0]=Flight&Mealplan[0]=LG&DepartureAirport[0]=AMS&DepartureDate[0]=2027-04-03&Participants[0][0]=1996-12-10&Participants[0][1]=1996-12-10",
+  "prijs_op_site": 506,
+  "foto_site": "https://static.elizawashere.nl/products/Images/Original/52100000/24000/52124145-Original.jpg?width=1200&height=630&mode=crop&scale=both",
+  "aanbieder": "Eliza was here",
+  "titel": "My Citrus Retreat",
+  "prijs": 506,
+  "vertrek": "2027-03-04",
+  "dagen": null
+ },
+ {
+  "status": "anders",
+  "url": "https://www.zoover.nl/a/11672906/hotel-britania",
+  "prijzen_op_site": [
+   314,
+   282,
+   300,
+   334,
+   351,
+   454,
+   253,
+   287
+  ],
+  "aanbieder": "Zoover",
+  "titel": "Hotel Britania",
+  "prijs": 165,
+  "vertrek": null,
+  "dagen": 8
+ },
+ {
+  "status": "anders",
+  "url": "https://www.beerzebulten.nl/kamperen/comfortplaats-compact?search_date=2027-03-22&search_nights=4",
+  "prijzen_op_site": [
+   255,
+   64,
+   128,
+   191,
+   358,
+   318,
+   421,
+   360
+  ],
+  "aanbieder": "Beerze Bulten",
+  "titel": "Comfortplaats Compact",
+  "prijs": 81,
+  "vertrek": null,
+  "dagen": null
+ },
+ {
+  "status": "ok",
+  "url": "https://www.vialuxury.nl/nl-NL/hotelarrangementen/hotel-bentheimer-hof-ontdek-de-charme-van-het-duitse-grensgebied-tijdens-een-8-daags-verblijf-incl-dagelijks-3-gangendiner",
+  "prijs_op_site": 739,
+  "foto_site": "https://asset.vialuxury.com/assets/151eece9-0ee4-4890-ae00-30ec40584960?key=photo-thumbnail",
+  "aanbieder": "ViaLuxury",
+  "titel": "Hotel Bentheimer Hof | Ontdek de charme van het Duitse grensgebied tijdens een 8-daags verblijf | incl. dageli",
+  "prijs": 739,
+  "vertrek": null,
+  "dagen": 8
+ },
+ {
+  "status": "ok",
+  "url": "https://www.zoweg.nl/hotels/de/hotel-berlijn/citylight-hotel-berlin-de/",
+  "prijs_op_site": 51,
+  "foto_site": "https://www.zoweg.nl/getimage/accommodations/202609/768/432/1157_127632.webp",
+  "aanbieder": "ZoWeg",
+  "titel": "Citylight Hotel Berlin",
+  "prijs": 51,
+  "vertrek": null,
+  "dagen": null
+ },
+ {
+  "status": "anders",
+  "url": "https://www.roompot.nl/bestemmingen/nederland/drenthe/bospark-lunsbergen/accommodaties/bungalow/l6b/558261/?channable=010744696400353538323631f0&referer=ttnlrp",
+  "prijzen_op_site": [],
+  "aanbieder": "Roompot",
+  "titel": "Bospark Lunsbergen: L6B",
+  "prijs": 188,
+  "vertrek": "2026-12-14",
+  "dagen": 4
+ },
+ {
+  "status": "ok",
+  "url": "https://www.bungalowspecials.nl/bungalows/la_clape_village_.html",
+  "prijs_op_site": 199,
+  "aanbieder": "BungalowSpecials",
+  "titel": "La Clape Village",
+  "prijs": 199,
+  "vertrek": null,
+  "dagen": null
+ },
+ {
+  "status": "anders",
+  "url": "https://www.centerparcs.nl/nl-nl/belgie/fp_AR_vakantiepark-les-ardennes/cottage/AR1205",
+  "prijzen_op_site": [
+   246,
+   209,
+   256
+  ],
+  "aanbieder": "Center Parcs",
+  "titel": "Les Ardennes",
+  "prijs": 174,
+  "vertrek": "2028-01-12",
+  "dagen": 2
+ },
+ {
+  "status": "anders",
+  "url": "https://www.d-reizen.nl/vakantie/griekenland/kreta/malia/the-noverian-scenic-malia-hilltop-villa-resort",
+  "prijzen_op_site": [
+   337
+  ],
+  "aanbieder": "D-reizen",
+  "titel": "Noverian Scenic Malia Hilltop",
+  "prijs": 368,
+  "vertrek": "2027-02-27",
+  "dagen": 8
+ },
+ {
+  "status": "anders",
+  "url": "https://www.prijsvrij.nl/vakanties/griekenland/kreta/malia/the-noverian-scenic-malia-hilltop-villa-resort",
+  "prijzen_op_site": [
+   337
+  ],
+  "aanbieder": "Prijsvrij",
+  "titel": "The Noverian Scenic Malia Hilltop Villa Resort",
+  "prijs": 368,
+  "vertrek": "2027-02-27",
+  "dagen": 8
+ },
+ {
+  "status": "ok",
+  "url": "https://www.corendon.nl/egypte/rode-zee/hurghada/sahl-hasheesh/titanic-pearl-hotel#14504.HUTPE.AMSHRG.121226.7.DZG-A..",
+  "prijs_op_site": 370,
+  "foto_site": "https://images.ctfassets.net/g8yn6gjj7q12/8ce73366-7d65-45e6-9bd6-032bbe029244/74633c140e98c0fc30f4c91802b59105/001.jpg?w=1600&fm=webp&q=80",
+  "aanbieder": "Corendon",
+  "titel": "Titanic Pearl Hotel",
+  "prijs": 371,
+  "vertrek": "2026-12-12",
+  "dagen": 8
+ },
+ {
+  "status": "anders",
+  "url": "https://www.vakantiediscounter.nl/turkije/mugla/oludeniz/green_forest_holiday_village?departuredate=2027-10-21&room=2_0_0&transporttype=VL&departureairport=AMS&boardingtype=LO&trip_duration=7",
+  "prijzen_op_site": [],
+  "aanbieder": "de VakantieDiscounter",
+  "titel": "Green Forest Holiday Village",
+  "prijs": 489,
+  "vertrek": "2027-10-21",
+  "dagen": 7
+ },
+ {
+  "status": "ok",
+  "url": "https://www.byjune.nl/griekenland/lefkas/lefkas-stad/allure-retreat#12763.LFALR.AMSPVK.160427.7.DD-U..",
+  "prijs_op_site": 526,
+  "foto_site": "https://images.ctfassets.net/g8yn6gjj7q12/da67d06d-2b36-4fa0-bca0-50e03bff2795/6100de7d0a77f3407b2f732cbbe6d3c6/001.jpg?w=1600&fm=webp&q=80",
+  "aanbieder": "By June",
+  "titel": "Allure Retreat",
+  "prijs": 526,
+  "vertrek": "2027-04-16",
+  "dagen": 8
+ },
+ {
+  "status": "anders",
+  "url": "https://reisknaller.nl/vakantie/spanje/costa-barcelona/pineda-de-mar/htop-pineda-palace-adults-recommended",
+  "prijzen_op_site": [
+   450
+  ],
+  "aanbieder": "Reisknaller",
+  "titel": "htop Pineda Palace Adults Recommended",
+  "prijs": 140,
+  "vertrek": "2027-04-10",
+  "dagen": 5
+ },
+ {
+  "status": "ok",
+  "url": "https://www.333travel.nl/mauritius/strandvakantie/salt-of-palmar-mauritius",
+  "prijs_op_site": 790,
+  "aanbieder": "333travel",
+  "titel": "Salt of Palmar Mauritius",
+  "prijs": 789,
+  "vertrek": null,
+  "dagen": 10
+ },
+ {
+  "status": "anders",
+  "url": "https://www.sunweb.nl/vakantie/spanje/andalusie-costa-del-sol/mijas-costa/vik-gran-hotel-costa-del-sol-winterzon?Duration[0]=6&TransportType[0]=Flight&Mealplan[0]=LO&DepartureAirport[0]=EIN&DepartureDate[0]=2027-01-25&Participants[0][0]=1996-12-10&Participants[0][1]=1996-12-10",
+  "prijzen_op_site": [
+   285,
+   273,
+   370,
+   338,
+   290
+  ],
+  "aanbieder": "Sunweb",
+  "titel": "Gran Hotel Costa del Sol",
+  "prijs": 319,
+  "vertrek": "2027-01-23",
+  "dagen": null
+ },
+ {
+  "status": "ok",
+  "url": "https://www.elizawashere.nl/griekenland/epirus-parga/sivota/sivota-suites?Duration[0]=8&TransportType[0]=Flight&Mealplan[0]=LO&DepartureAirport[0]=AMS&DepartureDate[0]=2027-04-03&Participants[0][0]=1996-12-10&Participants[0][1]=1996-12-10",
+  "prijs_op_site": 630,
+  "foto_site": "https://static.elizawashere.nl/products/Images/Original/51700000/42000/51742256-Original.jpg?width=1200&height=630&mode=crop&scale=both",
+  "aanbieder": "Eliza was here",
+  "titel": "KHAI Sivota Suites",
+  "prijs": 630,
+  "vertrek": "2027-03-04",
+  "dagen": null
+ },
+ {
+  "status": "anders",
+  "url": "https://www.zoover.nl/a/11673980/hotel-trafalgar",
+  "prijzen_op_site": [
+   463,
+   698,
+   834,
+   823,
+   866,
+   880,
+   474,
+   589
+  ],
+  "aanbieder": "Zoover",
+  "titel": "Hotel Trafalgar",
+  "prijs": 166,
+  "vertrek": null,
+  "dagen": 8
+ },
+ {
+  "status": "anders",
+  "url": "https://www.beerzebulten.nl/kamperen/comfortplaats?search_date=2027-03-22&search_nights=4",
+  "prijzen_op_site": [
+   283,
+   71,
+   142,
+   212,
+   397,
+   353,
+   467,
+   399
+  ],
+  "aanbieder": "Beerze Bulten",
+  "titel": "Comfortplaats",
+  "prijs": 91,
+  "vertrek": null,
+  "dagen": null
+ },
+ {
+  "status": "ok",
+  "url": "https://www.vialuxury.nl/nl-NL/hotelarrangementen/8-dagen-in-luxe-4-wellness-resort-aan-de-siciliaanse-kust",
+  "prijs_op_site": 759,
+  "foto_site": "https://asset.vialuxury.com/assets/fd5dbfbd-5f9e-400d-bc1f-0208cefb9cf3?key=photo-thumbnail",
+  "aanbieder": "ViaLuxury",
+  "titel": "Sicilia’s Art Hotel & Spa | Verblijf 8 dagen in luxe 4* Spa resort aan de Siciliaanse kust",
+  "prijs": 759,
+  "vertrek": null,
+  "dagen": 8
+ },
+ {
+  "status": "ok",
+  "url": "https://www.zoweg.nl/hotels/nl/hotel-oss/hotel-de-naaldhof/",
+  "prijs_op_site": 50,
+  "foto_site": "https://www.zoweg.nl/getimage/accommodations/202507/768/432/1110_125726.webp",
+  "aanbieder": "ZoWeg",
+  "titel": "Hotel de Naaldhof",
+  "prijs": 52,
+  "vertrek": null,
+  "dagen": null
+ },
+ {
+  "status": "anders",
+  "url": "https://www.roompot.nl/bestemmingen/nederland/drenthe/vakantiepark-hunzedal/accommodaties/chalet/comfort-6b/560099/?channable=01074469640035363030393908&referer=ttnlrp",
+  "prijzen_op_site": [],
+  "aanbieder": "Roompot",
+  "titel": "Vakantiepark Hunzedal: Comfort 6B",
+  "prijs": 190,
+  "vertrek": "2026-12-14",
+  "dagen": 4
+ }
+]
