@@ -389,6 +389,12 @@ def main():
     with open(pad_uit, 'w', encoding='utf-8') as fh:
         json.dump(uit, fh, ensure_ascii=False, indent=1)
     archiveer(uit)
+    # nieuwe deal gekozen: story, reel en Facebook-post van vandaag opnieuw laten maken
+    for soort in ('story', 'reel', 'facebook'):
+        for ext in ('jpg', 'mp4'):
+            oud_bestand = os.path.join(DOCS, 'deal-van-de-dag', f'{soort}-{vandaag.isoformat()}.{ext}')
+            if os.path.exists(oud_bestand):
+                os.remove(oud_bestand)
     print(f"Deal van de dag: {deal['titel']} ({deal['land']}) {euro(deal['prijs'])} bij {deal['aanbieder']}")
 
 
