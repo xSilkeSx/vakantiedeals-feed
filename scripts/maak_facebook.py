@@ -14,7 +14,7 @@ import os
 
 from PIL import Image, ImageDraw
 
-from maak_story import DOCS, MAP, euro, font, haal_foto, passend, pil, regels, schaduwtekst, vul
+from maak_story import DOCS, MAP, euro, font, foto_voor, passend, pil, regels, schaduwtekst, vul
 
 B, H = 1080, 1350
 FOTO_H = 760
@@ -34,7 +34,7 @@ def link(j):
 
 def maak(j):
     d = j['deal']
-    foto = haal_foto(d['foto'])
+    foto = foto_voor(j)
     doek = Image.new('RGBA', (B, H), DONKER + (255,))
     # bovenkant: de hotelfoto zo scherp mogelijk; onderkant: dezelfde foto vervaagd en donker, voor de tekst
     from PIL import ImageFilter

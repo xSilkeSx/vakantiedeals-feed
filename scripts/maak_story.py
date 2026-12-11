@@ -31,6 +31,16 @@ def font(dik, grootte):
     return f
 
 
+def eigen_foto(j):
+    """Een zelf gekozen foto voor die dag (docs/deal-van-de-dag/foto-<datum>.jpg) gaat voor de foto uit de feed."""
+    pad = os.path.join(MAP, f'foto-{j["datum"]}.jpg')
+    return Image.open(pad).convert('RGB') if os.path.exists(pad) else None
+
+
+def foto_voor(j):
+    return eigen_foto(j) or haal_foto(j['deal']['foto'])
+
+
 def haal_foto(url):
     try:
         req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (deal-van-de-dag story)'})
@@ -107,7 +117,7 @@ def maak(j):
     korte subregel, blauwe prijsbalk (geen geel) en onderin veel ruimte voor de linksticker."""
     d = j['deal']
     plaats = (d.get('plaats') or d['land']).strip()
-    doek = vul(haal_foto(d['foto']), B, H).convert('RGBA')
+    doek = vul(foto_voor(j), B, H).convert('RGBA')
 
     # lichte donkere waas achter de tekst (midden)
     waas = Image.new('L', (1, H), 0)
