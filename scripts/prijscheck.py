@@ -19,7 +19,7 @@ import json
 import os
 import re
 import sys
-from urllib.parse import parse_qs, unquote, urlparse
+from urllib.parse import parse_qs, unquote, urljoin, urlparse
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 DOCS = os.path.join(HIER, '..', 'docs')
@@ -112,6 +112,7 @@ class Controleur:
             self._pw.stop()
 
     def tekst(self, url):
+        """Geeft (tekst van de pagina, hoofdfoto van de pagina of None)."""
         pagina = self._ctx.new_page()
         try:
             pagina.goto(url, wait_until='domcontentloaded', timeout=45000)
@@ -120,7 +121,18 @@ class Controleur:
             except Exception:
                 pass
             pagina.wait_for_timeout(4000)  # prijzen worden vaak pas na het laden opgehaald
-            return pagina.inner_text('body', timeout=10000)
+            tekst = pagina.inner_text('body', timeout=10000)
+            foto = None
+            for sel in ('meta[property="og:image"]', 'meta[name="og:image"]', 'meta[name="twitter:image"]'):
+                el = pagina.query_selector(sel)
+                if el and el.get_attribute('content'):
+                    foto = urljoin(url, el.get_attribute('content').strip())
+                    break
+            if foto and (not foto.startswith('http') or re.search(r'logo|favicon|icon|placeholder|thumbnail', foto, re.I)):
+                foto = None
+            if foto:
+                foto = foto.replace('fm=webp', 'fm=jpg')  # jpg werkt overal (story, reel, oude browsers)
+            return tekst, foto
         finally:
             pagina.close()
 
@@ -129,12 +141,15 @@ class Controleur:
         if not url:
             return {'status': 'onbekend', 'reden': 'geen pagina van de aanbieder in de link'}
         try:
-            tekst = self.tekst(url)
+            tekst, foto = self.tekst(url)
         except Exception as e:  # time-out, geblokkeerd, ...
             return {'status': 'onbekend', 'url': url, 'reden': f'pagina laadde niet: {type(e).__name__}'}
         gevonden = zoek_prijs(tekst, deal['prijs'])
         if gevonden is not None:
-            return {'status': 'ok', 'url': url, 'prijs_op_site': gevonden}
+            uit = {'status': 'ok', 'url': url, 'prijs_op_site': gevonden}
+            if foto:
+                uit['foto_site'] = foto  # de hoofdfoto van de aanbieder (meestal zwembad, strand of buitenkant)
+            return uit
         if WEG.search(tekst):
             return {'status': 'weg', 'url': url}
         return {'status': 'anders', 'url': url, 'prijzen_op_site': prijzen_op_pagina(tekst)}

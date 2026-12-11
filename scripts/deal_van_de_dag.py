@@ -320,6 +320,17 @@ def rangorde(deals, vandaag, geschiedenis):
     return uit
 
 
+PAGES = 'https://xsilkesx.github.io/vakantiedeals-feed/'
+
+
+def zet_eigen_foto(uit):
+    """Een zelf gekozen foto (docs/deal-van-de-dag/foto-<datum>.jpg) gaat voor alles, ook op de dealpagina."""
+    naam = f'foto-{uit["datum"]}.jpg'
+    if uit.get('deal') and os.path.exists(os.path.join(DOCS, 'deal-van-de-dag', naam)):
+        uit['deal'].setdefault('feedfoto', uit['deal'].get('foto'))
+        uit['deal']['foto'] = PAGES + 'deal-van-de-dag/' + naam
+
+
 def kies_gecontroleerd(kandidaten):
     """Loopt de kandidaten af tot er één is waarvan de prijs op de site van de aanbieder klopt."""
     logboek = []
@@ -335,6 +346,9 @@ def kies_gecontroleerd(kandidaten):
             if r['status'] == 'ok':
                 d = dict(deal, prijs=r['prijs_op_site'],
                          prijs_gecontroleerd=datetime.now(timezone.utc).isoformat(timespec='minutes'))
+                if r.get('foto_site'):
+                    # de foto uit de feed is vaak een kamer; de hoofdfoto van de aanbieder is meestal sfeervoller
+                    d.update(foto=r['foto_site'], feedfoto=deal['foto'])
                 return (d, vergelijking), logboek
     return (None, None), logboek
 
@@ -427,6 +441,9 @@ def main():
     if (oud.get('datum') == vandaag.isoformat() and oud.get('deal', {}).get('link') in links
             and oud['deal'].get('prijs_gecontroleerd')):
         print(f"Deal van de dag stond al: {oud['deal']['titel']}")
+        zet_eigen_foto(oud)
+        with open(pad_uit, 'w', encoding='utf-8') as fh:
+            json.dump(oud, fh, ensure_ascii=False, indent=1)
         archiveer(oud)
         return
     if geschiedenis and geschiedenis[0].get('datum') == vandaag.isoformat():
@@ -451,6 +468,7 @@ def main():
                            'sleutel': sleutel(deal['titel']), 'vz': vz_groep(deal), 'plaats': deal.get('plaats'), 'prijs': deal['prijs'], 'link': deal['link']}]
                          + geschiedenis)[:60],
     }
+    zet_eigen_foto(uit)
     with open(pad_uit, 'w', encoding='utf-8') as fh:
         json.dump(uit, fh, ensure_ascii=False, indent=1)
     archiveer(uit)
