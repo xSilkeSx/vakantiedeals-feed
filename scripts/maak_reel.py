@@ -26,7 +26,7 @@ import urllib.request
 from PIL import Image, ImageDraw, ImageFilter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from maak_story import DOCS, MAP, euro, font, haal_foto  # noqa: E402
+from maak_story import DOCS, MAP, euro, eigen_foto, font, haal_foto  # noqa: E402
 
 B, H = 1080, 1920
 FPS = 30
@@ -287,12 +287,13 @@ def maak(j, uit):
     totaal = sum(duur)
     lagen = [tekstblok(b, groot=(i == len(blokken) - 2)) for i, b in enumerate(blokken)]
     starts = [sum(duur[:i]) for i in range(len(duur))]
-    videos = kies_videos(d)
+    eigen = eigen_foto(j)
+    videos = None if eigen else kies_videos(d)  # zelf gekozen foto gaat voor de stockvideo's
     if videos:
         bron = video_frames(videos, totaal)
         volgende = lambda i, n: next(bron)
     else:
-        beeld = achtergronden(haal_foto(d['foto']))
+        beeld = achtergronden(eigen or haal_foto(d['foto']))
         volgende = lambda i, n: beeld(i / (n - 1))
 
     proc = subprocess.Popen(

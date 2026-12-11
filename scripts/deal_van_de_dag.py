@@ -15,7 +15,10 @@ Hoe de keuze werkt:
    We openen de kandidaten op volgorde in een browser (scripts/prijscheck.py). Klopt de prijs niet of is de reis
    weg, dan gaan we door naar de volgende. Lukt het bij geen enkele, dan blijft de deal van gisteren staan.
    Vertrekdata binnen 3 dagen doen niet mee: daarvan loopt de feed het vaakst achter.
-7. Elke deal blijft daarna online: docs/deal-van-de-dag/<datum>.json, met een lijst van alle dagen in archief.json.
+7. Het weer telt mee: een zonvakantie moet in de maand van vertrek ook echt warm zijn (gemiddelde maximumtemperatuur,
+   zie KLIMAAT). Onder de 20 graden valt hij af, tot 23 graden telt hij minder zwaar. Wintersport en stedentrips
+   tellen hier niet mee.
+8. Elke deal blijft daarna online: docs/deal-van-de-dag/<datum>.json, met een lijst van alle dagen in archief.json.
 """
 import json
 import os
@@ -44,6 +47,64 @@ LAND_ALIAS = {
     'Dubai / Emiraten': 'Verenigde Arabische Emiraten', 'Ijsland': 'IJsland', 'Canarische Eilanden': 'Spanje',
     'AN': 'Curaçao', 'SX': 'Sint Maarten', 'LT': 'Litouwen', 'Kaapverdie': 'Kaapverdië', 'Kroatie': 'Kroatië',
 }
+
+# Gemiddelde maximumtemperatuur per maand (jan t/m dec) op de bekende vakantieplekken, afgerond.
+KLIMAAT = {
+    'Griekenland': [15, 16, 17, 20, 24, 28, 30, 30, 27, 24, 20, 17],
+    'Spanje': [16, 17, 19, 21, 24, 28, 31, 31, 28, 24, 19, 17],
+    'Canarische Eilanden': [21, 21, 22, 23, 24, 25, 27, 28, 28, 26, 24, 22],
+    'Egypte': [22, 23, 26, 30, 34, 36, 37, 37, 35, 31, 27, 23],
+    'Turkije': [15, 16, 18, 21, 26, 31, 34, 34, 31, 26, 20, 16],
+    'Portugal': [16, 17, 19, 21, 23, 27, 29, 29, 27, 23, 19, 17],
+    'Italië': [13, 14, 17, 20, 24, 29, 32, 32, 28, 23, 18, 14],
+    'Cyprus': [17, 17, 19, 23, 27, 31, 34, 34, 31, 28, 23, 19],
+    'Malta': [16, 16, 18, 20, 24, 28, 31, 32, 28, 25, 21, 17],
+    'Kroatië': [11, 12, 15, 19, 23, 27, 30, 30, 26, 21, 16, 12],
+    'Montenegro': [13, 14, 16, 19, 23, 27, 30, 30, 27, 22, 17, 14],
+    'Albanië': [14, 15, 17, 20, 24, 29, 32, 32, 28, 23, 18, 15],
+    'Bulgarije': [6, 7, 11, 16, 21, 26, 29, 29, 25, 19, 13, 8],
+    'Tunesië': [16, 17, 19, 22, 26, 30, 33, 33, 30, 26, 21, 17],
+    'Marokko': [20, 21, 23, 24, 26, 28, 31, 31, 29, 27, 23, 20],
+    'Kaapverdië': [25, 25, 26, 26, 27, 28, 29, 30, 30, 29, 28, 26],
+    'Gambia': [31, 32, 33, 33, 32, 31, 30, 30, 31, 32, 32, 31],
+    'Verenigde Arabische Emiraten': [24, 25, 29, 33, 38, 40, 41, 41, 39, 35, 30, 26],
+    'Qatar': [22, 24, 27, 32, 38, 41, 42, 41, 39, 35, 29, 24],
+    'Oman': [25, 26, 29, 34, 38, 39, 37, 35, 35, 34, 30, 27],
+    'Thailand': [32, 33, 34, 35, 34, 33, 32, 32, 32, 32, 32, 31],
+    'Indonesië': [30, 30, 31, 31, 31, 30, 30, 30, 31, 32, 32, 31],
+    'Sri Lanka': [30, 31, 32, 32, 31, 30, 30, 30, 30, 30, 30, 30],
+    'Malediven': [30, 31, 31, 32, 31, 31, 30, 30, 30, 30, 30, 30],
+    'Tanzania': [32, 32, 31, 30, 29, 28, 28, 28, 29, 30, 31, 32],
+    'Curaçao': [30, 30, 30, 31, 31, 32, 32, 32, 32, 31, 31, 30],
+    'Bonaire': [30, 30, 30, 31, 31, 32, 32, 32, 32, 31, 31, 30],
+    'Aruba': [30, 30, 30, 31, 31, 32, 32, 32, 32, 31, 31, 30],
+    'Sint Maarten': [29, 29, 29, 30, 30, 31, 31, 31, 31, 31, 30, 29],
+    'Dominicaanse Republiek': [29, 29, 30, 30, 31, 31, 32, 32, 32, 31, 30, 29],
+    'Jamaica': [30, 30, 30, 31, 31, 32, 32, 32, 32, 31, 31, 30],
+    'Mexico': [28, 29, 30, 31, 32, 33, 33, 33, 32, 31, 30, 28],
+}
+CANARISCH = re.compile(r'tenerife|gran canaria|lanzarote|fuerteventura|la palma|gomera|adeje|americas|cristianos|'
+                       r'puerto de la cruz|maspalomas|playa del ingl|meloneras|puerto rico|san agust|amadores|mog[aá]n|'
+                       r'playa blanca|puerto del carmen|costa teguise|yaiza|corralejo|caleta de fuste|costa calma|'
+                       r'jand[ií]a|morro jable|los llanos|tazacorte|arguinegu', re.I)
+
+
+def temperatuur(d, vandaag):
+    """Gemiddelde maximumtemperatuur op de bestemming in de maand van vertrek, of None als we dat niet weten."""
+    land = land_van(d)
+    if land == 'Spanje' and CANARISCH.search(f"{d.get('plaats') or ''} {d.get('titel') or ''}"):
+        land = 'Canarische Eilanden'
+    if land not in KLIMAAT:
+        return None
+    maand = int(d['vertrek'][5:7]) if d.get('vertrek') else vandaag.month
+    return KLIMAAT[land][maand - 1]
+
+
+def zonvakantie(d):
+    themas = set(d.get('themas') or [])
+    return not themas & {'wintersport', 'stedentrip'} and (bool(themas & {'zonvakantie', 'verrereizen'})
+                                                          or land_van(d) in KLIMAAT)
+
 
 # Een korte tekst per land voor het blok "Jouw bestemming". {plaats} wordt de plaats uit de deal.
 BESTEMMING = {
@@ -195,6 +256,8 @@ def rangorde(deals, vandaag, geschiedenis):
     """Alle geschikte deals, de beste eerst, als lijst van (deal, vergelijking)."""
     eerste_vertrek = (vandaag + timedelta(days=3)).isoformat()
     kandidaten = [d for d in deals if geschikt(d, eerste_vertrek)]
+    # te koud voor een zonvakantie? dan niet (bijv. Turkije in december: rond de 15 graden)
+    kandidaten = [d for d in kandidaten if not (zonvakantie(d) and (temperatuur(d, vandaag) or 99) < 20)]
     if not kandidaten:
         return []
 
@@ -238,6 +301,8 @@ def rangorde(deals, vandaag, geschiedenis):
             s += 5
         if d['dagen'] >= 7:
             s += 5
+        if zonvakantie(d) and (temperatuur(d, vandaag) or 99) < 23:
+            s -= 15                                         # net warm genoeg: liever een warmere bestemming
         if len(recente_vz) == 2 and all(v == vz_groep(d) for v in recente_vz):
             s -= 15                                         # afwisseling: niet drie dagen dezelfde verzorging
         return s
