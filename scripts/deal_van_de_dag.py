@@ -11,7 +11,11 @@ Hoe de keuze werkt:
    All inclusive krijgt geen voorrang meer, en na twee dagen dezelfde verzorging is iets anders aan de beurt.
 5. Hetzelfde hotel komt de komende 30 dagen niet terug, en de landen van de afgelopen 3 dagen slaan we over, zodat de pagina
    elke dag iets anders laat zien. Draait het script vaker op één dag, dan blijft de deal van die dag staan.
-6. Elke deal blijft daarna online: docs/deal-van-de-dag/<datum>.json, met een lijst van alle dagen in archief.json.
+6. Prijscontrole: pas als de prijs echt op de website van de aanbieder staat, wordt een deal de deal van de dag.
+   We openen de kandidaten op volgorde in een browser (scripts/prijscheck.py). Klopt de prijs niet of is de reis
+   weg, dan gaan we door naar de volgende. Lukt het bij geen enkele, dan blijft de deal van gisteren staan.
+   Vertrekdata binnen 3 dagen doen niet mee: daarvan loopt de feed het vaakst achter.
+7. Elke deal blijft daarna online: docs/deal-van-de-dag/<datum>.json, met een lijst van alle dagen in archief.json.
 """
 import json
 import os
@@ -19,6 +23,7 @@ import re
 import statistics
 import sys
 import unicodedata
+from prijscheck import Controleur
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -28,6 +33,7 @@ NL = ZoneInfo('Europe/Amsterdam')
 NL_LUCHTHAVENS = {'Amsterdam', 'Eindhoven', 'Rotterdam', 'Groningen', 'Maastricht'}
 MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober',
            'november', 'december']
+MAX_CONTROLES = int(os.environ.get('MAX_CONTROLES', '40'))  # zoveel kandidaten proberen we hooguit
 DAGNAMEN = ['maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag', 'zondag']
 
 # schrijfwijzen in de feeds gelijktrekken
@@ -171,7 +177,7 @@ def vz_groep(d):
     return 'lo'
 
 
-def geschikt(d, morgen):
+def geschikt(d, eerste_vertrek):
     if d.get('eigen') or not d.get('vlucht') or not d.get('foto') or not d.get('link'):
         return False
     dagen, sterren, prijs = d.get('dagen') or 0, d.get('sterren') or 0, d.get('prijs') or 0
@@ -180,16 +186,17 @@ def geschikt(d, morgen):
     land = land_van(d)
     if len(land) < 4 or land.lower() == 'hotel':  # rare landnamen uit de feed (codes, 'hotel') overslaan
         return False
-    if d.get('vertrek') and d['vertrek'] < morgen:
+    if d.get('vertrek') and d['vertrek'] < eerste_vertrek:
         return False
     return True
 
 
-def kies(deals, vandaag, geschiedenis):
-    morgen = (vandaag + timedelta(days=1)).isoformat()
-    kandidaten = [d for d in deals if geschikt(d, morgen)]
+def rangorde(deals, vandaag, geschiedenis):
+    """Alle geschikte deals, de beste eerst, als lijst van (deal, vergelijking)."""
+    eerste_vertrek = (vandaag + timedelta(days=3)).isoformat()
+    kandidaten = [d for d in deals if geschikt(d, eerste_vertrek)]
     if not kandidaten:
-        return None, None
+        return []
 
     # Gemiddelde dagprijs per groep vergelijkbare reizen (mediaan, zodat uitschieters niet meetellen).
     # Een reis wordt vergeleken met reizen met dezelfde verzorging: all inclusive met all inclusive,
@@ -236,12 +243,35 @@ def kies(deals, vandaag, geschiedenis):
         return s
 
     volgorde = sorted((d for d in kandidaten if not te_mooi(d)), key=score, reverse=True) or kandidaten
-    for d in volgorde:
-        if (sleutel(d['titel']) in recent or land_van(d) in recente_landen
-                or (land_van(d), d.get('plaats')) in recente_plaatsen):
+    nieuw = [d for d in volgorde if not (sleutel(d['titel']) in recent or land_van(d) in recente_landen
+                                         or (land_van(d), d.get('plaats')) in recente_plaatsen)]
+    gezien, uit = set(), []
+    for d in nieuw or volgorde:
+        k = sleutel(d['titel'])
+        if k in gezien:  # hetzelfde hotel maar één keer proberen
             continue
-        return d, vergelijk(d)
-    return volgorde[0], vergelijk(volgorde[0])
+        gezien.add(k)
+        uit.append((d, vergelijk(d)))
+    return uit
+
+
+def kies_gecontroleerd(kandidaten):
+    """Loopt de kandidaten af tot er één is waarvan de prijs op de site van de aanbieder klopt."""
+    logboek = []
+    if os.environ.get('PRIJSCHECK') == '0':  # alleen voor lokaal testen zonder browser
+        return (kandidaten[0] if kandidaten else (None, None)), logboek
+    with Controleur() as c:
+        for deal, vergelijking in kandidaten[:MAX_CONTROLES]:
+            r = c.controleer(deal)
+            r.update(titel=deal['titel'], aanbieder=deal['aanbieder'], feedprijs=deal['prijs'],
+                     vertrek=deal.get('vertrek'), dagen=deal.get('dagen'))
+            logboek.append(r)
+            print('Prijscheck:', json.dumps(r, ensure_ascii=False), flush=True)
+            if r['status'] == 'ok':
+                d = dict(deal, prijs=r['prijs_op_site'],
+                         prijs_gecontroleerd=datetime.now(timezone.utc).isoformat(timespec='minutes'))
+                return (d, vergelijking), logboek
+    return (None, None), logboek
 
 
 def datum_nl(iso):
@@ -327,18 +357,23 @@ def main():
             oud = {}
     geschiedenis = oud.get('geschiedenis', [])
 
-    # al een deal gekozen vandaag en staat hij nog in de feed? dan laten we hem staan
+    # al een (gecontroleerde) deal gekozen vandaag en staat hij nog in de feed? dan laten we hem staan
     links = {d['link'] for d in deals}
-    if oud.get('datum') == vandaag.isoformat() and oud.get('deal', {}).get('link') in links:
+    if (oud.get('datum') == vandaag.isoformat() and oud.get('deal', {}).get('link') in links
+            and oud['deal'].get('prijs_gecontroleerd')):
         print(f"Deal van de dag stond al: {oud['deal']['titel']}")
         archiveer(oud)
         return
     if geschiedenis and geschiedenis[0].get('datum') == vandaag.isoformat():
         geschiedenis = geschiedenis[1:]  # keuze van vandaag opnieuw maken (deal was uit de feed verdwenen)
 
-    deal, vergelijking = kies(deals, vandaag, geschiedenis)
+    (deal, vergelijking), logboek = kies_gecontroleerd(rangorde(deals, vandaag, geschiedenis))
+    with open(os.path.join(DOCS, 'prijscheck.json'), 'w', encoding='utf-8') as fh:
+        json.dump({'datum': vandaag.isoformat(), 'gekozen': deal['titel'] if deal else None, 'controles': logboek},
+                  fh, ensure_ascii=False, indent=1)
     if not deal:
-        print('Geen geschikte deal gevonden; deal-van-de-dag.json blijft zoals hij was.', file=sys.stderr)
+        print('Geen deal gevonden waarvan de prijs op de site van de aanbieder klopt; '
+              'deal-van-de-dag.json blijft zoals hij was.', file=sys.stderr)
         return
     deal = dict(deal, land=land_van(deal), verzorging=deal.get('verzorging') or '')
     uit = {

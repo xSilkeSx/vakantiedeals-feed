@@ -28,7 +28,9 @@ jobs:
         env:
           FEEDS: ${{ secrets.FEEDS }}
         run: python scripts/update_deals.py
-      - name: Deal van de dag kiezen
+      - name: Browser installeren voor de prijscheck
+        run: pip install --quiet playwright && python -m playwright install --with-deps chromium
+      - name: Deal van de dag kiezen (alleen als de prijs op de site van de aanbieder klopt)
         run: python scripts/deal_van_de_dag.py
       - name: Instagram story van de deal maken
         run: pip install --quiet pillow && python scripts/maak_story.py
@@ -42,7 +44,7 @@ jobs:
         run: |
           git config user.name "deals-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/deals.json docs/rapport.json docs/deal-van-de-dag.json docs/deal-van-de-dag/
+          git add docs/deals.json docs/rapport.json docs/deal-van-de-dag.json docs/deal-van-de-dag/ docs/prijscheck.json
           if git diff --cached --quiet; then echo "Geen wijzigingen"; exit 0; fi
           git commit -m "Deals bijgewerkt $(date -u +%Y-%m-%d)"
           for poging in 1 2 3; do git pull --rebase -X theirs origin main && git push && exit 0; sleep 5; done
