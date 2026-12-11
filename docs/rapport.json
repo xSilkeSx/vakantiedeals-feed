@@ -1,5 +1,5 @@
 {
- "bijgewerkt": "2026-12-11T13:36+00:00",
+ "bijgewerkt": "2026-12-11T15:46+00:00",
  "feeds": [
   {
    "naam": "Prijsvrij",
@@ -1155,15 +1155,11 @@
       16
      ],
      [
-      "329",
-      15
-     ],
-     [
       "279",
       15
      ],
      [
-      "179",
+      "329",
       13
      ],
      [
@@ -1179,8 +1175,12 @@
       9
      ],
      [
+      "359",
+      8
+     ],
+     [
       "339",
-      9
+      8
      ]
     ],
     "destination_country": [
@@ -1289,7 +1289,7 @@
       9
      ],
      [
-      "Wellness sticker",
+      "Super Hotel Deals",
       9
      ]
     ]
@@ -1299,7 +1299,7 @@
   {
    "naam": "auto",
    "rijen": 725,
-   "deals": 64,
+   "deals": 63,
    "kolommen": [
     "product id",
     "name",
@@ -1330,34 +1330,32 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "H-MY-0514",
-    "name": "Nexus Resort Karambunai",
+    "product id": "T-MY-0572",
+    "name": "Historisch Malacca",
     "currency": "EUR",
-    "price": "56.00",
-    "description": "Het Nexus Resort & Spa Karambunai is een heerlijk resort heeft een adembenemende",
+    "price": "80.00",
+    "description": "Op slechts 2 uur rijden van Kuala Lumpur ligt de historische stad Malacca. Maak ",
     "producturl": "https://merchant.333travel.nl/c?c=4015&m=1949939&a=466779&r=productfeed&u=https%",
-    "imageurl": "https://static.333travel.nl/web-images/11/2024/673db16e9ad03/maleisie-kota-kinab",
+    "imageurl": "https://static.333travel.nl/web-images/07/2019/5d23194b2b1db/maleisie-malacca-ke",
     "categories": "Verre reizen",
     "duration": "1",
-    "durationtype": "nachten",
+    "durationtype": "dagen",
     "continent": "AS",
     "country": "Maleisië",
     "isocodedeparture": "MY",
     "isocodearrival": "MY",
-    "accommodationtype": "HOT",
     "unittype": "2PK",
-    "categorypath": "Verre reizen > Hotel > Maleisië",
-    "subcategories": "Hotel",
+    "categorypath": "Verre reizen > Tour > Maleisië",
+    "subcategories": "Tour",
     "subsubcategories": "Maleisië",
     "lastminute": "false",
     "flightincluded": "false",
     "unittype_1": "2PK",
     "value": "Boekingskosten a € 15,00 per persoon, met een minimum van € 30,00 per boeking",
-    "stars": "4",
-    "latitude": "5.976474",
-    "longitude": "116.115777",
+    "latitude": "3.1761674880981",
+    "longitude": "101.69494628906",
     "campaignid": "4015",
-    "productid": "H-MY-0514",
+    "productid": "T-MY-0572",
     "unittype1": "2PK"
    },
    "voorbeelden": {
@@ -1375,7 +1373,7 @@
       18
      ],
      [
-      "4.5",
+      "2",
       1
      ],
      [
@@ -1383,7 +1381,7 @@
       1
      ],
      [
-      "2",
+      "4.5",
       1
      ]
     ],
@@ -2000,64 +1998,64 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "9329",
-    "name": "Gennadi Grand Resort",
+    "product id": "12404",
+    "name": "Fly & Go Villa Marina",
     "currency": "EUR",
-    "price": "689.00",
-    "description": "Reisperiode: 13/10/2027 • 7 nachten\nVertrek: EIN → RHO\nVerzorging: Logies en ont",
+    "price": "697.00",
+    "description": "Reisperiode: 20/05/2027 • 7 nachten\nVertrek: AMS → PVK\nVerzorging: Logies\nKamer:",
     "producturl": "https://referral.corendon.nl/c?c=38108&m=2315769&a=466779&r=&u=https%3A%2F%2Fwww",
-    "imageurl": "https://images.corendonresources.com/L1E9329A2W0H0.jpg?v=260219070017",
-    "accommodationcode": "RHGGR",
-    "accommodationtype": "Hotel",
-    "city": "Gennadi",
+    "imageurl": "https://images.corendonresources.com/L1E12404A2W0H0.jpg?v=240502070945",
+    "accommodationcode": "LFMARF",
+    "accommodationtype": "Appartement",
+    "city": "Lefkas-Stad",
     "country": "Griekenland",
-    "departuredate": "13/10/2027",
-    "descriptionlong": "Reisperiode: 13/10/2027 • 7 nachten\nVertrek: EIN → RHO\nVerzorging: Logies en ont",
+    "departuredate": "20/05/2027",
+    "descriptionlong": "Reisperiode: 20/05/2027 • 7 nachten\nVertrek: AMS → PVK\nVerzorging: Logies\nKamer:",
     "duration": "8",
     "durationtype": "dagen",
-    "extrainfo": "2-persoonskamer Voordeel",
+    "extrainfo": "Studio Deluxe",
     "flightincluded": "true",
-    "iatadeparture": "EIN",
+    "iatadeparture": "AMS",
     "isocodedeparture": "NL",
-    "productimage_1": "https://images.corendonresources.com/L1E9329A3W0H0.jpg?v=260219070017",
-    "productimage_10": "https://images.corendonresources.com/L1E9329A12W0H0.jpg?v=260219070052",
-    "productimage_11": "https://images.corendonresources.com/L1E9329A13W0H0.jpg?v=260219070056",
-    "productimage_12": "https://images.corendonresources.com/L1E9329A14W0H0.jpg?v=260219070059",
-    "productimage_2": "https://images.corendonresources.com/L1E9329A4W0H0.jpg?v=260219070017",
-    "productimage_3": "https://images.corendonresources.com/L1E9329A5W0H0.jpg?v=260219070022",
-    "productimage_4": "https://images.corendonresources.com/L1E9329A6W0H0.jpg?v=260219070104",
-    "productimage_5": "https://images.corendonresources.com/L1E9329A7W0H0.jpg?v=260219070022",
-    "productimage_6": "https://images.corendonresources.com/L1E9329A8W0H0.jpg?v=260219070030",
-    "productimage_7": "https://images.corendonresources.com/L1E9329A9W0H0.jpg?v=260219070027",
-    "productimage_8": "https://images.corendonresources.com/L1E9329A10W0H0.jpg?v=260219070113",
-    "productimage_9": "https://images.corendonresources.com/L1E9329A11W0H0.jpg?v=260219070117",
-    "province": "Rhodos",
-    "region": "Rhodos",
-    "servicetype": "Logies en ontbijt",
-    "iataarrival": "RHO",
+    "productimage_1": "https://images.corendonresources.com/L1E12404A3W0H0.jpg?v=240502070952",
+    "productimage_10": "https://images.corendonresources.com/L1E12404A12W0H0.jpg?v=240502070931",
+    "productimage_11": "https://images.corendonresources.com/L1E12404A13W0H0.jpg?v=240502070936",
+    "productimage_12": "https://images.corendonresources.com/L1E12404A14W0H0.jpg?v=240502070936",
+    "productimage_2": "https://images.corendonresources.com/L1E12404A4W0H0.jpg?v=240502070921",
+    "productimage_3": "https://images.corendonresources.com/L1E12404A5W0H0.jpg?v=240502070924",
+    "productimage_4": "https://images.corendonresources.com/L1E12404A6W0H0.jpg?v=240502070948",
+    "productimage_5": "https://images.corendonresources.com/L1E12404A7W0H0.jpg?v=240502070904",
+    "productimage_6": "https://images.corendonresources.com/L1E12404A8W0H0.jpg?v=240502070903",
+    "productimage_7": "https://images.corendonresources.com/L1E12404A9W0H0.jpg?v=240502070902",
+    "productimage_8": "https://images.corendonresources.com/L1E12404A10W0H0.jpg?v=240502070929",
+    "productimage_9": "https://images.corendonresources.com/L1E12404A11W0H0.jpg?v=240502070929",
+    "province": "Lefkas",
+    "region": "Lefkas",
+    "servicetype": "Logies",
+    "iataarrival": "PVK",
     "lastminute": "false",
-    "descriptionshort": "Het prachtige Gennadi Grand Resort is een heerlijk toevluchtsoord aan zee omring",
-    "latitude": "36.011308",
-    "longitude": "27.919582",
+    "descriptionshort": "Gelegen in een rustige en groene omgeving vind je het kleinschalige Villla Marin",
+    "latitude": "38.831265",
+    "longitude": "20.686396",
     "onlyadult": "false",
-    "rating": "9,1",
-    "stars": "5",
-    "departureairport": "EIN",
+    "rating": "9,2",
+    "stars": "3",
+    "departureairport": "AMS",
     "aquafun": "False",
     "campaignid": "38108",
-    "productid": "9329",
-    "productimage1": "https://images.corendonresources.com/L1E9329A3W0H0.jpg?v=260219070017",
-    "productimage10": "https://images.corendonresources.com/L1E9329A12W0H0.jpg?v=260219070052",
-    "productimage11": "https://images.corendonresources.com/L1E9329A13W0H0.jpg?v=260219070056",
-    "productimage12": "https://images.corendonresources.com/L1E9329A14W0H0.jpg?v=260219070059",
-    "productimage2": "https://images.corendonresources.com/L1E9329A4W0H0.jpg?v=260219070017",
-    "productimage3": "https://images.corendonresources.com/L1E9329A5W0H0.jpg?v=260219070022",
-    "productimage4": "https://images.corendonresources.com/L1E9329A6W0H0.jpg?v=260219070104",
-    "productimage5": "https://images.corendonresources.com/L1E9329A7W0H0.jpg?v=260219070022",
-    "productimage6": "https://images.corendonresources.com/L1E9329A8W0H0.jpg?v=260219070030",
-    "productimage7": "https://images.corendonresources.com/L1E9329A9W0H0.jpg?v=260219070027",
-    "productimage8": "https://images.corendonresources.com/L1E9329A10W0H0.jpg?v=260219070113",
-    "productimage9": "https://images.corendonresources.com/L1E9329A11W0H0.jpg?v=260219070117"
+    "productid": "12404",
+    "productimage1": "https://images.corendonresources.com/L1E12404A3W0H0.jpg?v=240502070952",
+    "productimage10": "https://images.corendonresources.com/L1E12404A12W0H0.jpg?v=240502070931",
+    "productimage11": "https://images.corendonresources.com/L1E12404A13W0H0.jpg?v=240502070936",
+    "productimage12": "https://images.corendonresources.com/L1E12404A14W0H0.jpg?v=240502070936",
+    "productimage2": "https://images.corendonresources.com/L1E12404A4W0H0.jpg?v=240502070921",
+    "productimage3": "https://images.corendonresources.com/L1E12404A5W0H0.jpg?v=240502070924",
+    "productimage4": "https://images.corendonresources.com/L1E12404A6W0H0.jpg?v=240502070948",
+    "productimage5": "https://images.corendonresources.com/L1E12404A7W0H0.jpg?v=240502070904",
+    "productimage6": "https://images.corendonresources.com/L1E12404A8W0H0.jpg?v=240502070903",
+    "productimage7": "https://images.corendonresources.com/L1E12404A9W0H0.jpg?v=240502070902",
+    "productimage8": "https://images.corendonresources.com/L1E12404A10W0H0.jpg?v=240502070929",
+    "productimage9": "https://images.corendonresources.com/L1E12404A11W0H0.jpg?v=240502070929"
    },
    "voorbeelden": {
     "stars": [
@@ -2124,11 +2122,11 @@
       28
      ],
      [
-      "Bonaire",
+      "Cyprus",
       25
      ],
      [
-      "Cyprus",
+      "Bonaire",
       25
      ],
      [
@@ -2162,11 +2160,11 @@
       60
      ],
      [
-      "7",
+      "15",
       49
      ],
      [
-      "15",
+      "7",
       49
      ],
      [
@@ -2586,51 +2584,47 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "6254761",
-    "name": "Appartementen Stone Bay",
+    "product id": "6154885",
+    "name": "Amousso Beach Villas",
     "currency": "EUR",
-    "price": "530.00",
+    "price": "741.00",
     "producturl": "https://www.elizawashere.nl/reizen?tt=241_2081289_466779_productfeed&r=https%3A%",
-    "imageurl": "https://static.elizawashere.nl/products/Images/Original/49100000/30000/49130513-",
+    "imageurl": "https://static.elizawashere.nl/products/Images/Original/45300000/89000/45389352-",
     "country": "Griekenland",
-    "region": "Peloponnesos",
-    "city": "Kalamaki",
-    "regionurl": "https://www.elizawashere.nl/griekenland/peloponnesos",
-    "stars": "3",
-    "rating": "9",
-    "latitude": "36.9139",
-    "longitude": "21.9287",
+    "region": "Lefkas",
+    "city": "Marantochori",
+    "regionurl": "https://www.elizawashere.nl/griekenland/lefkas",
+    "stars": "4",
+    "rating": "9.2",
+    "latitude": "38.6018",
+    "longitude": "20.6225",
     "iatadeparture": "AMS",
-    "address": "kalamaki mesinias, peloponesse/greece",
+    "address": "marantochori lefkada",
     "minpersons": "2",
     "servicetype": "LG",
-    "facilities": "Pools:kinderzwembad(zoet water);buitenzwembad(zoet water; ligstoelen (gratis) ; ",
-    "accommodationtype": "Appartement",
-    "surroundings": "afstand tot strand circa 200 meter",
-    "descriptionlong": "<p>Stone Bay in Kalamaki voelt als een heerlijke plek om de dag rustig te beginn",
-    "usps": "Mooie groene omgeving;Rustige ligging dicht bij zee;Voor een fijne familievakant",
-    "departuredate": "04/17/2027",
+    "facilities": "GeneralFacility:Officiële classificatie: 4 sterren;modern ingerichte accommodati",
+    "accommodationtype": "Villa",
+    "surroundings": "afstand tot strand circa 300 meter (kiezelstrand",
+    "descriptionlong": "Op het strand van Vassiliki zit ik lui in een strandstoel. Door de donkere glaze",
+    "usps": "Stijlvolle privévilla;Privézwembad met uitzicht op zee;Je voelt je de koning te ",
+    "departuredate": "04/03/2027",
     "numberofdays": "8",
-    "surroundings_1": "Afstand tot strand circa 200 meter",
-    "surroundings_2": "Afstand tot luchthaven: circa 22 kilometer",
-    "surroundings_3": "Afstand tot bushalte circa 200 meter",
-    "surroundings_4": "Afstand tot pinautomaat circa 5 kilometer",
+    "surroundings_1": "Afstand tot strand circa 300 meter (kiezelstrand",
+    "surroundings_4": "Afstand tot centrum: circa 10 kilometer",
     "price_disclaimer": "Excl. €2,50 calamiteitenfonds per boeking en evt. lokale taxen/heffingen",
-    "imageurl_small": "https://static.elizawashere.nl/products/Images/Original/49100000/30000/49130530-",
-    "imageurl_large": "https://static.elizawashere.nl/products/Images/Original/49100000/30000/49130526-",
+    "imageurl_small": "https://static.elizawashere.nl/products/Images/Original/45300000/89000/45389355-",
+    "imageurl_large": "https://static.elizawashere.nl/products/Images/Original/45300000/89000/45389353-",
     "transporttype": "Flight",
-    "cityurl": "https://www.elizawashere.nl/griekenland/peloponnesos/kalamaki",
+    "cityurl": "https://www.elizawashere.nl/griekenland/lefkas/marantochori",
     "countryurl": "https://www.elizawashere.nl/griekenland",
-    "zipcode": "24005",
+    "zipcode": "31082",
     "campaignid": "241",
-    "productid": "6254761",
-    "surroundings1": "Afstand tot strand circa 200 meter",
-    "surroundings2": "Afstand tot luchthaven: circa 22 kilometer",
-    "surroundings3": "Afstand tot bushalte circa 200 meter",
-    "surroundings4": "Afstand tot pinautomaat circa 5 kilometer",
+    "productid": "6154885",
+    "surroundings1": "Afstand tot strand circa 300 meter (kiezelstrand",
+    "surroundings4": "Afstand tot centrum: circa 10 kilometer",
     "pricedisclaimer": "Excl. €2,50 calamiteitenfonds per boeking en evt. lokale taxen/heffingen",
-    "imageurlsmall": "https://static.elizawashere.nl/products/Images/Original/49100000/30000/49130530-",
-    "imageurllarge": "https://static.elizawashere.nl/products/Images/Original/49100000/30000/49130526-"
+    "imageurlsmall": "https://static.elizawashere.nl/products/Images/Original/45300000/89000/45389355-",
+    "imageurllarge": "https://static.elizawashere.nl/products/Images/Original/45300000/89000/45389353-"
    },
    "voorbeelden": {
     "stars": [
@@ -2709,11 +2703,11 @@
       2
      ],
      [
-      "Camping",
+      "Glamping",
       1
      ],
      [
-      "Glamping",
+      "Camping",
       1
      ]
     ]
@@ -3103,34 +3097,34 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "560235",
-    "name": "Breeuw 4",
+    "product id": "566227",
+    "name": "Familievilla 12 Luxe",
     "currency": "EUR",
-    "price": "333.00",
-    "description": "Type Breeuw heeft op de begane grond een woonkamer met openslaande tuindeuren na",
+    "price": "824.00",
+    "description": "In deze grote bungalow kun je met maximaal 12 volwassenen logeren. Op 2 slaapkam",
     "producturl": "https://www.roompot.nl/tradetracker/?tt=283_1868850_466779_productfeed&r=https%3",
-    "imageurl": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/overijssel/waterpar",
+    "imageurl": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/zeeland/noordzee-re",
     "categories": "accommodation",
-    "longitude": "6.09753",
-    "imageurl_small": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/overijssel/waterpar",
-    "city": "Wanneperveen",
+    "longitude": "3.39961",
+    "imageurl_small": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/zeeland/noordzee-re",
+    "city": "Cadzand-Bad",
     "country": "Nederland",
     "accommodation": "Villa",
-    "arrivaldate": "20251205",
-    "duration": "3",
-    "maxpersons": "4",
-    "numberofnights": "3",
+    "arrivaldate": "20251124",
+    "duration": "4",
+    "maxpersons": "12",
+    "numberofnights": "4",
     "subcategories": "Villa",
-    "parkname": "Waterpark Belterwiede",
+    "parkname": "Noordzee Résidence Cadzand-Bad",
     "brand": "roompot",
-    "province": "Overijssel",
-    "size": "95",
+    "province": "Zeeland",
+    "size": "200",
     "accommodationtype": "Villa",
-    "latitude": "52.6955",
-    "numberofbedrooms": "2",
+    "latitude": "51.3796",
+    "numberofbedrooms": "6",
     "campaignid": "283",
-    "productid": "560235",
-    "imageurlsmall": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/overijssel/waterpar"
+    "productid": "566227",
+    "imageurlsmall": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/zeeland/noordzee-re"
    },
    "voorbeelden": {
     "country": [
