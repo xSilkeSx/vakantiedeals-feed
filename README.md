@@ -82,7 +82,7 @@ Hotels uit de vorige twee nieuwsbrieven komen niet meteen terug, en er staan hoo
 | Plan je volgende vakantie | zondag 19:30 | verre reizen en vroegboek (vertrek over 2+ maanden) | https://xsilkesx.github.io/vakantiedeals-feed/nieuwsbrief/zondag.xml |
 
 Waarom deze dagen: dinsdag heeft de meeste opens en kliks (Omnisend, 26 miljard mails; Brevo), vrijdag de meeste aankopen
-(Omnisend: vrijdag 09:00 was het beste uur), en zondag is volgens Expedia de beste dag om te boeken en zitten er weinig
+(Omnisend; opens pieken tussen 9 en 11 uur), en zondag is volgens Expedia de beste dag om te boeken en zitten er weinig
 andere mails in de inbox. Mailchimp neemt een editie alleen mee als die minstens 3 uur voor het verzendtijdstip in de feed staat; de editie komt rond 05:15-06:00 klaar, dus niet eerder dan 09:00 versturen. Kijk na 4 tot 6 weken in Mailchimp welke editie het best scoort en schuif zo nodig met de tijden.
 
 **In Mailchimp instellen (eenmalig):** sla eerst de template op (Content > Email templates > Create template > Code your own > Paste in code,
