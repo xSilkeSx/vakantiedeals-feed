@@ -85,11 +85,11 @@ Waarom deze dagen: dinsdag heeft de meeste opens en kliks (Omnisend, 26 miljard 
 (Omnisend; opens pieken tussen 9 en 11 uur), en zondag is volgens Expedia de beste dag om te boeken en zitten er weinig
 andere mails in de inbox. Mailchimp neemt een editie alleen mee als die minstens 3 uur voor het verzendtijdstip in de feed staat; de editie komt rond 05:15-06:00 klaar, dus niet eerder dan 09:00 versturen. Kijk na 4 tot 6 weken in Mailchimp welke editie het best scoort en schuif zo nodig met de tijden.
 
-**Naar Mailchimp:** het script zet elke editie meteen als campagne in Mailchimp (lijst `6508f1d3de`, afzender uit de
-standaardinstellingen van de lijst) en plant hem in op de verzendtijd. Daarvoor is het secret **MAILCHIMP_KEY** nodig
-(Mailchimp > profiel > Extras > API keys > Create A Key, en dan in GitHub: Settings > Secrets and variables > Actions > New secret).
-Je ziet de ingeplande mails in Mailchimp onder Campaigns en kunt ze daar nog aanpassen of tegenhouden.
-Is de verzendtijd al voorbij als de workflow klaar is, dan blijft de campagne als concept staan.
+**Naar Mailchimp:** het script zet elke editie meteen als **concept** in Mailchimp (lijst `6508f1d3de`, afzender uit de
+standaardinstellingen van de lijst) en stuurt een testmail naar het afzenderadres. Er wordt niets verstuurd zonder goedkeuring:
+open het concept onder Campaigns en klik op Schedule (dinsdag/vrijdag 09:00, zondag 19:30) of Send.
+Daarvoor is het secret **MAILCHIMP_KEY** nodig (Mailchimp > profiel > Extras > API keys > Create A Key, en dan in GitHub:
+Settings > Secrets and variables > Actions > New repository secret).
 De RSS-feeds blijven ook bestaan, voor wie liever een RSS-automation in Mailchimp gebruikt.
 
 Testen zonder browser: `PRIJSCHECK=0 NIEUWSBRIEF_EDITIE=vrijdag python scripts/maak_nieuwsbrief.py`

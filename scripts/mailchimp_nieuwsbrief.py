@@ -1,4 +1,4 @@
-"""Zet de nieuwsbrief van vandaag direct klaar in Mailchimp en plant hem in op de verzendtijd van de editie.
+"""Zet de nieuwsbrief van vandaag als concept klaar in Mailchimp. Silke keurt hem goed en plant hem zelf in.
 
 Werkt via de Mailchimp Marketing API, dus zonder RSS-automation. Nodig: het GitHub-secret MAILCHIMP_KEY
 (Mailchimp > profiel > Extras > API keys > Create A Key). De lijst en het datacenter staan hieronder;
@@ -11,7 +11,7 @@ import json
 import os
 import urllib.error
 import urllib.request
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
 LIJST = os.environ.get('MAILCHIMP_LIJST', '6508f1d3de')
@@ -57,7 +57,7 @@ def verzendmoment(vandaag, tijd):
 
 
 def inplannen(editie, vandaag, onderwerp, body, voorvertoning):
-    """Maakt de campagne, zet de inhoud erin en plant hem in. Geeft (campagne-id, status) terug."""
+    """Maakt de campagne als concept en stuurt een testmail. Geeft (campagne-id, status) terug."""
     lijst = _api('GET', f'/lists/{LIJST}?fields=name,campaign_defaults')
     std = lijst.get('campaign_defaults') or {}
     campagne = _api('POST', '/campaigns', {
@@ -75,9 +75,12 @@ def inplannen(editie, vandaag, onderwerp, body, voorvertoning):
     })
     cid = campagne['id']
     _api('PUT', f'/campaigns/{cid}/content', {'html': volledige_html(body)})
-    moment = verzendmoment(vandaag, editie['tijd'])
-    if moment - datetime.now(timezone.utc) < timedelta(minutes=20):
-        return cid, 'klaargezet als concept (verzendtijd al voorbij, verstuur hem zelf)'
-    _api('POST', f'/campaigns/{cid}/actions/schedule',
-         {'schedule_time': moment.strftime('%Y-%m-%dT%H:%M:%S+00:00')})
-    return cid, f"ingepland op {editie['naam']} {editie['tijd']}"
+    # Silke keurt elke nieuwsbrief zelf goed: we plannen niets in, maar zetten hem als concept klaar
+    # en sturen een testmail naar het afzenderadres van de lijst.
+    try:
+        if std.get('from_email'):
+            _api('POST', f'/campaigns/{cid}/actions/test', {'test_emails': [std['from_email']], 'send_type': 'html'})
+            return cid, 'als concept klaargezet, testmail verstuurd naar het afzenderadres'
+    except MailchimpFout as fout:
+        print(f'Testmail lukte niet: {fout}')
+    return cid, 'als concept klaargezet'
