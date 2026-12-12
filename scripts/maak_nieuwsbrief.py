@@ -1,8 +1,8 @@
 """Maakt drie keer per week de nieuwsbrief uit de deals en zet die in een RSS-feed, die Mailchimp automatisch verstuurt.
 
 Schema (onderzocht in december 2026, zie README):
-  dinsdag 08:00  Deals van de week       deal van de dag + de beste zon- en all-inclusive-deals
-  vrijdag 07:00  Last minute             vertrek binnen 4 weken, net voor het weekend (dan wordt het meest geboekt)
+  dinsdag 09:00  Deals van de week       deal van de dag + de beste zon- en all-inclusive-deals
+  vrijdag 09:00  Last minute             vertrek binnen 4 weken, net voor het weekend (dan wordt het meest geboekt)
   zondag  19:30  Plan je volgende reis   verre reizen en vroegboekdeals, voor de zondagavond op de bank
 
 Het script draait elke ochtend in de workflow. Op dinsdag, vrijdag en zondag maakt het de editie van die dag:
@@ -36,8 +36,10 @@ MAX_CONTROLES = int(os.environ.get('NIEUWSBRIEF_CONTROLES', '30'))
 # Bij deze aanbieders staat er geen datum in de link, dus ziet de bezoeker een andere prijs: niet proberen.
 GEEN_DATUM = {'Prijsvrij', 'D-reizen', 'Reisknaller'}
 
-BLAUW, DONKER, GEEL, LICHT = '#0a7ea4', '#0b3a5b', '#ffb703', '#f1f6f9'
-FONT = "Nunito,'Segoe UI',Helvetica,Arial,sans-serif"
+# stijl zoals het aanmeldformulier op de site: wit, licht, blauwe koppen en knoppen (#4caac9), Roboto
+BLAUW, DONKER, GEEL, LICHT = '#4caac9', '#333333', '#f5b301', '#eef7fb'
+FONT = "Roboto,'Open Sans','Segoe UI',Helvetica,Arial,sans-serif"
+KOP = "'Open Sans',Roboto,'Segoe UI',Helvetica,Arial,sans-serif"
 
 
 def in_dagen(d, vandaag):
@@ -49,14 +51,14 @@ def in_dagen(d, vandaag):
 # weekday(): maandag 0 ... zondag 6
 EDITIES = {
     1: {
-        'naam': 'dinsdag', 'kop': 'Deals van de week', 'tijd': '08:00',
+        'naam': 'dinsdag', 'kop': 'Deals van de week', 'tijd': '09:00',
         'intro': 'We zochten de scherpste vakantiedeals van deze week voor je uit, '
                  'en checkten vanochtend elke prijs bij de reisorganisatie.',
         'onderwerp': 'De beste vakantiedeals van deze week ☀️ vanaf {prijs}',
         'filter': lambda d, v: True,
     },
     4: {
-        'naam': 'vrijdag', 'kop': 'Last minute: snel weg', 'tijd': '07:00',
+        'naam': 'vrijdag', 'kop': 'Last minute: snel weg', 'tijd': '09:00',
         'intro': 'Zin om er snel tussenuit te gaan? Deze reizen vertrekken binnen 4 weken. Wees er snel bij, '
                  'want last minutes zijn vaak zo weg!',
         'onderwerp': 'Last minute: binnen 4 weken in de zon, vanaf {prijs}',
@@ -128,7 +130,7 @@ def gecontroleerd(lijst, aantal):
 # ---------------------------------------------------------------- html
 
 THEMA = '#4caac9'
-ROZE, ZACHTGEEL, ZACHTBLAUW = '#ff6b6b', '#fff6db', '#e3f3fa'
+ROZE, ZACHTGEEL, ZACHTBLAUW = '#e8603c', '#fff6db', '#eef7fb'
 
 THEMA_KNOPPEN = [
     ('☀️ Zonvakanties', f'{SITE}/vakanties/zonvakanties'),
@@ -198,8 +200,8 @@ def chips(d, vandaag, klein=False):
         delen = delen[:3]
     grootte = '12px' if klein else '13px'
     return ''.join(
-        f'<span style="display:inline-block;background:{ZACHTBLAUW};color:{DONKER};font-size:{grootte};font-weight:700;'
-        f'padding:4px 9px;border-radius:999px;margin:0 4px 6px 0;white-space:nowrap;">{e(x)}</span>' for x in delen)
+        f'<span style="display:inline-block;background:{ZACHTBLAUW};color:#555555;font-size:{grootte};font-weight:400;'
+        f'padding:4px 9px;border-radius:4px;margin:0 4px 6px 0;white-space:nowrap;">{e(x)}</span>' for x in delen)
 
 
 def korting(d):
@@ -210,13 +212,13 @@ def korting(d):
     return None
 
 
-def knop(tekst, url, kleur=GEEL, tekstkleur=DONKER, groot=False):
-    pad = '15px 30px' if groot else '11px 18px'
+def knop(tekst, url, kleur=BLAUW, tekstkleur='#ffffff', groot=False):
+    pad = '13px 28px' if groot else '10px 20px'
     grootte = '18px' if groot else '15px'
     return (f'<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto 0 0;"><tr>'
-            f'<td style="border-radius:999px;background:{kleur};">'
+            f'<td style="border-radius:4px;background:{kleur};">'
             f'<a href="{e(url)}" target="_blank" style="display:inline-block;padding:{pad};font-family:{FONT};'
-            f'font-size:{grootte};font-weight:900;color:{tekstkleur};text-decoration:none;border-radius:999px;">{e(tekst)}</a>'
+            f'font-size:{grootte};font-weight:700;color:{tekstkleur};text-decoration:none;border-radius:4px;">{e(tekst)}</a>'
             f'</td></tr></table>')
 
 
@@ -224,11 +226,11 @@ def prijsblok(d, groot=False):
     pct = korting(d)
     oud = (f'<span style="color:#8aa0ae;text-decoration:line-through;font-size:{"16px" if groot else "13px"};">'
            f'{euro(d["oud"])}</span>&nbsp;' if pct else '')
-    badge = (f'<span style="display:inline-block;background:{ROZE};color:#fff;font-weight:900;font-size:12px;'
+    badge = (f'<span style="display:inline-block;background:{ROZE};color:#fff;font-weight:700;font-size:12px;'
              f'padding:3px 8px;border-radius:6px;vertical-align:middle;">-{pct}%</span>&nbsp;' if pct else '')
-    return (f'{badge}{oud}<span style="font-size:13px;color:#3d5566;">v.a.</span> '
-            f'<span style="font-size:{"34px" if groot else "24px"};font-weight:900;color:{DONKER};">{euro(d["prijs"])}</span>'
-            f'<span style="font-size:13px;color:#3d5566;"> p.p.</span>')
+    return (f'{badge}{oud}<span style="font-size:13px;color:#666666;">v.a.</span> '
+            f'<span style="font-size:{"32px" if groot else "23px"};font-weight:700;color:{BLAUW};">{euro(d["prijs"])}</span>'
+            f'<span style="font-size:13px;color:#666666;"> p.p.</span>')
 
 
 def plek(d):
@@ -241,15 +243,15 @@ def hoofddeal(d, vandaag, label, link=None):
     sterren = '★' * int(d.get('sterren') or 0)
     return f'''
 <tr><td style="padding:0 20px 8px;">
- <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;border-radius:20px;overflow:hidden;box-shadow:0 6px 20px rgba(11,58,91,.12);">
-  <tr><td style="position:relative;"><a href="{e(url)}" target="_blank"><img src="{e(d['foto'])}" width="560" alt="{e(d['titel'])}" style="display:block;width:100%;max-width:560px;height:auto;border:0;border-radius:20px 20px 0 0;"></a></td></tr>
+ <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;border-radius:8px;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,.1);">
+  <tr><td style="position:relative;"><a href="{e(url)}" target="_blank"><img src="{e(d['foto'])}" width="560" alt="{e(d['titel'])}" style="display:block;width:100%;max-width:560px;height:auto;border:0;border-radius:8px 8px 0 0;"></a></td></tr>
   <tr><td style="padding:18px 22px 22px;font-family:{FONT};color:{DONKER};">
-   <div style="display:inline-block;background:{GEEL};color:{DONKER};font-weight:900;font-size:13px;padding:6px 12px;border-radius:999px;margin-bottom:10px;">⭐ {e(label)}</div>
-   <div style="font-size:26px;font-weight:900;line-height:1.2;">{e(d['titel'])}</div>
-   <div style="font-size:15px;color:#3d5566;margin:4px 0 12px;">📍 {e(plek(d))} &nbsp;<span style="color:{GEEL};letter-spacing:1px;">{sterren}</span></div>
+   <div style="display:inline-block;background:{BLAUW};color:#ffffff;font-weight:700;font-size:13px;padding:5px 11px;border-radius:4px;margin-bottom:10px;">⭐ {e(label)}</div>
+   <div style="font-family:{KOP};font-size:25px;font-weight:700;line-height:1.25;color:{DONKER};">{e(d['titel'])}</div>
+   <div style="font-size:15px;color:#666666;margin:4px 0 12px;">📍 {e(plek(d))} &nbsp;<span style="color:{GEEL};letter-spacing:1px;">{sterren}</span></div>
    <div>{chips(d, vandaag)}</div>
    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:10px;"><tr>
-    <td style="font-family:{FONT};vertical-align:middle;padding:6px 0;">{prijsblok(d, groot=True)}<br><span style="font-size:12px;color:#6b8191;">bij {e(d['aanbieder'])}</span></td>
+    <td style="font-family:{FONT};vertical-align:middle;padding:6px 0;">{prijsblok(d, groot=True)}<br><span style="font-size:12px;color:#888888;">bij {e(d['aanbieder'])}</span></td>
    </tr><tr><td style="padding-top:12px;">{knop('Ja, deze wil ik zien! →', url, groot=True)}</td></tr></table>
   </td></tr>
  </table>
@@ -258,14 +260,14 @@ def hoofddeal(d, vandaag, label, link=None):
 
 def kleine_kaart(d, vandaag):
     sterren = '★' * int(d.get('sterren') or 0)
-    return f'''<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(11,58,91,.10);">
+    return f'''<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;border-radius:8px;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,.1);">
   <tr><td><a href="{e(d['link'])}" target="_blank"><img src="{e(d['foto'])}" width="262" alt="{e(d['titel'])}" style="display:block;width:100%;max-width:262px;height:auto;border:0;"></a></td></tr>
   <tr><td style="padding:12px 14px 16px;font-family:{FONT};color:{DONKER};">
-   <div style="font-size:17px;font-weight:900;line-height:1.25;">{e(d['titel'])}</div>
-   <div style="font-size:13px;color:#3d5566;margin:3px 0 8px;">📍 {e(plek(d))} <span style="color:{GEEL};">{sterren}</span></div>
+   <div style="font-family:{KOP};font-size:17px;font-weight:700;line-height:1.3;color:{DONKER};">{e(d['titel'])}</div>
+   <div style="font-size:13px;color:#666666;margin:3px 0 8px;">📍 {e(plek(d))} <span style="color:{GEEL};">{sterren}</span></div>
    <div>{chips(d, vandaag, klein=True)}</div>
    <div style="margin:6px 0 10px;">{prijsblok(d)}</div>
-   {knop('Bekijk deal', d['link'], THEMA, '#ffffff')}
+   {knop('Bekijk deal', d['link'])}
   </td></tr>
  </table>'''
 
@@ -286,7 +288,7 @@ def raster(deals, vandaag):
 
 
 def kopje(tekst):
-    return (f'<tr><td style="padding:22px 26px 12px;font-family:{FONT};font-size:21px;font-weight:900;color:{DONKER};">'
+    return (f'<tr><td style="padding:22px 26px 12px;font-family:{KOP};font-size:21px;font-weight:700;color:{BLAUW};">'
             f'{tekst}</td></tr>')
 
 
@@ -313,44 +315,42 @@ def inhoud(editie, vandaag, deals, dvdd=None):
         feitjes.append((f'{round(warm[0])}°C', f'in {warm[1]}'))
     feit_html = ''.join(
         f'<td align="center" style="padding:10px 4px;font-family:{FONT};color:{DONKER};">'
-        f'<div style="font-size:22px;font-weight:900;color:{BLAUW};">{e(a)}</div>'
-        f'<div style="font-size:12px;color:#3d5566;font-weight:700;">{e(b)}</div></td>' for a, b in feitjes)
+        f'<div style="font-family:{KOP};font-size:21px;font-weight:700;color:{BLAUW};">{e(a)}</div>'
+        f'<div style="font-size:12px;color:#666666;">{e(b)}</div></td>' for a, b in feitjes)
     thema_html = ''.join(
-        f'<a href="{e(u)}" target="_blank" style="display:inline-block;margin:0 4px 8px;padding:9px 14px;border-radius:999px;'
-        f'background:#ffffff;border:2px solid {BLAUW};color:{BLAUW};font-family:{FONT};font-size:14px;font-weight:800;'
+        f'<a href="{e(u)}" target="_blank" style="display:inline-block;margin:0 4px 8px;padding:8px 14px;border-radius:4px;'
+        f'background:#ffffff;border:1px solid {BLAUW};color:{BLAUW};font-family:{FONT};font-size:14px;font-weight:700;'
         f'text-decoration:none;">{e(t)}</a>' for t, u in THEMA_KNOPPEN)
 
     return f'''<div style="display:none;max-height:0;overflow:hidden;opacity:0;">{e(voorvertoning)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:{LICHT};">
 <tr><td align="center" style="padding:14px 6px 0;">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;">
- <tr><td style="padding:0 20px 10px;font-family:{FONT};font-size:12px;color:#6b8191;text-align:right;"><a href="{e(webversie)}" style="color:#6b8191;">Bekijk in je browser</a></td></tr>
- <tr><td style="background:{BLAUW};background-image:linear-gradient(135deg,{BLAUW} 0%,{DONKER} 100%);border-radius:24px;padding:26px 24px 30px;text-align:center;font-family:{FONT};">
-  <a href="{SITE}" target="_blank"><img src="{PAGES}img/logo-wit.png" width="200" alt="Vakantiedeals voor jou" style="display:inline-block;width:200px;max-width:65%;height:auto;border:0;"></a>
-  <div style="margin-top:18px;"><span style="display:inline-block;background:rgba(255,255,255,.16);color:#ffffff;font-size:13px;font-weight:800;padding:6px 14px;border-radius:999px;">{EMOJI[editie['naam']]} {e(editie['kop'])} · {e(datum)}</span></div>
-  <div style="margin-top:14px;font-size:30px;line-height:1.15;font-weight:900;color:#ffffff;">{e(GROET[editie['naam']])}</div>
-  <div style="margin:10px auto 0;max-width:470px;font-size:16px;line-height:1.55;color:#d7ecf5;">{e(editie['intro'])}</div>
- </td></tr>
- <tr><td style="padding:0 34px;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;border-radius:0 0 16px 16px;box-shadow:0 4px 12px rgba(11,58,91,.08);"><tr>{feit_html}</tr></table>
- </td></tr>
+ <tr><td style="padding:0 20px 10px;font-family:{FONT};font-size:12px;color:#888888;text-align:right;"><a href="{e(webversie)}" style="color:#888888;">Bekijk in je browser</a></td></tr>
+ <tr><td style="padding:0 20px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="background:#ffffff;border-radius:8px;box-shadow:0 4px 10px rgba(0,0,0,.1);padding:28px 26px 22px;text-align:center;font-family:{FONT};">
+  <a href="{SITE}" target="_blank"><img src="{PAGES}img/logo.png" width="190" alt="Vakantiedeals voor jou" style="display:inline-block;width:190px;max-width:60%;height:auto;border:0;"></a>
+  <div style="margin-top:16px;font-size:13px;color:#666666;font-style:italic;">{EMOJI[editie['naam']]} {e(editie['kop'])} · {e(datum)}</div>
+  <div style="margin-top:8px;font-family:{KOP};font-size:28px;line-height:1.2;font-weight:700;color:{BLAUW};">{e(GROET[editie['naam']])}</div>
+  <div style="margin:10px auto 0;max-width:470px;font-size:16px;line-height:1.6;color:{DONKER};">{e(editie['intro'])}</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:18px;border-top:1px solid #e3eef3;"><tr>{feit_html}</tr></table>
+ </td></tr></table></td></tr>
  <tr><td style="height:22px;line-height:22px;font-size:0;">&nbsp;</td></tr>
  {boven}
  {kopje('Meer deals die je niet wilt missen 👇') if rest else ''}
  {raster(rest, vandaag)}
  <tr><td style="padding:8px 20px 0;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:{ZACHTGEEL};border-radius:18px;border:2px dashed {GEEL};"><tr>
-   <td style="padding:18px 20px;font-family:{FONT};color:{DONKER};">
-    <div style="font-size:17px;font-weight:900;margin-bottom:6px;">💡 Reistip van de week</div>
-    <div style="font-size:15px;line-height:1.55;color:#3d5566;">{e(tip)}</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;border-radius:8px;box-shadow:0 4px 10px rgba(0,0,0,.1);"><tr>
+   <td style="padding:18px 22px;font-family:{FONT};color:{DONKER};border-left:4px solid {BLAUW};border-radius:8px;">
+    <div style="font-family:{KOP};font-size:17px;font-weight:700;color:{BLAUW};margin-bottom:6px;">💡 Reistip van de week</div>
+    <div style="font-size:15px;line-height:1.6;color:{DONKER};">{e(tip)}</div>
    </td></tr></table>
  </td></tr>
  <tr><td align="center" style="padding:26px 20px 6px;font-family:{FONT};color:{DONKER};">
-  <div style="font-size:19px;font-weight:900;margin-bottom:12px;">Waar heb jij zin in?</div>
+  <div style="font-family:{KOP};font-size:19px;font-weight:700;color:{BLAUW};margin-bottom:12px;">Waar heb jij zin in?</div>
   <div>{thema_html}</div>
  </td></tr>
  <tr><td align="center" style="padding:16px 28px 20px;font-family:{FONT};color:{DONKER};">
-  <div style="font-size:16px;font-weight:800;">Zonnige groet,<br>Vakantiedeals voor jou ☀️</div>
+  <div style="font-size:16px;color:{DONKER};">Zonnige groet,<br>Vakantiedeals voor jou ☀️</div>
   <p style="margin:16px 0 0;font-size:11px;line-height:1.5;color:#8aa0ae;">Prijzen zijn per persoon en op {e(datum)} nagekeken bij de reisorganisatie. Daarna kunnen prijs en beschikbaarheid veranderen. Via de links in deze mail kunnen wij een kleine vergoeding krijgen; jij betaalt daar niets extra voor.</p>
  </td></tr>
 </table>
@@ -359,14 +359,14 @@ def inhoud(editie, vandaag, deals, dvdd=None):
 
 def pagina(titel, body):
     return (f'<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" '
-            f'content="width=device-width,initial-scale=1"><title>{e(titel)}</title></head>'
+            f'content="width=device-width,initial-scale=1"><title>{e(titel)}</title><link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet"></head>'
             f'<body style="margin:0;padding:0;background:{LICHT};">{body}</body></html>')
 
 
 # ---------------------------------------------------------------- rss
 
 def rss(naam, items):
-    kanaal = {'dinsdag': 'dinsdag 08:00', 'vrijdag': 'vrijdag 07:00', 'zondag': 'zondag 19:30'}[naam]
+    kanaal = {'dinsdag': 'dinsdag 09:00', 'vrijdag': 'vrijdag 09:00', 'zondag': 'zondag 19:30'}[naam]
     regels = ['<?xml version="1.0" encoding="UTF-8"?>',
               '<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">',
               '<channel>',
@@ -392,6 +392,22 @@ def rss(naam, items):
 
 # ---------------------------------------------------------------- main
 
+def naar_mailchimp(item, editie, vandaag, body):
+    """Zet de editie direct in Mailchimp en plant hem in (als het secret MAILCHIMP_KEY er is)."""
+    if not os.environ.get('MAILCHIMP_KEY'):
+        print('Geen MAILCHIMP_KEY: alleen de RSS-feed bijgewerkt.')
+        return
+    from mailchimp_nieuwsbrief import MailchimpFout, inplannen
+    n = len(item.get('hotels', []))
+    voorvertoning = f"{n} deals, prijzen vandaag nagekeken. {EMOJI[editie['naam']]}"
+    try:
+        cid, status = inplannen(editie, vandaag, item['onderwerp'], body, voorvertoning)
+        item['campagne'] = cid
+        print(f'Mailchimp: campagne {cid} {status}')
+    except (MailchimpFout, OSError, KeyError) as fout:
+        print(f'Mailchimp lukte niet: {fout}', file=sys.stderr)
+
+
 def main():
     nu = datetime.now(NL)
     vandaag = nu.date()
@@ -406,8 +422,14 @@ def main():
     os.makedirs(MAP, exist_ok=True)
     pad_archief = os.path.join(MAP, 'archief.json')
     archief = json.load(open(pad_archief, encoding='utf-8')) if os.path.exists(pad_archief) else []
-    if any(a['datum'] == vandaag.isoformat() and a['editie'] == editie['naam'] for a in archief) and not forceer:
-        print('De nieuwsbrief van vandaag staat er al; Mailchimp heeft hem misschien al opgehaald, dus niet opnieuw.')
+    bestaand = next((a for a in archief if a['datum'] == vandaag.isoformat() and a['editie'] == editie['naam']), None)
+    if bestaand and not forceer:
+        print('De nieuwsbrief van vandaag staat er al; niet opnieuw maken.')
+        if not bestaand.get('campagne'):  # vorige keer niet in Mailchimp gekomen? dan nu nog proberen
+            body = open(os.path.join(MAP, bestaand['bestand'] + '.inhoud.html'), encoding='utf-8').read()
+            naar_mailchimp(bestaand, editie, vandaag, body)
+            with open(pad_archief, 'w', encoding='utf-8') as fh:
+                json.dump(archief, fh, ensure_ascii=False, indent=1)
         return
 
     deals = json.load(open(os.path.join(DOCS, 'deals.json'), encoding='utf-8'))['deals']
@@ -450,6 +472,8 @@ def main():
         'deals': [{'titel': d['titel'], 'aanbieder': d['aanbieder'], 'prijs': d['prijs']} for d in gekozen],
         'controles': len(logboek),
     })
+    if not forceer:
+        naar_mailchimp(archief[0], editie, vandaag, body)
     archief = archief[:60]
     with open(pad_archief, 'w', encoding='utf-8') as fh:
         json.dump(archief, fh, ensure_ascii=False, indent=1)

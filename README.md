@@ -77,16 +77,19 @@ Hotels uit de vorige twee nieuwsbrieven komen niet meteen terug, en er staan hoo
 
 | Editie | Verzenden | Inhoud | Feed voor Mailchimp |
 |---|---|---|---|
-| Deals van de week | dinsdag 08:00 | deal van de dag + beste deals | https://xsilkesx.github.io/vakantiedeals-feed/nieuwsbrief/dinsdag.xml |
-| Last minute | vrijdag 07:00 | vertrek binnen 4 weken | https://xsilkesx.github.io/vakantiedeals-feed/nieuwsbrief/vrijdag.xml |
+| Deals van de week | dinsdag 09:00 | deal van de dag + beste deals | https://xsilkesx.github.io/vakantiedeals-feed/nieuwsbrief/dinsdag.xml |
+| Last minute | vrijdag 09:00 | vertrek binnen 4 weken | https://xsilkesx.github.io/vakantiedeals-feed/nieuwsbrief/vrijdag.xml |
 | Plan je volgende vakantie | zondag 19:30 | verre reizen en vroegboek (vertrek over 2+ maanden) | https://xsilkesx.github.io/vakantiedeals-feed/nieuwsbrief/zondag.xml |
 
 Waarom deze dagen: dinsdag heeft de meeste opens en kliks (Omnisend, 26 miljard mails; Brevo), vrijdag de meeste aankopen
-(Omnisend: vrijdag 07:00 was het beste uur), en zondag is volgens Expedia de beste dag om te boeken en zitten er weinig
-andere mails in de inbox. Kijk na 4 tot 6 weken in Mailchimp welke editie het best scoort en schuif zo nodig met de tijden.
+(Omnisend; opens pieken tussen 9 en 11 uur), en zondag is volgens Expedia de beste dag om te boeken en zitten er weinig
+andere mails in de inbox. Mailchimp neemt een editie alleen mee als die minstens 3 uur voor het verzendtijdstip in de feed staat; de editie komt rond 05:15-06:00 klaar, dus niet eerder dan 09:00 versturen. Kijk na 4 tot 6 weken in Mailchimp welke editie het best scoort en schuif zo nodig met de tijden.
 
-**In Mailchimp instellen (eenmalig, per editie):** Create > Email > Regular/RSS ("Share blog updates"), plak de feedlink,
-kies "Every week" op de juiste dag en tijd (tijdzone Amsterdam), onderwerp `*|RSSITEM:TITLE|*`, en gebruik als template
-`blok/nieuwsbrief-mailchimp-template.html`. Staat er die dag geen nieuwe editie in de feed, dan verstuurt Mailchimp niets.
+**Naar Mailchimp:** het script zet elke editie meteen als campagne in Mailchimp (lijst `6508f1d3de`, afzender uit de
+standaardinstellingen van de lijst) en plant hem in op de verzendtijd. Daarvoor is het secret **MAILCHIMP_KEY** nodig
+(Mailchimp > profiel > Extras > API keys > Create A Key, en dan in GitHub: Settings > Secrets and variables > Actions > New secret).
+Je ziet de ingeplande mails in Mailchimp onder Campaigns en kunt ze daar nog aanpassen of tegenhouden.
+Is de verzendtijd al voorbij als de workflow klaar is, dan blijft de campagne als concept staan.
+De RSS-feeds blijven ook bestaan, voor wie liever een RSS-automation in Mailchimp gebruikt.
 
 Testen zonder browser: `PRIJSCHECK=0 NIEUWSBRIEF_EDITIE=vrijdag python scripts/maak_nieuwsbrief.py`
