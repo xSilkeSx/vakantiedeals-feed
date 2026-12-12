@@ -77,16 +77,16 @@ Hotels uit de vorige twee nieuwsbrieven komen niet meteen terug, en er staan hoo
 
 | Editie | Verzenden | Inhoud | Feed voor Mailchimp |
 |---|---|---|---|
-| Deals van de week | dinsdag 08:00 | deal van de dag + beste deals | https://xsilkesx.github.io/vakantiedeals-feed/nieuwsbrief/dinsdag.xml |
-| Last minute | vrijdag 07:00 | vertrek binnen 4 weken | https://xsilkesx.github.io/vakantiedeals-feed/nieuwsbrief/vrijdag.xml |
+| Deals van de week | dinsdag 09:00 | deal van de dag + beste deals | https://xsilkesx.github.io/vakantiedeals-feed/nieuwsbrief/dinsdag.xml |
+| Last minute | vrijdag 09:00 | vertrek binnen 4 weken | https://xsilkesx.github.io/vakantiedeals-feed/nieuwsbrief/vrijdag.xml |
 | Plan je volgende vakantie | zondag 19:30 | verre reizen en vroegboek (vertrek over 2+ maanden) | https://xsilkesx.github.io/vakantiedeals-feed/nieuwsbrief/zondag.xml |
 
 Waarom deze dagen: dinsdag heeft de meeste opens en kliks (Omnisend, 26 miljard mails; Brevo), vrijdag de meeste aankopen
-(Omnisend: vrijdag 07:00 was het beste uur), en zondag is volgens Expedia de beste dag om te boeken en zitten er weinig
-andere mails in de inbox. Kijk na 4 tot 6 weken in Mailchimp welke editie het best scoort en schuif zo nodig met de tijden.
+(Omnisend: vrijdag 09:00 was het beste uur), en zondag is volgens Expedia de beste dag om te boeken en zitten er weinig
+andere mails in de inbox. Mailchimp neemt een editie alleen mee als die minstens 3 uur voor het verzendtijdstip in de feed staat; de editie komt rond 05:15-06:00 klaar, dus niet eerder dan 09:00 versturen. Kijk na 4 tot 6 weken in Mailchimp welke editie het best scoort en schuif zo nodig met de tijden.
 
-**In Mailchimp instellen (eenmalig, per editie):** Create > Email > Regular/RSS ("Share blog updates"), plak de feedlink,
-kies "Every week" op de juiste dag en tijd (tijdzone Amsterdam), onderwerp `*|RSSITEM:TITLE|*`, en gebruik als template
-`blok/nieuwsbrief-mailchimp-template.html`. Staat er die dag geen nieuwe editie in de feed, dan verstuurt Mailchimp niets.
+**In Mailchimp instellen (eenmalig):** sla eerst de template op (Content > Email templates > Create template > Code your own > Paste in code,
+plak `blok/nieuwsbrief-mailchimp-template.html`). Maak dan per editie: Automations > Flow templates > Share blog updates via RSS,
+plak de feedlink, kies "Every week" op de juiste dag en tijd, onderwerp `*|RSSITEM:TITLE|*`, kies bij Template je opgeslagen template, en klik Start RSS. Staat er die dag geen nieuwe editie in de feed, dan verstuurt Mailchimp niets.
 
 Testen zonder browser: `PRIJSCHECK=0 NIEUWSBRIEF_EDITIE=vrijdag python scripts/maak_nieuwsbrief.py`

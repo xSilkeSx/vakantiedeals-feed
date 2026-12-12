@@ -1,8 +1,8 @@
 """Maakt drie keer per week de nieuwsbrief uit de deals en zet die in een RSS-feed, die Mailchimp automatisch verstuurt.
 
 Schema (onderzocht in december 2026, zie README):
-  dinsdag 08:00  Deals van de week       deal van de dag + de beste zon- en all-inclusive-deals
-  vrijdag 07:00  Last minute             vertrek binnen 4 weken, net voor het weekend (dan wordt het meest geboekt)
+  dinsdag 09:00  Deals van de week       deal van de dag + de beste zon- en all-inclusive-deals
+  vrijdag 09:00  Last minute             vertrek binnen 4 weken, net voor het weekend (dan wordt het meest geboekt)
   zondag  19:30  Plan je volgende reis   verre reizen en vroegboekdeals, voor de zondagavond op de bank
 
 Het script draait elke ochtend in de workflow. Op dinsdag, vrijdag en zondag maakt het de editie van die dag:
@@ -51,14 +51,14 @@ def in_dagen(d, vandaag):
 # weekday(): maandag 0 ... zondag 6
 EDITIES = {
     1: {
-        'naam': 'dinsdag', 'kop': 'Deals van de week', 'tijd': '08:00',
+        'naam': 'dinsdag', 'kop': 'Deals van de week', 'tijd': '09:00',
         'intro': 'We zochten de scherpste vakantiedeals van deze week voor je uit, '
                  'en checkten vanochtend elke prijs bij de reisorganisatie.',
         'onderwerp': 'De beste vakantiedeals van deze week ☀️ vanaf {prijs}',
         'filter': lambda d, v: True,
     },
     4: {
-        'naam': 'vrijdag', 'kop': 'Last minute: snel weg', 'tijd': '07:00',
+        'naam': 'vrijdag', 'kop': 'Last minute: snel weg', 'tijd': '09:00',
         'intro': 'Zin om er snel tussenuit te gaan? Deze reizen vertrekken binnen 4 weken. Wees er snel bij, '
                  'want last minutes zijn vaak zo weg!',
         'onderwerp': 'Last minute: binnen 4 weken in de zon, vanaf {prijs}',
@@ -366,7 +366,7 @@ def pagina(titel, body):
 # ---------------------------------------------------------------- rss
 
 def rss(naam, items):
-    kanaal = {'dinsdag': 'dinsdag 08:00', 'vrijdag': 'vrijdag 07:00', 'zondag': 'zondag 19:30'}[naam]
+    kanaal = {'dinsdag': 'dinsdag 09:00', 'vrijdag': 'vrijdag 09:00', 'zondag': 'zondag 19:30'}[naam]
     regels = ['<?xml version="1.0" encoding="UTF-8"?>',
               '<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">',
               '<channel>',
