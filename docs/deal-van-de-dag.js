@@ -1,6 +1,7 @@
 /* Deal van de dag: vult elk element met class "vdd" met docs/deal-van-de-dag.json.
    Met ?datum=JJJJ-MM-DD in de link toont hij de deal van die dag uit het archief (docs/deal-van-de-dag/).
-   Met ?deal=<id> toont hij een deal uit de nieuwsbrief (docs/nieuwsbrief/deals/<id>.json): de tussenpagina voor de mail. */
+   Nieuwsbriefpagina: zet data-soort="nieuwsbrief" op het element. Met ?deal=<id> toont hij die deal uit de nieuwsbrief
+   (docs/nieuwsbrief/deals/<id>.json), zonder ?deal= de nieuwste; daaronder alle eerdere nieuwsbriefdeals. */
 (function(){
 var BASIS='https://xsilkesx.github.io/vakantiedeals-feed/';
 var LOGOS={'vakantiedealsvoorjou':'vakantiedeals-voor-jou','prijsvrij':'prijsvrij','devakantiediscounter':'de-vakantiediscounter','vakantiediscounter':'de-vakantiediscounter','corendon':'corendon','sunweb':'sunweb','elizawashere':'eliza-was-here','dreizen':'d-reizen','bebsy':'bebsy','centerparcs':'center-parcs','landal':'landal','byjune':'by-june','beerzebulten':'beerze-bulten','zoweg':'zoweg','roompot':'roompot','bungalowspecials':'bungalowspecials','333travel':'333travel','reisknaller':'reisknaller','zoover':'zoover','vialuxury':'vialuxury'};
@@ -16,18 +17,19 @@ function nlDatum(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth(
 var vandaag=nlDatum();
 var gekozen=(function(){var m=/[?&]datum=(\d{4}-\d{2}-\d{2})/.exec(location.search);return m&&m[1]<=vandaag?m[1]:null})();
 var nbDeal=(function(){var m=/[?&]deal=([0-9a-z-]{6,40})/i.exec(location.search);return m?m[1]:null})();
+var NB=!!(nbDeal||document.querySelector('.vdd[data-soort="nieuwsbrief"]'));
 function hier(){return location.pathname}
-function archiefHtml(lijst,toonDatum){
-  var rest=lijst.filter(function(a){return a.datum!==toonDatum});
+function archiefHtml(lijst,toonDatum,toonId){
+  var rest=lijst.filter(function(a){return toonId?a.id!==toonId:a.datum!==toonDatum});
   if(!rest.length)return '';
   var kaarten=rest.map(function(a,i){
     var weg=a.vertrek&&a.vertrek<vandaag;
-    return '<li'+(i>=12?' class="vdd-extra" hidden':'')+'><a class="vdd-kaart'+(weg?' vdd-kaart--weg':'')+'" href="'+hier()+'?datum='+esc(a.datum)+'" target="_top">'+
+    return '<li'+(i>=12?' class="vdd-extra" hidden':'')+'><a class="vdd-kaart'+(weg?' vdd-kaart--weg':'')+'" href="'+hier()+(a.id?'?deal='+esc(a.id):'?datum='+esc(a.datum))+'" target="_top">'+
       '<span class="vdd-kaart__beeld"><img src="'+esc(a.foto)+'" alt="" loading="lazy" onerror="this.remove()"><span class="vdd-kaart__datum">'+(a.datum===vandaag?'Vandaag':datum(a.datum))+'</span></span>'+
       '<span class="vdd-kaart__body"><span class="vdd-kaart__titel">'+esc(a.titel)+'</span><span class="vdd-kaart__info">'+esc(a.plaats)+(a.plaats!==a.land?', '+esc(a.land):'')+' &middot; '+esc(a.dagen)+' dagen'+(a.verzorging?' &middot; '+esc(a.verzorging):'')+'</span>'+
       '<span class="vdd-kaart__prijs">'+euro(a.prijs)+' <small>p.p.'+(weg?' &middot; vertrokken':'')+'</small></span></span></a></li>';
   }).join('');
-  return '<section class="vdd-archief"><h2>Eerdere deals van de dag</h2><ul class="vdd-raster">'+kaarten+'</ul>'+
+  return '<section class="vdd-archief"><h2>'+(NB?'Eerdere deals uit de nieuwsbrief':'Eerdere deals van de dag')+'</h2><ul class="vdd-raster">'+kaarten+'</ul>'+
     (rest.length>12?'<p class="vdd-meer"><a href="#" class="vdd-knop vdd-toonmeer">Toon alle '+rest.length+' deals</a></p>':'')+'</section>';
 }
 function toon(el,j){
@@ -56,7 +58,7 @@ function toon(el,j){
     '<p class="vdd-eind">'+a+' class="vdd-knop">Bekijk deze aanbieding</a></p>'+
     (nb?'<p class="vdd-stand">Prijs gecontroleerd op '+datum(j.datum)+' bij '+esc(d.aanbieder)+'. Prijs en beschikbaarheid kunnen daarna veranderen.</p>'
        :'<p class="vdd-stand">Elke dag een nieuwe deal van de dag. Prijs gecontroleerd op '+(oud?datum(j.datum):esc(j.datum_tekst))+'.</p>')+
-    archiefHtml(archief,nb?null:j.datum);
+    archiefHtml(archief,nb?null:j.datum,nb?j.id:null);
   el.innerHTML=h;
   var knop=el.querySelector('.vdd-toonmeer');
   if(knop)knop.addEventListener('click',function(e){e.preventDefault();el.querySelectorAll('.vdd-extra').forEach(function(li){li.hidden=false});knop.parentNode.remove()});
@@ -65,14 +67,15 @@ function plekken(){return Array.prototype.slice.call(document.querySelectorAll('
 var data=null,fout=false,pogingen=0,archief=[];
 function vul(){
   plekken().forEach(function(el){
-    if(data){try{toon(el,data);el.setAttribute('data-klaar','1')}catch(e){el.innerHTML='<div class="vdd-laden">De deal van de dag kon even niet getoond worden.</div>';el.setAttribute('data-klaar','1')}}
-    else if(fout){el.innerHTML='<div class="vdd-laden">De deal van de dag kon even niet geladen worden. Probeer het straks opnieuw.</div>'}
+    if(data){try{toon(el,data);el.setAttribute('data-klaar','1')}catch(e){el.innerHTML='<div class="vdd-laden">De deal kon even niet getoond worden.</div>';el.setAttribute('data-klaar','1')}}
+    else if(fout){el.innerHTML='<div class="vdd-laden">De deal kon even niet geladen worden. Probeer het straks opnieuw.</div>'}
   });
   if((data||fout)&&plekken().length&&++pogingen<40)setTimeout(vul,250);
 }
 function haal(pad){return fetch(BASIS+pad+'?d='+vandaag).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
-var hoofd=nbDeal?haal('nieuwsbrief/deals/'+nbDeal+'.json').catch(function(){return haal('deal-van-de-dag.json')}):gekozen?haal('deal-van-de-dag/'+gekozen+'.json').catch(function(){return haal('deal-van-de-dag.json')}):haal('deal-van-de-dag.json');
-Promise.all([hoofd,haal('deal-van-de-dag/archief.json').then(function(a){return a.dagen||[]},function(){return []})])
+var nbLijst=NB?haal('nieuwsbrief/deals/archief.json').then(function(a){return a.deals||[]},function(){return []}):null;
+var hoofd=NB?nbLijst.then(function(l){var id=nbDeal||(l[0]&&l[0].id);if(!id)throw new Error('leeg');return haal('nieuwsbrief/deals/'+id+'.json').then(function(j){j.id=id;return j})}):gekozen?haal('deal-van-de-dag/'+gekozen+'.json').catch(function(){return haal('deal-van-de-dag.json')}):haal('deal-van-de-dag.json');
+Promise.all([hoofd,NB?nbLijst:haal('deal-van-de-dag/archief.json').then(function(a){return a.dagen||[]},function(){return []})])
   .then(function(r){archief=r[1];data=r[0];vul()}).catch(function(){fout=true;vul()});
 /* JouwWeb kan het blok later in de pagina zetten: blijf even kijken of er een lege plek bij komt */
 var t=0;(function kijk(){if(data||fout)vul();if(++t<40)setTimeout(kijk,250)})();

@@ -293,10 +293,14 @@ def kopje(tekst):
 
 
 def tussenpaginas(vandaag, deals):
-    """Elke deal krijgt een eigen pagina op de site (/deal-van-de-dag?deal=<id>), in de layout van de deal van de dag.
-    De mail linkt daarheen, nooit direct naar de reisorganisatie."""
+    """Elke deal krijgt een eigen, blijvende pagina op de site (/nieuwsbrief-deal?deal=<id>), in de layout van de
+    deal van de dag. De mail linkt daarheen, nooit direct naar de reisorganisatie. Deze bestanden blijven altijd
+    bewaard, zodat oude links uit eerdere nieuwsbrieven blijven werken."""
     map_deals = os.path.join(MAP, 'deals')
     os.makedirs(map_deals, exist_ok=True)
+    pad_lijst = os.path.join(map_deals, 'archief.json')
+    lijst = json.load(open(pad_lijst, encoding='utf-8'))['deals'] if os.path.exists(pad_lijst) else []
+    nieuw = []
     for i, d in enumerate(deals, 1):
         did = f'{vandaag.isoformat()}-{i}'
         schoon = {k: v for k, v in d.items() if not k.startswith('_')}
@@ -306,7 +310,15 @@ def tussenpaginas(vandaag, deals):
         with open(os.path.join(map_deals, did + '.json'), 'w', encoding='utf-8') as fh:
             json.dump({'datum': vandaag.isoformat(), 'nieuwsbrief': True, 'deal': schoon, 'teksten': t},
                       fh, ensure_ascii=False, indent=1)
-        d['site'] = f'{SITE}/deal-van-de-dag?deal={did}'
+        d['site'] = f'{SITE}/nieuwsbrief-deal?deal={did}'
+        nieuw.append({'id': did, 'datum': vandaag.isoformat(), 'titel': schoon['titel'], 'land': schoon['land'],
+                      'plaats': schoon.get('plaats') or schoon['land'], 'dagen': schoon.get('dagen'),
+                      'verzorging': schoon['verzorging'], 'prijs': schoon['prijs'], 'foto': schoon.get('foto'),
+                      'vertrek': schoon.get('vertrek')})
+    ids = {n['id'] for n in nieuw}
+    lijst = nieuw + [x for x in lijst if x['id'] not in ids]
+    with open(pad_lijst, 'w', encoding='utf-8') as fh:
+        json.dump({'deals': lijst}, fh, ensure_ascii=False, indent=1)
 
 
 def inhoud(editie, vandaag, deals, dvdd=None):
@@ -507,9 +519,6 @@ def main():
     for f in os.listdir(MAP):
         if f[:10] < grens and f[:4].isdigit():
             os.remove(os.path.join(MAP, f))
-    for f in os.listdir(os.path.join(MAP, 'deals')):
-        if f[:10] < grens:
-            os.remove(os.path.join(MAP, 'deals', f))
     print(f"Nieuwsbrief {editie['naam']} gemaakt: {onderwerp} ({len(gekozen)} deals"
           f"{' + deal van de dag' if dvdd else ''}, {len(logboek)} prijzen gecontroleerd)")
 
