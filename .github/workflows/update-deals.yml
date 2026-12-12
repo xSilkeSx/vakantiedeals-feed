@@ -18,7 +18,7 @@ concurrency:
 jobs:
   bijwerken:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -42,11 +42,13 @@ jobs:
         run: |
           command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           python scripts/maak_reel.py
+      - name: Nieuwsbrief maken (dinsdag, vrijdag en zondag; Mailchimp haalt hem op via de RSS-feed)
+        run: python scripts/maak_nieuwsbrief.py
       - name: Opslaan als er iets veranderd is
         run: |
           git config user.name "deals-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/deals.json docs/rapport.json docs/deal-van-de-dag.json docs/deal-van-de-dag/ docs/prijscheck.json
+          git add docs/deals.json docs/rapport.json docs/deal-van-de-dag.json docs/deal-van-de-dag/ docs/prijscheck.json docs/nieuwsbrief/
           if git diff --cached --quiet; then echo "Geen wijzigingen"; exit 0; fi
           git commit -m "Deals bijgewerkt $(date -u +%Y-%m-%d)"
           for poging in 1 2 3; do git pull --rebase -X theirs origin main && git push && exit 0; sleep 5; done

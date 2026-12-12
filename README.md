@@ -67,3 +67,26 @@ voeg zelf muziek toe in TikTok of Instagram.
 - Voor de videobeelden is een gratis Pexels API-sleutel nodig (https://www.pexels.com/api/), opgeslagen als
   repository secret `PEXELS_KEY`. Zonder sleutel gebruikt het script de foto van de deal.
 - De laatste 7 dagen blijven bewaard als `reel-<datum>.mp4`. Opnieuw maken: `OPNIEUW=1 python scripts/maak_reel.py`.
+
+## Nieuwsbrief (3x per week)
+
+`scripts/maak_nieuwsbrief.py` maakt op dinsdag, vrijdag en zondag 's ochtends een nieuwsbrief met 6 deals
+(op dinsdag plus de deal van de dag). Net als bij de deal van de dag komt een deal er alleen in als de prijs ook echt
+op de site van de aanbieder staat; aanbieders zonder datum in de link (Prijsvrij, D-reizen, Reisknaller) slaan we over.
+Hotels uit de vorige twee nieuwsbrieven komen niet meteen terug, en er staan hooguit twee deals per land in.
+
+| Editie | Verzenden | Inhoud | Feed voor Mailchimp |
+|---|---|---|---|
+| Deals van de week | dinsdag 08:00 | deal van de dag + beste deals | https://xsilkesx.github.io/vakantiedeals-feed/nieuwsbrief/dinsdag.xml |
+| Last minute | vrijdag 07:00 | vertrek binnen 4 weken | https://xsilkesx.github.io/vakantiedeals-feed/nieuwsbrief/vrijdag.xml |
+| Plan je volgende vakantie | zondag 19:30 | verre reizen en vroegboek (vertrek over 2+ maanden) | https://xsilkesx.github.io/vakantiedeals-feed/nieuwsbrief/zondag.xml |
+
+Waarom deze dagen: dinsdag heeft de meeste opens en kliks (Omnisend, 26 miljard mails; Brevo), vrijdag de meeste aankopen
+(Omnisend: vrijdag 07:00 was het beste uur), en zondag is volgens Expedia de beste dag om te boeken en zitten er weinig
+andere mails in de inbox. Kijk na 4 tot 6 weken in Mailchimp welke editie het best scoort en schuif zo nodig met de tijden.
+
+**In Mailchimp instellen (eenmalig, per editie):** Create > Email > Regular/RSS ("Share blog updates"), plak de feedlink,
+kies "Every week" op de juiste dag en tijd (tijdzone Amsterdam), onderwerp `*|RSSITEM:TITLE|*`, en gebruik als template
+`blok/nieuwsbrief-mailchimp-template.html`. Staat er die dag geen nieuwe editie in de feed, dan verstuurt Mailchimp niets.
+
+Testen zonder browser: `PRIJSCHECK=0 NIEUWSBRIEF_EDITIE=vrijdag python scripts/maak_nieuwsbrief.py`

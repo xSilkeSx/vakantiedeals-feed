@@ -1,0 +1,473 @@
+"""Maakt drie keer per week de nieuwsbrief uit de deals en zet die in een RSS-feed, die Mailchimp automatisch verstuurt.
+
+Schema (onderzocht in december 2026, zie README):
+  dinsdag 08:00  Deals van de week       deal van de dag + de beste zon- en all-inclusive-deals
+  vrijdag 07:00  Last minute             vertrek binnen 4 weken, net voor het weekend (dan wordt het meest geboekt)
+  zondag  19:30  Plan je volgende reis   verre reizen en vroegboekdeals, voor de zondagavond op de bank
+
+Het script draait elke ochtend in de workflow. Op dinsdag, vrijdag en zondag maakt het de editie van die dag:
+- docs/nieuwsbrief/<datum>.html         de nieuwsbrief als losse pagina (ook "bekijk in je browser")
+- docs/nieuwsbrief/<editie>.xml         RSS-feed per editie (dinsdag.xml, vrijdag.xml, zondag.xml) voor Mailchimp
+- docs/nieuwsbrief/archief.json         welke edities er zijn gemaakt en welke hotels erin stonden
+Op andere dagen doet het niets. Mailchimp kijkt op het ingestelde tijdstip in de feed en verstuurt alleen
+als er een nieuwe editie in staat.
+
+Prijsregel: er komt alleen een deal in de nieuwsbrief als de prijs ook echt op de site van de aanbieder staat
+(scripts/prijscheck.py), net als bij de deal van de dag. We tonen dan de prijs die op die site staat.
+
+Testen zonder browser:  PRIJSCHECK=0 NIEUWSBRIEF_EDITIE=dinsdag python scripts/maak_nieuwsbrief.py
+"""
+import html
+import json
+import os
+import sys
+from datetime import date, datetime, timedelta, timezone
+from email.utils import format_datetime
+from zoneinfo import ZoneInfo
+
+from deal_van_de_dag import DAGNAMEN, DOCS, MAANDEN, PAGES, land_van, rangorde, sleutel, temperatuur
+from prijscheck import Controleur
+
+NL = ZoneInfo('Europe/Amsterdam')
+MAP = os.path.join(DOCS, 'nieuwsbrief')
+SITE = 'https://www.vakantiedealsvoorjou.nl'
+AANTAL = 6                      # deals per nieuwsbrief (naast de deal van de dag op dinsdag)
+MAX_CONTROLES = int(os.environ.get('NIEUWSBRIEF_CONTROLES', '30'))
+# Bij deze aanbieders staat er geen datum in de link, dus ziet de bezoeker een andere prijs: niet proberen.
+GEEN_DATUM = {'Prijsvrij', 'D-reizen', 'Reisknaller'}
+
+BLAUW, DONKER, GEEL, LICHT = '#0a7ea4', '#0b3a5b', '#ffb703', '#f1f6f9'
+FONT = "Nunito,'Segoe UI',Helvetica,Arial,sans-serif"
+
+
+def in_dagen(d, vandaag):
+    if not d.get('vertrek'):
+        return None
+    return (date.fromisoformat(d['vertrek'][:10]) - vandaag).days
+
+
+# weekday(): maandag 0 ... zondag 6
+EDITIES = {
+    1: {
+        'naam': 'dinsdag', 'kop': 'Deals van de week', 'tijd': '08:00',
+        'intro': 'We zochten de scherpste vakantiedeals van deze week voor je uit, '
+                 'en checkten vanochtend elke prijs bij de reisorganisatie.',
+        'onderwerp': 'De beste vakantiedeals van deze week ☀️ vanaf {prijs}',
+        'filter': lambda d, v: True,
+    },
+    4: {
+        'naam': 'vrijdag', 'kop': 'Last minute: snel weg', 'tijd': '07:00',
+        'intro': 'Zin om er snel tussenuit te gaan? Deze reizen vertrekken binnen 4 weken. Wees er snel bij, '
+                 'want last minutes zijn vaak zo weg!',
+        'onderwerp': 'Last minute: binnen 4 weken in de zon, vanaf {prijs}',
+        'filter': lambda d, v: (in_dagen(d, v) or 999) <= 28,
+    },
+    6: {
+        'naam': 'zondag', 'kop': 'Plan je volgende vakantie', 'tijd': '19:30',
+        'intro': 'Tijd om lekker weg te dromen. Deze verre reizen en vroegboekdeals zijn nu extra voordelig, '
+                 'en je hebt nog volop keus.',
+        'onderwerp': 'Plan je volgende vakantie: verre reizen en vroegboekdeals vanaf {prijs}',
+        'filter': lambda d, v: 'verrereizen' in (d.get('themas') or []) or (in_dagen(d, v) or 0) >= 60,
+    },
+}
+
+
+def euro(n):
+    return f'€{round(n):,}'.replace(',', '.')
+
+
+def datum_kort(iso):
+    j, m, dg = (int(x) for x in iso[:10].split('-'))
+    jaar = f' {j}' if j != datetime.now(NL).year else ''
+    return f'{dg} {MAANDEN[m - 1][:3]}{jaar}'
+
+
+def e(t):
+    return html.escape(str(t or ''), quote=True)
+
+
+# ---------------------------------------------------------------- deals kiezen
+
+def kandidaten(deals, vandaag, editie, uitsluiten):
+    """Geschikte deals voor deze editie, beste eerst, met hooguit 2 per land en elk hotel één keer."""
+    uit, per_land = [], {}
+    for d, _ in rangorde(deals, vandaag, []):
+        if d['aanbieder'] in GEEN_DATUM or not editie['filter'](d, vandaag):
+            continue
+        if sleutel(d['titel']) in uitsluiten:
+            continue
+        land = land_van(d)
+        if per_land.get(land, 0) >= 2:
+            continue
+        per_land[land] = per_land.get(land, 0) + 1
+        uit.append(d)
+    return uit
+
+
+def gecontroleerd(lijst, aantal):
+    """De eerste `aantal` deals waarvan de prijs op de site van de aanbieder klopt (met die prijs en de hoofdfoto)."""
+    gekozen, logboek = [], []
+    if os.environ.get('PRIJSCHECK') == '0':  # alleen lokaal testen
+        return lijst[:aantal], logboek
+    with Controleur() as c:
+        for d in lijst[:MAX_CONTROLES]:
+            r = c.controleer(d)
+            logboek.append(dict(r, titel=d['titel'], aanbieder=d['aanbieder'], feedprijs=d['prijs']))
+            print('Prijscheck nieuwsbrief:', json.dumps(logboek[-1], ensure_ascii=False), flush=True)
+            if r['status'] != 'ok':
+                continue
+            d = dict(d, prijs=r['prijs_op_site'])
+            if r.get('foto_site'):
+                d['foto'] = r['foto_site']
+            gekozen.append(d)
+            if len(gekozen) >= aantal:
+                break
+    return gekozen, logboek
+
+
+# ---------------------------------------------------------------- html
+
+THEMA = '#4caac9'
+ROZE, ZACHTGEEL, ZACHTBLAUW = '#ff6b6b', '#fff6db', '#e3f3fa'
+
+THEMA_KNOPPEN = [
+    ('☀️ Zonvakanties', f'{SITE}/vakanties/zonvakanties'),
+    ('⏰ Last minute', f'{SITE}/vakanties/last-minute'),
+    ('🍹 All inclusive', f'{SITE}/vakanties/all-inclusive'),
+    ('🌴 Verre reizen', f'{SITE}/vakanties/verre-reizen'),
+]
+
+GROET = {
+    'dinsdag': 'Hoi reiziger! 👋',
+    'vrijdag': 'Het is bijna weekend! 🎉',
+    'zondag': 'Fijne zondagavond! 🛋️',
+}
+EMOJI = {'dinsdag': '☀️', 'vrijdag': '⏰', 'zondag': '🌴'}
+
+TIPS = {
+    'dinsdag': [
+        'Kijk bij de prijs altijd of de transfer en koffers erbij zitten. Een iets duurdere reis is soms all-in juist goedkoper.',
+        'Op een doordeweekse dag vertrekken is vaak tientallen euro\'s per persoon goedkoper dan op zaterdag.',
+        'Twijfel je tussen twee hotels? Kijk naar de ligging: 200 meter van het strand voelt heel anders dan 2 kilometer.',
+        'All inclusive loont vooral met kinderen of als je graag een drankje aan het zwembad drinkt. Anders is halfpension vaak voordeliger.',
+    ],
+    'vrijdag': [
+        'Last minute boeken? Zorg dat je paspoort of ID nog minstens 3 maanden geldig is na terugkomst.',
+        'Bij last minutes is de prijs vaak per uur anders. Zie je iets leuks, wacht dan niet te lang.',
+        'Neem je handbagage slim mee: met alleen handbagage ben je na de landing meteen weg.',
+        'Check vlak voor vertrek de inchecktijden: bij veel maatschappijen kun je 24 tot 48 uur vooraf online inchecken.',
+    ],
+    'zondag': [
+        'Vroeg boeken loont: je hebt de meeste keus in hotels en kamers, en vaak een lagere aanbetaling.',
+        'Verre reis? Kijk ruim van tevoren welke vaccinaties of welk visum je nodig hebt.',
+        'De mooiste kamers (zeezicht, rustige kant) zijn het eerst weg. Nog een reden om op tijd te boeken.',
+        'In het voor- en naseizoen is het vaak nog heerlijk warm, maar een stuk rustiger en goedkoper.',
+    ],
+}
+
+
+def details(d):
+    """Kleine labels onder de titel: duur, verzorging, vertrek en vlucht."""
+    delen = []
+    if d.get('dagen'):
+        delen.append(f"🗓️ {d['dagen']} dagen")
+    if d.get('verzorging'):
+        delen.append(f"🍽️ {d['verzorging'].capitalize()}")
+    if d.get('vertrek'):
+        delen.append(f"🛫 {datum_kort(d['vertrek'])}")
+    if d.get('vlucht') and d.get('luchthaven'):
+        delen.append(f"✈️ vanaf {d['luchthaven']}")
+    return delen
+
+
+def graden(d, vandaag):
+    if 'wintersport' in (d.get('themas') or []):
+        return None
+    try:
+        return temperatuur(d, vandaag)
+    except Exception:
+        return None
+
+
+def chips(d, vandaag, klein=False):
+    delen = details(d)
+    t = graden(d, vandaag)
+    if t:
+        delen.insert(0, f'🌡️ {round(t)}°C')
+    if klein:
+        delen = delen[:3]
+    grootte = '12px' if klein else '13px'
+    return ''.join(
+        f'<span style="display:inline-block;background:{ZACHTBLAUW};color:{DONKER};font-size:{grootte};font-weight:700;'
+        f'padding:4px 9px;border-radius:999px;margin:0 4px 6px 0;white-space:nowrap;">{e(x)}</span>' for x in delen)
+
+
+def korting(d):
+    if d.get('oud') and d['oud'] > d['prijs']:
+        pct = round((1 - d['prijs'] / d['oud']) * 100)
+        if pct >= 5:
+            return pct
+    return None
+
+
+def knop(tekst, url, kleur=GEEL, tekstkleur=DONKER, groot=False):
+    pad = '15px 30px' if groot else '11px 18px'
+    grootte = '18px' if groot else '15px'
+    return (f'<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto 0 0;"><tr>'
+            f'<td style="border-radius:999px;background:{kleur};">'
+            f'<a href="{e(url)}" target="_blank" style="display:inline-block;padding:{pad};font-family:{FONT};'
+            f'font-size:{grootte};font-weight:900;color:{tekstkleur};text-decoration:none;border-radius:999px;">{e(tekst)}</a>'
+            f'</td></tr></table>')
+
+
+def prijsblok(d, groot=False):
+    pct = korting(d)
+    oud = (f'<span style="color:#8aa0ae;text-decoration:line-through;font-size:{"16px" if groot else "13px"};">'
+           f'{euro(d["oud"])}</span>&nbsp;' if pct else '')
+    badge = (f'<span style="display:inline-block;background:{ROZE};color:#fff;font-weight:900;font-size:12px;'
+             f'padding:3px 8px;border-radius:6px;vertical-align:middle;">-{pct}%</span>&nbsp;' if pct else '')
+    return (f'{badge}{oud}<span style="font-size:13px;color:#3d5566;">v.a.</span> '
+            f'<span style="font-size:{"34px" if groot else "24px"};font-weight:900;color:{DONKER};">{euro(d["prijs"])}</span>'
+            f'<span style="font-size:13px;color:#3d5566;"> p.p.</span>')
+
+
+def plek(d):
+    return ', '.join(x for x in (d.get('plaats'), land_van(d)) if x)
+
+
+def hoofddeal(d, vandaag, label, link=None):
+    """De grote uitgelichte deal bovenaan."""
+    url = link or d['link']
+    sterren = '★' * int(d.get('sterren') or 0)
+    return f'''
+<tr><td style="padding:0 20px 8px;">
+ <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;border-radius:20px;overflow:hidden;box-shadow:0 6px 20px rgba(11,58,91,.12);">
+  <tr><td style="position:relative;"><a href="{e(url)}" target="_blank"><img src="{e(d['foto'])}" width="560" alt="{e(d['titel'])}" style="display:block;width:100%;max-width:560px;height:auto;border:0;border-radius:20px 20px 0 0;"></a></td></tr>
+  <tr><td style="padding:18px 22px 22px;font-family:{FONT};color:{DONKER};">
+   <div style="display:inline-block;background:{GEEL};color:{DONKER};font-weight:900;font-size:13px;padding:6px 12px;border-radius:999px;margin-bottom:10px;">⭐ {e(label)}</div>
+   <div style="font-size:26px;font-weight:900;line-height:1.2;">{e(d['titel'])}</div>
+   <div style="font-size:15px;color:#3d5566;margin:4px 0 12px;">📍 {e(plek(d))} &nbsp;<span style="color:{GEEL};letter-spacing:1px;">{sterren}</span></div>
+   <div>{chips(d, vandaag)}</div>
+   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:10px;"><tr>
+    <td style="font-family:{FONT};vertical-align:middle;padding:6px 0;">{prijsblok(d, groot=True)}<br><span style="font-size:12px;color:#6b8191;">bij {e(d['aanbieder'])}</span></td>
+   </tr><tr><td style="padding-top:12px;">{knop('Ja, deze wil ik zien! →', url, groot=True)}</td></tr></table>
+  </td></tr>
+ </table>
+</td></tr>'''
+
+
+def kleine_kaart(d, vandaag):
+    sterren = '★' * int(d.get('sterren') or 0)
+    return f'''<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(11,58,91,.10);">
+  <tr><td><a href="{e(d['link'])}" target="_blank"><img src="{e(d['foto'])}" width="262" alt="{e(d['titel'])}" style="display:block;width:100%;max-width:262px;height:auto;border:0;"></a></td></tr>
+  <tr><td style="padding:12px 14px 16px;font-family:{FONT};color:{DONKER};">
+   <div style="font-size:17px;font-weight:900;line-height:1.25;">{e(d['titel'])}</div>
+   <div style="font-size:13px;color:#3d5566;margin:3px 0 8px;">📍 {e(plek(d))} <span style="color:{GEEL};">{sterren}</span></div>
+   <div>{chips(d, vandaag, klein=True)}</div>
+   <div style="margin:6px 0 10px;">{prijsblok(d)}</div>
+   {knop('Bekijk deal', d['link'], THEMA, '#ffffff')}
+  </td></tr>
+ </table>'''
+
+
+def raster(deals, vandaag):
+    """Twee deals naast elkaar; op een telefoon komen ze onder elkaar."""
+    rijen = []
+    for i in range(0, len(deals), 2):
+        cellen = ''.join(
+            f'<!--[if mso]><td width="280" valign="top"><![endif]-->'
+            f'<div style="display:inline-block;width:100%;max-width:280px;vertical-align:top;">'
+            f'<div style="padding:0 6px 16px;">{kleine_kaart(d, vandaag)}</div></div>'
+            f'<!--[if mso]></td><![endif]-->' for d in deals[i:i + 2])
+        rijen.append(f'<tr><td align="center" style="padding:0 14px;font-size:0;">'
+                     f'<!--[if mso]><table role="presentation" width="560"><tr><![endif]-->{cellen}'
+                     f'<!--[if mso]></tr></table><![endif]--></td></tr>')
+    return ''.join(rijen)
+
+
+def kopje(tekst):
+    return (f'<tr><td style="padding:22px 26px 12px;font-family:{FONT};font-size:21px;font-weight:900;color:{DONKER};">'
+            f'{tekst}</td></tr>')
+
+
+def inhoud(editie, vandaag, deals, dvdd=None):
+    """De nieuwsbrief zelf (zonder afmeldlink: die zet Mailchimp eronder via de template)."""
+    alle = ([dvdd] if dvdd else []) + deals
+    goedkoopst = min(d['prijs'] for d in alle)
+    landen = {land_van(d) for d in alle}
+    warm = max(((graden(d, vandaag) or 0, land_van(d)) for d in alle), default=(0, ''))
+    voorvertoning = f"{len(alle)} deals vanaf {euro(goedkoopst)} p.p. Prijzen vandaag nagekeken. {EMOJI[editie['naam']]}"
+    datum = f'{DAGNAMEN[vandaag.weekday()]} {vandaag.day} {MAANDEN[vandaag.month - 1]}'
+    webversie = f'{PAGES}nieuwsbrief/{vandaag.isoformat()}.html'
+    tip = TIPS[editie['naam']][vandaag.isocalendar()[1] % len(TIPS[editie['naam']])]
+
+    if dvdd:
+        boven = hoofddeal(dvdd, vandaag, 'Deal van de dag', f"{SITE}/deal-van-de-dag?datum={vandaag.isoformat()}")
+        rest = deals
+    else:
+        boven = hoofddeal(deals[0], vandaag, 'Topdeal van vandaag')
+        rest = deals[1:]
+
+    feitjes = [(f'{len(alle)}', 'deals'), (euro(goedkoopst), 'laagste prijs'), (str(len(landen)), 'landen')]
+    if warm[0] >= 20:
+        feitjes.append((f'{round(warm[0])}°C', f'in {warm[1]}'))
+    feit_html = ''.join(
+        f'<td align="center" style="padding:10px 4px;font-family:{FONT};color:{DONKER};">'
+        f'<div style="font-size:22px;font-weight:900;color:{BLAUW};">{e(a)}</div>'
+        f'<div style="font-size:12px;color:#3d5566;font-weight:700;">{e(b)}</div></td>' for a, b in feitjes)
+    thema_html = ''.join(
+        f'<a href="{e(u)}" target="_blank" style="display:inline-block;margin:0 4px 8px;padding:9px 14px;border-radius:999px;'
+        f'background:#ffffff;border:2px solid {BLAUW};color:{BLAUW};font-family:{FONT};font-size:14px;font-weight:800;'
+        f'text-decoration:none;">{e(t)}</a>' for t, u in THEMA_KNOPPEN)
+
+    return f'''<div style="display:none;max-height:0;overflow:hidden;opacity:0;">{e(voorvertoning)}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:{LICHT};">
+<tr><td align="center" style="padding:14px 6px 0;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;">
+ <tr><td style="padding:0 20px 10px;font-family:{FONT};font-size:12px;color:#6b8191;text-align:right;"><a href="{e(webversie)}" style="color:#6b8191;">Bekijk in je browser</a></td></tr>
+ <tr><td style="background:{BLAUW};background-image:linear-gradient(135deg,{BLAUW} 0%,{DONKER} 100%);border-radius:24px;padding:26px 24px 30px;text-align:center;font-family:{FONT};">
+  <a href="{SITE}" target="_blank"><img src="{PAGES}img/logo-wit.png" width="200" alt="Vakantiedeals voor jou" style="display:inline-block;width:200px;max-width:65%;height:auto;border:0;"></a>
+  <div style="margin-top:18px;"><span style="display:inline-block;background:rgba(255,255,255,.16);color:#ffffff;font-size:13px;font-weight:800;padding:6px 14px;border-radius:999px;">{EMOJI[editie['naam']]} {e(editie['kop'])} · {e(datum)}</span></div>
+  <div style="margin-top:14px;font-size:30px;line-height:1.15;font-weight:900;color:#ffffff;">{e(GROET[editie['naam']])}</div>
+  <div style="margin:10px auto 0;max-width:470px;font-size:16px;line-height:1.55;color:#d7ecf5;">{e(editie['intro'])}</div>
+ </td></tr>
+ <tr><td style="padding:0 34px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;border-radius:0 0 16px 16px;box-shadow:0 4px 12px rgba(11,58,91,.08);"><tr>{feit_html}</tr></table>
+ </td></tr>
+ <tr><td style="height:22px;line-height:22px;font-size:0;">&nbsp;</td></tr>
+ {boven}
+ {kopje('Meer deals die je niet wilt missen 👇') if rest else ''}
+ {raster(rest, vandaag)}
+ <tr><td style="padding:8px 20px 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:{ZACHTGEEL};border-radius:18px;border:2px dashed {GEEL};"><tr>
+   <td style="padding:18px 20px;font-family:{FONT};color:{DONKER};">
+    <div style="font-size:17px;font-weight:900;margin-bottom:6px;">💡 Reistip van de week</div>
+    <div style="font-size:15px;line-height:1.55;color:#3d5566;">{e(tip)}</div>
+   </td></tr></table>
+ </td></tr>
+ <tr><td align="center" style="padding:26px 20px 6px;font-family:{FONT};color:{DONKER};">
+  <div style="font-size:19px;font-weight:900;margin-bottom:12px;">Waar heb jij zin in?</div>
+  <div>{thema_html}</div>
+ </td></tr>
+ <tr><td align="center" style="padding:16px 28px 20px;font-family:{FONT};color:{DONKER};">
+  <div style="font-size:16px;font-weight:800;">Zonnige groet,<br>Vakantiedeals voor jou ☀️</div>
+  <p style="margin:16px 0 0;font-size:11px;line-height:1.5;color:#8aa0ae;">Prijzen zijn per persoon en op {e(datum)} nagekeken bij de reisorganisatie. Daarna kunnen prijs en beschikbaarheid veranderen. Via de links in deze mail kunnen wij een kleine vergoeding krijgen; jij betaalt daar niets extra voor.</p>
+ </td></tr>
+</table>
+</td></tr></table>'''
+
+
+def pagina(titel, body):
+    return (f'<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" '
+            f'content="width=device-width,initial-scale=1"><title>{e(titel)}</title></head>'
+            f'<body style="margin:0;padding:0;background:{LICHT};">{body}</body></html>')
+
+
+# ---------------------------------------------------------------- rss
+
+def rss(naam, items):
+    kanaal = {'dinsdag': 'dinsdag 08:00', 'vrijdag': 'vrijdag 07:00', 'zondag': 'zondag 19:30'}[naam]
+    regels = ['<?xml version="1.0" encoding="UTF-8"?>',
+              '<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">',
+              '<channel>',
+              f'<title>Vakantiedeals voor jou: nieuwsbrief {kanaal}</title>',
+              f'<link>{SITE}</link>',
+              '<description>Automatische nieuwsbrief met gecontroleerde vakantiedeals</description>',
+              '<language>nl-nl</language>']
+    for it in items:
+        body = open(os.path.join(MAP, it['bestand'] + '.inhoud.html'), encoding='utf-8').read()
+        body = body.replace(']]>', ']]]]><![CDATA[>')
+        url = f"{PAGES}nieuwsbrief/{it['bestand']}.html"
+        regels += ['<item>',
+                   f"<title>{e(it['onderwerp'])}</title>",
+                   f'<link>{url}</link>',
+                   f'<guid isPermaLink="true">{url}</guid>',
+                   f"<pubDate>{it['pubdate']}</pubDate>",
+                   f'<description><![CDATA[{body}]]></description>',
+                   f'<content:encoded><![CDATA[{body}]]></content:encoded>',
+                   '</item>']
+    regels += ['</channel>', '</rss>', '']
+    return '\n'.join(regels)
+
+
+# ---------------------------------------------------------------- main
+
+def main():
+    nu = datetime.now(NL)
+    vandaag = nu.date()
+    forceer = os.environ.get('NIEUWSBRIEF_EDITIE')
+    if forceer:
+        editie = next(v for v in EDITIES.values() if v['naam'] == forceer)
+    elif vandaag.weekday() in EDITIES:
+        editie = EDITIES[vandaag.weekday()]
+    else:
+        print('Vandaag geen nieuwsbrief (alleen dinsdag, vrijdag en zondag).')
+        return
+    os.makedirs(MAP, exist_ok=True)
+    pad_archief = os.path.join(MAP, 'archief.json')
+    archief = json.load(open(pad_archief, encoding='utf-8')) if os.path.exists(pad_archief) else []
+    if any(a['datum'] == vandaag.isoformat() and a['editie'] == editie['naam'] for a in archief) and not forceer:
+        print('De nieuwsbrief van vandaag staat er al; Mailchimp heeft hem misschien al opgehaald, dus niet opnieuw.')
+        return
+
+    deals = json.load(open(os.path.join(DOCS, 'deals.json'), encoding='utf-8'))['deals']
+
+    # deal van de dag (alleen dinsdag), en die is al gecontroleerd
+    dvdd = None
+    if editie['naam'] == 'dinsdag':
+        try:
+            j = json.load(open(os.path.join(DOCS, 'deal-van-de-dag.json'), encoding='utf-8'))
+            if j.get('datum') == vandaag.isoformat() and j.get('deal', {}).get('prijs_gecontroleerd'):
+                dvdd = j['deal']
+        except Exception:
+            pass
+
+    # hotels uit de vorige twee edities niet meteen herhalen
+    uitsluiten = {k for a in archief[:2] for k in a.get('hotels', [])}
+    if dvdd:
+        uitsluiten.add(sleutel(dvdd['titel']))
+    lijst = kandidaten(deals, vandaag, editie, uitsluiten)
+    gekozen, logboek = gecontroleerd(lijst, AANTAL)
+    if len(gekozen) < 3 and not dvdd:
+        print(f'Maar {len(gekozen)} deals met een kloppende prijs; geen nieuwsbrief vandaag (Mailchimp verstuurt dan niets).',
+              file=sys.stderr)
+        return
+
+    goedkoopst = min([d['prijs'] for d in gekozen] + ([dvdd['prijs']] if dvdd else []))
+    onderwerp = editie['onderwerp'].format(prijs=euro(goedkoopst))
+    body = inhoud(editie, vandaag, gekozen, dvdd)
+    bestand = vandaag.isoformat()
+    with open(os.path.join(MAP, bestand + '.inhoud.html'), 'w', encoding='utf-8') as fh:
+        fh.write(body)
+    with open(os.path.join(MAP, bestand + '.html'), 'w', encoding='utf-8') as fh:
+        fh.write(pagina(onderwerp, body))
+
+    archief = [a for a in archief if a['bestand'] != bestand]
+    archief.insert(0, {
+        'datum': vandaag.isoformat(), 'editie': editie['naam'], 'bestand': bestand, 'onderwerp': onderwerp,
+        'pubdate': format_datetime(datetime.now(timezone.utc)),
+        'hotels': [sleutel(d['titel']) for d in gekozen] + ([sleutel(dvdd['titel'])] if dvdd else []),
+        'deals': [{'titel': d['titel'], 'aanbieder': d['aanbieder'], 'prijs': d['prijs']} for d in gekozen],
+        'controles': len(logboek),
+    })
+    archief = archief[:60]
+    with open(pad_archief, 'w', encoding='utf-8') as fh:
+        json.dump(archief, fh, ensure_ascii=False, indent=1)
+
+    # feeds: per editie de laatste 4
+    for naam in ('dinsdag', 'vrijdag', 'zondag'):
+        items = [a for a in archief if a['editie'] == naam][:4]
+        with open(os.path.join(MAP, f'{naam}.xml'), 'w', encoding='utf-8') as fh:
+            fh.write(rss(naam, items))
+
+    # oude bestanden opruimen (ouder dan 8 weken)
+    grens = (vandaag - timedelta(weeks=8)).isoformat()
+    for f in os.listdir(MAP):
+        if f[:10] < grens and f[:4].isdigit():
+            os.remove(os.path.join(MAP, f))
+    print(f"Nieuwsbrief {editie['naam']} gemaakt: {onderwerp} ({len(gekozen)} deals"
+          f"{' + deal van de dag' if dvdd else ''}, {len(logboek)} prijzen gecontroleerd)")
+
+
+if __name__ == '__main__':
+    main()
