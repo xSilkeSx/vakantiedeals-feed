@@ -92,4 +92,8 @@ Daarvoor is het secret **MAILCHIMP_KEY** nodig (Mailchimp > profiel > Extras > A
 Settings > Secrets and variables > Actions > New repository secret).
 De RSS-feeds blijven ook bestaan, voor wie liever een RSS-automation in Mailchimp gebruikt.
 
+**Tussenpagina:** de mail linkt nooit direct naar een reisorganisatie. Elke deal krijgt een eigen, blijvende pagina:
+`https://www.vakantiedealsvoorjou.nl/nieuwsbrief-deal?deal=<datum>-<n>` (blok `blok/nieuwsbrief-deal-pagina.html`, data in
+`docs/nieuwsbrief/deals/`). Oude deals blijven bewaard en staan onder "Eerdere deals uit de nieuwsbrief".
+
 Testen zonder browser: `PRIJSCHECK=0 NIEUWSBRIEF_EDITIE=vrijdag python scripts/maak_nieuwsbrief.py`
