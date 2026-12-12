@@ -42,7 +42,9 @@ jobs:
         run: |
           command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           python scripts/maak_reel.py
-      - name: Nieuwsbrief maken (dinsdag, vrijdag en zondag; Mailchimp haalt hem op via de RSS-feed)
+      - name: Nieuwsbrief maken en inplannen in Mailchimp (dinsdag, vrijdag en zondag)
+        env:
+          MAILCHIMP_KEY: ${{ secrets.MAILCHIMP_KEY }}
         run: python scripts/maak_nieuwsbrief.py
       - name: Opslaan als er iets veranderd is
         run: |

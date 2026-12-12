@@ -392,6 +392,22 @@ def rss(naam, items):
 
 # ---------------------------------------------------------------- main
 
+def naar_mailchimp(item, editie, vandaag, body):
+    """Zet de editie direct in Mailchimp en plant hem in (als het secret MAILCHIMP_KEY er is)."""
+    if not os.environ.get('MAILCHIMP_KEY'):
+        print('Geen MAILCHIMP_KEY: alleen de RSS-feed bijgewerkt.')
+        return
+    from mailchimp_nieuwsbrief import MailchimpFout, inplannen
+    n = len(item.get('hotels', []))
+    voorvertoning = f"{n} deals, prijzen vandaag nagekeken. {EMOJI[editie['naam']]}"
+    try:
+        cid, status = inplannen(editie, vandaag, item['onderwerp'], body, voorvertoning)
+        item['campagne'] = cid
+        print(f'Mailchimp: campagne {cid} {status}')
+    except (MailchimpFout, OSError, KeyError) as fout:
+        print(f'Mailchimp lukte niet: {fout}', file=sys.stderr)
+
+
 def main():
     nu = datetime.now(NL)
     vandaag = nu.date()
@@ -406,8 +422,14 @@ def main():
     os.makedirs(MAP, exist_ok=True)
     pad_archief = os.path.join(MAP, 'archief.json')
     archief = json.load(open(pad_archief, encoding='utf-8')) if os.path.exists(pad_archief) else []
-    if any(a['datum'] == vandaag.isoformat() and a['editie'] == editie['naam'] for a in archief) and not forceer:
-        print('De nieuwsbrief van vandaag staat er al; Mailchimp heeft hem misschien al opgehaald, dus niet opnieuw.')
+    bestaand = next((a for a in archief if a['datum'] == vandaag.isoformat() and a['editie'] == editie['naam']), None)
+    if bestaand and not forceer:
+        print('De nieuwsbrief van vandaag staat er al; niet opnieuw maken.')
+        if not bestaand.get('campagne'):  # vorige keer niet in Mailchimp gekomen? dan nu nog proberen
+            body = open(os.path.join(MAP, bestaand['bestand'] + '.inhoud.html'), encoding='utf-8').read()
+            naar_mailchimp(bestaand, editie, vandaag, body)
+            with open(pad_archief, 'w', encoding='utf-8') as fh:
+                json.dump(archief, fh, ensure_ascii=False, indent=1)
         return
 
     deals = json.load(open(os.path.join(DOCS, 'deals.json'), encoding='utf-8'))['deals']
@@ -450,6 +472,8 @@ def main():
         'deals': [{'titel': d['titel'], 'aanbieder': d['aanbieder'], 'prijs': d['prijs']} for d in gekozen],
         'controles': len(logboek),
     })
+    if not forceer:
+        naar_mailchimp(archief[0], editie, vandaag, body)
     archief = archief[:60]
     with open(pad_archief, 'w', encoding='utf-8') as fh:
         json.dump(archief, fh, ensure_ascii=False, indent=1)
