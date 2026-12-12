@@ -1,6 +1,18 @@
 {
- "aantal": 3,
+ "aantal": 4,
  "dagen": [
+  {
+   "datum": "2026-12-12",
+   "titel": "Sunrise Resort Hotel",
+   "plaats": "Eftalou",
+   "land": "Griekenland",
+   "prijs": 421,
+   "dagen": 8,
+   "sterren": 5,
+   "verzorging": "Logies en ontbijt",
+   "vertrek": "2027-09-29",
+   "foto": "https://images.ctfassets.net/g8yn6gjj7q12/f78996d4-f7c0-4128-8dd8-73dbd7df117b/6ca661a3b4caf22b70da803d846539ed/002.jpg?w=1600&fm=jpg&q=80"
+  },
   {
    "datum": "2026-12-11",
    "titel": "Kura Botanica",

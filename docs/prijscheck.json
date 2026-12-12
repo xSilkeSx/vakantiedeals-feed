@@ -1,22 +1,11 @@
 {
- "datum": "2026-12-11",
- "gekozen": "Kura Botanica",
+ "datum": "2026-12-12",
+ "gekozen": "Sunrise Resort Hotel",
  "controles": [
   {
    "status": "anders",
-   "url": "https://www.d-reizen.nl/vakantie/griekenland/kreta/malia/the-noverian-scenic-malia-hilltop-villa-resort",
-   "prijzen_op_site": [
-    337
-   ],
-   "titel": "Noverian Scenic Malia Hilltop",
-   "aanbieder": "D-reizen",
-   "feedprijs": 368,
-   "vertrek": "2027-03-17",
-   "dagen": 8
-  },
-  {
-   "status": "weg",
    "url": "https://www.vakantiediscounter.nl/oostenrijk/tirol/westendorf/residenz_illyrica_tirol?departuredate=2027-04-24&room=2_0_0&transporttype=VL&departureairport=AMS&boardingtype=LG&trip_duration=8",
+   "prijzen_op_site": [],
    "titel": "Residenz Illyrica Tirol",
    "aanbieder": "de VakantieDiscounter",
    "feedprijs": 516,
@@ -25,37 +14,26 @@
   },
   {
    "status": "anders",
-   "url": "https://www.prijsvrij.nl/vakanties/griekenland/kreta/malia/the-noverian-scenic-malia-hilltop-villa-resort",
+   "url": "https://www.prijsvrij.nl/vakanties/spanje/costa-de-almeria/cabo-de-gata/cabogata-beach",
    "prijzen_op_site": [
-    337
+    345
    ],
-   "titel": "The Noverian Scenic Malia Hilltop Villa Resort",
+   "titel": "Cabogata Beach",
    "aanbieder": "Prijsvrij",
-   "feedprijs": 368,
-   "vertrek": "2027-03-17",
+   "feedprijs": 453,
+   "vertrek": "2027-05-15",
    "dagen": 8
   },
   {
-   "status": "anders",
-   "url": "https://www.prijsvrij.nl/vakanties/curacao/curacao/willemstad/majestic-city-suites-hotel",
-   "prijzen_op_site": [
-    936
-   ],
-   "titel": "Majestic City Suites Hotel",
-   "aanbieder": "Prijsvrij",
-   "feedprijs": 930,
-   "vertrek": "2027-09-13",
-   "dagen": 9
-  },
-  {
    "status": "ok",
-   "url": "https://www.corendon.nl/curacao/willemstad/kura-botanica#10369.CWBOT.AMSCUR.151226.5.DD-F..",
-   "prijs_op_site": 900,
-   "titel": "Kura Botanica",
+   "url": "https://www.corendon.nl/griekenland/lesbos/eftalou/sunrise-resort-hotel#3872.LESUH.AMSMJT.290927.7.DE-F..",
+   "prijs_op_site": 421,
+   "foto_site": "https://images.ctfassets.net/g8yn6gjj7q12/f78996d4-f7c0-4128-8dd8-73dbd7df117b/6ca661a3b4caf22b70da803d846539ed/002.jpg?w=1600&fm=jpg&q=80",
+   "titel": "Sunrise Resort Hotel",
    "aanbieder": "Corendon",
-   "feedprijs": 900,
-   "vertrek": "2026-12-15",
-   "dagen": 7
+   "feedprijs": 421,
+   "vertrek": "2027-09-29",
+   "dagen": 8
   }
  ]
 }
