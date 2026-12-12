@@ -50,7 +50,7 @@ def in_dagen(d, vandaag):
 EDITIES = {
     1: {
         'naam': 'dinsdag', 'kop': 'Deals van de week', 'tijd': '08:00',
-        'intro': 'Pak er een kop koffie bij ☕ We zochten de scherpste vakantiedeals van deze week voor je uit, '
+        'intro': 'We zochten de scherpste vakantiedeals van deze week voor je uit, '
                  'en checkten vanochtend elke prijs bij de reisorganisatie.',
         'onderwerp': 'De beste vakantiedeals van deze week ☀️ vanaf {prijs}',
         'filter': lambda d, v: True,
@@ -127,6 +127,7 @@ def gecontroleerd(lijst, aantal):
 
 # ---------------------------------------------------------------- html
 
+THEMA = '#4caac9'
 ROZE, ZACHTGEEL, ZACHTBLAUW = '#ff6b6b', '#fff6db', '#e3f3fa'
 
 THEMA_KNOPPEN = [
@@ -264,7 +265,7 @@ def kleine_kaart(d, vandaag):
    <div style="font-size:13px;color:#3d5566;margin:3px 0 8px;">📍 {e(plek(d))} <span style="color:{GEEL};">{sterren}</span></div>
    <div>{chips(d, vandaag, klein=True)}</div>
    <div style="margin:6px 0 10px;">{prijsblok(d)}</div>
-   {knop('Bekijk deal', d['link'])}
+   {knop('Bekijk deal', d['link'], THEMA, '#ffffff')}
   </td></tr>
  </table>'''
 
