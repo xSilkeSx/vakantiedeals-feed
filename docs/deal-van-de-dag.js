@@ -1,5 +1,6 @@
 /* Deal van de dag: vult elk element met class "vdd" met docs/deal-van-de-dag.json.
-   Met ?datum=JJJJ-MM-DD in de link toont hij de deal van die dag uit het archief (docs/deal-van-de-dag/). */
+   Met ?datum=JJJJ-MM-DD in de link toont hij de deal van die dag uit het archief (docs/deal-van-de-dag/).
+   Met ?deal=<id> toont hij een deal uit de nieuwsbrief (docs/nieuwsbrief/deals/<id>.json): de tussenpagina voor de mail. */
 (function(){
 var BASIS='https://xsilkesx.github.io/vakantiedeals-feed/';
 var LOGOS={'vakantiedealsvoorjou':'vakantiedeals-voor-jou','prijsvrij':'prijsvrij','devakantiediscounter':'de-vakantiediscounter','vakantiediscounter':'de-vakantiediscounter','corendon':'corendon','sunweb':'sunweb','elizawashere':'eliza-was-here','dreizen':'d-reizen','bebsy':'bebsy','centerparcs':'center-parcs','landal':'landal','byjune':'by-june','beerzebulten':'beerze-bulten','zoweg':'zoweg','roompot':'roompot','bungalowspecials':'bungalowspecials','333travel':'333travel','reisknaller':'reisknaller','zoover':'zoover','vialuxury':'vialuxury'};
@@ -14,6 +15,7 @@ var I={dagen:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 1
 function nlDatum(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 var vandaag=nlDatum();
 var gekozen=(function(){var m=/[?&]datum=(\d{4}-\d{2}-\d{2})/.exec(location.search);return m&&m[1]<=vandaag?m[1]:null})();
+var nbDeal=(function(){var m=/[?&]deal=([0-9a-z-]{6,40})/i.exec(location.search);return m?m[1]:null})();
 function hier(){return location.pathname}
 function archiefHtml(lijst,toonDatum){
   var rest=lijst.filter(function(a){return a.datum!==toonDatum});
@@ -36,9 +38,9 @@ function toon(el,j){
     '<li>'+icoon(I.dagen)+'<span><b>'+esc(d.dagen)+' dagen</b>'+(d.vertrek?', vertrek '+datum(d.vertrek):'')+'</span></li>'+
     (d.verzorging?'<li>'+icoon(I.eten)+'<span>'+esc(d.verzorging)+'</span></li>':'')+
     '<li>'+icoon(I.vlucht)+'<span>Incl. vluchten'+(d.luchthaven?' vanaf <b>'+esc(d.luchthaven)+'</b>':'')+'</span></li>';
-  var oud=j.datum<vandaag,weg=d.vertrek&&d.vertrek<vandaag;
-  var h=(oud?'<p class="vdd-oud">Dit was de deal van de dag op '+datum(j.datum)+'. '+(weg?'Deze reis is inmiddels vertrokken. ':'Prijs en beschikbaarheid kunnen sindsdien veranderd zijn. ')+'<a href="'+hier()+'" target="_top">Bekijk de deal van vandaag &rarr;</a></p>':'')+
-    '<p class="vdd-label">\u2b50 Deal van de dag &middot; '+(oud?datum(j.datum):esc(j.datum_tekst))+'</p>'+
+  var oud=j.datum<vandaag,weg=d.vertrek&&d.vertrek<vandaag,nb=!!j.nieuwsbrief;
+  var h=(nb?(weg?'<p class="vdd-oud">Deze reis is inmiddels vertrokken. <a href="'+hier()+'" target="_top">Bekijk de deal van vandaag &rarr;</a></p>':''):oud?'<p class="vdd-oud">Dit was de deal van de dag op '+datum(j.datum)+'. '+(weg?'Deze reis is inmiddels vertrokken. ':'Prijs en beschikbaarheid kunnen sindsdien veranderd zijn. ')+'<a href="'+hier()+'" target="_top">Bekijk de deal van vandaag &rarr;</a></p>':'')+
+    (nb?'<p class="vdd-label">\ud83d\udc8c Uit onze nieuwsbrief &middot; '+datum(j.datum)+'</p>':'<p class="vdd-label">\u2b50 Deal van de dag &middot; '+(oud?datum(j.datum):esc(j.datum_tekst))+'</p>')+
     '<h1 class="vdd-titel">'+esc(naam)+' | '+esc(d.dagen)+' dagen naar '+esc(plaats)+'</h1>'+
     '<h2 class="vdd-prijskop">'+euro(d.prijs)+' p.p.'+(d.oud&&d.oud>d.prijs?'<s>'+euro(d.oud)+'</s>':'')+'</h2>'+
     '<div class="vdd-top">'+a+' class="vdd-foto"><img src="'+esc(d.foto)+'" alt="'+esc(naam)+'" loading="eager">'+(d.korting?'<em class="vdd-korting">-'+esc(d.korting)+'%</em>':'')+'<span>Bekijk deze deal &rarr;</span></a>'+
@@ -52,8 +54,9 @@ function toon(el,j){
     '<div class="vdd-blok"><h3>Jouw bestemming: '+esc(plaats)+'</h3><p>'+esc(t.bestemming)+'</p></div>'+
     '<div class="vdd-blok"><h3>Boeken?</h3><p>'+esc(t.boeken)+'</p></div>'+
     '<p class="vdd-eind">'+a+' class="vdd-knop">Bekijk deze aanbieding</a></p>'+
-    '<p class="vdd-stand">Elke dag een nieuwe deal van de dag. Prijs gecontroleerd op '+(oud?datum(j.datum):esc(j.datum_tekst))+'.</p>'+
-    archiefHtml(archief,j.datum);
+    (nb?'<p class="vdd-stand">Prijs gecontroleerd op '+datum(j.datum)+' bij '+esc(d.aanbieder)+'. Prijs en beschikbaarheid kunnen daarna veranderen.</p>'
+       :'<p class="vdd-stand">Elke dag een nieuwe deal van de dag. Prijs gecontroleerd op '+(oud?datum(j.datum):esc(j.datum_tekst))+'.</p>')+
+    archiefHtml(archief,nb?null:j.datum);
   el.innerHTML=h;
   var knop=el.querySelector('.vdd-toonmeer');
   if(knop)knop.addEventListener('click',function(e){e.preventDefault();el.querySelectorAll('.vdd-extra').forEach(function(li){li.hidden=false});knop.parentNode.remove()});
@@ -68,7 +71,7 @@ function vul(){
   if((data||fout)&&plekken().length&&++pogingen<40)setTimeout(vul,250);
 }
 function haal(pad){return fetch(BASIS+pad+'?d='+vandaag).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
-var hoofd=gekozen?haal('deal-van-de-dag/'+gekozen+'.json').catch(function(){return haal('deal-van-de-dag.json')}):haal('deal-van-de-dag.json');
+var hoofd=nbDeal?haal('nieuwsbrief/deals/'+nbDeal+'.json').catch(function(){return haal('deal-van-de-dag.json')}):gekozen?haal('deal-van-de-dag/'+gekozen+'.json').catch(function(){return haal('deal-van-de-dag.json')}):haal('deal-van-de-dag.json');
 Promise.all([hoofd,haal('deal-van-de-dag/archief.json').then(function(a){return a.dagen||[]},function(){return []})])
   .then(function(r){archief=r[1];data=r[0];vul()}).catch(function(){fout=true;vul()});
 /* JouwWeb kan het blok later in de pagina zetten: blijf even kijken of er een lege plek bij komt */

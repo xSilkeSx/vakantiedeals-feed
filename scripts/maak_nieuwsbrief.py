@@ -25,7 +25,7 @@ from datetime import date, datetime, timedelta, timezone
 from email.utils import format_datetime
 from zoneinfo import ZoneInfo
 
-from deal_van_de_dag import DAGNAMEN, DOCS, MAANDEN, PAGES, land_van, rangorde, sleutel, temperatuur
+from deal_van_de_dag import DAGNAMEN, DOCS, MAANDEN, PAGES, land_van, rangorde, sleutel, temperatuur, teksten
 from prijscheck import Controleur
 
 NL = ZoneInfo('Europe/Amsterdam')
@@ -93,7 +93,7 @@ def e(t):
 def kandidaten(deals, vandaag, editie, uitsluiten):
     """Geschikte deals voor deze editie, beste eerst, met hooguit 2 per land en elk hotel één keer."""
     uit, per_land = [], {}
-    for d, _ in rangorde(deals, vandaag, []):
+    for d, vergelijking in rangorde(deals, vandaag, []):
         if d['aanbieder'] in GEEN_DATUM or not editie['filter'](d, vandaag):
             continue
         if sleutel(d['titel']) in uitsluiten:
@@ -102,7 +102,7 @@ def kandidaten(deals, vandaag, editie, uitsluiten):
         if per_land.get(land, 0) >= 2:
             continue
         per_land[land] = per_land.get(land, 0) + 1
-        uit.append(d)
+        uit.append(dict(d, _vergelijking=vergelijking))
     return uit
 
 
@@ -239,7 +239,7 @@ def plek(d):
 
 def hoofddeal(d, vandaag, label, link=None):
     """De grote uitgelichte deal bovenaan."""
-    url = link or d['link']
+    url = link or d.get('site') or SITE
     sterren = '★' * int(d.get('sterren') or 0)
     return f'''
 <tr><td style="padding:0 20px 8px;">
@@ -261,13 +261,13 @@ def hoofddeal(d, vandaag, label, link=None):
 def kleine_kaart(d, vandaag):
     sterren = '★' * int(d.get('sterren') or 0)
     return f'''<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;border-radius:8px;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,.1);">
-  <tr><td><a href="{e(d['link'])}" target="_blank"><img src="{e(d['foto'])}" width="262" alt="{e(d['titel'])}" style="display:block;width:100%;max-width:262px;height:auto;border:0;"></a></td></tr>
+  <tr><td><a href="{e(d.get('site') or SITE)}" target="_blank"><img src="{e(d['foto'])}" width="262" alt="{e(d['titel'])}" style="display:block;width:100%;max-width:262px;height:auto;border:0;"></a></td></tr>
   <tr><td style="padding:12px 14px 16px;font-family:{FONT};color:{DONKER};">
    <div style="font-family:{KOP};font-size:17px;font-weight:700;line-height:1.3;color:{DONKER};">{e(d['titel'])}</div>
    <div style="font-size:13px;color:#666666;margin:3px 0 8px;">📍 {e(plek(d))} <span style="color:{GEEL};">{sterren}</span></div>
    <div>{chips(d, vandaag, klein=True)}</div>
    <div style="margin:6px 0 10px;">{prijsblok(d)}</div>
-   {knop('Bekijk deal', d['link'])}
+   {knop('Bekijk deal', d.get('site') or SITE)}
   </td></tr>
  </table>'''
 
@@ -290,6 +290,23 @@ def raster(deals, vandaag):
 def kopje(tekst):
     return (f'<tr><td style="padding:22px 26px 12px;font-family:{KOP};font-size:21px;font-weight:700;color:{BLAUW};">'
             f'{tekst}</td></tr>')
+
+
+def tussenpaginas(vandaag, deals):
+    """Elke deal krijgt een eigen pagina op de site (/deal-van-de-dag?deal=<id>), in de layout van de deal van de dag.
+    De mail linkt daarheen, nooit direct naar de reisorganisatie."""
+    map_deals = os.path.join(MAP, 'deals')
+    os.makedirs(map_deals, exist_ok=True)
+    for i, d in enumerate(deals, 1):
+        did = f'{vandaag.isoformat()}-{i}'
+        schoon = {k: v for k, v in d.items() if not k.startswith('_')}
+        schoon.update(land=land_van(d), verzorging=d.get('verzorging') or '')
+        t = teksten(schoon, d['_vergelijking'], vandaag.toordinal() + i)
+        t['waarom'] = t['waarom'].replace('Dit is de beste deal van vandaag', 'Een topdeal uit onze nieuwsbrief')
+        with open(os.path.join(map_deals, did + '.json'), 'w', encoding='utf-8') as fh:
+            json.dump({'datum': vandaag.isoformat(), 'nieuwsbrief': True, 'deal': schoon, 'teksten': t},
+                      fh, ensure_ascii=False, indent=1)
+        d['site'] = f'{SITE}/deal-van-de-dag?deal={did}'
 
 
 def inhoud(editie, vandaag, deals, dvdd=None):
@@ -455,6 +472,7 @@ def main():
               file=sys.stderr)
         return
 
+    tussenpaginas(vandaag, gekozen)
     goedkoopst = min([d['prijs'] for d in gekozen] + ([dvdd['prijs']] if dvdd else []))
     onderwerp = editie['onderwerp'].format(prijs=euro(goedkoopst))
     body = inhoud(editie, vandaag, gekozen, dvdd)
@@ -489,6 +507,9 @@ def main():
     for f in os.listdir(MAP):
         if f[:10] < grens and f[:4].isdigit():
             os.remove(os.path.join(MAP, f))
+    for f in os.listdir(os.path.join(MAP, 'deals')):
+        if f[:10] < grens:
+            os.remove(os.path.join(MAP, 'deals', f))
     print(f"Nieuwsbrief {editie['naam']} gemaakt: {onderwerp} ({len(gekozen)} deals"
           f"{' + deal van de dag' if dvdd else ''}, {len(logboek)} prijzen gecontroleerd)")
 
