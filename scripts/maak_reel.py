@@ -10,8 +10,8 @@ Leest docs/deal-van-de-dag.json en schrijft:
 - docs/deal-van-de-dag/reel.mp4              (altijd de reel van vandaag)
 - docs/deal-van-de-dag/reel-<datum>.mp4      (de laatste 7 dagen blijven bewaard)
 - docs/deal-van-de-dag/reel-tekst.txt        (bijschrift met hashtags om te plakken)
+Voor de 2e en 3e deal van de dag komt er -2 / -3 achter de naam: reel-2.mp4, reel-tekst-2.txt, enz.
 """
-import glob
 import json
 import math
 import os
@@ -26,7 +26,7 @@ import urllib.request
 from PIL import Image, ImageDraw, ImageFilter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from maak_story import DOCS, MAP, euro, eigen_foto, font, haal_foto  # noqa: E402
+from maak_story import DOCS, MAP, achtervoegsel, euro, eigen_foto, font, haal_foto, opruimen, ruim_losse_op, varianten  # noqa: E402
 
 B, H = 1080, 1920
 FPS = 30
@@ -331,17 +331,20 @@ def maak(j, uit):
 def main():
     j = json.load(open(os.path.join(DOCS, 'deal-van-de-dag.json'), encoding='utf-8'))
     os.makedirs(MAP, exist_ok=True)
-    pad_dag = os.path.join(MAP, f'reel-{j["datum"]}.mp4')
-    if os.path.exists(pad_dag) and os.environ.get('OPNIEUW') != '1':
-        print('Reel van vandaag bestaat al.')
-        return
-    maak(j, pad_dag)
-    shutil.copyfile(pad_dag, os.path.join(MAP, 'reel.mp4'))
-    with open(os.path.join(MAP, 'reel-tekst.txt'), 'w', encoding='utf-8') as fh:
-        fh.write(bijschrift(j['deal']))
-    for oud in sorted(glob.glob(os.path.join(MAP, 'reel-2*.mp4')))[:-BEWAAR]:
-        os.remove(oud)
-    print(f'Reel gemaakt: {pad_dag}')
+    alle = varianten(j)
+    for nr, jj in alle:
+        n = achtervoegsel(nr)
+        pad_dag = os.path.join(MAP, f'reel-{j["datum"]}{n}.mp4')
+        if os.path.exists(pad_dag) and os.environ.get('OPNIEUW') != '1':
+            print(f'Reel {nr} van vandaag bestaat al.')
+            continue
+        maak(jj, pad_dag)
+        shutil.copyfile(pad_dag, os.path.join(MAP, f'reel{n}.mp4'))
+        with open(os.path.join(MAP, f'reel-tekst{n}.txt'), 'w', encoding='utf-8') as fh:
+            fh.write(bijschrift(jj['deal']))
+        print(f'Reel gemaakt: {pad_dag}')
+    ruim_losse_op(['reel{n}.mp4', 'reel-tekst{n}.txt'], len(alle))
+    opruimen('reel', 'mp4', BEWAAR)
 
 
 if __name__ == '__main__':

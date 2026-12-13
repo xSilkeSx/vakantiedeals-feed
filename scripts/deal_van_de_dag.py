@@ -19,6 +19,9 @@ Hoe de keuze werkt:
    zie KLIMAAT). Onder de 20 graden valt hij af, tot 23 graden telt hij minder zwaar. Wintersport en stedentrips
    tellen hier niet mee.
 8. Elke deal blijft daarna online: docs/deal-van-de-dag/<datum>.json, met een lijst van alle dagen in archief.json.
+9. Elke dag lichten we 3 deals uit: de beste (de deal van de dag, die ook in story, reel en Facebook-post komt) en
+   daarna nog 2 topdeals ("extra"). Ook die moeten door de prijscontrole, en ze komen uit een ander land dan de deals
+   die al gekozen zijn en het hotel niet in de afgelopen 30 dagen.
 """
 import json
 import os
@@ -37,6 +40,7 @@ NL_LUCHTHAVENS = {'Amsterdam', 'Eindhoven', 'Rotterdam', 'Groningen', 'Maastrich
 MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober',
            'november', 'december']
 MAX_CONTROLES = int(os.environ.get('MAX_CONTROLES', '40'))  # zoveel kandidaten proberen we hooguit
+AANTAL = 3  # zoveel deals lichten we per dag uit
 DAGNAMEN = ['maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag', 'zondag']
 
 # schrijfwijzen in de feeds gelijktrekken
@@ -282,6 +286,7 @@ def rangorde(deals, vandaag, geschiedenis):
         return alles, len(kandidaten), 0
 
     recent = {g.get('sleutel') for g in geschiedenis[:30]}
+    recent |= {e.get('sleutel') for g in geschiedenis[:30] for e in g.get('extra') or []}
     recente_landen = {g.get('land') for g in geschiedenis[:3]}
     recente_plaatsen = {(g.get('land'), g.get('plaats')) for g in geschiedenis[:14] if g.get('plaats')}
     recente_vz = [g.get('vz') for g in geschiedenis[:2]]
@@ -331,13 +336,34 @@ def zet_eigen_foto(uit):
         uit['deal']['foto'] = PAGES + 'deal-van-de-dag/' + naam
 
 
-def kies_gecontroleerd(kandidaten):
-    """Loopt de kandidaten af tot er één is waarvan de prijs op de site van de aanbieder klopt."""
-    logboek = []
+def kies_gecontroleerd(kandidaten, aantal=AANTAL, al_gekozen=()):
+    """Loopt de kandidaten af tot er `aantal` zijn waarvan de prijs op de site van de aanbieder klopt.
+
+    Elke volgende deal komt uit een ander land dan de deals die al gekozen zijn (ook die in al_gekozen),
+    en hetzelfde hotel kiezen we niet twee keer. Geeft een lijst van (deal, vergelijking), de beste eerst."""
+    logboek, gekozen = [], []
+    landen = {land_van(d) for d in al_gekozen}
+    hotels = {sleutel(d['titel']) for d in al_gekozen}
+
+    def past(deal):
+        return land_van(deal) not in landen and sleutel(deal['titel']) not in hotels
+
+    def neem(deal, vergelijking):
+        gekozen.append((deal, vergelijking))
+        landen.add(land_van(deal))
+        hotels.add(sleutel(deal['titel']))
+
     if os.environ.get('PRIJSCHECK') == '0':  # alleen voor lokaal testen zonder browser
-        return (kandidaten[0] if kandidaten else (None, None)), logboek
+        for deal, vergelijking in kandidaten:
+            if len(gekozen) < aantal and past(deal):
+                neem(deal, vergelijking)
+        return gekozen, logboek
     with Controleur() as c:
         for deal, vergelijking in kandidaten[:MAX_CONTROLES]:
+            if len(gekozen) >= aantal:
+                break
+            if not past(deal):
+                continue
             r = c.controleer(deal)
             r.update(titel=deal['titel'], aanbieder=deal['aanbieder'], feedprijs=deal['prijs'],
                      vertrek=deal.get('vertrek'), dagen=deal.get('dagen'))
@@ -349,8 +375,24 @@ def kies_gecontroleerd(kandidaten):
                 if r.get('foto_site'):
                     # de foto uit de feed is vaak een kamer; de hoofdfoto van de aanbieder is meestal sfeervoller
                     d.update(foto=r['foto_site'], feedfoto=deal['foto'])
-                return (d, vergelijking), logboek
-    return (None, None), logboek
+                neem(d, vergelijking)
+    return gekozen, logboek
+
+
+def extra_deals(gekozen):
+    """De deals na de beste, klaar voor de pagina: [{'deal': ..., 'teksten': ...}]."""
+    uit = []
+    for deal, vergelijking in gekozen:
+        deal = dict(deal, land=land_van(deal), verzorging=deal.get('verzorging') or '')
+        uit.append({'deal': deal, 'teksten': teksten(deal, vergelijking, extra=True)})
+    return uit
+
+
+def schrijf_prijscheck(vandaag, gekozen, logboek):
+    with open(os.path.join(DOCS, 'prijscheck.json'), 'w', encoding='utf-8') as fh:
+        json.dump({'datum': vandaag.isoformat(), 'gekozen': gekozen[0][0]['titel'] if gekozen else None,
+                   'extra': [d['titel'] for d, _ in gekozen[1:]], 'controles': logboek},
+                  fh, ensure_ascii=False, indent=1)
 
 
 def datum_nl(iso):
@@ -366,7 +408,7 @@ def afgerond(n):
     return f'{(n // 100) * 100:,}'.replace(',', '.')
 
 
-def teksten(d, vergelijking, variant=0, totaal_deals=0):
+def teksten(d, vergelijking, variant=0, totaal_deals=0, extra=False):
     land, plaats = land_van(d), (d.get('plaats') or '').strip() or land_van(d)
     naam = (d.get('hotel') or '').strip() or d['titel']
     sterren, dagen = d['sterren'], d['dagen']
@@ -388,10 +430,11 @@ def teksten(d, vergelijking, variant=0, totaal_deals=0):
 
     mediaan, aantal, niveau = vergelijking
     ppd = d['prijs'] / dagen
+    kop = 'Ook een topdeal van vandaag' if extra else 'Dit is de beste deal van vandaag'
     if niveau and ppd < mediaan:
-        waarom = f'Dit is de beste deal van vandaag: {round((1 - ppd / mediaan) * 100)}% goedkoper dan vergelijkbare reizen!'
+        waarom = f'{kop}: {round((1 - ppd / mediaan) * 100)}% goedkoper dan vergelijkbare reizen!'
     else:
-        waarom = 'Dit is de beste deal van vandaag!'
+        waarom = f'{kop}!'
 
     boeken = ('Wil je meer weten over deze aanbieding of ben je benieuwd naar de foto\'s van de accommodatie? Klik dan op '
               'de knop hieronder om naar de website van ' + d['aanbieder'] + ' te gaan. Let op: prijzen en '
@@ -405,7 +448,7 @@ def archiveer(uit):
         return
     map_ = os.path.join(DOCS, 'deal-van-de-dag')
     os.makedirs(map_, exist_ok=True)
-    dag = {k: uit[k] for k in ('datum', 'datum_tekst', 'deal', 'teksten') if k in uit}
+    dag = {k: uit[k] for k in ('datum', 'datum_tekst', 'deal', 'teksten', 'extra') if k in uit}
     with open(os.path.join(map_, uit['datum'] + '.json'), 'w', encoding='utf-8') as fh:
         json.dump(dag, fh, ensure_ascii=False, indent=1)
     pad = os.path.join(map_, 'archief.json')
@@ -416,11 +459,22 @@ def archiveer(uit):
     d = uit['deal']
     regel = {'datum': uit['datum'], 'titel': d.get('hotel') or d['titel'], 'plaats': d.get('plaats') or d['land'],
              'land': d['land'], 'prijs': d['prijs'], 'dagen': d['dagen'], 'sterren': d['sterren'],
-             'verzorging': d.get('verzorging') or '', 'vertrek': d.get('vertrek'), 'foto': d['foto']}
+             'verzorging': d.get('verzorging') or '', 'vertrek': d.get('vertrek'), 'foto': d['foto'],
+             'extra': len(uit.get('extra') or [])}
     archief = [regel] + [a for a in archief if a.get('datum') != uit['datum']]
     archief.sort(key=lambda a: a['datum'], reverse=True)
     with open(pad, 'w', encoding='utf-8') as fh:
         json.dump({'aantal': len(archief), 'dagen': archief}, fh, ensure_ascii=False, indent=1)
+
+
+def wis_beelden(vandaag, nummers):
+    """Haalt de story, reel en Facebook-post van vandaag weg, zodat de workflow ze opnieuw maakt."""
+    for nr in nummers:
+        n = '' if nr == 1 else f'-{nr}'
+        for soort, ext in (('story', 'jpg'), ('reel', 'mp4'), ('facebook', 'jpg')):
+            pad = os.path.join(DOCS, 'deal-van-de-dag', f'{soort}-{vandaag.isoformat()}{n}.{ext}')
+            if os.path.exists(pad):
+                os.remove(pad)
 
 
 def main():
@@ -441,6 +495,21 @@ def main():
     if (oud.get('datum') == vandaag.isoformat() and oud.get('deal', {}).get('link') in links
             and oud['deal'].get('prijs_gecontroleerd')):
         print(f"Deal van de dag stond al: {oud['deal']['titel']}")
+        # extra deals die uit de feed verdwenen zijn vallen af; ontbreken er, dan zoeken we ze erbij
+        extra = [e for e in oud.get('extra') or [] if e.get('deal', {}).get('link') in links]
+        if len(extra) < AANTAL - 1:
+            al = [oud['deal']] + [e['deal'] for e in extra]
+            gekozen, logboek = kies_gecontroleerd(rangorde(deals, vandaag, geschiedenis[1:]),
+                                                  AANTAL - 1 - len(extra), al)
+            extra += extra_deals(gekozen)
+            if gekozen:  # de -2/-3 beelden horen nu misschien bij een andere deal
+                wis_beelden(vandaag, (2, 3))
+            if logboek:
+                schrijf_prijscheck(vandaag, [(d, None) for d in al] + gekozen, logboek)
+        oud['extra'] = extra
+        if geschiedenis:
+            geschiedenis[0]['extra'] = [{'sleutel': sleutel(e['deal']['titel']), 'land': e['deal']['land']}
+                                        for e in extra]
         zet_eigen_foto(oud)
         with open(pad_uit, 'w', encoding='utf-8') as fh:
             json.dump(oud, fh, ensure_ascii=False, indent=1)
@@ -449,36 +518,36 @@ def main():
     if geschiedenis and geschiedenis[0].get('datum') == vandaag.isoformat():
         geschiedenis = geschiedenis[1:]  # keuze van vandaag opnieuw maken (deal was uit de feed verdwenen)
 
-    (deal, vergelijking), logboek = kies_gecontroleerd(rangorde(deals, vandaag, geschiedenis))
-    with open(os.path.join(DOCS, 'prijscheck.json'), 'w', encoding='utf-8') as fh:
-        json.dump({'datum': vandaag.isoformat(), 'gekozen': deal['titel'] if deal else None, 'controles': logboek},
-                  fh, ensure_ascii=False, indent=1)
-    if not deal:
+    gekozen, logboek = kies_gecontroleerd(rangorde(deals, vandaag, geschiedenis))
+    schrijf_prijscheck(vandaag, gekozen, logboek)
+    if not gekozen:
         print('Geen deal gevonden waarvan de prijs op de site van de aanbieder klopt; '
               'deal-van-de-dag.json blijft zoals hij was.', file=sys.stderr)
         return
+    deal, vergelijking = gekozen[0]
     deal = dict(deal, land=land_van(deal), verzorging=deal.get('verzorging') or '')
+    extra = extra_deals(gekozen[1:])
     uit = {
         'datum': vandaag.isoformat(),
         'datum_tekst': f'{DAGNAMEN[vandaag.weekday()]} {vandaag.day} {MAANDEN[vandaag.month - 1]}',
         'bijgewerkt': datetime.now(timezone.utc).isoformat(timespec='minutes'),
         'deal': deal,
         'teksten': teksten(deal, vergelijking, vandaag.toordinal(), len(deals)),
+        'extra': extra,
         'geschiedenis': ([{'datum': vandaag.isoformat(), 'titel': deal['titel'], 'land': deal['land'],
-                           'sleutel': sleutel(deal['titel']), 'vz': vz_groep(deal), 'plaats': deal.get('plaats'), 'prijs': deal['prijs'], 'link': deal['link']}]
+                           'sleutel': sleutel(deal['titel']), 'vz': vz_groep(deal), 'plaats': deal.get('plaats'), 'prijs': deal['prijs'], 'link': deal['link'],
+                           'extra': [{'sleutel': sleutel(e['deal']['titel']), 'land': e['deal']['land']} for e in extra]}]
                          + geschiedenis)[:60],
     }
     zet_eigen_foto(uit)
     with open(pad_uit, 'w', encoding='utf-8') as fh:
         json.dump(uit, fh, ensure_ascii=False, indent=1)
     archiveer(uit)
-    # nieuwe deal gekozen: story, reel en Facebook-post van vandaag opnieuw laten maken
-    for soort in ('story', 'reel', 'facebook'):
-        for ext in ('jpg', 'mp4'):
-            oud_bestand = os.path.join(DOCS, 'deal-van-de-dag', f'{soort}-{vandaag.isoformat()}.{ext}')
-            if os.path.exists(oud_bestand):
-                os.remove(oud_bestand)
+    # nieuwe deals gekozen: story, reel en Facebook-posts van vandaag opnieuw laten maken
+    wis_beelden(vandaag, (1, 2, 3))
     print(f"Deal van de dag: {deal['titel']} ({deal['land']}) {euro(deal['prijs'])} bij {deal['aanbieder']}")
+    for e in extra:
+        print(f"Extra deal: {e['deal']['titel']} ({e['deal']['land']}) {euro(e['deal']['prijs'])} bij {e['deal']['aanbieder']}")
 
 
 if __name__ == '__main__':
