@@ -1,0 +1,38 @@
+name: Nieuwsbrief opnieuw
+
+# Handmatig starten (tabblad Actions > Nieuwsbrief opnieuw > Run workflow).
+# Maakt de nieuwsbrief van vandaag opnieuw op met de nieuwste opmaak, met dezelfde deals,
+# en zet hem als NIEUW CONCEPT in Mailchimp. Er wordt niets verstuurd; jij keurt hem goed.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deals
+  cancel-in-progress: false
+
+jobs:
+  opnieuw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Nieuwsbrief van vandaag opnieuw opmaken en als nieuw concept in Mailchimp zetten
+        env:
+          MAILCHIMP_KEY: ${{ secrets.MAILCHIMP_KEY }}
+          NIEUWSBRIEF_OPNIEUW: '1'
+        run: pip install --quiet pillow && python scripts/maak_nieuwsbrief.py
+      - name: Opslaan
+        run: |
+          git config user.name "deals-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/nieuwsbrief/
+          if git diff --cached --quiet; then echo "Geen wijzigingen"; exit 0; fi
+          git commit -m "Nieuwsbrief opnieuw opgemaakt $(date -u +%Y-%m-%d)"
+          for poging in 1 2 3; do git pull --rebase -X theirs origin main && git push && exit 0; sleep 5; done
+          exit 1

@@ -66,7 +66,7 @@ def inplannen(editie, vandaag, onderwerp, body, voorvertoning):
         'settings': {
             'subject_line': onderwerp[:150],
             'preview_text': voorvertoning[:150],
-            'title': f"Nieuwsbrief {editie['naam']} {vandaag.isoformat()}",
+            'title': f"Nieuwsbrief {editie['naam']} {vandaag.isoformat()}" + (' (nieuwe versie)' if os.environ.get('NIEUWSBRIEF_OPNIEUW') == '1' else ''),
             'from_name': 'Vakantiedeals voor jou',  # Silke: afzender altijd deze naam
             'reply_to': std.get('from_email'),
             'auto_footer': False,
