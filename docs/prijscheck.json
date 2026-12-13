@@ -1,43 +1,11 @@
 {
  "datum": "2026-12-13",
  "gekozen": "Pickalbatros Laguna Club Resort",
+ "extra": [
+  "Santa Rosa by P&V",
+  "Villa Jankuloski"
+ ],
  "controles": [
-  {
-   "status": "anders",
-   "url": "https://www.prijsvrij.nl/vakanties/egypte/rode-zee/sharks-bay/xperience-sea-breeze-resort",
-   "prijzen_op_site": [
-    427
-   ],
-   "titel": "Xperience Sea Breeze Resort",
-   "aanbieder": "Prijsvrij",
-   "feedprijs": 458,
-   "vertrek": "2027-06-15",
-   "dagen": 8
-  },
-  {
-   "status": "anders",
-   "url": "https://www.prijsvrij.nl/vakanties/dominicaanse-republiek/zuidkust/la-romana/bahia-principe-grand-la-romana",
-   "prijzen_op_site": [
-    1067
-   ],
-   "titel": "Bahia Principe Grand La Romana",
-   "aanbieder": "Prijsvrij",
-   "feedprijs": 1099,
-   "vertrek": "2027-09-16",
-   "dagen": 9
-  },
-  {
-   "status": "anders",
-   "url": "https://www.prijsvrij.nl/vakanties/egypte/rode-zee/sharm-el-sheikh/xperience-st-george-homestay",
-   "prijzen_op_site": [
-    438
-   ],
-   "titel": "Xperience St George Homestay",
-   "aanbieder": "Prijsvrij",
-   "feedprijs": 408,
-   "vertrek": "2027-03-10",
-   "dagen": 8
-  },
   {
    "status": "anders",
    "url": "https://www.vakantiediscounter.nl/spanje/canarische_eilanden/costa_calma/hotel_taimar?departuredate=2027-05-27&room=2_0_0&transporttype=VL&departureairport=AMS&boardingtype=HP&trip_duration=8",
@@ -50,15 +18,15 @@
   },
   {
    "status": "anders",
-   "url": "https://www.prijsvrij.nl/vakanties/egypte/rode-zee/hurghada/minamark-beach-resort",
+   "url": "https://www.prijsvrij.nl/vakanties/dominicaanse-republiek/zuidkust/la-romana/bahia-principe-grand-la-romana",
    "prijzen_op_site": [
-    437
+    1067
    ],
-   "titel": "Minamark Beach Resort",
+   "titel": "Bahia Principe Grand La Romana",
    "aanbieder": "Prijsvrij",
-   "feedprijs": 410,
-   "vertrek": "2027-03-08",
-   "dagen": 8
+   "feedprijs": 913,
+   "vertrek": "2027-09-16",
+   "dagen": 9
   },
   {
    "status": "anders",
@@ -74,38 +42,197 @@
   },
   {
    "status": "anders",
-   "url": "https://www.prijsvrij.nl/vakanties/egypte/rode-zee/sharm-el-sheikh/sharm-holidays-resort",
+   "url": "https://www.prijsvrij.nl/vakanties/spanje/costa-de-almeria/cabo-de-gata/cabogata-beach",
    "prijzen_op_site": [
-    444
+    345
    ],
-   "titel": "Sharm Holidays Resort",
+   "titel": "Cabogata Beach",
    "aanbieder": "Prijsvrij",
-   "feedprijs": 431,
-   "vertrek": "2027-06-08",
+   "feedprijs": 453,
+   "vertrek": "2027-05-18",
    "dagen": 8
   },
   {
    "status": "anders",
-   "url": "https://www.prijsvrij.nl/vakanties/egypte/rode-zee/hurghada/titanic-beach-spa-en-aquapark",
+   "url": "https://reisknaller.nl/vakantie/spanje/mallorca/cala-millor/bakour-garbi-cala-millor",
    "prijzen_op_site": [
-    120,
-    494
+    450
    ],
-   "titel": "Titanic Beach Spa en Aquapark",
+   "titel": "Bakour Garbí Cala Millor",
+   "aanbieder": "Reisknaller",
+   "feedprijs": 243,
+   "vertrek": "2027-10-05",
+   "dagen": 5
+  },
+  {
+   "status": "anders",
+   "url": "https://reisknaller.nl/vakantie/canarische-eilanden/tenerife/los-cristianos/paradise-park-fun-lifestyle-hotel",
+   "prijzen_op_site": [
+    450
+   ],
+   "titel": "Paradise Park Fun Lifestyle Hotel",
+   "aanbieder": "Reisknaller",
+   "feedprijs": 340,
+   "vertrek": "2027-06-15",
+   "dagen": 5
+  },
+  {
+   "status": "anders",
+   "url": "https://www.prijsvrij.nl/vakanties/dominicaanse-republiek/oostkust/punta-cana/royalton-splash-punta-cana",
+   "prijzen_op_site": [
+    1119
+   ],
+   "titel": "Royalton Splash Punta Cana",
    "aanbieder": "Prijsvrij",
-   "feedprijs": 429,
-   "vertrek": "2027-01-17",
+   "feedprijs": 975,
+   "vertrek": "2027-09-16",
+   "dagen": 9
+  },
+  {
+   "status": "anders",
+   "url": "https://www.prijsvrij.nl/vakanties/dominicaanse-republiek/oostkust/punta-cana/catalonia-bavaro",
+   "prijzen_op_site": [
+    1110
+   ],
+   "titel": "Catalonia Bavaro",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 995,
+   "vertrek": "2027-09-16",
+   "dagen": 9
+  },
+  {
+   "status": "weg",
+   "url": "https://www.vakantiediscounter.nl/bulgarije/burgas/sunny_beach/galeon_residence_spa?departuredate=2027-06-09&room=2_0_0&transporttype=VL&departureairport=LIL&boardingtype=LO&trip_duration=8",
+   "titel": "Galeon Residence Spa",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 329,
+   "vertrek": "2027-06-09",
    "dagen": 8
   },
   {
+   "status": "anders",
+   "url": "https://www.vakantiediscounter.nl/bulgarije/burgas/sveti_vlas/garden_of_eden?departuredate=2027-08-25&room=2_0_0&transporttype=VL&departureairport=LIL&boardingtype=LO&trip_duration=8",
+   "prijzen_op_site": [],
+   "titel": "Garden of Eden",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 349,
+   "vertrek": "2027-08-25",
+   "dagen": 8
+  },
+  {
+   "status": "anders",
+   "url": "https://www.prijsvrij.nl/vakanties/kroatie/istrie/rovinj/maistra-vestar-mobile-homes",
+   "prijzen_op_site": [
+    277
+   ],
+   "titel": "Maistra Vestar Mobile Homes",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 339,
+   "vertrek": "2027-09-21",
+   "dagen": 8
+  },
+  {
+   "status": "anders",
+   "url": "https://www.vakantiediscounter.nl/verenigde_arabische_emiraten/dubai/dubai/crowne_plaza_deira?departuredate=2027-01-03&room=2_0_0&transporttype=VL&departureairport=CRL&boardingtype=LG&trip_duration=10",
+   "prijzen_op_site": [],
+   "titel": "Crowne Plaza Deira",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 949,
+   "vertrek": "2027-01-03",
+   "dagen": 10
+  },
+  {
+   "status": "anders",
+   "url": "https://www.prijsvrij.nl/vakanties/verenigde-arabische-emiraten/fujairah/fujairah/fairmont-fujairah",
+   "prijzen_op_site": [
+    770
+   ],
+   "titel": "Fairmont Fujairah",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 885,
+   "vertrek": "2027-06-01",
+   "dagen": 10
+  },
+  {
+   "status": "anders",
+   "url": "https://www.prijsvrij.nl/vakanties/polen/krakau/krakau/radisson-blu-krakow",
+   "prijzen_op_site": [
+    172
+   ],
+   "titel": "Radisson Blu Krakow",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 213,
+   "vertrek": "2027-01-11",
+   "dagen": 4
+  },
+  {
    "status": "ok",
-   "url": "https://www.corendon.nl/egypte/rode-zee/sharm-el-sheikh/nabq-bay/pickalbatros-laguna-club-resort#14237.SHLAC.AMSSSH.230127.7.DZG-A..",
-   "prijs_op_site": 431,
-   "foto_site": "https://images.ctfassets.net/g8yn6gjj7q12/780a4314-1b24-4c74-be3a-edeef6cd14b0/ae05cc6371679eba102a882a07449005/001.png?w=1600&fm=jpg&q=80",
-   "titel": "Pickalbatros Laguna Club Resort",
+   "url": "https://www.corendon.nl/spanje/costa-brava/lloret-de-mar/santa-rosa-by-p-v#13848.LBSAN.EINBCN.041027.7.DZ-U..",
+   "prijs_op_site": 268,
+   "foto_site": "https://images.ctfassets.net/g8yn6gjj7q12/35fef7fc-e8e0-4ef5-8119-b1de5c61d394/dce2860fb66784180237ba5ae87a84b8/001.jpg?w=1600&fm=jpg&q=80",
+   "titel": "Santa Rosa by P&V",
    "aanbieder": "Corendon",
-   "feedprijs": 431,
-   "vertrek": "2027-01-23",
+   "feedprijs": 268,
+   "vertrek": "2027-10-04",
+   "dagen": 8
+  },
+  {
+   "status": "anders",
+   "url": "https://www.prijsvrij.nl/vakanties/zwitserland/geneve/geneve/les-nations",
+   "prijzen_op_site": [
+    507
+   ],
+   "titel": "Les Nations",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 590,
+   "vertrek": "2027-01-01",
+   "dagen": 8
+  },
+  {
+   "status": "anders",
+   "url": "https://www.prijsvrij.nl/vakanties/bulgarije/zwarte-zeekust/zonnestrand-sunny-beach/helena-park",
+   "prijzen_op_site": [
+    428
+   ],
+   "titel": "Helena Park",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 464,
+   "vertrek": "2027-09-26",
+   "dagen": 8
+  },
+  {
+   "status": "anders",
+   "url": "https://www.prijsvrij.nl/vakanties/dominicaanse-republiek/oostkust/punta-cana/iberostar-waves-punta-cana",
+   "prijzen_op_site": [
+    1165
+   ],
+   "titel": "Iberostar Waves Punta Cana",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 1024,
+   "vertrek": "2027-09-16",
+   "dagen": 9
+  },
+  {
+   "status": "anders",
+   "url": "https://www.prijsvrij.nl/vakanties/dominicaanse-republiek/oostkust/miches/viva-miches-by-wyndham",
+   "prijzen_op_site": [
+    1128
+   ],
+   "titel": "Viva Miches by Wyndham",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 1031,
+   "vertrek": "2027-09-16",
+   "dagen": 9
+  },
+  {
+   "status": "ok",
+   "url": "https://www.corendon.nl/macedonie/meer-van-ohrid/ohrid-stad/villa-jankuloski#8255.OHJAN.AMSOHD.270627.7.D1-F..",
+   "prijs_op_site": 445,
+   "foto_site": "https://images.ctfassets.net/g8yn6gjj7q12/36f652b8-ccd3-4cf5-bd68-b1152762b61b/3381ce8a6b20d25a29173df3b64b141e/001.jpg?w=1600&fm=jpg&q=80",
+   "titel": "Villa Jankuloski",
+   "aanbieder": "Corendon",
+   "feedprijs": 445,
+   "vertrek": "2027-06-27",
    "dagen": 8
   }
  ]
