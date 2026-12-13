@@ -173,7 +173,16 @@ def maak(j):
     # bestemming groot in hoofdletters (zo nodig over twee regels)
     titel = d['land'].upper()
     f_titel = passend(draw, titel, True, 170, B - 120, minimaal=110)
-    rijen = [titel] if draw.textlength(titel, font=f_titel) <= B - 120 else regels(draw, titel, f_titel, B - 120)[:2]
+    rijen = [titel]
+    if draw.textlength(titel, font=f_titel) > B - 120:
+        # lange landnaam (bijv. NOORD-MACEDONIË): over twee regels, ook bij een streepje; past het dan
+        # nog niet, of is het één lang woord, dan wordt de letter kleiner tot hij op de foto past
+        delen = titel.replace('-', '- ').split()
+        if len(delen) > 1:
+            midden = min(range(1, len(delen)), key=lambda i: abs(len(''.join(delen[:i])) - len(''.join(delen[i:]))))
+            rijen = [' '.join(delen[:midden]).replace('- ', '-'), ' '.join(delen[midden:]).replace('- ', '-')]
+        langste = max(rijen, key=lambda r: draw.textlength(r, font=f_titel))
+        f_titel = passend(draw, langste, True, f_titel.size, B - 120, minimaal=50)
     y = 560
     for r in rijen:
         schaduwtekst(doek, ((B - draw.textlength(r, font=f_titel)) / 2, y), r, f_titel)
