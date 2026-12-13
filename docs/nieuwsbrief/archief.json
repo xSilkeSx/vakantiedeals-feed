@@ -1,0 +1,51 @@
+[
+ {
+  "datum": "2026-12-13",
+  "editie": "zondag",
+  "bestand": "2026-12-13",
+  "onderwerp": "Plan je volgende vakantie: verre reizen en vroegboekdeals vanaf €268",
+  "pubdate": "Sun, 13 Dec 2026 06:25:29 +0000",
+  "hotels": [
+   "sunrise",
+   "nikolasvillas",
+   "santarosapv",
+   "villajankuloski",
+   "sileks",
+   "reginapalm"
+  ],
+  "deals": [
+   {
+    "titel": "Sunrise Resort Hotel",
+    "aanbieder": "Corendon",
+    "prijs": 421
+   },
+   {
+    "titel": "Nikolas Villas",
+    "aanbieder": "Corendon",
+    "prijs": 268
+   },
+   {
+    "titel": "Santa Rosa by P&V",
+    "aanbieder": "Corendon",
+    "prijs": 268
+   },
+   {
+    "titel": "Villa Jankuloski",
+    "aanbieder": "Corendon",
+    "prijs": 445
+   },
+   {
+    "titel": "Sileks Hotel",
+    "aanbieder": "Corendon",
+    "prijs": 445
+   },
+   {
+    "titel": "Regina Palm Resort",
+    "aanbieder": "Corendon",
+    "prijs": 451
+   }
+  ],
+  "controles": 14,
+  "campagne": "dca078cbf0"
+ }
+]

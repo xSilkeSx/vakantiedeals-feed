@@ -1,38 +1,111 @@
 {
- "datum": "2026-12-12",
- "gekozen": "Sunrise Resort Hotel",
+ "datum": "2026-12-13",
+ "gekozen": "Pickalbatros Laguna Club Resort",
  "controles": [
   {
    "status": "anders",
-   "url": "https://www.vakantiediscounter.nl/oostenrijk/tirol/westendorf/residenz_illyrica_tirol?departuredate=2027-04-24&room=2_0_0&transporttype=VL&departureairport=AMS&boardingtype=LG&trip_duration=8",
-   "prijzen_op_site": [],
-   "titel": "Residenz Illyrica Tirol",
-   "aanbieder": "de VakantieDiscounter",
-   "feedprijs": 516,
-   "vertrek": "2027-04-24",
+   "url": "https://www.prijsvrij.nl/vakanties/egypte/rode-zee/sharks-bay/xperience-sea-breeze-resort",
+   "prijzen_op_site": [
+    427
+   ],
+   "titel": "Xperience Sea Breeze Resort",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 458,
+   "vertrek": "2027-06-15",
    "dagen": 8
   },
   {
    "status": "anders",
-   "url": "https://www.prijsvrij.nl/vakanties/spanje/costa-de-almeria/cabo-de-gata/cabogata-beach",
+   "url": "https://www.prijsvrij.nl/vakanties/dominicaanse-republiek/zuidkust/la-romana/bahia-principe-grand-la-romana",
    "prijzen_op_site": [
-    345
+    1067
    ],
-   "titel": "Cabogata Beach",
+   "titel": "Bahia Principe Grand La Romana",
    "aanbieder": "Prijsvrij",
-   "feedprijs": 453,
-   "vertrek": "2027-05-15",
+   "feedprijs": 1099,
+   "vertrek": "2027-09-16",
+   "dagen": 9
+  },
+  {
+   "status": "anders",
+   "url": "https://www.prijsvrij.nl/vakanties/egypte/rode-zee/sharm-el-sheikh/xperience-st-george-homestay",
+   "prijzen_op_site": [
+    438
+   ],
+   "titel": "Xperience St George Homestay",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 408,
+   "vertrek": "2027-03-10",
+   "dagen": 8
+  },
+  {
+   "status": "anders",
+   "url": "https://www.vakantiediscounter.nl/spanje/canarische_eilanden/costa_calma/hotel_taimar?departuredate=2027-05-27&room=2_0_0&transporttype=VL&departureairport=AMS&boardingtype=HP&trip_duration=8",
+   "prijzen_op_site": [],
+   "titel": "Hotel Taimar",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 495,
+   "vertrek": "2027-05-27",
+   "dagen": 8
+  },
+  {
+   "status": "anders",
+   "url": "https://www.prijsvrij.nl/vakanties/egypte/rode-zee/hurghada/minamark-beach-resort",
+   "prijzen_op_site": [
+    437
+   ],
+   "titel": "Minamark Beach Resort",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 410,
+   "vertrek": "2027-03-08",
+   "dagen": 8
+  },
+  {
+   "status": "anders",
+   "url": "https://www.prijsvrij.nl/vakanties/tunesie/golf-van-hammamet/sousse/sousse-palace-hotel-en-spa",
+   "prijzen_op_site": [
+    539
+   ],
+   "titel": "Sousse Palace Hotel en Spa",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 554,
+   "vertrek": "2027-09-18",
+   "dagen": 9
+  },
+  {
+   "status": "anders",
+   "url": "https://www.prijsvrij.nl/vakanties/egypte/rode-zee/sharm-el-sheikh/sharm-holidays-resort",
+   "prijzen_op_site": [
+    444
+   ],
+   "titel": "Sharm Holidays Resort",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 431,
+   "vertrek": "2027-06-08",
+   "dagen": 8
+  },
+  {
+   "status": "anders",
+   "url": "https://www.prijsvrij.nl/vakanties/egypte/rode-zee/hurghada/titanic-beach-spa-en-aquapark",
+   "prijzen_op_site": [
+    120,
+    494
+   ],
+   "titel": "Titanic Beach Spa en Aquapark",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 429,
+   "vertrek": "2027-01-17",
    "dagen": 8
   },
   {
    "status": "ok",
-   "url": "https://www.corendon.nl/griekenland/lesbos/eftalou/sunrise-resort-hotel#3872.LESUH.AMSMJT.290927.7.DE-F..",
-   "prijs_op_site": 421,
-   "foto_site": "https://images.ctfassets.net/g8yn6gjj7q12/f78996d4-f7c0-4128-8dd8-73dbd7df117b/6ca661a3b4caf22b70da803d846539ed/002.jpg?w=1600&fm=jpg&q=80",
-   "titel": "Sunrise Resort Hotel",
+   "url": "https://www.corendon.nl/egypte/rode-zee/sharm-el-sheikh/nabq-bay/pickalbatros-laguna-club-resort#14237.SHLAC.AMSSSH.230127.7.DZG-A..",
+   "prijs_op_site": 431,
+   "foto_site": "https://images.ctfassets.net/g8yn6gjj7q12/780a4314-1b24-4c74-be3a-edeef6cd14b0/ae05cc6371679eba102a882a07449005/001.png?w=1600&fm=jpg&q=80",
+   "titel": "Pickalbatros Laguna Club Resort",
    "aanbieder": "Corendon",
-   "feedprijs": 421,
-   "vertrek": "2027-09-29",
+   "feedprijs": 431,
+   "vertrek": "2027-01-23",
    "dagen": 8
   }
  ]

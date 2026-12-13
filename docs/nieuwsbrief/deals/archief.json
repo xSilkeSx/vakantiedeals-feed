@@ -1,0 +1,76 @@
+{
+ "deals": [
+  {
+   "id": "2026-12-13-1",
+   "datum": "2026-12-13",
+   "titel": "Sunrise Resort Hotel",
+   "land": "Griekenland",
+   "plaats": "Eftalou",
+   "dagen": 8,
+   "verzorging": "Logies en ontbijt",
+   "prijs": 421,
+   "foto": "https://images.ctfassets.net/g8yn6gjj7q12/f78996d4-f7c0-4128-8dd8-73dbd7df117b/6ca661a3b4caf22b70da803d846539ed/002.jpg?w=1600&fm=jpg&q=80",
+   "vertrek": "2027-09-29"
+  },
+  {
+   "id": "2026-12-13-2",
+   "datum": "2026-12-13",
+   "titel": "Nikolas Villas",
+   "land": "Griekenland",
+   "plaats": "Chersonissos",
+   "dagen": 8,
+   "verzorging": "Logies",
+   "prijs": 268,
+   "foto": "https://images.ctfassets.net/g8yn6gjj7q12/23b37ba4-ebd3-4ec6-b22d-655569368844/ca237b2928ef812c67ffd09ec67cbc25/001.jpg?w=1600&fm=jpg&q=80",
+   "vertrek": "2027-05-27"
+  },
+  {
+   "id": "2026-12-13-3",
+   "datum": "2026-12-13",
+   "titel": "Santa Rosa by P&V",
+   "land": "Spanje",
+   "plaats": "Lloret de Mar",
+   "dagen": 8,
+   "verzorging": "Logies",
+   "prijs": 268,
+   "foto": "https://images.ctfassets.net/g8yn6gjj7q12/35fef7fc-e8e0-4ef5-8119-b1de5c61d394/dce2860fb66784180237ba5ae87a84b8/001.jpg?w=1600&fm=jpg&q=80",
+   "vertrek": "2027-10-04"
+  },
+  {
+   "id": "2026-12-13-4",
+   "datum": "2026-12-13",
+   "titel": "Villa Jankuloski",
+   "land": "Noord-Macedonië",
+   "plaats": "Ohrid-Stad",
+   "dagen": 8,
+   "verzorging": "Logies en ontbijt",
+   "prijs": 445,
+   "foto": "https://images.ctfassets.net/g8yn6gjj7q12/36f652b8-ccd3-4cf5-bd68-b1152762b61b/3381ce8a6b20d25a29173df3b64b141e/001.jpg?w=1600&fm=jpg&q=80",
+   "vertrek": "2027-06-27"
+  },
+  {
+   "id": "2026-12-13-5",
+   "datum": "2026-12-13",
+   "titel": "Sileks Hotel",
+   "land": "Noord-Macedonië",
+   "plaats": "Ohrid-Stad",
+   "dagen": 8,
+   "verzorging": "Logies en ontbijt",
+   "prijs": 445,
+   "foto": "https://images.ctfassets.net/g8yn6gjj7q12/12e0df4b-cf16-428c-96bf-a4cc15c881d2/65597f1e522185f21cea9b487fed104a/001.JPG?w=1600&fm=jpg&q=80",
+   "vertrek": "2027-06-27"
+  },
+  {
+   "id": "2026-12-13-6",
+   "datum": "2026-12-13",
+   "titel": "Regina Palm Resort",
+   "land": "Albanië",
+   "plaats": "Vlorë",
+   "dagen": 8,
+   "verzorging": "Logies en ontbijt",
+   "prijs": 451,
+   "foto": "https://images.ctfassets.net/g8yn6gjj7q12/ebd8a9ff-07b2-4c08-a001-7353a481e830/f50dc80efd66501a5f3248e88492bf18/001.jpg?w=1600&fm=jpg&q=80",
+   "vertrek": "2027-04-16"
+  }
+ ]
+}

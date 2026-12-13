@@ -1,6 +1,18 @@
 {
- "aantal": 4,
+ "aantal": 5,
  "dagen": [
+  {
+   "datum": "2026-12-13",
+   "titel": "Pickalbatros Laguna Club Resort",
+   "plaats": "Nabq Bay",
+   "land": "Egypte",
+   "prijs": 431,
+   "dagen": 8,
+   "sterren": 5,
+   "verzorging": "All inclusive",
+   "vertrek": "2027-01-23",
+   "foto": "https://images.ctfassets.net/g8yn6gjj7q12/780a4314-1b24-4c74-be3a-edeef6cd14b0/ae05cc6371679eba102a882a07449005/001.png?w=1600&fm=jpg&q=80"
+  },
   {
    "datum": "2026-12-12",
    "titel": "Sunrise Resort Hotel",
