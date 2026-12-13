@@ -134,8 +134,8 @@ ROZE, ZACHTGEEL, ZACHTBLAUW = '#e8603c', '#fff6db', '#eef7fb'
 
 THEMA_KNOPPEN = [
     ('☀️ Zonvakanties', f'{SITE}/vakanties/zonvakanties'),
-    ('⏰ Last minute', f'{SITE}/vakanties/last-minute'),
-    ('🍹 All inclusive', f'{SITE}/vakanties/all-inclusive'),
+    ('⏰ Last minute', f'{SITE}/vakanties/last-minutes'),
+    ('🍹 All inclusive', f'{SITE}/vakanties/all-inclusives'),
     ('🌴 Verre reizen', f'{SITE}/vakanties/verre-reizen'),
 ]
 
