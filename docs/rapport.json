@@ -1,5 +1,5 @@
 {
- "bijgewerkt": "2026-12-13T12:48+00:00",
+ "bijgewerkt": "2026-12-13T12:59+00:00",
  "feeds": [
   {
    "naam": "Prijsvrij",
@@ -1550,15 +1550,15 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "12843",
-    "name": "Trek-in",
+    "product id": "38544",
+    "name": "Comfortplaats Compact",
     "currency": "EUR",
-    "price": "283.40",
-    "description": "Innovatief en duurzaam!",
+    "price": "81.20",
+    "description": "De Comfortplaats Compact is een kleinere kampeerplaats, geschikt voor een tent.",
     "producturl": "https://www.beerzebulten.nl/tt?tt=33501_1829013_466779_productfeed&r=https%3A%2F",
-    "imageurl": "https://cdn.bookingexperts.com/uploads/image/image/205209/cover_0J7A3373-2.jpg",
-    "categories": "Other",
-    "descriptionlong": "<p>Met zijn opvallende vormgeving, natuurlijke uitstraling en grote ramen heeft ",
+    "imageurl": "https://cdn.bookingexperts.com/uploads/image/image/826709/cover_BarbaraTrienen__",
+    "categories": "Pitch",
+    "descriptionlong": "<p>Met je tent op pad en niet meer nodig dan een fijne kampeerplek? De Comfortpl",
     "isocodedeparture": "NL",
     "isocodearrival": "NL",
     "region": "Overijssel",
@@ -1567,11 +1567,11 @@
     "latitude": "52.51181880000001",
     "longitude": "6.5461196",
     "country": "Nederland",
-    "accommodationtype": "HUI",
+    "accommodationtype": "CAM",
     "unittype": "STN",
     "servicetype": "DV",
     "transporttype": "ev",
-    "categorypath": "Other",
+    "categorypath": "Pitch",
     "petsallowed": "false",
     "flightincluded": "false",
     "busincluded": "false",
@@ -1585,11 +1585,11 @@
     "rating": "10",
     "lastminute": "false",
     "minpersons": "1",
-    "maxpersons": "4",
+    "maxpersons": "6",
     "pricetype": "Totaalprijs op basis van een tweepersoons bezetting",
     "durationtype": "Nachten",
     "campaignid": "33501",
-    "productid": "12843"
+    "productid": "38544"
    },
    "voorbeelden": {
     "stars": [
@@ -1953,7 +1953,7 @@
   {
    "naam": "auto",
    "rijen": 2861,
-   "deals": 343,
+   "deals": 342,
    "kolommen": [
     "product id",
     "name",
@@ -2003,64 +2003,64 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "12455",
-    "name": "Fly & Go Kaila Beach Hotel",
+    "product id": "12575",
+    "name": "Atak Apart Hotel",
     "currency": "EUR",
-    "price": "490.00",
-    "description": "Reisperiode: 02/04/2027 • 4 nachten\nVertrek: AMS → AYT\nVerzorging: All Inclusive",
+    "price": "300.00",
+    "description": "Reisperiode: 02/04/2027 • 4 nachten\nVertrek: AMS → AYT\nVerzorging: Logies en ont",
     "producturl": "https://referral.corendon.nl/c?c=38108&m=2315769&a=466779&r=&u=https%3A%2F%2Fwww",
-    "imageurl": "https://images.corendonresources.com/L1E12455A2W0H0.jpg?v=260914160355",
-    "accommodationcode": "ALKRKF",
-    "accommodationtype": "Hotel",
-    "city": "Oba",
+    "imageurl": "https://images.corendonresources.com/L1E12575A2W0H0.jpg?v=240606093458",
+    "accommodationcode": "ALATA",
+    "accommodationtype": "Appartement",
+    "city": "Alanya-Centrum",
     "country": "Turkije",
     "departuredate": "02/04/2027",
-    "descriptionlong": "Reisperiode: 02/04/2027 • 4 nachten\nVertrek: AMS → AYT\nVerzorging: All Inclusive",
+    "descriptionlong": "Reisperiode: 02/04/2027 • 4 nachten\nVertrek: AMS → AYT\nVerzorging: Logies en ont",
     "duration": "5",
     "durationtype": "dagen",
-    "extrainfo": "2-persoonskamer Standaard",
+    "extrainfo": "2-kamerappartement",
     "flightincluded": "true",
     "iatadeparture": "AMS",
     "isocodedeparture": "NL",
-    "productimage_1": "https://images.corendonresources.com/L1E12455A3W0H0.jpg?v=260914160123",
-    "productimage_10": "https://images.corendonresources.com/L1E12455A12W0H0.jpg?v=260914160131",
-    "productimage_11": "https://images.corendonresources.com/L1E12455A13W0H0.jpg?v=260914160154",
-    "productimage_12": "https://images.corendonresources.com/L1E12455A14W0H0.jpg?v=260914160148",
-    "productimage_2": "https://images.corendonresources.com/L1E12455A4W0H0.jpg?v=260914160140",
-    "productimage_3": "https://images.corendonresources.com/L1E12455A5W0H0.jpg?v=260914160122",
-    "productimage_4": "https://images.corendonresources.com/L1E12455A6W0H0.jpg?v=260914160124",
-    "productimage_5": "https://images.corendonresources.com/L1E12455A7W0H0.jpg?v=260914160214",
-    "productimage_6": "https://images.corendonresources.com/L1E12455A8W0H0.jpg?v=260914160141",
-    "productimage_7": "https://images.corendonresources.com/L1E12455A9W0H0.jpg?v=260914160154",
-    "productimage_8": "https://images.corendonresources.com/L1E12455A10W0H0.jpg?v=260914160204",
-    "productimage_9": "https://images.corendonresources.com/L1E12455A11W0H0.jpg?v=260914160135",
+    "productimage_1": "https://images.corendonresources.com/L1E12575A3W0H0.jpg?v=240606093440",
+    "productimage_10": "https://images.corendonresources.com/L1E12575A12W0H0.jpg?v=240606093527",
+    "productimage_11": "https://images.corendonresources.com/L1E12575A13W0H0.jpg?v=240606093532",
+    "productimage_12": "https://images.corendonresources.com/L1E12575A14W0H0.jpg?v=240606093531",
+    "productimage_2": "https://images.corendonresources.com/L1E12575A4W0H0.jpg?v=240606093454",
+    "productimage_3": "https://images.corendonresources.com/L1E12575A5W0H0.jpg?v=240606093452",
+    "productimage_4": "https://images.corendonresources.com/L1E12575A6W0H0.jpg?v=240606093446",
+    "productimage_5": "https://images.corendonresources.com/L1E12575A7W0H0.jpg?v=240606093504",
+    "productimage_6": "https://images.corendonresources.com/L1E12575A8W0H0.jpg?v=240606093506",
+    "productimage_7": "https://images.corendonresources.com/L1E12575A9W0H0.jpg?v=240606093520",
+    "productimage_8": "https://images.corendonresources.com/L1E12575A10W0H0.jpg?v=240606093509",
+    "productimage_9": "https://images.corendonresources.com/L1E12575A11W0H0.jpg?v=240606093520",
     "province": "Turkse Riviera",
     "region": "Alanya",
-    "servicetype": "All Inclusive",
+    "servicetype": "Logies en ontbijt",
     "iataarrival": "AYT",
     "lastminute": "false",
-    "descriptionshort": "Kaila Beach Hotel is een modern 5-sterrenhotel in de populaire wijk Oba, direct ",
-    "latitude": "36.53106",
-    "longitude": "32.04212",
+    "descriptionshort": "Midden in het gezellige Alanya en op loopafstand van het populaire Kleopatra-str",
+    "latitude": "36.55521",
+    "longitude": "31.97890",
     "onlyadult": "false",
-    "rating": "8,4",
-    "stars": "5",
+    "rating": "7,3",
+    "stars": "3",
     "departureairport": "AMS",
-    "aquafun": "True",
+    "aquafun": "False",
     "campaignid": "38108",
-    "productid": "12455",
-    "productimage1": "https://images.corendonresources.com/L1E12455A3W0H0.jpg?v=260914160123",
-    "productimage10": "https://images.corendonresources.com/L1E12455A12W0H0.jpg?v=260914160131",
-    "productimage11": "https://images.corendonresources.com/L1E12455A13W0H0.jpg?v=260914160154",
-    "productimage12": "https://images.corendonresources.com/L1E12455A14W0H0.jpg?v=260914160148",
-    "productimage2": "https://images.corendonresources.com/L1E12455A4W0H0.jpg?v=260914160140",
-    "productimage3": "https://images.corendonresources.com/L1E12455A5W0H0.jpg?v=260914160122",
-    "productimage4": "https://images.corendonresources.com/L1E12455A6W0H0.jpg?v=260914160124",
-    "productimage5": "https://images.corendonresources.com/L1E12455A7W0H0.jpg?v=260914160214",
-    "productimage6": "https://images.corendonresources.com/L1E12455A8W0H0.jpg?v=260914160141",
-    "productimage7": "https://images.corendonresources.com/L1E12455A9W0H0.jpg?v=260914160154",
-    "productimage8": "https://images.corendonresources.com/L1E12455A10W0H0.jpg?v=260914160204",
-    "productimage9": "https://images.corendonresources.com/L1E12455A11W0H0.jpg?v=260914160135"
+    "productid": "12575",
+    "productimage1": "https://images.corendonresources.com/L1E12575A3W0H0.jpg?v=240606093440",
+    "productimage10": "https://images.corendonresources.com/L1E12575A12W0H0.jpg?v=240606093527",
+    "productimage11": "https://images.corendonresources.com/L1E12575A13W0H0.jpg?v=240606093532",
+    "productimage12": "https://images.corendonresources.com/L1E12575A14W0H0.jpg?v=240606093531",
+    "productimage2": "https://images.corendonresources.com/L1E12575A4W0H0.jpg?v=240606093454",
+    "productimage3": "https://images.corendonresources.com/L1E12575A5W0H0.jpg?v=240606093452",
+    "productimage4": "https://images.corendonresources.com/L1E12575A6W0H0.jpg?v=240606093446",
+    "productimage5": "https://images.corendonresources.com/L1E12575A7W0H0.jpg?v=240606093504",
+    "productimage6": "https://images.corendonresources.com/L1E12575A8W0H0.jpg?v=240606093506",
+    "productimage7": "https://images.corendonresources.com/L1E12575A9W0H0.jpg?v=240606093520",
+    "productimage8": "https://images.corendonresources.com/L1E12575A10W0H0.jpg?v=240606093509",
+    "productimage9": "https://images.corendonresources.com/L1E12575A11W0H0.jpg?v=240606093520"
    },
    "voorbeelden": {
     "stars": [
@@ -2246,7 +2246,7 @@
   {
    "naam": "auto",
    "rijen": 21049,
-   "deals": 656,
+   "deals": 657,
    "kolommen": [
     "product id",
     "name",
@@ -2288,26 +2288,28 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "371290",
-    "name": "Europalace",
+    "product id": "334584",
+    "name": "Admiral",
     "currency": "EUR",
-    "price": "607.00",
+    "price": "268.00",
+    "description": "Verblijven in een aangename accommodatie in Wenen? Admiral is een comfortabel 3-",
     "producturl": "https://www.d-reizen.nl/opvakantie/index.aspx/?tt=37700_2243911_466779_productfe",
-    "imageurl": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/7SIHD2H1GG37MFDYV1Y",
-    "categories": "Zonvakantie",
-    "accommodationtype": "Aparthotel",
-    "departuredate": "2027-01-06T00:00:00",
-    "duration": "8",
-    "facilities": "Zwembad Zandstrand Jacuzzi Restaurants Wifi Zonneterras Liften Receptie Minimark",
-    "imageurl_large": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/7SIHD2H1GG37MFDYV1Y",
-    "imageurl_small": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/7SIHD2H1GG37MFDYV1Y",
+    "imageurl": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/C6KS1EFYQ7MMXLHJY1N",
+    "categories": "Stedentrips",
+    "accommodationtype": "Hotel",
+    "departuredate": "2027-03-02T00:00:00",
+    "duration": "5",
+    "facilities": "Centrale ligging Lift Receptie Kluisje Lounge",
+    "imageurl_large": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/C6KS1EFYQ7MMXLHJY1N",
+    "imageurl_small": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/C6KS1EFYQ7MMXLHJY1N",
     "rating": "7.8",
-    "region": "Gran Canaria",
-    "servicetype": "HB",
+    "region": "Wenen",
+    "servicetype": "LG",
     "stars": "3",
     "childfriendly": "false",
     "transporttype": "vl",
-    "airport": "CRL",
+    "airport": "CGN",
+    "subsubcategories": "wintersport",
     "adultsonly": "false",
     "allinclusive": "false",
     "boutique": "false",
@@ -2319,14 +2321,14 @@
     "splashkids": "false",
     "ultimateluxury": "false",
     "waterpark": "false",
-    "features": "Bijkleuren op het zonneterras",
-    "city": "Playa Del Ingles",
-    "country": "Spanje",
-    "isocodedeparture": "CRL",
+    "features": "Gezellig samenkomen in de lounge",
+    "city": "Wenen",
+    "country": "Oostenrijk",
+    "isocodedeparture": "CGN",
     "campaignid": "37700",
-    "productid": "371290",
-    "imageurllarge": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/7SIHD2H1GG37MFDYV1Y",
-    "imageurlsmall": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/7SIHD2H1GG37MFDYV1Y"
+    "productid": "334584",
+    "imageurllarge": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/C6KS1EFYQ7MMXLHJY1N",
+    "imageurlsmall": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/C6KS1EFYQ7MMXLHJY1N"
    },
    "voorbeelden": {
     "stars": [
@@ -2377,10 +2379,6 @@
       601
      ],
      [
-      "Verenigde Arabische Emiraten",
-      554
-     ],
-     [
       "Groot-Brittannie",
       549
      ],
@@ -2389,16 +2387,20 @@
       546
      ],
      [
-      "Egypte",
-      445
-     ],
-     [
       "Kroatie",
       411
      ],
      [
       "Verenigde Staten",
       410
+     ],
+     [
+      "Oostenrijk",
+      408
+     ],
+     [
+      "Duitsland",
+      407
      ]
     ],
     "duration": [
@@ -2507,7 +2509,7 @@
       15
      ],
      [
-      "Chalet",
+      "Pension",
       8
      ]
     ],
@@ -2875,6 +2877,7 @@
     "continent",
     "country",
     "departuredate",
+    "description",
     "duration",
     "durationtype",
     "facilities",
@@ -2898,31 +2901,34 @@
     "value"
    ],
    "voorbeeldrij": {
-    "id": "2437",
+    "id": "5",
     "campaignid": "36474",
-    "name": "Hotel Perla Marina",
-    "price": "290.00",
+    "name": "Aladdin Beach Resort",
+    "price": "428.29",
     "url": "https://reisknaller.nl/reizen/?tt=36474_2386688_466779_productfeed&r=https%3A%2F",
-    "image": "https://static.reisknaller.nl/2437/000544a_hb_p_007_original_prod.jpg",
-    "category": "spanje > andalusie > nerja",
-    "categorypath": "spanje > andalusie > nerja",
-    "value": "spanje > andalusie > nerja",
-    "city": "Nerja",
+    "image": "https://static.reisknaller.nl/5/aladdin-beach-resort-hurghada-01.jpg",
+    "description": "<span itemprop=\"description\"><h3> Ligging</h3><p>Dit appartementencomplex ligt i",
+    "category": "egypte > rode-zee > hurghada",
+    "categorypath": "egypte > rode-zee > hurghada",
+    "value": "egypte > rode-zee > hurghada",
+    "city": "Hurghada",
     "continent": "Europa",
-    "country": "Spanje",
-    "departuredate": "2027-02-28",
+    "country": "Egypte",
+    "departuredate": "2027-02-15",
     "duration": "5",
     "durationtype": "dagen",
+    "facilities": "Sauna",
     "flightincluded": "1",
-    "isocodearrival": "ES",
+    "isocodearrival": "EG",
     "isocodedeparture": "NL",
-    "latitude": "Unknown",
-    "longitude": "Unknown",
+    "latitude": "27.106086",
+    "longitude": "33.829103",
     "minpersons": "2",
-    "province": "Andalusië",
-    "rating": "8",
-    "region": "Andalusië",
-    "servicetype": "Unknown",
+    "province": "Rode Zee",
+    "rating": "8.2",
+    "region": "Rode Zee",
+    "servicetype": "All Inclusive",
+    "stars": "4",
     "transporttype": "vl"
    },
    "voorbeelden": {
@@ -3016,52 +3022,52 @@
     ],
     "category": [
      [
-      "spanje > andalusie > sevilla",
-      108
+      "griekenland > attica-athene-en-omgeving ",
+      239
      ],
      [
-      "canarische-eilanden > gran-canaria > pla",
-      106
+      "bulgarije > bulgaarse-riviera-het-zuiden",
+      153
      ],
      [
-      "canarische-eilanden > fuerteventura > co",
-      57
+      "bulgarije > bulgaarse-riviera-het-noorde",
+      93
      ],
      [
-      "canarische-eilanden > gran-canaria > las",
-      53
+      "egypte > rode-zee > hurghada",
+      90
      ],
      [
-      "canarische-eilanden > gran-canaria > pue",
-      42
+      "egypte > sinai > sharm-el-sheikh",
+      87
      ],
      [
-      "canarische-eilanden > gran-canaria > mas",
-      38
+      "egypte > cairo > cairo",
+      45
      ],
      [
-      "spanje > costa-del-sol > benalmadena",
-      35
+      "bulgarije > sofia-en-omgeving > sofia",
+      40
      ],
      [
-      "spanje > ibiza > ibiza-stad",
-      30
+      "dominican-republic > oostkust > punta-ca",
+      32
      ],
      [
-      "spanje > andalusie > nerja",
-      26
+      "dominican-republic > oostkust > playa-ba",
+      20
      ],
      [
-      "canarische-eilanden > fuerteventura > ca",
-      25
+      "egypte > rode-zee > el-gouna",
+      17
      ],
      [
-      "spanje > ibiza > santa-eulalia",
-      25
+      "egypte > rode-zee > el-qoseir",
+      14
      ],
      [
-      "spanje > ibiza > playa-den-bossa",
-      19
+      "egypte > sinai > bay-bay",
+      9
      ]
     ]
    },
@@ -3263,41 +3269,42 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "6245545",
-    "name": "Hotel Marina Lodge at Port Ghalib",
+    "product id": "6275819",
+    "name": "Hotel Occidental Jandia Playa",
     "currency": "EUR",
-    "price": "528.00",
+    "price": "502.00",
     "producturl": "https://www.sunweb.nl/vakantie/reizen?tt=1271_1785281_466779_productfeed&r=https",
-    "imageurl": "https://static.sunweb.nl/products/Images/Original/47600000/91000/47691546-Origin",
-    "departuredate": "06/19/2027",
+    "imageurl": "https://static.sunweb.nl/products/Images/Original/35200000/96000/35296474-Origin",
+    "departuredate": "06/10/2027",
     "transporttype": "Flight",
-    "country": "Egypte",
-    "region": "Marsa Alam",
-    "city": "Port Ghalib",
-    "latitude": "25.5424",
-    "longitude": "34.6185",
-    "rating": "7.7",
+    "country": "Spanje",
+    "region": "Fuerteventura",
+    "city": "Jandía Playa",
+    "latitude": "28.0547",
+    "longitude": "-14.325",
+    "rating": "7.9",
     "accommodationtype": "Hotel",
     "stars": "4",
-    "usps": "Verblijf in authentiek Egyptische stijl;Plezier voor de hele familie;Relaxen bij",
-    "countryurl": "https://www.sunweb.nl/vakantie/egypte",
-    "regionurl": "https://www.sunweb.nl/vakantie/egypte/marsa-alam",
-    "descriptionlong": "<p><span>Bij Hotel Marina Lodge at Port Ghalib geniet je van een authentieke Egy",
-    "surroundings": "afstand tot strand circa 200 meter (zandstrand)",
-    "address": "red island, port ghalib, marsa alam,red sea",
-    "numberofdays": "8",
-    "servicetype": "AI",
-    "surroundings_1": "Afstand tot strand circa 200 meter (zandstrand)",
-    "surroundings_2": "Afstand tot centrum: circa 60 kilometer",
-    "surroundings_3": "Afstand tot luchthaven circa 7 kilometer",
+    "usps": "Even tijd voor jezelf? Het wellnesscenter is de place to be;Gratis toegang tot h",
+    "countryurl": "https://www.sunweb.nl/vakantie/spanje",
+    "zipcode": "35625",
+    "regionurl": "https://www.sunweb.nl/vakantie/spanje/fuerteventura",
+    "descriptionlong": "<p>Selections Hotel Occidental Jandia Playa heeft alles wat je nodig hebt voor e",
+    "surroundings": "afstand tot strand playa de jandia circa 300 meter (zandstrand)",
+    "address": "c/ sancho panza, s/n playa del jable",
+    "numberofdays": "6",
+    "servicetype": "LO",
+    "surroundings_1": "Afstand tot strand playa de jandia circa 300 meter (zandstrand)",
+    "surroundings_2": "Afstand tot centrum: jandia village circa 1 kilometer",
+    "surroundings_3": "Afstand tot luchthaven: circa 85 kilometer",
     "price_disclaimer": "Excl. EUR 40 kosten per boeking. Evt. lokale taxen/heffingen",
-    "cityurl": "https://www.sunweb.nl/vakantie/egypte/marsa-alam/port-ghalib",
+    "cityurl": "https://www.sunweb.nl/vakantie/spanje/fuerteventura/jandia-playa",
     "airport": "AMS",
     "campaignid": "1271",
-    "productid": "6245545",
-    "surroundings1": "Afstand tot strand circa 200 meter (zandstrand)",
-    "surroundings2": "Afstand tot centrum: circa 60 kilometer",
-    "surroundings3": "Afstand tot luchthaven circa 7 kilometer",
+    "productid": "6275819",
+    "surroundings1": "Afstand tot strand playa de jandia circa 300 meter (zandstrand)",
+    "surroundings2": "Afstand tot centrum: jandia village circa 1 kilometer",
+    "surroundings3": "Afstand tot luchthaven: circa 85 kilometer",
     "pricedisclaimer": "Excl. EUR 40 kosten per boeking. Evt. lokale taxen/heffingen"
    },
    "voorbeelden": {
