@@ -244,7 +244,7 @@ def hoofddeal(d, vandaag, label, link=None):
     return f'''
 <tr><td style="padding:0 20px 8px;">
  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;border-radius:8px;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,.1);">
-  <tr><td style="position:relative;"><a href="{e(url)}" target="_blank"><img src="{e(d['foto'])}" width="560" alt="{e(d['titel'])}" style="display:block;width:100%;max-width:560px;height:auto;border:0;border-radius:8px 8px 0 0;"></a></td></tr>
+  <tr><td style="position:relative;"><a href="{e(url)}" target="_blank"><img src="{e(d.get('mailfoto') or d['foto'])}" width="560" alt="{e(d['titel'])}" style="display:block;width:100%;max-width:560px;height:auto;border:0;border-radius:8px 8px 0 0;"></a></td></tr>
   <tr><td style="padding:18px 22px 22px;font-family:{FONT};color:{DONKER};">
    <div style="display:inline-block;background:{BLAUW};color:#ffffff;font-weight:700;font-size:13px;padding:5px 11px;border-radius:4px;margin-bottom:10px;">⭐ {e(label)}</div>
    <div style="font-family:{KOP};font-size:25px;font-weight:700;line-height:1.25;color:{DONKER};">{e(d['titel'])}</div>
@@ -259,37 +259,55 @@ def hoofddeal(d, vandaag, label, link=None):
 
 
 def kleine_kaart(d, vandaag):
+    """Inhoud van één kaart; de kaart zelf is de tabelcel in raster(), zodat kaarten naast elkaar even hoog zijn."""
     sterren = '★' * int(d.get('sterren') or 0)
-    return f'''<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;border-radius:8px;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,.1);">
-  <tr><td><a href="{e(d.get('site') or SITE)}" target="_blank"><img src="{e(d['foto'])}" width="262" alt="{e(d['titel'])}" style="display:block;width:100%;max-width:262px;height:auto;border:0;"></a></td></tr>
-  <tr><td style="padding:12px 14px 16px;font-family:{FONT};color:{DONKER};">
+    return f'''<a href="{e(d.get('site') or SITE)}" target="_blank"><img src="{e(d.get('mailfoto') or d['foto'])}" width="262" height="175" alt="{e(d['titel'])}" style="display:block;width:100%;max-width:100%;height:auto;border:0;border-radius:8px 8px 0 0;"></a>
+  <div style="padding:12px 14px 16px;font-family:{FONT};color:{DONKER};">
    <div style="font-family:{KOP};font-size:17px;font-weight:700;line-height:1.3;color:{DONKER};">{e(d['titel'])}</div>
    <div style="font-size:13px;color:#666666;margin:3px 0 8px;">📍 {e(plek(d))} <span style="color:{GEEL};">{sterren}</span></div>
    <div>{chips(d, vandaag, klein=True)}</div>
    <div style="margin:6px 0 10px;">{prijsblok(d)}</div>
    {knop('Bekijk deal', d.get('site') or SITE)}
-  </td></tr>
- </table>'''
+  </div>'''
 
 
 def raster(deals, vandaag):
-    """Twee deals naast elkaar; op een telefoon komen ze onder elkaar."""
+    """Twee even grote kaarten naast elkaar (zelfde tabelrij = zelfde hoogte); op een telefoon onder elkaar."""
+    kaart_td = ('class="vvj-kol" width="50%" valign="top" style="width:50%;background:#ffffff;border-radius:8px;'
+                'box-shadow:0 4px 10px rgba(0,0,0,.1);vertical-align:top;"')
     rijen = []
     for i in range(0, len(deals), 2):
-        cellen = ''.join(
-            f'<!--[if mso]><td width="280" valign="top"><![endif]-->'
-            f'<div style="display:inline-block;width:100%;max-width:280px;vertical-align:top;">'
-            f'<div style="padding:0 6px 16px;">{kleine_kaart(d, vandaag)}</div></div>'
-            f'<!--[if mso]></td><![endif]-->' for d in deals[i:i + 2])
-        rijen.append(f'<tr><td align="center" style="padding:0 14px;font-size:0;">'
-                     f'<!--[if mso]><table role="presentation" width="560"><tr><![endif]-->{cellen}'
-                     f'<!--[if mso]></tr></table><![endif]--></td></tr>')
+        paar = deals[i:i + 2]
+        cellen = f'<td {kaart_td}>{kleine_kaart(paar[0], vandaag)}</td>'
+        cellen += '<td class="vvj-tussen" width="16" style="width:16px;font-size:0;line-height:0;">&nbsp;</td>'
+        cellen += f'<td {kaart_td}>{kleine_kaart(paar[1], vandaag)}</td>' if len(paar) > 1 else '<td class="vvj-kol" width="50%">&nbsp;</td>'
+        rijen.append(f'<tr><td style="padding:0 20px 16px;"><table role="presentation" width="100%" cellpadding="0" '
+                     f'cellspacing="0" border="0" style="table-layout:fixed;"><tr>{cellen}</tr></table></td></tr>')
     return ''.join(rijen)
 
 
 def kopje(tekst):
     return (f'<tr><td style="padding:22px 26px 12px;font-family:{KOP};font-size:21px;font-weight:700;color:{BLAUW};">'
             f'{tekst}</td></tr>')
+
+
+def mailfoto(url, naam, b, h):
+    """Haalt de foto op, snijdt hem bij tot precies b x h en zet hem op GitHub Pages, zodat alle kaarten in de mail
+    even groot zijn (mailprogramma's kunnen zelf niet netjes bijsnijden). Lukt het niet, dan de originele foto."""
+    try:
+        import io
+        import urllib.request
+        from PIL import Image, ImageOps
+        req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (nieuwsbrief)'})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            img = Image.open(io.BytesIO(r.read())).convert('RGB')
+        img = ImageOps.fit(img, (b, h), Image.LANCZOS, centering=(0.5, 0.5))
+        os.makedirs(os.path.join(MAP, 'img'), exist_ok=True)
+        img.save(os.path.join(MAP, 'img', naam + '.jpg'), 'JPEG', quality=82, optimize=True, progressive=True)
+        return f'{PAGES}nieuwsbrief/img/{naam}.jpg'
+    except Exception as fout:
+        print(f'Foto {naam} niet bij te snijden ({fout}); originele foto gebruikt.', file=sys.stderr)
+        return url
 
 
 def tussenpaginas(vandaag, deals):
@@ -311,6 +329,7 @@ def tussenpaginas(vandaag, deals):
             json.dump({'datum': vandaag.isoformat(), 'nieuwsbrief': True, 'deal': schoon, 'teksten': t},
                       fh, ensure_ascii=False, indent=1)
         d['site'] = f'{SITE}/nieuwsbrief-deal?deal={did}'
+        d['mailfoto'] = mailfoto(d['foto'], did, 560, 374) if os.environ.get('PRIJSCHECK') != '0' else d['foto']
         nieuw.append({'id': did, 'datum': vandaag.isoformat(), 'titel': schoon['titel'], 'land': schoon['land'],
                       'plaats': schoon.get('plaats') or schoon['land'], 'dagen': schoon.get('dagen'),
                       'verzorging': schoon['verzorging'], 'prijs': schoon['prijs'], 'foto': schoon.get('foto'),
@@ -386,9 +405,13 @@ def inhoud(editie, vandaag, deals, dvdd=None):
 </td></tr></table>'''
 
 
+MOBIEL = ('<style>@media only screen and (max-width:520px){.vvj-kol{display:block!important;width:100%!important;'
+          'margin-bottom:16px!important}.vvj-tussen{display:none!important}}</style>')
+
+
 def pagina(titel, body):
     return (f'<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" '
-            f'content="width=device-width,initial-scale=1"><title>{e(titel)}</title><link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet"></head>'
+            f'content="width=device-width,initial-scale=1"><title>{e(titel)}</title><link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">{MOBIEL}</head>'
             f'<body style="margin:0;padding:0;background:{LICHT};">{body}</body></html>')
 
 
@@ -485,6 +508,8 @@ def main():
         return
 
     tussenpaginas(vandaag, gekozen)
+    if dvdd and os.environ.get('PRIJSCHECK') != '0':
+        dvdd = dict(dvdd, mailfoto=mailfoto(dvdd['foto'], f'{vandaag.isoformat()}-dvdd', 560, 374))
     goedkoopst = min([d['prijs'] for d in gekozen] + ([dvdd['prijs']] if dvdd else []))
     onderwerp = editie['onderwerp'].format(prijs=euro(goedkoopst))
     body = inhoud(editie, vandaag, gekozen, dvdd)
