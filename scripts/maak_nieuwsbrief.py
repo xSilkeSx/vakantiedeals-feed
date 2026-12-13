@@ -377,8 +377,7 @@ def inhoud(editie, vandaag, deals, dvdd=None):
  <tr><td style="padding:0 20px 10px;font-family:{FONT};font-size:12px;color:#888888;text-align:right;"><a href="{e(webversie)}" style="color:#888888;">Bekijk in je browser</a></td></tr>
  <tr><td style="padding:0 20px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="background:#ffffff;border-radius:8px;box-shadow:0 4px 10px rgba(0,0,0,.1);padding:28px 26px 22px;text-align:center;font-family:{FONT};">
   <a href="{SITE}" target="_blank"><img src="{PAGES}img/logo.png" width="190" alt="Vakantiedeals voor jou" style="display:inline-block;width:190px;max-width:60%;height:auto;border:0;"></a>
-  <div style="margin-top:16px;font-size:13px;color:#666666;font-style:italic;">{EMOJI[editie['naam']]} {e(editie['kop'])} · {e(datum)}</div>
-  <div style="margin-top:8px;font-family:{KOP};font-size:28px;line-height:1.2;font-weight:700;color:{BLAUW};">{e(GROET[editie['naam']])}</div>
+  <div style="margin-top:18px;font-family:{KOP};font-size:28px;line-height:1.2;font-weight:700;color:{BLAUW};">{e(GROET[editie['naam']])}</div>
   <div style="margin:10px auto 0;max-width:470px;font-size:16px;line-height:1.6;color:{DONKER};">{e(editie['intro'])}</div>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:18px;border-top:1px solid #e3eef3;"><tr>{feit_html}</tr></table>
  </td></tr></table></td></tr>
