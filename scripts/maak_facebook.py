@@ -31,7 +31,8 @@ def hashtag(woord):
 
 
 def link(j):
-    return f'{SITE}?datum={j["datum"]}'
+    # deal 2 en 3 staan lager op de pagina: met #deal-2 / #deal-3 kom je er direct
+    return f'{SITE}?datum={j["datum"]}' + (f'#deal-{j["nr"]}' if j.get('nr', 1) > 1 else '')
 
 
 def label(j):
