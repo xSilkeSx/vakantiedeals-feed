@@ -4,7 +4,7 @@ Werkt via de Mailchimp Marketing API, dus zonder RSS-automation. Nodig: het GitH
 (Mailchimp > profiel > Extras > API keys > Create A Key). De lijst en het datacenter staan hieronder;
 die komen uit het aanmeldformulier op de site (…us21.list-manage.com/subscribe/post?u=…&id=6508f1d3de).
 
-De afzender (naam en e-mailadres) haalt het script uit de standaardinstellingen van de lijst in Mailchimp.
+Afzendernaam is altijd "Vakantiedeals voor jou"; het e-mailadres komt uit de standaardinstellingen van de lijst.
 """
 import base64
 import json
@@ -67,7 +67,7 @@ def inplannen(editie, vandaag, onderwerp, body, voorvertoning):
             'subject_line': onderwerp[:150],
             'preview_text': voorvertoning[:150],
             'title': f"Nieuwsbrief {editie['naam']} {vandaag.isoformat()}",
-            'from_name': std.get('from_name') or 'Vakantiedeals voor jou',
+            'from_name': 'Vakantiedeals voor jou',  # Silke: afzender altijd deze naam
             'reply_to': std.get('from_email'),
             'auto_footer': False,
         },
