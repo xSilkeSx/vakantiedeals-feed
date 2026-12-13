@@ -460,6 +460,45 @@ def naar_mailchimp(item, editie, vandaag, body):
         print(f'Mailchimp lukte niet: {fout}', file=sys.stderr)
 
 
+def opnieuw_opmaken(item, editie, vandaag):
+    """Maakt de editie van vandaag opnieuw op met de nieuwste opmaak, met dezelfde (al gecontroleerde) deals en
+    dezelfde tussenpagina's, en zet hem als nieuw concept in Mailchimp. Er gaat niets automatisch de deur uit:
+    het oude concept blijft staan en Silke keurt het nieuwe zelf goed. Starten via de Action 'Nieuwsbrief opnieuw'."""
+    map_deals = os.path.join(MAP, 'deals')
+    deals = []
+    for i in range(1, 50):
+        pad = os.path.join(map_deals, f'{vandaag.isoformat()}-{i}.json')
+        if not os.path.exists(pad):
+            break
+        d = json.load(open(pad, encoding='utf-8'))['deal']
+        did = f'{vandaag.isoformat()}-{i}'
+        d['site'] = f'{SITE}/nieuwsbrief-deal?deal={did}'
+        d['mailfoto'] = mailfoto(d['foto'], did, 560, 374)
+        deals.append(d)
+    dvdd = None
+    if editie['naam'] == 'dinsdag':
+        try:
+            j = json.load(open(os.path.join(DOCS, 'deal-van-de-dag.json'), encoding='utf-8'))
+            if j.get('datum') == vandaag.isoformat() and j.get('deal', {}).get('prijs_gecontroleerd'):
+                dvdd = dict(j['deal'])
+                dvdd['mailfoto'] = mailfoto(dvdd['foto'], f'{vandaag.isoformat()}-dvdd', 560, 374)
+        except Exception:
+            pass
+    if not deals:
+        print('Geen opgeslagen deals van vandaag gevonden; niets opnieuw gemaakt.', file=sys.stderr)
+        return
+    body = inhoud(editie, vandaag, deals, dvdd)
+    with open(os.path.join(MAP, item['bestand'] + '.inhoud.html'), 'w', encoding='utf-8') as fh:
+        fh.write(body)
+    with open(os.path.join(MAP, item['bestand'] + '.html'), 'w', encoding='utf-8') as fh:
+        fh.write(pagina(item['onderwerp'], body))
+    oud = item.get('campagne')
+    naar_mailchimp(item, editie, vandaag, body)
+    if oud and item.get('campagne') != oud:
+        item.setdefault('oude_campagnes', []).append(oud)
+    print(f"Nieuwsbrief {editie['naam']} opnieuw opgemaakt ({len(deals)} deals); nieuw concept: {item.get('campagne')}")
+
+
 def main():
     nu = datetime.now(NL)
     vandaag = nu.date()
@@ -475,6 +514,11 @@ def main():
     pad_archief = os.path.join(MAP, 'archief.json')
     archief = json.load(open(pad_archief, encoding='utf-8')) if os.path.exists(pad_archief) else []
     bestaand = next((a for a in archief if a['datum'] == vandaag.isoformat() and a['editie'] == editie['naam']), None)
+    if bestaand and os.environ.get('NIEUWSBRIEF_OPNIEUW') == '1':
+        opnieuw_opmaken(bestaand, editie, vandaag)
+        with open(pad_archief, 'w', encoding='utf-8') as fh:
+            json.dump(archief, fh, ensure_ascii=False, indent=1)
+        return
     if bestaand and not forceer:
         print('De nieuwsbrief van vandaag staat er al; niet opnieuw maken.')
         if not bestaand.get('campagne'):  # vorige keer niet in Mailchimp gekomen? dan nu nog proberen
