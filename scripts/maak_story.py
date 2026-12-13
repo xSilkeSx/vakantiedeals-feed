@@ -3,6 +3,8 @@
 Leest docs/deal-van-de-dag.json en schrijft:
 - docs/deal-van-de-dag/story.jpg            (altijd de story van vandaag)
 - docs/deal-van-de-dag/story-<datum>.jpg    (de laatste 14 dagen blijven bewaard)
+Voor de 2e en 3e deal van de dag ("extra" in deal-van-de-dag.json) komt er -2 / -3 achter de naam:
+story-2.jpg, story-<datum>-2.jpg, enz.
 """
 import glob
 import io
@@ -31,8 +33,48 @@ def font(dik, grootte):
     return f
 
 
+def varianten(j):
+    """De deal van de dag en de extra deals van die dag, als [(nummer, j)], met voor elke extra deal een j
+    waarin 'deal' en 'teksten' die van de extra deal zijn."""
+    uit = [(1, j)]
+    for nr, e in enumerate(j.get('extra') or [], start=2):
+        uit.append((nr, dict(j, deal=e['deal'], teksten=e.get('teksten') or {}, nr=nr)))
+    return uit
+
+
+def achtervoegsel(nr):
+    return '' if nr == 1 else f'-{nr}'
+
+
+DAGBESTAND = r'-\d{4}-\d{2}-\d{2}(-\d)?\.'
+
+
+def opruimen(soort, ext, bewaar_dagen):
+    """Bewaart van <soort>-<datum>[-n].<ext> alleen de laatste dagen, en haalt losse -n-bestanden van deals
+    die er vandaag niet meer zijn weg."""
+    bestanden = [p for p in glob.glob(os.path.join(MAP, f'{soort}-*.{ext}'))
+                 if re.search(soort + DAGBESTAND + ext + '$', os.path.basename(p))]
+    dagen = sorted({re.search(r'\d{4}-\d{2}-\d{2}', os.path.basename(p)).group() for p in bestanden})
+    weg = set(dagen[:-bewaar_dagen])
+    for p in bestanden:
+        if re.search(r'\d{4}-\d{2}-\d{2}', os.path.basename(p)).group() in weg:
+            os.remove(p)
+
+
+def ruim_losse_op(namen, aantal):
+    """Haalt story-3.jpg e.d. weg als er vandaag minder extra deals zijn."""
+    for nr in range(aantal + 1, 10):
+        for naam in namen:
+            pad = os.path.join(MAP, naam.format(n=achtervoegsel(nr)))
+            if os.path.exists(pad):
+                os.remove(pad)
+
+
 def eigen_foto(j):
-    """Een zelf gekozen foto voor die dag (docs/deal-van-de-dag/foto-<datum>.jpg) gaat voor de foto uit de feed."""
+    """Een zelf gekozen foto voor die dag (docs/deal-van-de-dag/foto-<datum>.jpg) gaat voor de foto uit de feed.
+    Die hoort bij de deal van de dag zelf, niet bij de extra deals."""
+    if j.get('nr', 1) > 1:
+        return None
     pad = os.path.join(MAP, f'foto-{j["datum"]}.jpg')
     return Image.open(pad).convert('RGB') if os.path.exists(pad) else None
 
@@ -161,16 +203,19 @@ def maak(j):
 def main():
     j = json.load(open(os.path.join(DOCS, 'deal-van-de-dag.json'), encoding='utf-8'))
     os.makedirs(MAP, exist_ok=True)
-    pad_dag = os.path.join(MAP, f'story-{j["datum"]}.jpg')
-    if os.path.exists(pad_dag) and os.environ.get('OPNIEUW') != '1':
-        print('Story van vandaag bestaat al.')
-        return
-    img = maak(j)
-    for pad in (pad_dag, os.path.join(MAP, 'story.jpg')):
-        img.save(pad, 'JPEG', quality=88, optimize=True, progressive=True)
-    for oud in sorted(glob.glob(os.path.join(MAP, 'story-*.jpg')))[:-14]:
-        os.remove(oud)
-    print(f'Story gemaakt: {pad_dag}')
+    alle = varianten(j)
+    for nr, jj in alle:
+        n = achtervoegsel(nr)
+        pad_dag = os.path.join(MAP, f'story-{j["datum"]}{n}.jpg')
+        if os.path.exists(pad_dag) and os.environ.get('OPNIEUW') != '1':
+            print(f'Story {nr} van vandaag bestaat al.')
+            continue
+        img = maak(jj)
+        for pad in (pad_dag, os.path.join(MAP, f'story{n}.jpg')):
+            img.save(pad, 'JPEG', quality=88, optimize=True, progressive=True)
+        print(f'Story gemaakt: {pad_dag}')
+    ruim_losse_op(['story{n}.jpg'], len(alle))
+    opruimen('story', 'jpg', 14)
 
 
 if __name__ == '__main__':

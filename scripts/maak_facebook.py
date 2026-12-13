@@ -6,15 +6,17 @@ Schrijft:
 - docs/deal-van-de-dag/facebook.jpg             (altijd de post van vandaag)
 - docs/deal-van-de-dag/facebook-<datum>.jpg     (de laatste 14 dagen blijven bewaard)
 - docs/deal-van-de-dag/facebook-tekst.txt       (posttekst met link)
+Voor de 2e en 3e deal van de dag komt er -2 / -3 achter de naam: facebook-2.jpg, facebook-tekst-2.txt, enz.
+Die krijgen het label 'Topdeal van vandaag' in plaats van 'Deal van de dag'.
 Stijl zoals de eigen Facebook-posts: foto, blauw label, grote witte tekst, logo onderin.
 """
-import glob
 import json
 import os
 
 from PIL import Image, ImageDraw
 
-from maak_story import DOCS, MAP, euro, font, foto_voor, passend, pil, regels, schaduwtekst, vul
+from maak_story import (DOCS, MAP, achtervoegsel, euro, font, foto_voor, opruimen, passend, pil, regels,
+                        ruim_losse_op, schaduwtekst, varianten, vul)
 
 B, H = 1080, 1350
 FOTO_H = 760
@@ -30,6 +32,10 @@ def hashtag(woord):
 
 def link(j):
     return f'{SITE}?datum={j["datum"]}'
+
+
+def label(j):
+    return 'Deal van de dag' if j.get('nr', 1) == 1 else 'Topdeal van vandaag'
 
 
 def maak(j):
@@ -51,7 +57,7 @@ def maak(j):
     draw = ImageDraw.Draw(doek)
 
     # label over de foto
-    pil(draw, (60, 60), 'Deal van de dag', font(False, 44), LABEL, 'white')
+    pil(draw, (60, 60), label(j), font(False, 44), LABEL, 'white')
 
     naam = (d.get('hotel') or d['titel']).strip()
     plaats = (d.get('plaats') or d['land']).strip()
@@ -89,7 +95,7 @@ def tekst(j):
     plaats = (d.get('plaats') or d['land']).strip()
     naam = (d.get('hotel') or d['titel']).strip()
     v = (d.get('verzorging') or '').strip()
-    regels_ = [f'☀️ Deal van de dag: {d["dagen"]} dagen {plaats} voor {euro(d["prijs"])} p.p.!', '']
+    regels_ = [f'☀️ {label(j)}: {d["dagen"]} dagen {plaats} voor {euro(d["prijs"])} p.p.!', '']
     regels_.append(f'🏨 {naam}' + (f' ({d["sterren"]} sterren)' if d.get('sterren') else ''))
     if d.get('vlucht'):
         regels_.append('✈️ Inclusief vluchten' + (f' vanaf {d["luchthaven"]}' if d.get('luchthaven') else ''))
@@ -107,18 +113,21 @@ def tekst(j):
 def main():
     j = json.load(open(os.path.join(DOCS, 'deal-van-de-dag.json'), encoding='utf-8'))
     os.makedirs(MAP, exist_ok=True)
-    pad_dag = os.path.join(MAP, f'facebook-{j["datum"]}.jpg')
-    if os.path.exists(pad_dag) and os.environ.get('OPNIEUW') != '1':
-        print('Facebook-post van vandaag bestaat al.')
-        return
-    img = maak(j)
-    for pad in (pad_dag, os.path.join(MAP, 'facebook.jpg')):
-        img.save(pad, 'JPEG', quality=88, optimize=True, progressive=True)
-    with open(os.path.join(MAP, 'facebook-tekst.txt'), 'w', encoding='utf-8') as fh:
-        fh.write(tekst(j))
-    for oud in sorted(glob.glob(os.path.join(MAP, 'facebook-2*.jpg')))[:-14]:
-        os.remove(oud)
-    print(f'Facebook-post gemaakt: {pad_dag}')
+    alle = varianten(j)
+    for nr, jj in alle:
+        n = achtervoegsel(nr)
+        pad_dag = os.path.join(MAP, f'facebook-{j["datum"]}{n}.jpg')
+        if os.path.exists(pad_dag) and os.environ.get('OPNIEUW') != '1':
+            print(f'Facebook-post {nr} van vandaag bestaat al.')
+            continue
+        img = maak(jj)
+        for pad in (pad_dag, os.path.join(MAP, f'facebook{n}.jpg')):
+            img.save(pad, 'JPEG', quality=88, optimize=True, progressive=True)
+        with open(os.path.join(MAP, f'facebook-tekst{n}.txt'), 'w', encoding='utf-8') as fh:
+            fh.write(tekst(jj))
+        print(f'Facebook-post gemaakt: {pad_dag}')
+    ruim_losse_op(['facebook{n}.jpg', 'facebook-tekst{n}.txt'], len(alle))
+    opruimen('facebook', 'jpg', 14)
 
 
 if __name__ == '__main__':
