@@ -15,7 +15,7 @@ import os
 
 from PIL import Image, ImageDraw
 
-from maak_story import (DOCS, MAP, achtervoegsel, euro, font, foto_voor, opruimen, passend, pil, regels,
+from maak_story import (DOCS, MAP, achtervoegsel, euro, font, foto_voor, kop, opruimen, passend, pil, regels,
                         ruim_losse_op, schaduwtekst, varianten, vul)
 
 B, H = 1080, 1350
@@ -63,8 +63,8 @@ def maak(j):
     naam = (d.get('hotel') or d['titel']).strip()
     plaats = (d.get('plaats') or d['land']).strip()
     y = FOTO_H - 40
-    f_land = passend(draw, d['land'].upper(), True, 120, B - 120, minimaal=72)
-    schaduwtekst(doek, (60, y), d['land'].upper(), f_land)
+    f_land = passend(draw, kop(d), True, 120, B - 120, minimaal=50)
+    schaduwtekst(doek, (60, y), kop(d), f_land)
     y += int(f_land.size * 1.18)
     f_naam = font(False, 46)
     for r in regels(draw, f'{naam} · {plaats}', f_naam, B - 120)[:2]:

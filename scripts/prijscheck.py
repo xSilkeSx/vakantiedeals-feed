@@ -10,6 +10,13 @@ Uitkomst per deal:
   weg      de aanbieder meldt dat de reis niet meer beschikbaar is
   anders   de pagina laadde, maar de prijs van de deal staat er niet op (de gevonden prijzen staan erbij)
   onbekend we weten niet welke pagina bij de link hoort, of de pagina laadde niet
+  overgeslagen  aanbieder waarvan we de prijs niet betrouwbaar kunnen controleren (telt niet als controle)
+
+Prijsvrij: de link in de feed heeft geen datum. Een bezoeker ziet daar bovenaan de voordeligste reis van dat hotel
+(datum, reisduur, verzorging, luchthaven en prijs), en dat is vaak een andere reis dan in de feed. Die reis lezen we
+uit en die wordt dan de deal (status ok, met 'reis_van_site'), zodat wat wij laten zien klopt met wat de bezoeker ziet.
+Reisknaller: de site laat pas een prijs zien nadat je zelf een datum kiest, en de feedprijzen staan er vrijwel nooit
+op. Die slaan we over.
 
 We openen altijd de pagina van de aanbieder zelf, nooit de affiliate-link, zodat de controle geen kliks telt.
 
@@ -36,6 +43,13 @@ WEG = re.compile(r'niet meer beschikbaar|is uitverkocht|helaas,? (?:deze|dit) (?
 VOOR = re.compile(r'(?:€|eur|v\.a\.|vanaf|voor|prijs(?: p\.p\.)?|totaal)\s*\*?\s*$', re.I)   # direct voor het bedrag
 NA = re.compile(r'^\s*(?:,\s*[-–]|,00|€|euro|p\.\s?p\.|per persoon|pp\b)', re.I)             # direct na het bedrag
 GETAL = r'(?<![\d.,])(?:{})(?![\d.]?\d)'
+OVERSLAAN = ('reisknaller.nl',)
+MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober',
+           'november', 'december']
+# Prijsvrij, bovenaan de pagina: "Do 7 januari (9 dagen, Logies & ontbijt) p.p. vanaf * 379,- Vanaf Brussel Charleroi"
+PRIJSVRIJ_REIS = re.compile(
+    r'\b(?:ma|di|wo|do|vr|za|zo)\w*\.?\s+(\d{1,2})\s+(' + '|'.join(MAANDEN) + r')\s*\(\s*(\d{1,2})\s*dagen,\s*([^)]+?)\s*\)'
+    r'\s*p\.p\.\s*vanaf\s*\*?\s*(\d{1,2}\.\d{3}|\d{2,4})\s*,\s*-?\s*(?:Vanaf\s+([^\n]+))?', re.I)
 
 
 def bestemming(link):
@@ -91,6 +105,25 @@ def prijzen_op_pagina(tekst, n=8):
     return gevonden
 
 
+def prijsvrij_reis(tekst, vandaag=None):
+    """Leest de reis die Prijsvrij bovenaan de pagina laat zien. Geeft None als die er niet (herkenbaar) staat."""
+    from datetime import date
+    m = PRIJSVRIJ_REIS.search(tekst)
+    if not m:
+        return None
+    vandaag = vandaag or date.today()
+    dag, maand = int(m.group(1)), MAANDEN.index(m.group(2).lower()) + 1
+    jaar = vandaag.year + (1 if (maand, dag) < (vandaag.month, vandaag.day) else 0)
+    try:
+        vertrek = date(jaar, maand, dag).isoformat()
+    except ValueError:
+        return None
+    verzorging = m.group(4).strip().replace('&', 'en')
+    luchthaven = (m.group(6) or '').strip()
+    return {'vertrek': vertrek, 'dagen': int(m.group(3)), 'verzorging': verzorging[:1].upper() + verzorging[1:],
+            'prijs': int(m.group(5).replace('.', '')), 'luchthaven': luchthaven or None}
+
+
 class Controleur:
     """Eén browser voor alle controles van een run. Gebruik: with Controleur() as c: c.controleer(deal)."""
 
@@ -140,6 +173,8 @@ class Controleur:
         url = bestemming(deal.get('link'))
         if not url:
             return {'status': 'onbekend', 'reden': 'geen pagina van de aanbieder in de link'}
+        if any(h in urlparse(url).netloc.lower() for h in OVERSLAAN):
+            return {'status': 'overgeslagen', 'url': url}
         try:
             tekst, foto = self.tekst(url)
         except Exception as e:  # time-out, geblokkeerd, ...
@@ -152,7 +187,19 @@ class Controleur:
             return uit
         if WEG.search(tekst):
             return {'status': 'weg', 'url': url}
-        return {'status': 'anders', 'url': url, 'prijzen_op_site': prijzen_op_pagina(tekst)}
+        if 'prijsvrij.nl' in url:
+            reis = prijsvrij_reis(tekst)
+            # de voordeligste reis op de site; mag niet (veel) duurder zijn dan de feed, anders is het geen deal meer
+            if reis and reis['prijs'] <= deal['prijs'] * 1.05:
+                uit = {'status': 'ok', 'url': url, 'prijs_op_site': reis['prijs'], 'reis_van_site': reis}
+                if foto:
+                    uit['foto_site'] = foto
+                return uit
+        prijzen = prijzen_op_pagina(tekst)
+        uit = {'status': 'anders', 'url': url, 'prijzen_op_site': prijzen}
+        if not prijzen:  # geen enkel bedrag: misschien een cookiemuur of botcontrole; een stukje tekst helpt bij uitzoeken
+            uit['begin_pagina'] = re.sub(r'\s+', ' ', tekst)[:200]
+        return uit
 
 
 def main():
