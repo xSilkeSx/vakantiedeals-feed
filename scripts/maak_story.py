@@ -229,7 +229,7 @@ def maak(j):
     y += f_sub.size + 50
 
     # blauwe prijsbalk
-    prijs = f'{d["dagen"]} dagen voor {euro(d["prijs"])}'
+    prijs = f'{d["dagen"]} dagen {'vanaf' if d.get('vanaf') else 'voor'} {euro(d["prijs"])}'
     f_prijs = font(False, 76)
     pw = draw.textlength(prijs, font=f_prijs)
     a, dd = f_prijs.getmetrics()

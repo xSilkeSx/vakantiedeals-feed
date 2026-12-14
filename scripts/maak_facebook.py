@@ -78,7 +78,7 @@ def maak(j):
         schaduwtekst(doek, (60, y + 4), sub[0].upper() + sub[1:], f_sub, kleur=(215, 232, 245), blur=6)
         y += f_sub.size + 34
 
-    prijs = f'{d["dagen"]} dagen voor {euro(d["prijs"])}'
+    prijs = f'{d["dagen"]} dagen {'vanaf' if d.get('vanaf') else 'voor'} {euro(d["prijs"])}'
     f_prijs = font(True, 70)
     pw = draw.textlength(prijs, font=f_prijs)
     a, dd = f_prijs.getmetrics()
@@ -96,7 +96,7 @@ def tekst(j):
     plaats = (d.get('plaats') or d['land']).strip()
     naam = (d.get('hotel') or d['titel']).strip()
     v = (d.get('verzorging') or '').strip()
-    regels_ = [f'☀️ {label(j)}: {d["dagen"]} dagen {plaats} voor {euro(d["prijs"])} p.p.!', '']
+    regels_ = [f'☀️ {label(j)}: {d["dagen"]} dagen {plaats} {'vanaf' if d.get('vanaf') else 'voor'} {euro(d["prijs"])} p.p.!', '']
     regels_.append(f'🏨 {naam}' + (f' ({d["sterren"]} sterren)' if d.get('sterren') else ''))
     if d.get('vlucht'):
         regels_.append('✈️ Inclusief vluchten' + (f' vanaf {d["luchthaven"]}' if d.get('luchthaven') else ''))
@@ -105,6 +105,8 @@ def tekst(j):
     if d.get('vertrek'):
         from deal_van_de_dag import datum_nl
         regels_.append(f'📅 Vertrek {datum_nl(d["vertrek"])}')
+    elif d.get('vanaf'):
+        regels_.append('📅 Kies zelf je vertrekdatum')
     regels_ += ['', f'👉 Bekijk de deal: {link(j)}', '',
                 'Let op: prijzen en beschikbaarheid kunnen snel veranderen.', '',
                 f'#dealvandedag #vakantiedeal #{hashtag(d["land"])} #goedkopevakantie']

@@ -51,6 +51,8 @@ PRIJSVRIJ_REIS = re.compile(
     r'\b(?:ma|di|wo|do|vr|za|zo)\w*\.?\s+(\d{1,2})\s+(' + '|'.join(MAANDEN) + r')\s*\(\s*(\d{1,2})\s*dagen,\s*([^)]+?)\s*\)'
     r'\s*p\.p\.\s*vanaf\s*\*?\s*(\d{1,2}\.\d{3}|\d{2,4})\s*,\s*-?\s*(?:Vanaf\s+([^\n]+))?', re.I)
 
+PRIJSVRIJ_VANAF = re.compile(r'p\.p\.\s*vanaf\s*\*?\s*€?\s*(\d{1,2}\.\d{3}|\d{2,4})\s*,', re.I)
+
 
 def bestemming(link):
     """Haalt de echte pagina van de aanbieder uit een affiliate-link."""
@@ -195,6 +197,16 @@ class Controleur:
                 if foto:
                     uit['foto_site'] = foto
                 return uit
+            # Zonder datum toont Prijsvrij alleen "p.p. vanaf 277,-". Silke (14-12): goedkeuren als die vanaf-prijs
+            # niet hoger is dan de feed; wij tonen dan "vanaf €277" zonder vaste vertrekdatum.
+            m = PRIJSVRIJ_VANAF.search(tekst)
+            if m:
+                vanaf = int(m.group(1).replace('.', ''))
+                if 50 <= vanaf <= deal['prijs']:
+                    uit = {'status': 'ok', 'url': url, 'prijs_op_site': vanaf, 'vanaf_site': True}
+                    if foto:
+                        uit['foto_site'] = foto
+                    return uit
         prijzen = prijzen_op_pagina(tekst)
         uit = {'status': 'anders', 'url': url, 'prijzen_op_site': prijzen}
         if not prijzen:  # geen enkel bedrag: misschien een cookiemuur of botcontrole; een stukje tekst helpt bij uitzoeken

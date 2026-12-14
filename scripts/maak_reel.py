@@ -57,7 +57,7 @@ def scenes(d):
     blokken = [eerste]
     if tweede:
         blokken.append(tweede)
-    blokken.append(['Voor maar', f'{euro(d["prijs"]).replace(",-", "")}!'])
+    blokken.append(['Vanaf maar' if d.get('vanaf') else 'Voor maar', f'{euro(d["prijs"]).replace(",-", "")}!'])
     blokken.append(['Comment LINK', 'en wij sturen je de deal'])
     return blokken
 
@@ -65,7 +65,7 @@ def scenes(d):
 def bijschrift(d):
     plaats = (d.get('plaats') or d['land']).strip()
     s = int(d.get('sterren') or 0)
-    regels = [f'{d["dagen"]} dagen naar {plaats} voor {euro(d["prijs"]).replace(",-", "")}? 😱 Het kan echt! '
+    regels = [f'{d["dagen"]} dagen naar {plaats} {'vanaf' if d.get('vanaf') else 'voor'} {euro(d["prijs"]).replace(",-", "")}? 😱 Het kan echt! '
               f'Laat een comment achter & wij sturen de link van deze deal naar je toe ☀️', '']
     if d.get('vlucht'):
         regels.append('✈️ Inclusief vluchten')
