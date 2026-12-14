@@ -219,6 +219,27 @@ def maak(j):
         schaduwtekst(doek, ((B - draw.textlength(r, font=f_titel)) / 2, y), r, f_titel)
         y += int(f_titel.size * 1.05)
 
+    # sterren van het hotel (Silke 14-12); bij 5 sterren ook een 'LUXE'-label erachter
+    s = int(d.get('sterren') or 0)
+    if s >= 3:
+        r_ster, stap = 30, 72
+        breed = s * stap - (stap - 2 * r_ster)
+        f_luxe = font(True, 40)
+        luxe_b = (draw.textlength('LUXE', font=f_luxe) + 56 + 24) if s >= 5 else 0
+        x = (B - breed - luxe_b) / 2 + r_ster
+        y += 12
+        for i in range(s):
+            ster(draw, x + i * stap + 2, y + r_ster + 3, r_ster, (0, 0, 0, 90))  # zachte schaduw
+            ster(draw, x + i * stap, y + r_ster, r_ster, 'white')
+        if s >= 5:
+            a_, d_ = f_luxe.getmetrics()
+            px = x - r_ster + breed + 24
+            py = y + r_ster - (a_ + d_ + 20) / 2
+            draw.rounded_rectangle((px, py, px + luxe_b - 24, py + a_ + d_ + 20), radius=(a_ + d_ + 20) // 2,
+                                   fill='white')
+            draw.text((px + 28, py + 10), 'LUXE', font=f_luxe, fill=(25, 150, 230))
+        y += 2 * r_ster + 18
+
     # subregel: verzorging + vlucht (de bestemming staat al groot)
     v = (d.get('verzorging') or '').strip()
     sub = (v + (' incl. vlucht' if d.get('vlucht') else '')) if v else ('Incl. vlucht' if d.get('vlucht') else plaats)
