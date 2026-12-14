@@ -33,6 +33,37 @@ def font(dik, grootte):
     return f
 
 
+# Is de plaats bekend (een stad of eiland dat iedereen kent), dan staat die groot in beeld (MIAMI i.p.v.
+# VERENIGDE STATEN); anders het land (bijv. MALTA bij een onbekend dorpje). Silke, 14-12-2026.
+BEKEND = {
+    # Spanje
+    'barcelona', 'madrid', 'malaga', 'málaga', 'sevilla', 'valencia', 'benidorm', 'salou', 'lloret de mar',
+    'marbella', 'ibiza', 'mallorca', 'palma', 'palma de mallorca', 'menorca', 'tenerife', 'gran canaria',
+    'lanzarote', 'fuerteventura', 'la palma',
+    # Portugal
+    'lissabon', 'porto', 'madeira', 'funchal', 'algarve', 'albufeira',
+    # Italië
+    'rome', 'milaan', 'venetië', 'florence', 'napels', 'sicilië', 'sardinië', 'gardameer',
+    # Griekenland
+    'athene', 'kreta', 'rhodos', 'kos', 'corfu', 'zakynthos', 'santorini', 'mykonos', 'lefkas', 'samos',
+    # Turkije
+    'istanbul', 'antalya', 'alanya', 'side', 'belek', 'bodrum', 'marmaris', 'kusadasi', 'kemer',
+    # Egypte en Noord-Afrika
+    'hurghada', 'sharm el sheikh', 'marsa alam', 'el gouna', 'makadi bay', 'luxor', 'marrakech', 'agadir',
+    # Steden in Europa
+    'parijs', 'londen', 'berlijn', 'praag', 'boedapest', 'wenen', 'kopenhagen', 'dubrovnik', 'split',
+    # Verre reizen
+    'dubai', 'abu dhabi', 'new york', 'miami', 'orlando', 'las vegas', 'los angeles', 'san francisco',
+    'cancun', 'cancún', 'punta cana', 'bali', 'phuket', 'bangkok', 'zanzibar', 'kaapstad', 'tokio',
+}
+
+
+def kop(d):
+    """De grote tekst op story en Facebook-post: de plaats als die bekend is, anders het land."""
+    plaats = (d.get('plaats') or '').strip()
+    return (plaats if plaats.lower().replace('-', ' ') in BEKEND else d['land']).upper()
+
+
 def varianten(j):
     """De deal van de dag en de extra deals van die dag, als [(nummer, j)], met voor elke extra deal een j
     waarin 'deal' en 'teksten' die van de extra deal zijn."""
@@ -171,7 +202,7 @@ def maak(j):
     draw = ImageDraw.Draw(doek)
 
     # bestemming groot in hoofdletters (zo nodig over twee regels)
-    titel = d['land'].upper()
+    titel = kop(d)
     f_titel = passend(draw, titel, True, 170, B - 120, minimaal=110)
     rijen = [titel]
     if draw.textlength(titel, font=f_titel) > B - 120:
