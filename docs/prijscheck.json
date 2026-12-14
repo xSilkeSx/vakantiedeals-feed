@@ -2,25 +2,15 @@
  "datum": "2026-12-14",
  "gekozen": "Sileks Hotel",
  "extra": [
-  "Startpakket Miami"
+  "Startpakket Miami",
+  "Regina Palm Resort"
  ],
  "controles": [
   {
    "status": "anders",
-   "url": "https://www.prijsvrij.nl/vakanties/spanje/costa-de-almeria/cabo-de-gata/cabogata-beach",
-   "prijzen_op_site": [
-    345
-   ],
-   "titel": "Cabogata Beach",
-   "aanbieder": "Prijsvrij",
-   "feedprijs": 453,
-   "vertrek": "2027-05-18",
-   "dagen": 8
-  },
-  {
-   "status": "anders",
    "url": "https://www.prijsvrij.nl/vakanties/italie/veneto/caorle/centro-vacanze-villaggio-san-francesco",
    "prijzen_op_site": [],
+   "begin_pagina": "Welkom! Onze website maakt gebruik van cookies Leuk dat je op zoek bent naar de beste vakantiedeal! Geef hier aan welke cookies we mogen plaatsen. De noodzakelijke en statistiek-cookies verzamelen gee",
    "titel": "Centro Vacanze Villaggio San Francesco",
    "aanbieder": "Prijsvrij",
    "feedprijs": 220,
@@ -43,6 +33,7 @@
    "status": "anders",
    "url": "https://www.vakantiediscounter.nl/verenigde_arabische_emiraten/dubai/dubai/crowne_plaza_deira?departuredate=2027-01-03&room=2_0_0&transporttype=VL&departureairport=CRL&boardingtype=LG&trip_duration=10",
    "prijzen_op_site": [],
+   "begin_pagina": "www.vakantiediscounter.nl Beveiliging wordt geverifieerd Deze website gebruikt een beveiligingsservice om zich te beschermen tegen schadelijke bots. Deze pagina wordt weergegeven terwijl de website co",
    "titel": "Crowne Plaza Deira",
    "aanbieder": "de VakantieDiscounter",
    "feedprijs": 949,
@@ -53,7 +44,7 @@
    "status": "anders",
    "url": "https://www.prijsvrij.nl/vakanties/verenigde-arabische-emiraten/fujairah/fujairah/fairmont-fujairah",
    "prijzen_op_site": [
-    770
+    841
    ],
    "titel": "Fairmont Fujairah",
    "aanbieder": "Prijsvrij",
@@ -86,17 +77,6 @@
    "dagen": 8
   },
   {
-   "status": "ok",
-   "url": "https://www.corendon.nl/macedonie/meer-van-ohrid/ohrid-stad/sileks-hotel#2818.OHSIL.AMSOHD.270627.7.DZ-F..",
-   "prijs_op_site": 445,
-   "foto_site": "https://images.ctfassets.net/g8yn6gjj7q12/12e0df4b-cf16-428c-96bf-a4cc15c881d2/65597f1e522185f21cea9b487fed104a/001.JPG?w=1600&fm=jpg&q=80",
-   "titel": "Sileks Hotel",
-   "aanbieder": "Corendon",
-   "feedprijs": 446,
-   "vertrek": "2027-06-27",
-   "dagen": 8
-  },
-  {
    "status": "weg",
    "url": "https://www.vakantiediscounter.nl/bulgarije/burgas/sunny_beach/galeon_residence_spa?departuredate=2027-06-09&room=2_0_0&transporttype=VL&departureairport=LIL&boardingtype=LO&trip_duration=8",
    "titel": "Galeon Residence Spa",
@@ -107,119 +87,14 @@
   },
   {
    "status": "anders",
-   "url": "https://www.prijsvrij.nl/vakanties/spanje/costa-de-la-luz/zahara-de-los-atunes/q-hotels-zahara-beach",
-   "prijzen_op_site": [
-    458
-   ],
-   "titel": "Q hotels Zahara beach",
-   "aanbieder": "Prijsvrij",
-   "feedprijs": 574,
-   "vertrek": "2027-09-28",
-   "dagen": 8
-  },
-  {
-   "status": "anders",
-   "url": "https://reisknaller.nl/vakantie/spanje/costa-brava/lloret-de-mar/alegria-plaza-paris",
-   "prijzen_op_site": [
-    450
-   ],
-   "titel": "ALEGRIA Plaza Paris & Spa",
-   "aanbieder": "Reisknaller",
-   "feedprijs": 171,
-   "vertrek": "2027-09-28",
-   "dagen": 5
-  },
-  {
-   "status": "anders",
-   "url": "https://reisknaller.nl/vakantie/spanje/costa-barcelona/calella/htop-amaika-adults-only",
-   "prijzen_op_site": [
-    450
-   ],
-   "titel": "htop Amaika Adults Only",
-   "aanbieder": "Reisknaller",
-   "feedprijs": 171,
-   "vertrek": "2027-05-16",
-   "dagen": 5
-  },
-  {
-   "status": "anders",
-   "url": "https://reisknaller.nl/vakantie/spanje/costa-barcelona/calella/htop-calella-palace",
-   "prijzen_op_site": [
-    450
-   ],
-   "titel": "htop Calella Palace",
-   "aanbieder": "Reisknaller",
-   "feedprijs": 176,
-   "vertrek": "2027-05-16",
-   "dagen": 5
-  },
-  {
-   "status": "anders",
-   "url": "https://reisknaller.nl/vakantie/spanje/costa-barcelona/santa-susanna/alegria-caprici-verd-1",
-   "prijzen_op_site": [
-    450
-   ],
-   "titel": "ALEGRIA Caprici Verd",
-   "aanbieder": "Reisknaller",
-   "feedprijs": 182,
-   "vertrek": "2027-09-26",
-   "dagen": 5
-  },
-  {
-   "status": "anders",
    "url": "https://www.vakantiediscounter.nl/litouwen/vilnius/vilnius/vilnius_grand_resort?departuredate=2027-03-08&room=2_0_0&transporttype=VL&departureairport=CRL&boardingtype=LO&trip_duration=6",
    "prijzen_op_site": [],
+   "begin_pagina": "Sorry, you have been blocked You are unable to access vakantiediscounter.nl Why have I been blocked? This website is using a security service to protect itself from online attacks. The action you just",
    "titel": "Vilnius Grand Resort",
    "aanbieder": "de VakantieDiscounter",
    "feedprijs": 299,
    "vertrek": "2027-03-08",
    "dagen": 6
-  },
-  {
-   "status": "anders",
-   "url": "https://www.vakantiediscounter.nl/spanje/canarische_eilanden/costa_calma/hotel_taimar?departuredate=2027-05-27&room=2_0_0&transporttype=VL&departureairport=AMS&boardingtype=HP&trip_duration=8",
-   "prijzen_op_site": [],
-   "titel": "Hotel Taimar",
-   "aanbieder": "de VakantieDiscounter",
-   "feedprijs": 495,
-   "vertrek": "2027-05-27",
-   "dagen": 8
-  },
-  {
-   "status": "anders",
-   "url": "https://www.d-reizen.nl/vakantie/spanje/costa-del-sol/estepona/globales-paraiso-beach",
-   "prijzen_op_site": [
-    282
-   ],
-   "titel": "Globales Paraiso Beach",
-   "aanbieder": "D-reizen",
-   "feedprijs": 338,
-   "vertrek": "2027-10-04",
-   "dagen": 8
-  },
-  {
-   "status": "anders",
-   "url": "https://www.prijsvrij.nl/vakanties/spanje/costa-brava/santa-susanna/dwo-sirius",
-   "prijzen_op_site": [
-    257
-   ],
-   "titel": "DWO Sirius",
-   "aanbieder": "Prijsvrij",
-   "feedprijs": 309,
-   "vertrek": "2027-09-29",
-   "dagen": 8
-  },
-  {
-   "status": "anders",
-   "url": "https://www.prijsvrij.nl/vakanties/spanje/costa-brava/blanes/petit-palau",
-   "prijzen_op_site": [
-    277
-   ],
-   "titel": "Petit Palau",
-   "aanbieder": "Prijsvrij",
-   "feedprijs": 343,
-   "vertrek": "2027-09-25",
-   "dagen": 8
   },
   {
    "status": "anders",
@@ -237,6 +112,7 @@
    "status": "anders",
    "url": "https://www.vakantiediscounter.nl/bulgarije/burgas/sveti_vlas/olymp_appartementen?departuredate=2027-09-08&room=2_0_0&transporttype=VL&departureairport=LIL&boardingtype=LG&trip_duration=8",
    "prijzen_op_site": [],
+   "begin_pagina": "Sorry, you have been blocked You are unable to access vakantiediscounter.nl Why have I been blocked? This website is using a security service to protect itself from online attacks. The action you just",
    "titel": "Olymp Appartementen",
    "aanbieder": "de VakantieDiscounter",
    "feedprijs": 219,
@@ -247,22 +123,11 @@
    "status": "anders",
    "url": "https://www.vakantiediscounter.nl/bulgarije/burgas/sveti_vlas/garden_of_eden?departuredate=2027-08-25&room=2_0_0&transporttype=VL&departureairport=LIL&boardingtype=LO&trip_duration=8",
    "prijzen_op_site": [],
+   "begin_pagina": "Sorry, you have been blocked You are unable to access vakantiediscounter.nl Why have I been blocked? This website is using a security service to protect itself from online attacks. The action you just",
    "titel": "Garden of Eden",
    "aanbieder": "de VakantieDiscounter",
    "feedprijs": 349,
    "vertrek": "2027-08-25",
-   "dagen": 8
-  },
-  {
-   "status": "anders",
-   "url": "https://www.prijsvrij.nl/vakanties/turkije/lycische-kust/marmaris/club-viva",
-   "prijzen_op_site": [
-    369
-   ],
-   "titel": "Club Viva",
-   "aanbieder": "Prijsvrij",
-   "feedprijs": 342,
-   "vertrek": "2027-09-17",
    "dagen": 8
   },
   {
@@ -291,18 +156,6 @@
   },
   {
    "status": "anders",
-   "url": "https://reisknaller.nl/vakantie/spanje/costa-dorada/cambrils/estival-eldorado",
-   "prijzen_op_site": [
-    450
-   ],
-   "titel": "Estival ElDorado",
-   "aanbieder": "Reisknaller",
-   "feedprijs": 213,
-   "vertrek": "2027-10-25",
-   "dagen": 5
-  },
-  {
-   "status": "anders",
    "url": "https://www.prijsvrij.nl/vakanties/italie/sardinie/vignola-mare/residence-baia-dei-mirti",
    "prijzen_op_site": [
     50,
@@ -328,24 +181,26 @@
   },
   {
    "status": "anders",
+   "url": "https://www.prijsvrij.nl/vakanties/turkije/lycische-kust/marmaris/club-viva",
+   "prijzen_op_site": [
+    369
+   ],
+   "titel": "Club Viva",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 342,
+   "vertrek": "2027-09-17",
+   "dagen": 8
+  },
+  {
+   "status": "anders",
    "url": "https://www.vakantiediscounter.nl/verenigde_arabische_emiraten/fujairah/al_aqah/fairmont_fujairah_beach_resort?departuredate=2027-05-30&room=2_0_0&transporttype=VL&departureairport=AMS&boardingtype=LO&trip_duration=8",
    "prijzen_op_site": [],
+   "begin_pagina": "Sorry, you have been blocked You are unable to access vakantiediscounter.nl Why have I been blocked? This website is using a security service to protect itself from online attacks. The action you just",
    "titel": "Fairmont Fujairah Beach Resort",
    "aanbieder": "de VakantieDiscounter",
    "feedprijs": 705,
    "vertrek": "2027-05-30",
    "dagen": 8
-  },
-  {
-   "status": "ok",
-   "url": "https://www.corendon.nl/verenigde-staten/florida/miami/startpakket-miami#14702.USSTA.AMSMIA.080127.7.DZ-U..",
-   "prijs_op_site": 999,
-   "foto_site": "https://images.ctfassets.net/g8yn6gjj7q12/c359ed1e-a258-491e-a56d-aaa5e8019351/e8bfc02d2783e0c3aae3d7cc4c3d82e8/015.jpg?w=1600&fm=jpg&q=80",
-   "titel": "Startpakket Miami",
-   "aanbieder": "Corendon",
-   "feedprijs": 999,
-   "vertrek": "2027-01-08",
-   "dagen": 9
   },
   {
    "status": "anders",
@@ -363,7 +218,7 @@
    "status": "anders",
    "url": "https://www.prijsvrij.nl/vakanties/oostenrijk/stiermarken/graz/drei-raben",
    "prijzen_op_site": [
-    401
+    424
    ],
    "titel": "Drei Raben",
    "aanbieder": "Prijsvrij",
@@ -372,23 +227,8 @@
    "dagen": 8
   },
   {
-   "status": "anders",
-   "url": "https://reisknaller.nl/vakantie/spanje/costa-dorada/cambrils/monica-hotel-1",
-   "prijzen_op_site": [
-    450
-   ],
-   "titel": "Mònica Hotel",
-   "aanbieder": "Reisknaller",
-   "feedprijs": 221,
-   "vertrek": "2027-10-04",
-   "dagen": 5
-  },
-  {
-   "status": "anders",
+   "status": "overgeslagen",
    "url": "https://reisknaller.nl/vakantie/hongarije/boedapest-surround-area/boedapest/buda-castle-fashion-hotel",
-   "prijzen_op_site": [
-    450
-   ],
    "titel": "Buda Castle Fashion Hotel",
    "aanbieder": "Reisknaller",
    "feedprijs": 212,
@@ -408,11 +248,8 @@
    "dagen": 4
   },
   {
-   "status": "anders",
+   "status": "overgeslagen",
    "url": "https://reisknaller.nl/vakantie/frankrijk/cote-dazur/mandelieu/comfort-aparthotel-cannes-mandelieu",
-   "prijzen_op_site": [
-    450
-   ],
    "titel": "Comfort Aparthotel Cannes Mandelieu",
    "aanbieder": "Reisknaller",
    "feedprijs": 235,
@@ -421,39 +258,85 @@
   },
   {
    "status": "anders",
-   "url": "https://reisknaller.nl/vakantie/spanje/mallorca/cala-millor/bakour-garbi-cala-millor",
+   "url": "https://www.prijsvrij.nl/vakanties/hongarije/budapest/budapest/the-honest-budapest-by-chic-en-basic",
    "prijzen_op_site": [
-    450
+    118
    ],
-   "titel": "Bakour Garbí Cala Millor",
-   "aanbieder": "Reisknaller",
-   "feedprijs": 245,
-   "vertrek": "2027-10-05",
-   "dagen": 5
+   "titel": "The Honest Budapest by chic en basic",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 190,
+   "vertrek": "2027-03-14",
+   "dagen": 4
   },
   {
    "status": "anders",
-   "url": "https://reisknaller.nl/vakantie/spanje/costa-blanca/benidorm/riviera-beachotel",
+   "url": "https://www.prijsvrij.nl/vakanties/groot-brittannie/londen/londen/southgate-hotel-london",
    "prijzen_op_site": [
-    450
+    120
    ],
-   "titel": "Riviera Beachotel",
-   "aanbieder": "Reisknaller",
-   "feedprijs": 337,
-   "vertrek": "2027-06-07",
-   "dagen": 5
+   "titel": "Southgate Hotel London",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 200,
+   "vertrek": "2027-03-14",
+   "dagen": 4
   },
   {
    "status": "anders",
-   "url": "https://reisknaller.nl/vakantie/canarische-eilanden/tenerife/los-cristianos/paradise-park-fun-lifestyle-hotel",
+   "url": "https://www.vakantiediscounter.nl/oostenrijk/tirol/westendorf/residenz_illyrica_tirol?departuredate=2027-04-24&room=2_0_0&transporttype=VL&departureairport=AMS&boardingtype=LG&trip_duration=8",
+   "prijzen_op_site": [],
+   "begin_pagina": "Sorry, you have been blocked You are unable to access vakantiediscounter.nl Why have I been blocked? This website is using a security service to protect itself from online attacks. The action you just",
+   "titel": "Residenz Illyrica Tirol",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 688,
+   "vertrek": "2027-04-24",
+   "dagen": 8
+  },
+  {
+   "status": "anders",
+   "url": "https://www.prijsvrij.nl/vakanties/thailand/midden-thailand/pattaya/centre-point-prime-hotel-pattaya",
    "prijzen_op_site": [
-    450
+    822
    ],
-   "titel": "Paradise Park Fun Lifestyle Hotel",
-   "aanbieder": "Reisknaller",
-   "feedprijs": 337,
-   "vertrek": "2027-06-15",
-   "dagen": 5
+   "titel": "Centre Point Prime Hotel Pattaya",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 812,
+   "vertrek": "2027-05-27",
+   "dagen": 9
+  },
+  {
+   "status": "anders",
+   "url": "https://www.prijsvrij.nl/vakanties/frankrijk/franse-alpen/chambery/kyriad-chambery-centre-curial",
+   "prijzen_op_site": [
+    361
+   ],
+   "titel": "Kyriad Chambéry Centre - Curial",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 425,
+   "vertrek": "2027-03-08",
+   "dagen": 8
+  },
+  {
+   "status": "anders",
+   "url": "https://www.prijsvrij.nl/vakanties/turkije/lycische-kust/fethiye/area",
+   "prijzen_op_site": [
+    372
+   ],
+   "titel": "Area",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 353,
+   "vertrek": "2027-08-31",
+   "dagen": 8
+  },
+  {
+   "status": "ok",
+   "url": "https://www.corendon.nl/albanie/centraal-albanie/vlore/regina-palm-resort#14739.TIREP.AMSTIA.160427.7.D1-F..",
+   "prijs_op_site": 451,
+   "foto_site": "https://images.ctfassets.net/g8yn6gjj7q12/ebd8a9ff-07b2-4c08-a001-7353a481e830/f50dc80efd66501a5f3248e88492bf18/001.jpg?w=1600&fm=jpg&q=80",
+   "titel": "Regina Palm Resort",
+   "aanbieder": "Corendon",
+   "feedprijs": 451,
+   "vertrek": "2027-04-16",
+   "dagen": 8
   }
  ]
 }

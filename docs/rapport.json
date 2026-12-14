@@ -1,5 +1,5 @@
 {
- "bijgewerkt": "2026-12-14T06:07+00:00",
+ "bijgewerkt": "2026-12-14T10:00+00:00",
  "feeds": [
   {
    "naam": "Prijsvrij",
@@ -1552,15 +1552,15 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "12848",
-    "name": "Comfortplaats Royaal met huisdier",
+    "product id": "12843",
+    "name": "Trek-in",
     "currency": "EUR",
-    "price": "117.20",
-    "description": "Extra ruimte om samen met je huisdier te genieten!",
+    "price": "283.40",
+    "description": "Innovatief en duurzaam!",
     "producturl": "https://www.beerzebulten.nl/tt?tt=33501_1829013_466779_productfeed&r=https%3A%2F",
-    "imageurl": "https://cdn.bookingexperts.com/uploads/image/image/572630/cover_BarbaraTrienenPh",
-    "categories": "Pitch",
-    "descriptionlong": "<p>Geniet samen met het hele gezin en je huisdier van een royale kampeerplaats v",
+    "imageurl": "https://cdn.bookingexperts.com/uploads/image/image/205209/cover_0J7A3373-2.jpg",
+    "categories": "Other",
+    "descriptionlong": "<p>Met zijn opvallende vormgeving, natuurlijke uitstraling en grote ramen heeft ",
     "isocodedeparture": "NL",
     "isocodearrival": "NL",
     "region": "Overijssel",
@@ -1569,12 +1569,12 @@
     "latitude": "52.51181880000001",
     "longitude": "6.5461196",
     "country": "Nederland",
-    "accommodationtype": "CAM",
+    "accommodationtype": "HUI",
     "unittype": "STN",
     "servicetype": "DV",
     "transporttype": "ev",
-    "categorypath": "Pitch",
-    "petsallowed": "true",
+    "categorypath": "Other",
+    "petsallowed": "false",
     "flightincluded": "false",
     "busincluded": "false",
     "trainincluded": "false",
@@ -1587,11 +1587,11 @@
     "rating": "10",
     "lastminute": "false",
     "minpersons": "1",
-    "maxpersons": "6",
+    "maxpersons": "4",
     "pricetype": "Totaalprijs op basis van een tweepersoons bezetting",
     "durationtype": "Nachten",
     "campaignid": "33501",
-    "productid": "12848"
+    "productid": "12843"
    },
    "voorbeelden": {
     "stars": [
@@ -1951,7 +1951,7 @@
   {
    "naam": "auto",
    "rijen": 2861,
-   "deals": 342,
+   "deals": 343,
    "kolommen": [
     "product id",
     "name",
@@ -2001,64 +2001,64 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "3815",
-    "name": "Alaaddin Beach Alanya",
+    "product id": "8160",
+    "name": "Sidemarin Kirman Premium",
     "currency": "EUR",
-    "price": "369.00",
-    "description": "Reisperiode: 02/04/2027 • 4 nachten\nVertrek: AMS → AYT\nVerzorging: Halfpension\nK",
+    "price": "553.00",
+    "description": "Reisperiode: 02/04/2027 • 4 nachten\nVertrek: AMS → AYT\nVerzorging: Ultra All Inc",
     "producturl": "https://referral.corendon.nl/c?c=38108&m=2315769&a=466779&r=&u=https%3A%2F%2Fwww",
-    "imageurl": "https://images.corendonresources.com/L1E3815A2W0H0.jpg?v=261127160227",
-    "accommodationcode": "ALABE",
+    "imageurl": "https://images.corendonresources.com/L1E8160A2W0H0.jpg?v=260130163559",
+    "accommodationcode": "SISMA",
     "accommodationtype": "Hotel",
-    "city": "Alanya-Centrum",
+    "city": "Kumkoy",
     "country": "Turkije",
     "departuredate": "02/04/2027",
-    "descriptionlong": "Reisperiode: 02/04/2027 • 4 nachten\nVertrek: AMS → AYT\nVerzorging: Halfpension\nK",
+    "descriptionlong": "Reisperiode: 02/04/2027 • 4 nachten\nVertrek: AMS → AYT\nVerzorging: Ultra All Inc",
     "duration": "5",
     "durationtype": "dagen",
-    "extrainfo": "2-persoonskamer Standaard",
+    "extrainfo": "2-persoonskamer Standaard Landzicht",
     "flightincluded": "true",
     "iatadeparture": "AMS",
     "isocodedeparture": "NL",
-    "productimage_1": "https://images.corendonresources.com/L1E3815A3W0H0.jpg?v=261127160303",
-    "productimage_10": "https://images.corendonresources.com/L1E3815A12W0H0.jpg?v=261127160430",
-    "productimage_11": "https://images.corendonresources.com/L1E3815A13W0H0.jpg?v=261127160437",
-    "productimage_12": "https://images.corendonresources.com/L1E3815A14W0H0.jpg?v=261127160408",
-    "productimage_2": "https://images.corendonresources.com/L1E3815A4W0H0.jpg?v=261127160348",
-    "productimage_3": "https://images.corendonresources.com/L1E3815A5W0H0.jpg?v=261127160411",
-    "productimage_4": "https://images.corendonresources.com/L1E3815A6W0H0.jpg?v=261127160349",
-    "productimage_5": "https://images.corendonresources.com/L1E3815A7W0H0.jpg?v=261127160344",
-    "productimage_6": "https://images.corendonresources.com/L1E3815A8W0H0.jpg?v=261127160329",
-    "productimage_7": "https://images.corendonresources.com/L1E3815A9W0H0.jpg?v=261127160358",
-    "productimage_8": "https://images.corendonresources.com/L1E3815A10W0H0.jpg?v=261127160348",
-    "productimage_9": "https://images.corendonresources.com/L1E3815A11W0H0.jpg?v=261127160426",
+    "productimage_1": "https://images.corendonresources.com/L1E8160A3W0H0.jpg?v=260130163604",
+    "productimage_10": "https://images.corendonresources.com/L1E8160A12W0H0.jpg?v=260130163309",
+    "productimage_11": "https://images.corendonresources.com/L1E8160A13W0H0.jpg?v=260130163318",
+    "productimage_12": "https://images.corendonresources.com/L1E8160A14W0H0.jpg?v=260130163320",
+    "productimage_2": "https://images.corendonresources.com/L1E8160A4W0H0.jpg?v=260130163616",
+    "productimage_3": "https://images.corendonresources.com/L1E8160A5W0H0.jpg?v=260130163606",
+    "productimage_4": "https://images.corendonresources.com/L1E8160A6W0H0.jpg?v=260130163618",
+    "productimage_5": "https://images.corendonresources.com/L1E8160A7W0H0.jpg?v=260130163610",
+    "productimage_6": "https://images.corendonresources.com/L1E8160A8W0H0.jpg?v=260130163622",
+    "productimage_7": "https://images.corendonresources.com/L1E8160A9W0H0.jpg?v=260130163632",
+    "productimage_8": "https://images.corendonresources.com/L1E8160A10W0H0.jpg?v=260130163308",
+    "productimage_9": "https://images.corendonresources.com/L1E8160A11W0H0.jpg?v=260130163308",
     "province": "Turkse Riviera",
-    "region": "Alanya",
-    "servicetype": "Halfpension",
+    "region": "Side",
+    "servicetype": "Ultra All Inclusive",
     "iataarrival": "AYT",
     "lastminute": "false",
-    "descriptionshort": "Het Alaaddin Beach Hotel is een prima 4-sterrenhotel met een ideale ligging! Het",
-    "latitude": "36.54935",
-    "longitude": "31.98090",
-    "onlyadult": "true",
-    "rating": "9,0",
-    "stars": "4",
+    "descriptionshort": "Het prachtige Sidemarin Kirman Premium hotel is een waar vakantieparadijs! Het h",
+    "latitude": "36.794225",
+    "longitude": "31.371545",
+    "onlyadult": "false",
+    "rating": "8,9",
+    "stars": "5",
     "departureairport": "AMS",
     "aquafun": "False",
     "campaignid": "38108",
-    "productid": "3815",
-    "productimage1": "https://images.corendonresources.com/L1E3815A3W0H0.jpg?v=261127160303",
-    "productimage10": "https://images.corendonresources.com/L1E3815A12W0H0.jpg?v=261127160430",
-    "productimage11": "https://images.corendonresources.com/L1E3815A13W0H0.jpg?v=261127160437",
-    "productimage12": "https://images.corendonresources.com/L1E3815A14W0H0.jpg?v=261127160408",
-    "productimage2": "https://images.corendonresources.com/L1E3815A4W0H0.jpg?v=261127160348",
-    "productimage3": "https://images.corendonresources.com/L1E3815A5W0H0.jpg?v=261127160411",
-    "productimage4": "https://images.corendonresources.com/L1E3815A6W0H0.jpg?v=261127160349",
-    "productimage5": "https://images.corendonresources.com/L1E3815A7W0H0.jpg?v=261127160344",
-    "productimage6": "https://images.corendonresources.com/L1E3815A8W0H0.jpg?v=261127160329",
-    "productimage7": "https://images.corendonresources.com/L1E3815A9W0H0.jpg?v=261127160358",
-    "productimage8": "https://images.corendonresources.com/L1E3815A10W0H0.jpg?v=261127160348",
-    "productimage9": "https://images.corendonresources.com/L1E3815A11W0H0.jpg?v=261127160426"
+    "productid": "8160",
+    "productimage1": "https://images.corendonresources.com/L1E8160A3W0H0.jpg?v=260130163604",
+    "productimage10": "https://images.corendonresources.com/L1E8160A12W0H0.jpg?v=260130163309",
+    "productimage11": "https://images.corendonresources.com/L1E8160A13W0H0.jpg?v=260130163318",
+    "productimage12": "https://images.corendonresources.com/L1E8160A14W0H0.jpg?v=260130163320",
+    "productimage2": "https://images.corendonresources.com/L1E8160A4W0H0.jpg?v=260130163616",
+    "productimage3": "https://images.corendonresources.com/L1E8160A5W0H0.jpg?v=260130163606",
+    "productimage4": "https://images.corendonresources.com/L1E8160A6W0H0.jpg?v=260130163618",
+    "productimage5": "https://images.corendonresources.com/L1E8160A7W0H0.jpg?v=260130163610",
+    "productimage6": "https://images.corendonresources.com/L1E8160A8W0H0.jpg?v=260130163622",
+    "productimage7": "https://images.corendonresources.com/L1E8160A9W0H0.jpg?v=260130163632",
+    "productimage8": "https://images.corendonresources.com/L1E8160A10W0H0.jpg?v=260130163308",
+    "productimage9": "https://images.corendonresources.com/L1E8160A11W0H0.jpg?v=260130163308"
    },
    "voorbeelden": {
     "stars": [
@@ -2217,11 +2217,11 @@
       10
      ],
      [
-      "Boutique hotel",
+      "Bed & Breakfast",
       2
      ],
      [
-      "Bed & Breakfast",
+      "Boutique hotel",
       2
      ],
      [
@@ -2244,7 +2244,7 @@
   {
    "naam": "auto",
    "rijen": 21049,
-   "deals": 654,
+   "deals": 656,
    "kolommen": [
     "product id",
     "name",
@@ -2286,26 +2286,26 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "452376",
-    "name": "Casitas Armary",
+    "product id": "469581",
+    "name": "Four Points Sheraton",
     "currency": "EUR",
-    "price": "448.00",
-    "description": "Ben je op zoek naar een authentieke Canarische ervaring op het betoverende La Pa",
+    "price": "387.00",
+    "description": "Verblijven in een aangename accommodatie in Matosinhos? Four Points by Sheraton ",
     "producturl": "https://www.d-reizen.nl/opvakantie/index.aspx/?tt=37700_2243911_466779_productfe",
-    "imageurl": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/HTB36NYEBFX2N37K6D5",
+    "imageurl": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/62XV5TF60EHEH71ZKN4",
     "categories": "Zonvakantie",
     "accommodationtype": "Hotel",
-    "departuredate": "2026-12-23T00:00:00",
+    "departuredate": "2027-02-15T00:00:00",
     "duration": "8",
-    "facilities": "Centrale ligging Restaurants Parkeerterrein WiFi Receptie",
-    "imageurl_large": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/HTB36NYEBFX2N37K6D5",
-    "imageurl_small": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/HTB36NYEBFX2N37K6D5",
-    "rating": "8.7",
-    "region": "Tenerife",
+    "imageurl_large": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/62XV5TF60EHEH71ZKN4",
+    "imageurl_small": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/62XV5TF60EHEH71ZKN4",
+    "rating": "9.2",
+    "region": "Porto",
     "servicetype": "LG",
-    "stars": "3",
+    "stars": "4",
     "childfriendly": "false",
-    "transporttype": "ev",
+    "transporttype": "vl",
+    "airport": "NRN",
     "adultsonly": "false",
     "allinclusive": "false",
     "boutique": "false",
@@ -2313,17 +2313,18 @@
     "centrum": "false",
     "jongeren": "false",
     "luxe": "false",
-    "natuurvakantie": "true",
+    "natuurvakantie": "false",
     "splashkids": "false",
     "ultimateluxury": "false",
     "waterpark": "false",
-    "features": "Proef de keuze aan restaurants!",
-    "city": "San Isidro",
-    "country": "Spanje",
+    "features": "Profiteer van alle gelegenheden",
+    "city": "Matosinhos",
+    "country": "Portugal",
+    "isocodedeparture": "NRN",
     "campaignid": "37700",
-    "productid": "452376",
-    "imageurllarge": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/HTB36NYEBFX2N37K6D5",
-    "imageurlsmall": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/HTB36NYEBFX2N37K6D5"
+    "productid": "469581",
+    "imageurllarge": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/62XV5TF60EHEH71ZKN4",
+    "imageurlsmall": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/62XV5TF60EHEH71ZKN4"
    },
    "voorbeelden": {
     "stars": [
@@ -2386,16 +2387,16 @@
       546
      ],
      [
+      "Egypte",
+      445
+     ],
+     [
       "Kroatie",
       411
      ],
      [
-      "Verenigde Staten",
-      410
-     ],
-     [
-      "Oostenrijk",
-      408
+      "Duitsland",
+      407
      ]
     ],
     "duration": [
@@ -2743,28 +2744,28 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "DAR_6B",
-    "name": "Duinresort Dunimar",
+    "product id": "AND_Royalsier",
+    "name": "Ameland",
     "currency": "EUR",
-    "price": "366.04",
+    "price": "282.62",
     "producturl": "https://tc.tradetracker.net/?c=20132&m=1889063&a=466779&r=productfeed&u=https%3A",
-    "imageurl": "https://mss-p-014-delivery.stylelabs.cloud/api/public/content/10192447-original",
+    "imageurl": "https://mss-p-014-delivery.stylelabs.cloud/api/public/content/9172925-original",
     "accommodationtype": "B",
     "country": "NL",
-    "region": "South_Holland",
-    "accommodation": "6B",
-    "accommodationname": "Bungalow 6B",
+    "region": "Wadden",
+    "accommodation": "Royalsier",
+    "accommodationname": "Royal Sier",
     "brand": "Landal",
     "language": "nl-NL",
-    "duration": "4",
-    "parkid": "DAR",
-    "place": "Noordwijkerhout",
-    "postal_code": "2211 ZG",
-    "stars": "4.3",
+    "duration": "2",
+    "parkid": "AND",
+    "place": "Hollum",
+    "postal_code": "9161 CC",
+    "stars": "4.4",
     "source_market": "NL",
     "campaignid": "20132",
-    "productid": "DAR_6B",
-    "postalcode": "2211 ZG",
+    "productid": "AND_Royalsier",
+    "postalcode": "9161 CC",
     "sourcemarket": "NL"
    },
    "voorbeelden": {
@@ -2871,6 +2872,7 @@
     "continent",
     "country",
     "departuredate",
+    "description",
     "duration",
     "durationtype",
     "facilities",
@@ -2894,30 +2896,34 @@
     "value"
    ],
    "voorbeeldrij": {
-    "id": "224",
+    "id": "292117",
     "campaignid": "36474",
-    "name": "Yagoda Villas",
-    "price": "0.00",
+    "name": "Talayot Hotel",
+    "price": "293.57",
     "url": "https://reisknaller.nl/reizen/?tt=36474_2386688_466779_productfeed&r=https%3A%2F",
-    "image": "https://static.reisknaller.nl/224/175668a_hb_a_002_original_prod.jpeg",
-    "category": "bulgarije > rila-gebirge > borovets",
-    "categorypath": "bulgarije > rila-gebirge > borovets",
-    "value": "bulgarije > rila-gebirge > borovets",
-    "city": "Borovets",
+    "image": "https://static.reisknaller.nl/292117/talayot-cala-millor-01.jpg",
+    "description": "<span itemprop=\"description\"><h3> Ligging</h3><p>Hotel Talayot bevindt zich in d",
+    "category": "spanje > mallorca > cala-millor",
+    "categorypath": "spanje > mallorca > cala-millor",
+    "value": "spanje > mallorca > cala-millor",
+    "city": "Cala Millor",
     "continent": "Europa",
-    "country": "Bulgarije",
+    "country": "Spanje",
+    "departuredate": "2027-04-20",
     "duration": "5",
     "durationtype": "dagen",
+    "facilities": "Sauna",
     "flightincluded": "1",
-    "isocodearrival": "BG",
+    "isocodearrival": "ES",
     "isocodedeparture": "NL",
-    "latitude": "Unknown",
-    "longitude": "Unknown",
+    "latitude": "39.604960228774",
+    "longitude": "3.3879698920307",
     "minpersons": "2",
-    "province": "Rila-Gebirge",
-    "rating": "7.2",
-    "region": "Rila-Gebirge",
-    "servicetype": "Unknown",
+    "province": "Mallorca",
+    "rating": "8.9",
+    "region": "Mallorca",
+    "servicetype": "Halfpension",
+    "stars": "5",
     "transporttype": "vl"
    },
    "voorbeelden": {
@@ -3011,52 +3017,52 @@
     ],
     "category": [
      [
-      "griekenland > attica-athene-en-omgeving ",
-      240
+      "verenigde-arabische-emiraten > dubai > d",
+      408
      ],
      [
-      "griekenland > kreta > chersonissos",
-      86
+      "italie > upper-italiaanse-lakes-lake-gar",
+      204
      ],
      [
-      "griekenland > kreta > rethimnon",
-      71
+      "turkije > turkse-riviera > alanya",
+      151
      ],
      [
-      "griekenland > kreta > malia",
-      68
+      "portugal > algarve > albufeira",
+      105
      ],
      [
-      "griekenland > kreta > georgioupolis",
-      32
+      "griekenland > rhodos > faliraki",
+      57
      ],
      [
-      "griekenland > kos > kardamena",
-      28
+      "spanje > mallorca > cala-millor",
+      41
      ],
      [
-      "griekenland > kreta > elounda",
+      "griekenland > kreta > chania",
+      31
+     ],
+     [
+      "vs > new-york > new-york",
+      31
+     ],
+     [
+      "turkije > turkse-riviera > konakli",
+      23
+     ],
+     [
+      "griekenland > kreta > agia-pelagia-2",
       20
      ],
      [
-      "griekenland > kreta > bali",
+      "portugal > algarve > alvor",
+      18
+     ],
+     [
+      "griekenland > kreta > agia-jachthaven",
       17
-     ],
-     [
-      "griekenland > kreta > anissaras",
-      14
-     ],
-     [
-      "griekenland > kos > marmari",
-      12
-     ],
-     [
-      "griekenland > kreta > kato-gouves",
-      11
-     ],
-     [
-      "griekenland > corfu > dassie",
-      10
      ]
     ]
    },
@@ -3219,7 +3225,7 @@
   {
    "naam": "auto",
    "rijen": 2150,
-   "deals": 361,
+   "deals": 362,
    "kolommen": [
     "product id",
     "name",
@@ -3258,36 +3264,38 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "6276857",
-    "name": "Hotel Paloma Orenda",
+    "product id": "1599412",
+    "name": "Iberostar Waves Las Dalias",
     "currency": "EUR",
-    "price": "722.00",
+    "price": "945.00",
     "producturl": "https://www.sunweb.nl/vakantie/reizen?tt=1271_1785281_466779_productfeed&r=https",
-    "imageurl": "https://static.sunweb.nl/products/Images/Original/52800000/98000/52898637-Origin",
-    "departuredate": "04/06/2027",
+    "imageurl": "https://static.sunweb.nl/products/Images/Original/43000000/86000/43086829-Origin",
+    "departuredate": "09/20/2027",
     "transporttype": "Flight",
-    "country": "Turkije",
-    "region": "Turkse Rivièra",
-    "city": "Side",
-    "latitude": "36.7562",
-    "longitude": "31.4438",
+    "country": "Spanje",
+    "region": "Tenerife",
+    "city": "Costa Adeje",
+    "latitude": "28.0764",
+    "longitude": "-16.7311",
+    "rating": "8.4",
     "accommodationtype": "Hotel",
-    "stars": "5",
-    "usps": "3 zwembaden, kinderzwembad en 19 waterglijbanen;Miniclub en animatie;Meerdere re",
-    "countryurl": "https://www.sunweb.nl/vakantie/turkije",
-    "regionurl": "https://www.sunweb.nl/vakantie/turkije/turkse-riviera",
-    "descriptionlong": "<p>Hotel Paloma Orenda in Side is een ruim opgezet vakantieadres met veel groen ",
-    "surroundings": "aan het strand (ligstoelen (gratis)",
-    "address": "sorgun mahallesi acısu mevkii no.22 manavgat",
+    "stars": "4",
+    "usps": "Dicht bij strand Playa de Bobo;Ruime (familie)kamers;Twee mooie zwembaden",
+    "countryurl": "https://www.sunweb.nl/vakantie/spanje",
+    "zipcode": "38660",
+    "regionurl": "https://www.sunweb.nl/vakantie/spanje/tenerife",
+    "descriptionlong": "<p>Wat een fijn resort is Iberostar Waves Las Dalias! Met het levendige centrum ",
+    "surroundings": "afstand tot strand circa 500 meter (zandstrand",
+    "address": "c. gran bretana 1",
     "numberofdays": "6",
-    "servicetype": "UA",
-    "surroundings_3": "Afstand tot centrum: side circa 7 kilometer",
+    "servicetype": "AI",
+    "surroundings_1": "Afstand tot strand circa 500 meter (zandstrand",
     "price_disclaimer": "Excl. EUR 40 kosten per boeking. Evt. lokale taxen/heffingen",
-    "cityurl": "https://www.sunweb.nl/vakantie/turkije/turkse-riviera/side",
-    "airport": "DUS",
+    "cityurl": "https://www.sunweb.nl/vakantie/spanje/tenerife/costa-adeje",
+    "airport": "AMS",
     "campaignid": "1271",
-    "productid": "6276857",
-    "surroundings3": "Afstand tot centrum: side circa 7 kilometer",
+    "productid": "1599412",
+    "surroundings1": "Afstand tot strand circa 500 meter (zandstrand",
     "pricedisclaimer": "Excl. EUR 40 kosten per boeking. Evt. lokale taxen/heffingen"
    },
    "voorbeelden": {
@@ -3441,26 +3449,26 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "e290c2c5d6c4e429153f0d815b8246de6e5f927f",
-    "name": "Hotel Schaepkens van St Fijt",
+    "product id": "c6b885a4244fb26272501984bbcd5edd49931f54",
+    "name": "Hotel der Wolfshof",
     "currency": "EUR",
-    "price": "71.50",
-    "description": "Het sfeervolle (en recent gemoderniseerde) Hotel Schaepkens van St Fijt is aan d",
+    "price": "164.00",
+    "description": "Het Hotel der Wolfshof ligt in het idyllische kuuroord Wolfshagen im Harz, net b",
     "producturl": "https://www.zoweg.nl/tradetracker/?tt=2301_750467_466779_productfeed&r=https%3A%",
-    "imageurl": "https://www.zoweg.nl/getimage/accommodations/202409/212/159/101_120630.jpg",
-    "productid": "101",
+    "imageurl": "https://www.zoweg.nl/getimage/accommodations/202409/212/159/1035_120504.jpg",
+    "productid": "1035",
     "price_currency": "EUR",
     "categorypath": "nl//",
-    "country": "Nederland",
-    "region": "Aken en omgeving",
-    "province": "Aken en omgeving",
+    "country": "Duitsland",
+    "region": "Harz",
+    "province": "Harz",
     "continent": "Europa",
-    "city": "Valkenburg",
+    "city": "Langelsheim",
     "accommodationtype": "HOT",
-    "latitude": "50.869233",
-    "longitude": "5.835156",
-    "isocodearrival": "NL",
-    "rating": "7.68",
+    "latitude": "51.909671",
+    "longitude": "10.312182",
+    "isocodearrival": "DE",
+    "rating": "8.15",
     "stars": "0",
     "campaignid": "2301",
     "pricecurrency": "EUR"
