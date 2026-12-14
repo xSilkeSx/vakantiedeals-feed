@@ -10,7 +10,8 @@ Hoe de keuze werkt:
 4. Sterren (kwaliteit) tellen flink mee, plus kleine pluspunten voor korting, een Nederlandse luchthaven en 7+ dagen.
    All inclusive krijgt geen voorrang meer, en na twee dagen dezelfde verzorging is iets anders aan de beurt.
 5. Hetzelfde hotel komt de komende 30 dagen niet terug, en de landen van de afgelopen 3 dagen slaan we over, zodat de pagina
-   elke dag iets anders laat zien. Draait het script vaker op één dag, dan blijft de deal van die dag staan.
+   elke dag iets anders laat zien. Dat geldt ook voor de extra deals: hun hotel en plaats komen 30 / 14 dagen niet terug,
+   en hun land niet de dag erna. Draait het script vaker op één dag, dan blijft de deal van die dag staan.
 6. Prijscontrole: pas als de prijs echt op de website van de aanbieder staat, wordt een deal de deal van de dag.
    We openen de kandidaten op volgorde in een browser (scripts/prijscheck.py). Klopt de prijs niet of is de reis
    weg, dan gaan we door naar de volgende. Lukt het bij geen enkele, dan blijft de deal van gisteren staan.
@@ -39,7 +40,7 @@ NL = ZoneInfo('Europe/Amsterdam')
 NL_LUCHTHAVENS = {'Amsterdam', 'Eindhoven', 'Rotterdam', 'Groningen', 'Maastricht'}
 MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober',
            'november', 'december']
-MAX_CONTROLES = int(os.environ.get('MAX_CONTROLES', '40'))  # zoveel kandidaten proberen we hooguit
+MAX_CONTROLES = int(os.environ.get('MAX_CONTROLES', '80'))  # zoveel prijscontroles doen we hooguit (ca. 10 sec. per stuk)
 AANTAL = 3  # zoveel deals lichten we per dag uit
 DAGNAMEN = ['maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag', 'zondag']
 
@@ -288,7 +289,10 @@ def rangorde(deals, vandaag, geschiedenis):
     recent = {g.get('sleutel') for g in geschiedenis[:30]}
     recent |= {e.get('sleutel') for g in geschiedenis[:30] for e in g.get('extra') or []}
     recente_landen = {g.get('land') for g in geschiedenis[:3]}
+    recente_landen |= {e.get('land') for g in geschiedenis[:1] for e in g.get('extra') or []}  # extra deals van gisteren
     recente_plaatsen = {(g.get('land'), g.get('plaats')) for g in geschiedenis[:14] if g.get('plaats')}
+    recente_plaatsen |= {(e.get('land'), e.get('plaats')) for g in geschiedenis[:14] for e in g.get('extra') or []
+                         if e.get('plaats')}
     recente_vz = [g.get('vz') for g in geschiedenis[:2]]
 
     def te_mooi(d):
@@ -359,10 +363,10 @@ def kies_gecontroleerd(kandidaten, aantal=AANTAL, al_gekozen=()):
                 neem(deal, vergelijking)
         return gekozen, logboek
     with Controleur() as c:
-        for deal, vergelijking in kandidaten[:MAX_CONTROLES]:
-            if len(gekozen) >= aantal:
+        for deal, vergelijking in kandidaten:
+            if len(gekozen) >= aantal or len(logboek) >= MAX_CONTROLES:
                 break
-            if not past(deal):
+            if not past(deal):  # overgeslagen deals tellen niet mee als controle
                 continue
             r = c.controleer(deal)
             r.update(titel=deal['titel'], aanbieder=deal['aanbieder'], feedprijs=deal['prijs'],
@@ -508,7 +512,8 @@ def main():
                 schrijf_prijscheck(vandaag, [(d, None) for d in al] + gekozen, logboek)
         oud['extra'] = extra
         if geschiedenis:
-            geschiedenis[0]['extra'] = [{'sleutel': sleutel(e['deal']['titel']), 'land': e['deal']['land']}
+            geschiedenis[0]['extra'] = [{'sleutel': sleutel(e['deal']['titel']), 'land': e['deal']['land'],
+                                         'plaats': e['deal'].get('plaats')}
                                         for e in extra]
         zet_eigen_foto(oud)
         with open(pad_uit, 'w', encoding='utf-8') as fh:
@@ -536,7 +541,8 @@ def main():
         'extra': extra,
         'geschiedenis': ([{'datum': vandaag.isoformat(), 'titel': deal['titel'], 'land': deal['land'],
                            'sleutel': sleutel(deal['titel']), 'vz': vz_groep(deal), 'plaats': deal.get('plaats'), 'prijs': deal['prijs'], 'link': deal['link'],
-                           'extra': [{'sleutel': sleutel(e['deal']['titel']), 'land': e['deal']['land']} for e in extra]}]
+                           'extra': [{'sleutel': sleutel(e['deal']['titel']), 'land': e['deal']['land'],
+                                         'plaats': e['deal'].get('plaats')} for e in extra]}]
                          + geschiedenis)[:60],
     }
     zet_eigen_foto(uit)
