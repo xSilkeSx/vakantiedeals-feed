@@ -364,7 +364,7 @@ def kies_gecontroleerd(kandidaten, aantal=AANTAL, al_gekozen=()):
         return gekozen, logboek
     with Controleur() as c:
         for deal, vergelijking in kandidaten:
-            if len(gekozen) >= aantal or len(logboek) >= MAX_CONTROLES:
+            if len(gekozen) >= aantal or sum(r['status'] != 'overgeslagen' for r in logboek) >= MAX_CONTROLES:
                 break
             if not past(deal):  # overgeslagen deals tellen niet mee als controle
                 continue
@@ -376,6 +376,17 @@ def kies_gecontroleerd(kandidaten, aantal=AANTAL, al_gekozen=()):
             if r['status'] == 'ok':
                 d = dict(deal, prijs=r['prijs_op_site'],
                          prijs_gecontroleerd=datetime.now(timezone.utc).isoformat(timespec='minutes'))
+                reis = r.get('reis_van_site')
+                if reis:
+                    # Prijsvrij: de bezoeker ziet een andere (goedkopere) reis dan in de feed; die laten wij ook zien
+                    d.update(vertrek=reis['vertrek'], dagen=reis['dagen'], verzorging=reis['verzorging'],
+                             luchthaven=reis.get('luchthaven') or d.get('luchthaven'))
+                    vandaag = datetime.now(NL).date()
+                    if (reis['vertrek'] < (vandaag + timedelta(days=3)).isoformat()
+                            or (zonvakantie(d) and (temperatuur(d, vandaag) or 99) < 20)):
+                        r['status'] = 'anders'
+                        r['reden'] = 'reis op de site vertrekt te snel of in een te koude maand'
+                        continue
                 if r.get('foto_site'):
                     # de foto uit de feed is vaak een kamer; de hoofdfoto van de aanbieder is meestal sfeervoller
                     d.update(foto=r['foto_site'], feedfoto=deal['foto'])
