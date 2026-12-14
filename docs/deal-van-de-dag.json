@@ -1,41 +1,87 @@
 {
- "datum": "2026-12-13",
- "datum_tekst": "zondag 13 december",
- "bijgewerkt": "2026-12-13T06:21+00:00",
+ "datum": "2026-12-14",
+ "datum_tekst": "maandag 14 december",
+ "bijgewerkt": "2026-12-14T06:13+00:00",
  "deal": {
-  "titel": "Pickalbatros Laguna Club Resort",
+  "titel": "Sileks Hotel",
   "hotel": "",
-  "land": "Egypte",
-  "plaats": "Nabq Bay",
-  "sterren": 5,
+  "land": "Noord-Macedonië",
+  "plaats": "Ohrid-Stad",
+  "sterren": 4,
   "dagen": 8,
-  "vertrek": "2027-01-23",
-  "verzorging": "All inclusive",
+  "vertrek": "2027-06-27",
+  "verzorging": "Logies en ontbijt",
   "vlucht": true,
   "luchthaven": "Amsterdam",
-  "prijs": 431,
+  "prijs": 445,
   "oud": null,
   "korting": null,
-  "themas": [
-   "allinclusive",
-   "lastminute",
-   "zonvakantie",
-   "luxe"
-  ],
-  "foto": "https://images.ctfassets.net/g8yn6gjj7q12/780a4314-1b24-4c74-be3a-edeef6cd14b0/ae05cc6371679eba102a882a07449005/001.png?w=1600&fm=jpg&q=80",
-  "link": "https://referral.corendon.nl/c?c=38108&m=2315769&a=466779&r=&u=https%3A%2F%2Fwww.corendon.nl%2Fegypte%2Frode-zee%2Fsharm-el-sheikh%2Fnabq-bay%2Fpickalbatros-laguna-club-resort%2314237.SHLAC.AMSSSH.230127.7.DZG-A..",
+  "themas": [],
+  "foto": "https://images.ctfassets.net/g8yn6gjj7q12/12e0df4b-cf16-428c-96bf-a4cc15c881d2/65597f1e522185f21cea9b487fed104a/001.JPG?w=1600&fm=jpg&q=80",
+  "link": "https://referral.corendon.nl/c?c=38108&m=2315769&a=466779&r=&u=https%3A%2F%2Fwww.corendon.nl%2Fmacedonie%2Fmeer-van-ohrid%2Fohrid-stad%2Fsileks-hotel%232818.OHSIL.AMSOHD.270627.7.DZ-F..",
   "aanbieder": "Corendon",
-  "prijs_gecontroleerd": "2026-12-13T06:21+00:00",
-  "feedfoto": "https://images.corendonresources.com/L1E14237A2W0H0.jpg?v=260601081527"
+  "prijs_gecontroleerd": "2026-12-14T06:09+00:00",
+  "feedfoto": "https://images.corendonresources.com/L1E2818A2W0H0.jpg?v=220522030051"
  },
  "teksten": {
-  "waarom": "Dit is de beste deal van vandaag: 40% goedkoper dan vergelijkbare reizen!",
-  "accommodatie": "Pickalbatros Laguna Club Resort is een 5-sterrenaccommodatie in Nabq Bay, Egypte. Je verblijft hier 8 dagen met vertrek op 23 januari 2027. Je verblijft op basis van all inclusive: ontbijt, lunch, diner, snacks en lokale drankjes zijn bij de prijs inbegrepen. Zo weet je vooraf precies waar je aan toe bent.",
+  "waarom": "Dit is de beste deal van vandaag!",
+  "accommodatie": "Sileks Hotel is een 4-sterrenaccommodatie in Ohrid-Stad, Noord-Macedonië. Je verblijft hier 8 dagen met vertrek op 27 juni 2027. Je verblijft op basis van logies en ontbijt, zodat je elke dag goed begint. Lunch en diner kies je zelf, in het hotel of in een van de restaurantjes in de buurt.",
   "vervoer": "De vluchten zijn bij de prijs inbegrepen. Je vertrekt vanaf Amsterdam. Of de transfer van het vliegveld naar je accommodatie erbij zit, verschilt per reis: dat zie je bij het boeken. Anders kun je die vaak als extra bijboeken, of een taxi of het openbaar vervoer nemen.",
-  "bestemming": "Egypte is in de winter een topbestemming: ook dan is het lekker warm. Langs de Rode Zee vind je prachtige koraalriffen om te snorkelen en te duiken. Vanuit Nabq Bay kun je ook een excursie maken naar de piramides of de tempels van Luxor.",
+  "bestemming": "Noord-Macedonië is een heerlijke bestemming om er even helemaal tussenuit te gaan. In Ohrid-Stad kun je genieten van de omgeving, de lokale keuken en natuurlijk van een welverdiende vakantie.",
   "boeken": "Wil je meer weten over deze aanbieding of ben je benieuwd naar de foto's van de accommodatie? Klik dan op de knop hieronder om naar de website van Corendon te gaan. Let op: prijzen en beschikbaarheid kunnen snel veranderen."
  },
+ "extra": [
+  {
+   "deal": {
+    "titel": "Startpakket Miami",
+    "hotel": "",
+    "land": "Verenigde Staten",
+    "plaats": "Miami",
+    "sterren": 4,
+    "dagen": 9,
+    "vertrek": "2027-01-08",
+    "verzorging": "Logies",
+    "vlucht": true,
+    "luchthaven": "Amsterdam",
+    "prijs": 999,
+    "oud": null,
+    "korting": null,
+    "themas": [
+     "lastminute",
+     "verrereizen"
+    ],
+    "foto": "https://images.ctfassets.net/g8yn6gjj7q12/c359ed1e-a258-491e-a56d-aaa5e8019351/e8bfc02d2783e0c3aae3d7cc4c3d82e8/015.jpg?w=1600&fm=jpg&q=80",
+    "link": "https://referral.corendon.nl/c?c=38108&m=2315769&a=466779&r=&u=https%3A%2F%2Fwww.corendon.nl%2Fverenigde-staten%2Fflorida%2Fmiami%2Fstartpakket-miami%2314702.USSTA.AMSMIA.080127.7.DZ-U..",
+    "aanbieder": "Corendon",
+    "prijs_gecontroleerd": "2026-12-14T06:12+00:00",
+    "feedfoto": "https://images.corendonresources.com/L1E14702A2W0H0.jpg?v=261112091152"
+   },
+   "teksten": {
+    "waarom": "Ook een topdeal van vandaag: 31% goedkoper dan vergelijkbare reizen!",
+    "accommodatie": "Startpakket Miami is een 4-sterrenaccommodatie in Miami, Verenigde Staten. Je verblijft hier 9 dagen met vertrek op 8 januari 2027. Je verblijft op basis van logies, dus zonder maaltijden. Zo ben je helemaal vrij om te eten waar en wanneer je wilt.",
+    "vervoer": "De vluchten zijn bij de prijs inbegrepen. Je vertrekt vanaf Amsterdam. Of de transfer van het vliegveld naar je accommodatie erbij zit, verschilt per reis: dat zie je bij het boeken. Anders kun je die vaak als extra bijboeken, of een taxi of het openbaar vervoer nemen.",
+    "bestemming": "De Verenigde Staten zijn groots in alles: wereldsteden, nationale parken en eindeloze stranden. In Miami beleef je de echte American way of life.",
+    "boeken": "Wil je meer weten over deze aanbieding of ben je benieuwd naar de foto's van de accommodatie? Klik dan op de knop hieronder om naar de website van Corendon te gaan. Let op: prijzen en beschikbaarheid kunnen snel veranderen."
+   }
+  }
+ ],
  "geschiedenis": [
+  {
+   "datum": "2026-12-14",
+   "titel": "Sileks Hotel",
+   "land": "Noord-Macedonië",
+   "sleutel": "sileks",
+   "vz": "lo",
+   "plaats": "Ohrid-Stad",
+   "prijs": 445,
+   "link": "https://referral.corendon.nl/c?c=38108&m=2315769&a=466779&r=&u=https%3A%2F%2Fwww.corendon.nl%2Fmacedonie%2Fmeer-van-ohrid%2Fohrid-stad%2Fsileks-hotel%232818.OHSIL.AMSOHD.270627.7.DZ-F..",
+   "extra": [
+    {
+     "sleutel": "startpakketmiami",
+     "land": "Verenigde Staten"
+    }
+   ]
+  },
   {
    "datum": "2026-12-13",
    "titel": "Pickalbatros Laguna Club Resort",
@@ -91,70 +137,6 @@
    "sleutel": "jazneosharksbay",
    "prijs": 283,
    "link": "https://referral.corendon.nl/c?c=38108&m=2315769&a=466779&r=&u=https%3A%2F%2Fwww.corendon.nl%2Fegypte%2Frode-zee%2Fsharm-el-sheikh%2Fsharks-bay%2Fjaz-neo-sharks-bay%2314507.SHJNE.AMSSSH.230127.7.DZP-A.."
-  }
- ],
- "extra": [
-  {
-   "deal": {
-    "titel": "Santa Rosa by P&V",
-    "hotel": "",
-    "land": "Spanje",
-    "plaats": "Lloret de Mar",
-    "sterren": 4,
-    "dagen": 8,
-    "vertrek": "2027-10-04",
-    "verzorging": "Logies",
-    "vlucht": true,
-    "luchthaven": "Eindhoven",
-    "prijs": 268,
-    "oud": null,
-    "korting": null,
-    "themas": [
-     "zonvakantie"
-    ],
-    "foto": "https://images.ctfassets.net/g8yn6gjj7q12/35fef7fc-e8e0-4ef5-8119-b1de5c61d394/dce2860fb66784180237ba5ae87a84b8/001.jpg?w=1600&fm=jpg&q=80",
-    "link": "https://referral.corendon.nl/c?c=38108&m=2315769&a=466779&r=&u=https%3A%2F%2Fwww.corendon.nl%2Fspanje%2Fcosta-brava%2Flloret-de-mar%2Fsanta-rosa-by-p-v%2313848.LBSAN.EINBCN.041027.7.DZ-U..",
-    "aanbieder": "Corendon",
-    "prijs_gecontroleerd": "2026-12-13T15:25+00:00",
-    "feedfoto": "https://images.corendonresources.com/L1E13848A2W0H0.jpg?v=251230204433"
-   },
-   "teksten": {
-    "waarom": "Ook een topdeal van vandaag: 53% goedkoper dan vergelijkbare reizen!",
-    "accommodatie": "Santa Rosa by P&V is een 4-sterrenaccommodatie in Lloret de Mar, Spanje. Je verblijft hier 8 dagen met vertrek op 4 oktober 2027. Je verblijft op basis van logies, dus zonder maaltijden. Zo ben je helemaal vrij om te eten waar en wanneer je wilt.",
-    "vervoer": "De vluchten zijn bij de prijs inbegrepen. Je vertrekt vanaf Eindhoven. Of de transfer van het vliegveld naar je accommodatie erbij zit, verschilt per reis: dat zie je bij het boeken. Anders kun je die vaak als extra bijboeken, of een taxi of het openbaar vervoer nemen.",
-    "bestemming": "Spanje heeft voor iedereen iets: zonnige stranden, levendige boulevards, tapasbars en mooie oude stadjes. In Lloret de Mar geniet je van veel zonuren en een relaxte sfeer. Overdag naar het strand of het zwembad, 's avonds lekker laat uit eten, zoals de Spanjaarden dat doen.",
-    "boeken": "Wil je meer weten over deze aanbieding of ben je benieuwd naar de foto's van de accommodatie? Klik dan op de knop hieronder om naar de website van Corendon te gaan. Let op: prijzen en beschikbaarheid kunnen snel veranderen."
-   }
-  },
-  {
-   "deal": {
-    "titel": "Villa Jankuloski",
-    "hotel": "",
-    "land": "Noord-Macedonië",
-    "plaats": "Ohrid-Stad",
-    "sterren": 4,
-    "dagen": 8,
-    "vertrek": "2027-06-27",
-    "verzorging": "Logies en ontbijt",
-    "vlucht": true,
-    "luchthaven": "Amsterdam",
-    "prijs": 445,
-    "oud": null,
-    "korting": null,
-    "themas": [],
-    "foto": "https://images.ctfassets.net/g8yn6gjj7q12/36f652b8-ccd3-4cf5-bd68-b1152762b61b/3381ce8a6b20d25a29173df3b64b141e/001.jpg?w=1600&fm=jpg&q=80",
-    "link": "https://referral.corendon.nl/c?c=38108&m=2315769&a=466779&r=&u=https%3A%2F%2Fwww.corendon.nl%2Fmacedonie%2Fmeer-van-ohrid%2Fohrid-stad%2Fvilla-jankuloski%238255.OHJAN.AMSOHD.270627.7.D1-F..",
-    "aanbieder": "Corendon",
-    "prijs_gecontroleerd": "2026-12-13T15:26+00:00",
-    "feedfoto": "https://images.corendonresources.com/L1E8255A2W0H0.jpg?v=220522030605"
-   },
-   "teksten": {
-    "waarom": "Ook een topdeal van vandaag!",
-    "accommodatie": "Villa Jankuloski is een 4-sterrenaccommodatie in Ohrid-Stad, Noord-Macedonië. Je verblijft hier 8 dagen met vertrek op 27 juni 2027. Je verblijft op basis van logies en ontbijt, zodat je elke dag goed begint. Lunch en diner kies je zelf, in het hotel of in een van de restaurantjes in de buurt.",
-    "vervoer": "De vluchten zijn bij de prijs inbegrepen. Je vertrekt vanaf Amsterdam. Of de transfer van het vliegveld naar je accommodatie erbij zit, verschilt per reis: dat zie je bij het boeken. Anders kun je die vaak als extra bijboeken, of een taxi of het openbaar vervoer nemen.",
-    "bestemming": "Noord-Macedonië is een heerlijke bestemming om er even helemaal tussenuit te gaan. In Ohrid-Stad kun je genieten van de omgeving, de lokale keuken en natuurlijk van een welverdiende vakantie.",
-    "boeken": "Wil je meer weten over deze aanbieding of ben je benieuwd naar de foto's van de accommodatie? Klik dan op de knop hieronder om naar de website van Corendon te gaan. Let op: prijzen en beschikbaarheid kunnen snel veranderen."
-   }
   }
  ]
 }
