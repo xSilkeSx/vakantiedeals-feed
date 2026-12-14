@@ -387,6 +387,9 @@ def kies_gecontroleerd(kandidaten, aantal=AANTAL, al_gekozen=()):
                         r['status'] = 'anders'
                         r['reden'] = 'reis op de site vertrekt te snel of in een te koude maand'
                         continue
+                if r.get('vanaf_site'):
+                    # Prijsvrij zonder datum: "vanaf"-prijs, de vertrekdatum kiest de bezoeker zelf op de site
+                    d.update(vertrek=None, vanaf=True)
                 if r.get('foto_site'):
                     # de foto uit de feed is vaak een kamer; de hoofdfoto van de aanbieder is meestal sfeervoller
                     d.update(foto=r['foto_site'], feedfoto=deal['foto'])
@@ -474,7 +477,7 @@ def archiveer(uit):
     d = uit['deal']
     regel = {'datum': uit['datum'], 'titel': d.get('hotel') or d['titel'], 'plaats': d.get('plaats') or d['land'],
              'land': d['land'], 'prijs': d['prijs'], 'dagen': d['dagen'], 'sterren': d['sterren'],
-             'verzorging': d.get('verzorging') or '', 'vertrek': d.get('vertrek'), 'foto': d['foto'],
+             'verzorging': d.get('verzorging') or '', 'vertrek': d.get('vertrek'), 'vanaf': bool(d.get('vanaf')), 'foto': d['foto'],
              'extra': len(uit.get('extra') or [])}
     archief = [regel] + [a for a in archief if a.get('datum') != uit['datum']]
     archief.sort(key=lambda a: a['datum'], reverse=True)
