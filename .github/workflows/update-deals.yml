@@ -42,6 +42,15 @@ jobs:
         run: |
           command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           python scripts/maak_reel.py
+      - name: Facebook-post op de pagina zetten (of inplannen)
+        continue-on-error: true    # lukt Facebook niet, dan gaat de rest gewoon door
+        env:
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+          FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+          FACEBOOK_MODUS: ${{ vars.FACEBOOK_MODUS }}
+          FACEBOOK_TIJDEN: ${{ vars.FACEBOOK_TIJDEN }}
+          FACEBOOK_AANTAL: ${{ vars.FACEBOOK_AANTAL }}
+        run: python scripts/post_facebook.py
       - name: Nieuwsbrief maken en als concept in Mailchimp zetten (dinsdag, vrijdag en zondag)
         env:
           MAILCHIMP_KEY: ${{ secrets.MAILCHIMP_KEY }}
