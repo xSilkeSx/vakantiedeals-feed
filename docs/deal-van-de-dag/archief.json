@@ -1,6 +1,20 @@
 {
- "aantal": 6,
+ "aantal": 7,
  "dagen": [
+  {
+   "datum": "2026-12-15",
+   "titel": "Cabogata Beach",
+   "plaats": "Cabo De Gata",
+   "land": "Spanje",
+   "prijs": 345,
+   "dagen": 8,
+   "sterren": 5,
+   "verzorging": "Logies en ontbijt",
+   "vertrek": null,
+   "vanaf": true,
+   "foto": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/I4FB87844WYBZ3BZWEI3NB9QCW2QSLT2V1GYCGTI.jpg",
+   "extra": 2
+  },
   {
    "datum": "2026-12-14",
    "titel": "Sileks Hotel",

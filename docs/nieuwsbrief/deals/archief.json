@@ -1,6 +1,78 @@
 {
  "deals": [
   {
+   "id": "2026-12-15-1",
+   "datum": "2026-12-15",
+   "titel": "Panorama Kambos Village",
+   "land": "Griekenland",
+   "plaats": "Kambos",
+   "dagen": 8,
+   "verzorging": "Logies",
+   "prijs": 307,
+   "foto": "https://images.ctfassets.net/g8yn6gjj7q12/41034813-5ea2-4e28-92f4-2360d52d3f05/54da60c76bc08833762d25518f4942be/001.jpeg?w=1600&fm=jpg&q=80",
+   "vertrek": "2027-09-30"
+  },
+  {
+   "id": "2026-12-15-2",
+   "datum": "2026-12-15",
+   "titel": "Michel Apartments",
+   "land": "Griekenland",
+   "plaats": "Kos-Stad",
+   "dagen": 8,
+   "verzorging": "Logies",
+   "prijs": 318,
+   "foto": "https://images.ctfassets.net/g8yn6gjj7q12/fedc3804-5f51-477b-ad8b-d0205c21c667/4a6bb5499d1b413eae0809a480993304/001.JPG?w=1600&fm=jpg&q=80",
+   "vertrek": "2027-07-02"
+  },
+  {
+   "id": "2026-12-15-3",
+   "datum": "2026-12-15",
+   "titel": "Izgrev Spa & Aquapark",
+   "land": "Noord-Macedonië",
+   "plaats": "Struga",
+   "dagen": 8,
+   "verzorging": "Logies en ontbijt",
+   "prijs": 526,
+   "foto": "https://images.ctfassets.net/g8yn6gjj7q12/9f11d2eb-bde3-480d-ba8e-869a693f4b3e/44017ccb7d0ec4e707b6562e34757a0f/001.jpg?w=1600&fm=jpg&q=80",
+   "vertrek": "2027-05-23"
+  },
+  {
+   "id": "2026-12-15-4",
+   "datum": "2026-12-15",
+   "titel": "Startpakket Miami",
+   "land": "Verenigde Staten",
+   "plaats": "Miami",
+   "dagen": 9,
+   "verzorging": "Logies",
+   "prijs": 999,
+   "foto": "https://images.ctfassets.net/g8yn6gjj7q12/c359ed1e-a258-491e-a56d-aaa5e8019351/e8bfc02d2783e0c3aae3d7cc4c3d82e8/015.jpg?w=1600&fm=jpg&q=80",
+   "vertrek": "2027-01-08"
+  },
+  {
+   "id": "2026-12-15-5",
+   "datum": "2026-12-15",
+   "titel": "Pickalbatros Laguna Club Resort",
+   "land": "Egypte",
+   "plaats": "Nabq Bay",
+   "dagen": 8,
+   "verzorging": "All inclusive",
+   "prijs": 431,
+   "foto": "https://images.ctfassets.net/g8yn6gjj7q12/780a4314-1b24-4c74-be3a-edeef6cd14b0/ae05cc6371679eba102a882a07449005/001.png?w=1600&fm=jpg&q=80",
+   "vertrek": "2027-01-23"
+  },
+  {
+   "id": "2026-12-15-6",
+   "datum": "2026-12-15",
+   "titel": "Bonita Luxury Resort & Spa",
+   "land": "Albanië",
+   "plaats": "Durrës",
+   "dagen": 8,
+   "verzorging": "Logies en ontbijt",
+   "prijs": 471,
+   "foto": "https://images.ctfassets.net/g8yn6gjj7q12/b636fac1-7a77-48cf-9183-241f4297cdb0/0465eaea333be370e9f6974800e24c00/001.jpg?w=1600&fm=jpg&q=80",
+   "vertrek": "2027-04-02"
+  },
+  {
    "id": "2026-12-13-1",
    "datum": "2026-12-13",
    "titel": "Sunrise Resort Hotel",
