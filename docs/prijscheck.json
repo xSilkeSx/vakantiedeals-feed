@@ -1,61 +1,37 @@
 {
  "datum": "2026-12-15",
- "gekozen": "Cabogata Beach",
+ "gekozen": "Centro Vacanze Villaggio San Francesco",
  "extra": [
-  "Centro Vacanze Villaggio San Francesco",
-  "Aydinbey Kings Palace"
+  "Aydinbey Kings Palace",
+  "Cabogata Beach"
  ],
  "controles": [
   {
    "status": "anders",
-   "url": "https://www.vakantiediscounter.nl/oostenrijk/tirol/westendorf/residenz_illyrica_tirol?departuredate=2027-04-24&room=2_0_0&transporttype=VL&departureairport=AMS&boardingtype=LG&trip_duration=8",
-   "prijzen_op_site": [],
-   "begin_pagina": "www.vakantiediscounter.nl Beveiliging wordt geverifieerd Deze website gebruikt een beveiligingsservice om zich te beschermen tegen schadelijke bots. Deze pagina wordt weergegeven terwijl de website co",
-   "titel": "Residenz Illyrica Tirol",
-   "aanbieder": "de VakantieDiscounter",
-   "feedprijs": 515,
-   "vertrek": "2027-04-24",
-   "dagen": 8
-  },
-  {
-   "status": "ok",
-   "url": "https://www.prijsvrij.nl/vakanties/spanje/costa-de-almeria/cabo-de-gata/cabogata-beach",
-   "prijs_op_site": 345,
-   "vanaf_site": true,
-   "foto_site": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/I4FB87844WYBZ3BZWEI3NB9QCW2QSLT2V1GYCGTI.jpg",
-   "titel": "Cabogata Beach",
-   "aanbieder": "Prijsvrij",
-   "feedprijs": 453,
-   "vertrek": "2027-05-15",
-   "dagen": 8
-  },
-  {
-   "status": "anders",
-   "url": "https://www.d-reizen.nl/vakantie/mexico/yucatan/playa-del-carmen/soul-beach-luxury-boutique-hotel-en-spa",
+   "url": "https://www.prijsvrij.nl/vakanties/kaapverdische-eilanden/ilha-do-sal/santa-maria/hilton-cabo-verde-sal",
    "prijzen_op_site": [
-    886
+    733
    ],
-   "titel": "Soul Beach Luxury Boutique",
-   "aanbieder": "D-reizen",
-   "feedprijs": 864,
-   "vertrek": "2027-09-14",
-   "dagen": 9
-  },
-  {
-   "status": "anders",
-   "url": "https://www.prijsvrij.nl/vakanties/mexico/yucatan/playa-del-carmen/bluebay-grand-esmeralda",
-   "prijzen_op_site": [
-    1172
-   ],
-   "titel": "BlueBay Grand Esmeralda",
+   "titel": "Hilton Cabo Verde Sal",
    "aanbieder": "Prijsvrij",
-   "feedprijs": 1048,
-   "vertrek": "2027-09-14",
-   "dagen": 9
+   "feedprijs": 652,
+   "vertrek": "2027-06-08",
+   "dagen": 8
   },
   {
    "status": "weg",
+   "url": "https://www.vakantiediscounter.nl/georgie/zugdidis_raioni/tbilisi/gino_seaside_tbilisi_trademark_collection_by_wyndham?departuredate=2027-06-24&room=2_0_0&transporttype=VL&departureairport=AMS&boardingtype=LO&trip_duration=8",
+   "titel": "Gino Seaside Tbilisi Trademark Collection By",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 539,
+   "vertrek": "2027-06-24",
+   "dagen": 8
+  },
+  {
+   "status": "anders",
    "url": "https://www.vakantiediscounter.nl/bulgarije/burgas/sunny_beach/galeon_residence_spa?departuredate=2027-06-02&room=2_0_0&transporttype=VL&departureairport=LIL&boardingtype=LO&trip_duration=8",
+   "prijzen_op_site": [],
+   "begin_pagina": "Sorry, you have been blocked You are unable to access vakantiediscounter.nl Why have I been blocked? This website is using a security service to protect itself from online attacks. The action you just",
    "titel": "Galeon Residence Spa",
    "aanbieder": "de VakantieDiscounter",
    "feedprijs": 329,
@@ -83,6 +59,30 @@
    "aanbieder": "Prijsvrij",
    "feedprijs": 283,
    "vertrek": "2027-09-29",
+   "dagen": 8
+  },
+  {
+   "status": "anders",
+   "url": "https://www.prijsvrij.nl/vakanties/verenigde-arabische-emiraten/fujairah/fujairah/fairmont-fujairah",
+   "prijzen_op_site": [
+    1070
+   ],
+   "titel": "Fairmont Fujairah",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 886,
+   "vertrek": "2027-06-13",
+   "dagen": 10
+  },
+  {
+   "status": "ok",
+   "url": "https://www.prijsvrij.nl/vakanties/spanje/costa-de-almeria/cabo-de-gata/cabogata-beach",
+   "prijs_op_site": 345,
+   "vanaf_site": true,
+   "foto_site": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/I4FB87844WYBZ3BZWEI3NB9QCW2QSLT2V1GYCGTI.jpg",
+   "titel": "Cabogata Beach",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 453,
+   "vertrek": "2027-05-22",
    "dagen": 8
   }
  ]
