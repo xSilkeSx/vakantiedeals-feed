@@ -58,9 +58,42 @@ BEKEND = {
 }
 
 
+# Eilanden: ligt een (onbekende) plaats op een van deze eilanden, dan staat het eiland groot in plaats van het land
+# (Silke 16-12: Ixia -> RHODOS). Het eiland halen we uit de link van de aanbieder (.../griekenland/rhodos/ixia/...).
+EILANDEN = {
+    'kreta': 'Kreta', 'rhodos': 'Rhodos', 'kos': 'Kos', 'corfu': 'Corfu', 'zakynthos': 'Zakynthos',
+    'santorini': 'Santorini', 'mykonos': 'Mykonos', 'lefkas': 'Lefkas', 'samos': 'Samos', 'karpathos': 'Karpathos',
+    'kefalonia': 'Kefalonia', 'lesbos': 'Lesbos', 'thassos': 'Thassos', 'chios': 'Chios', 'naxos': 'Naxos',
+    'paros': 'Paros', 'skiathos': 'Skiathos', 'mallorca': 'Mallorca', 'ibiza': 'Ibiza', 'menorca': 'Menorca',
+    'formentera': 'Formentera', 'tenerife': 'Tenerife', 'gran canaria': 'Gran Canaria', 'lanzarote': 'Lanzarote',
+    'fuerteventura': 'Fuerteventura', 'la palma': 'La Palma', 'la gomera': 'La Gomera', 'madeira': 'Madeira',
+    'sicilie': 'Sicilië', 'sardinie': 'Sardinië', 'elba': 'Elba', 'gozo': 'Gozo', 'djerba': 'Djerba',
+    'bali': 'Bali', 'phuket': 'Phuket', 'koh samui': 'Koh Samui', 'zanzibar': 'Zanzibar', 'mauritius': 'Mauritius',
+}
+
+
+def eiland(d):
+    """Het eiland waarop de deal ligt, uit het pad van de aanbieder-link; None als dat niet blijkt."""
+    try:
+        from prijscheck import bestemming
+        url = bestemming(d.get('link')) or ''
+    except Exception:
+        return None
+    from urllib.parse import urlparse
+    delen = [p.lower().replace('-', ' ') for p in urlparse(url).path.split('/') if p]
+    for p in delen[:-1]:  # het laatste stuk is het hotel zelf
+        if p in EILANDEN:
+            return EILANDEN[p]
+    return None
+
+
 def kop(d):
-    """De grote tekst op story en Facebook-post: de plaats als die bekend is, anders het land."""
+    """De grote tekst op story en Facebook-post: het eiland als de deal op een eiland ligt, anders de plaats als die
+    bekend is, anders het land. (Eiland eerst: 'Las Vegas' op Tenerife moet TENERIFE worden.)"""
     plaats = (d.get('plaats') or '').strip()
+    e = eiland(d)
+    if e:
+        return e.upper()
     return (plaats if plaats.lower().replace('-', ' ') in BEKEND else d['land']).upper()
 
 
