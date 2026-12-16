@@ -101,7 +101,7 @@ def tekst(j):
     regels_ = [f'☀️ {label(j)}: {d["dagen"]} dagen {plaats} {'vanaf' if d.get('vanaf') else 'voor'} {euro(d["prijs"])} p.p.!', '',
                f'👉 Bekijk de deal: {link(j)}', '']
     s = int(d.get('sterren') or 0)
-    regels_.append(f'🏨 {naam}' + (f' ({"⭐" * s})' if s else '') + (' ✨ Luxe!' if s >= 5 else ''))
+    regels_.append(f'🏨 {naam}' + (f' ({s} sterren)' if s else '') + (' ✨ Luxe!' if s >= 5 else ''))
     if d.get('vlucht'):
         regels_.append('✈️ Inclusief vluchten' + (f' vanaf {d["luchthaven"]}' if d.get('luchthaven') else ''))
     if v:
@@ -109,6 +109,8 @@ def tekst(j):
     if d.get('vertrek'):
         from deal_van_de_dag import datum_nl
         regels_.append(f'📅 Vertrek {datum_nl(d["vertrek"])}')
+    elif d.get('vanaf'):
+        regels_.append('📅 Kies zelf je vertrekdatum')
     regels_ += ['', 'Let op: prijzen en beschikbaarheid kunnen snel veranderen.', '',
                 f'#dealvandedag #vakantiedeal #{hashtag(d["land"])} #goedkopevakantie']
     return '\n'.join(regels_) + '\n'
