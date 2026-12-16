@@ -1,5 +1,5 @@
 {
- "bijgewerkt": "2026-12-16T04:56+00:00",
+ "bijgewerkt": "2026-12-16T07:27+00:00",
  "feeds": [
   {
    "naam": "Prijsvrij",
@@ -1550,15 +1550,15 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "18315",
-    "name": "Wikkelhouse XL",
+    "product id": "12849",
+    "name": "Comfortplaats met Privé-sanitair",
     "currency": "EUR",
-    "price": "416.90",
-    "description": "Comfortabel een duurzaam overnachten",
+    "price": "135.20",
+    "description": "Kamperen met ultiem comfort en gemak met eigen douche, toilet en wastafel op de ",
     "producturl": "https://www.beerzebulten.nl/tt?tt=33501_1829013_466779_productfeed&r=https%3A%2F",
-    "imageurl": "https://cdn.bookingexperts.com/uploads/image/image/334409/cover_IMG_2168_Barbara",
-    "categories": "Other",
-    "descriptionlong": "<p>De Wikkelhouse XL biedt net dat beetje extra ruimte tijdens je vakantie. Deze",
+    "imageurl": "https://cdn.bookingexperts.com/uploads/image/image/273108/cover_Foto_09-08-2021_",
+    "categories": "Pitch",
+    "descriptionlong": "<p>Een eigen douche, toilet en wastafel binnen handbereik: wat wil je nog meer? ",
     "isocodedeparture": "NL",
     "isocodearrival": "NL",
     "region": "Overijssel",
@@ -1567,11 +1567,11 @@
     "latitude": "52.51181880000001",
     "longitude": "6.5461196",
     "country": "Nederland",
-    "accommodationtype": "HUI",
+    "accommodationtype": "CAM",
     "unittype": "STN",
     "servicetype": "DV",
     "transporttype": "ev",
-    "categorypath": "Other",
+    "categorypath": "Pitch",
     "petsallowed": "false",
     "flightincluded": "false",
     "busincluded": "false",
@@ -1581,15 +1581,15 @@
     "childfriendly": "1",
     "wifi": "true",
     "swimmingpool": "false",
-    "stars": "5",
-    "rating": "9.2",
+    "stars": "4",
+    "rating": "8.9",
     "lastminute": "false",
     "minpersons": "1",
-    "maxpersons": "4",
+    "maxpersons": "6",
     "pricetype": "Totaalprijs op basis van een tweepersoons bezetting",
     "durationtype": "Nachten",
     "campaignid": "33501",
-    "productid": "18315"
+    "productid": "12849"
    },
    "voorbeelden": {
     "stars": [
@@ -1673,31 +1673,34 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "95184",
-    "name": "Landal Bospark Lunsbergen",
+    "product id": "76524",
+    "name": "Camping Domaine de l&apos;Orangerie de Lanniron",
     "currency": "EUR",
     "price": "0.00",
-    "description": "Midden in de bossen van Drenthe biedt Roompot Bospark Lunsbergen een perfecte mi",
+    "description": "Op een uitgestrekt landgoed van 45 hectare biedt L'Orangerie de Lanniron een ver",
     "producturl": "https://www.bungalowspecials.nl/bungalow/?tt=688_2451913_466779_&r=https%3A%2F%2",
-    "imageurl": "https://www.bungalowspecials.nl/img/_/landscape-large/95184/3dc01f03-0a2f-473c-9",
-    "chain": "Landal GreenParks",
-    "city": "Borger",
-    "country": "Nederland",
-    "pets_allowed": "pets_on_request",
-    "latitude": "52.9318",
-    "longitude": "6.74652",
-    "price_after_discount": "118.13",
-    "price_promotion_percent": "10",
-    "price_standard": "124.23",
-    "province_region": "Drenthe",
-    "swimmingpool": "indoor",
+    "imageurl": "https://www.bungalowspecials.nl/img/_/landscape-large/76524/5cf94a2f-2dc2-4e72-8",
+    "chain": "Sunêlia",
+    "city": "Quimper",
+    "country": "Frankrijk",
+    "latitude": "47.98212",
+    "longitude": "-4.11153",
+    "price_after_discount": "79.00",
+    "price_standard": "79.00",
+    "province_region": "Bretagne",
+    "rating": "5",
+    "swimmingpool": "outdoor",
+    "swimmingpool_waterpark": "true",
+    "distance_from_acco": "15",
+    "water_type": "sea",
     "campaignid": "688",
-    "productid": "95184",
-    "petsallowed": "pets_on_request",
-    "priceafterdiscount": "118.13",
-    "pricepromotionpercent": "10",
-    "pricestandard": "124.23",
-    "provinceregion": "Drenthe"
+    "productid": "76524",
+    "priceafterdiscount": "79.00",
+    "pricestandard": "79.00",
+    "provinceregion": "Bretagne",
+    "swimmingpoolwaterpark": "true",
+    "distancefromacco": "15",
+    "watertype": "sea"
    },
    "voorbeelden": {
     "country": [
@@ -1746,7 +1749,7 @@
       4
      ],
      [
-      "Zweden",
+      "Andorra",
       3
      ]
     ]
@@ -2242,7 +2245,7 @@
   {
    "naam": "auto",
    "rijen": 21055,
-   "deals": 637,
+   "deals": 636,
    "kolommen": [
     "product id",
     "name",
@@ -2284,47 +2287,46 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "10091",
-    "name": "Barcelo Maya Beach",
+    "product id": "271422",
+    "name": "Palmea",
     "currency": "EUR",
-    "price": "1345.00",
-    "description": "Verblijven in een aangename accommodatie in Riviera Maya? Barcelo Maya Beach is ",
+    "price": "398.00",
+    "description": "Verblijven in een aangename accommodatie in Armutalan? Palmea is een comfortabel",
     "producturl": "https://www.d-reizen.nl/opvakantie/index.aspx/?tt=37700_2243911_466779_productfe",
-    "imageurl": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/IEUGGGFZ389V68SSAJC",
-    "categories": "Verre reizen",
-    "accommodationtype": "Hotel",
-    "departuredate": "2027-09-14T00:00:00",
-    "duration": "9",
-    "facilities": "Poolbar Wellness Sauna Fitness Whirlpool Volley Minibar Minigolf Tennis Kinderbu",
-    "imageurl_large": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/IEUGGGFZ389V68SSAJC",
-    "imageurl_small": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/IEUGGGFZ389V68SSAJC",
-    "rating": "8.8",
-    "region": "Yucatan",
-    "servicetype": "AI",
-    "stars": "5",
+    "imageurl": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/LEK7GE1RMR4I36UJFXL",
+    "categories": "All Inclusive",
+    "accommodationtype": "Aparthotel",
+    "departuredate": "2027-09-17T00:00:00",
+    "duration": "8",
+    "imageurl_large": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/LEK7GE1RMR4I36UJFXL",
+    "imageurl_small": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/LEK7GE1RMR4I36UJFXL",
+    "rating": "6.9",
+    "region": "Lycische Kust",
+    "servicetype": "LO",
+    "stars": "3",
     "childfriendly": "false",
     "transporttype": "vl",
     "airport": "AMS",
-    "subsubcategories": "splash",
+    "subsubcategories": "allinclusive",
     "adultsonly": "false",
-    "allinclusive": "false",
+    "allinclusive": "true",
     "boutique": "false",
     "brandnewhotels": "false",
     "centrum": "false",
     "jongeren": "false",
     "luxe": "false",
     "natuurvakantie": "false",
-    "splashkids": "true",
+    "splashkids": "false",
     "ultimateluxury": "false",
     "waterpark": "false",
-    "features": "Probeer te winnen met minigolf",
-    "city": "Riviera Maya",
-    "country": "Mexico",
+    "features": "Kom tot rust in de jacuzzi",
+    "city": "Armutalan",
+    "country": "Turkije",
     "isocodedeparture": "AMS",
     "campaignid": "37700",
-    "productid": "10091",
-    "imageurllarge": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/IEUGGGFZ389V68SSAJC",
-    "imageurlsmall": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/IEUGGGFZ389V68SSAJC"
+    "productid": "271422",
+    "imageurllarge": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/LEK7GE1RMR4I36UJFXL",
+    "imageurlsmall": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/LEK7GE1RMR4I36UJFXL"
    },
    "voorbeelden": {
     "stars": [
@@ -2371,12 +2373,12 @@
       1035
      ],
      [
-      "Frankrijk",
-      602
+      "Verenigde Arabische Emiraten",
+      552
      ],
      [
-      "Groot-Brittannie",
-      549
+      "Thailand",
+      547
      ],
      [
       "Egypte",
@@ -2387,16 +2389,16 @@
       414
      ],
      [
-      "Verenigde Staten",
-      410
-     ],
-     [
       "Oostenrijk",
       408
      ],
      [
-      "Duitsland",
-      406
+      "Marokko",
+      302
+     ],
+     [
+      "Cyprus",
+      260
      ]
     ],
     "duration": [
@@ -2505,7 +2507,7 @@
       15
      ],
      [
-      "Pension",
+      "Chalet",
       8
      ]
     ],
@@ -2585,46 +2587,42 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "37915",
-    "name": "Aresti Villas",
+    "product id": "6254030",
+    "name": "Hotel Playa Santandria",
     "currency": "EUR",
-    "price": "632.00",
+    "price": "829.00",
     "producturl": "https://www.elizawashere.nl/reizen?tt=241_2081289_466779_productfeed&r=https%3A%",
-    "imageurl": "https://static.elizawashere.nl/products/Images/Original/50900000/43000/50943984-",
-    "country": "Griekenland",
-    "region": "Zakynthos",
-    "city": "Agios Dimitrios",
-    "regionurl": "https://www.elizawashere.nl/griekenland/zakynthos",
-    "stars": "4",
-    "rating": "8",
-    "latitude": "37.7953",
-    "longitude": "20.8028",
-    "iatadeparture": "AMS",
+    "imageurl": "https://static.elizawashere.nl/products/Images/Original/49000000/15000/49015173-",
+    "country": "Spanje",
+    "region": "Menorca",
+    "city": "Ciutadella",
+    "regionurl": "https://www.elizawashere.nl/spanje/menorca",
+    "stars": "3",
+    "rating": "8.8",
+    "latitude": "39.9991",
+    "longitude": "3.83891",
+    "iatadeparture": "CRL",
+    "address": "urb. cala santandria s/n ciutadella",
     "minpersons": "2",
     "servicetype": "LO",
-    "facilities": "GeneralFacility:Officiële classificatie: zonder classificatie;totaal aantal kame",
-    "accommodationtype": "Villa",
-    "surroundings": "afstand tot strand circa 5000 meter (zandstrand",
-    "descriptionlong": "<p>Wanneer ik door het groene landschap van Zakynthos rijd, besluit ik spontaan ",
-    "usps": "Ruime villa's;Geniet van het privézwembad;Aandacht voor elke gast;Proef de authe",
-    "departuredate": "04/07/2027",
+    "facilities": "GeneralFacility:Officiële classificatie: 3 sterren;receptie (24 uur geopend);lif",
+    "accommodationtype": "Hotel",
+    "surroundings": "aan het strand (zandstrand",
+    "descriptionlong": "<p>Ik voel me helemaal op m'n gemak in het mooie Hotel Playa Santandria. Dit adr",
+    "usps": "Adresje met een bijzondere geschiedenis;Chiringuito om de smaakpapillen te prikk",
+    "departuredate": "05/17/2027",
     "numberofdays": "8",
-    "surroundings_1": "Afstand tot strand circa 5000 meter (zandstrand",
-    "surroundings_4": "Afstand tot centrum: circa 9 kilometer",
     "price_disclaimer": "Excl. €2,50 calamiteitenfonds per boeking en evt. lokale taxen/heffingen",
-    "imageurl_small": "https://static.elizawashere.nl/products/Images/Original/50900000/43000/50943973-",
-    "imageurl_large": "https://static.elizawashere.nl/products/Images/Original/53000000/86000/53086996-",
+    "imageurl_small": "https://static.elizawashere.nl/products/Images/Original/49000000/12000/49012331-",
+    "imageurl_large": "https://static.elizawashere.nl/products/Images/Original/49000000/12000/49012339-",
     "transporttype": "Flight",
-    "cityurl": "https://www.elizawashere.nl/griekenland/zakynthos/agios-dimitrios",
-    "countryurl": "https://www.elizawashere.nl/griekenland",
-    "zipcode": "29100",
+    "cityurl": "https://www.elizawashere.nl/spanje/menorca/ciutadella",
+    "countryurl": "https://www.elizawashere.nl/spanje",
     "campaignid": "241",
-    "productid": "37915",
-    "surroundings1": "Afstand tot strand circa 5000 meter (zandstrand",
-    "surroundings4": "Afstand tot centrum: circa 9 kilometer",
+    "productid": "6254030",
     "pricedisclaimer": "Excl. €2,50 calamiteitenfonds per boeking en evt. lokale taxen/heffingen",
-    "imageurlsmall": "https://static.elizawashere.nl/products/Images/Original/50900000/43000/50943973-",
-    "imageurllarge": "https://static.elizawashere.nl/products/Images/Original/53000000/86000/53086996-"
+    "imageurlsmall": "https://static.elizawashere.nl/products/Images/Original/49000000/12000/49012331-",
+    "imageurllarge": "https://static.elizawashere.nl/products/Images/Original/49000000/12000/49012339-"
    },
    "voorbeelden": {
     "stars": [
@@ -2703,11 +2701,11 @@
       2
      ],
      [
-      "Glamping",
+      "Camping",
       1
      ],
      [
-      "Camping",
+      "Glamping",
       1
      ]
     ]
@@ -2864,6 +2862,7 @@
     "continent",
     "country",
     "departuredate",
+    "description",
     "duration",
     "durationtype",
     "facilities",
@@ -2887,31 +2886,34 @@
     "value"
    ],
    "voorbeeldrij": {
-    "id": "9890",
+    "id": "13",
     "campaignid": "36474",
-    "name": "Casa do Foral",
-    "price": "179.12",
+    "name": "Hurghada Coral Beach Hotel",
+    "price": "404.75",
     "url": "https://reisknaller.nl/reizen/?tt=36474_2386688_466779_productfeed&r=https%3A%2F",
-    "image": "https://static.reisknaller.nl/9890/173147a_hb_p_001_original_prod.jpg",
-    "category": "portugal > alentejo > rio-maior",
-    "categorypath": "portugal > alentejo > rio-maior",
-    "value": "portugal > alentejo > rio-maior",
-    "city": "Rio Maior",
+    "image": "https://static.reisknaller.nl/13/hurghada-coral-beach-hotel-zonnebedden.jpg",
+    "description": "<span itemprop=\"description\"><h3> Ligging</h3><p>Hurghada Coral Beach Hotel heef",
+    "category": "egypte > rode-zee > hurghada",
+    "categorypath": "egypte > rode-zee > hurghada",
+    "value": "egypte > rode-zee > hurghada",
+    "city": "Hurghada",
     "continent": "Europa",
-    "country": "Portugal",
-    "departuredate": "2027-01-12",
+    "country": "Egypte",
+    "departuredate": "2027-01-28",
     "duration": "5",
     "durationtype": "dagen",
+    "facilities": "Sauna",
     "flightincluded": "1",
-    "isocodearrival": "PT",
+    "isocodearrival": "EG",
     "isocodedeparture": "NL",
-    "latitude": "Unknown",
-    "longitude": "Unknown",
+    "latitude": "27.080707657781",
+    "longitude": "33.868165728836",
     "minpersons": "2",
-    "province": "Alentejo",
-    "rating": "8.6",
-    "region": "Alentejo",
-    "servicetype": "Unknown",
+    "province": "Rode Zee",
+    "rating": "8.3",
+    "region": "Rode Zee",
+    "servicetype": "All Inclusive",
+    "stars": "4",
     "transporttype": "vl"
    },
    "voorbeelden": {
@@ -3005,52 +3007,52 @@
     ],
     "category": [
      [
-      "spanje > omgeving-barcelona > barcelona",
-      356
+      "griekenland > attica-athene-en-omgeving ",
+      240
      ],
      [
-      "italie > veneto > venetie",
-      255
+      "bulgarije > bulgaarse-riviera-het-zuiden",
+      153
      ],
      [
-      "italie > lombardije > milaan",
-      191
+      "bulgarije > bulgaarse-riviera-het-noorde",
+      93
      ],
      [
-      "italie > tuscany > florence",
-      163
+      "egypte > rode-zee > hurghada",
+      90
      ],
      [
-      "spanje > andalusie > sevilla",
-      110
+      "egypte > sinai > sharm-el-sheikh",
+      87
      ],
      [
-      "turkije > turkse-riviera > Side",
-      101
-     ],
-     [
-      "spanje > costa-brava > lloret-de-mar",
-      71
-     ],
-     [
-      "canarische-eilanden > tenerife > puerto-",
-      68
-     ],
-     [
-      "spanje > mallorca > palma-de-mallorca",
-      54
-     ],
-     [
-      "italie > sicilie > palermo",
+      "egypte > cairo > cairo",
       45
      ],
      [
-      "turkije > turkse-riviera > okurcalar",
-      30
+      "griekenland > kos > kos-stad",
+      32
      ],
      [
-      "egypte > rode-zee > makadi-baai",
-      21
+      "griekenland > kos > kardamena",
+      28
+     ],
+     [
+      "dominican-republic > oostkust > playa-ba",
+      20
+     ],
+     [
+      "griekenland > kos > lambi",
+      17
+     ],
+     [
+      "griekenland > corfu > gouvia",
+      16
+     ],
+     [
+      "griekenland > kos > psalidi",
+      14
      ]
     ]
    },
@@ -3213,7 +3215,7 @@
   {
    "naam": "auto",
    "rijen": 2156,
-   "deals": 361,
+   "deals": 360,
    "kolommen": [
     "product id",
     "name",
@@ -3252,42 +3254,37 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "6197565",
-    "name": "Hyatt Ziva Jardin Tropical Tenerife",
+    "product id": "6278769",
+    "name": "SOL Principe",
     "currency": "EUR",
-    "price": "878.00",
+    "price": "383.00",
     "producturl": "https://www.sunweb.nl/vakantie/reizen?tt=1271_1785281_466779_productfeed&r=https",
-    "imageurl": "https://static.sunweb.nl/products/Images/Original/39000000/31000/39031866-Origin",
-    "departuredate": "05/31/2027",
+    "imageurl": "https://static.sunweb.nl/products/Images/Original/53000000/69000/53069410-Origin",
+    "departuredate": "02/11/2027",
     "transporttype": "Flight",
     "country": "Spanje",
-    "region": "Tenerife",
-    "city": "Costa Adeje",
-    "latitude": "28.0765",
-    "longitude": "-16.7336",
-    "rating": "8.5",
+    "region": "Costa del Sol",
+    "city": "Torremolinos",
+    "latitude": "36.6333",
+    "longitude": "-4.49079",
     "accommodationtype": "Hotel",
-    "stars": "4.5",
-    "usps": "Schitterende uitzichten;Modern hotel met prachtig zwembad;Op loopafstand van het",
+    "stars": "4",
+    "usps": "Groot zwembadlandschap met kinderbad en waterglijbanen;Vrijwel aan het strand;An",
     "countryurl": "https://www.sunweb.nl/vakantie/spanje",
-    "zipcode": "38660",
-    "regionurl": "https://www.sunweb.nl/vakantie/spanje/tenerife",
-    "descriptionlong": "<p>Hyatt Ziva Jardin Tropical Tenerife (voorheen Dreams Jardin Tropical) ligt op",
-    "surroundings": "afstand tot strand circa 400 meter (zandstrand)",
-    "address": "calle gran bretaña s/n",
+    "zipcode": "29620",
+    "regionurl": "https://www.sunweb.nl/vakantie/spanje/andalusie-costa-del-sol",
+    "descriptionlong": "<p><span>Sol Principe ligt in </span><a href=\"https://www.sunweb.nl/vakantie/spa",
+    "surroundings": "door boulevard gescheiden van het strand",
+    "address": "paseo del colorado, 26",
     "numberofdays": "6",
-    "servicetype": "LO",
-    "surroundings_1": "Afstand tot strand circa 400 meter (zandstrand)",
-    "surroundings_2": "Afstand tot luchthaven: circa 25 kilometer",
-    "surroundings_3": "Afstand tot bushalte circa 150 meter",
+    "servicetype": "HP",
+    "surroundings_2": "Afstand tot strand circa 15 meter (zandstrand",
     "price_disclaimer": "Excl. EUR 40 kosten per boeking. Evt. lokale taxen/heffingen",
-    "cityurl": "https://www.sunweb.nl/vakantie/spanje/tenerife/costa-adeje",
-    "airport": "AMS",
+    "cityurl": "https://www.sunweb.nl/vakantie/spanje/andalusie-costa-del-sol/torremolinos",
+    "airport": "CRL",
     "campaignid": "1271",
-    "productid": "6197565",
-    "surroundings1": "Afstand tot strand circa 400 meter (zandstrand)",
-    "surroundings2": "Afstand tot luchthaven: circa 25 kilometer",
-    "surroundings3": "Afstand tot bushalte circa 150 meter",
+    "productid": "6278769",
+    "surroundings2": "Afstand tot strand circa 15 meter (zandstrand",
     "pricedisclaimer": "Excl. EUR 40 kosten per boeking. Evt. lokale taxen/heffingen"
    },
    "voorbeelden": {
