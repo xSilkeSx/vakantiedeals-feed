@@ -1,6 +1,20 @@
 {
- "aantal": 7,
+ "aantal": 8,
  "dagen": [
+  {
+   "datum": "2026-12-16",
+   "titel": "Olympic Palace Resort en Convention Center",
+   "plaats": "Ixia",
+   "land": "Griekenland",
+   "prijs": 498,
+   "dagen": 8,
+   "sterren": 5,
+   "verzorging": "Halfpension",
+   "vertrek": null,
+   "vanaf": true,
+   "foto": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/FVFIS71TCX08VMEK20KR415STFPLMJFYZ83SUIY6.jpg",
+   "extra": 2
+  },
   {
    "datum": "2026-12-15",
    "titel": "Centro Vacanze Villaggio San Francesco",
