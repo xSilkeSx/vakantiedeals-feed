@@ -71,7 +71,8 @@ def maak(j):
         schaduwtekst(doek, (60, y), r, f_naam, blur=6)
         y += int(f_naam.size * 1.25)
     v = (d.get('verzorging') or '').strip().lower()
-    sub = ', '.join(x for x in [f'{d["sterren"]} sterren' if d.get('sterren') else '', v,
+    sub = ', '.join(x for x in [('luxe 5-sterrenhotel' if int(d.get('sterren') or 0) >= 5 else f'{d["sterren"]} sterren')
+                                if d.get('sterren') else '', v,
                                 'incl. vlucht' if d.get('vlucht') else ''] if x)
     if sub:
         f_sub = font(False, 40)
@@ -99,7 +100,8 @@ def tekst(j):
     # volgorde zoals Silke het wil: kop, direct de link, dan de details
     regels_ = [f'☀️ {label(j)}: {d["dagen"]} dagen {plaats} {'vanaf' if d.get('vanaf') else 'voor'} {euro(d["prijs"])} p.p.!', '',
                f'👉 Bekijk de deal: {link(j)}', '']
-    regels_.append(f'🏨 {naam}' + (f' ({d["sterren"]} sterren)' if d.get('sterren') else ''))
+    s = int(d.get('sterren') or 0)
+    regels_.append(f'🏨 {naam}' + (f' ({"⭐" * s})' if s else '') + (' ✨ Luxe!' if s >= 5 else ''))
     if d.get('vlucht'):
         regels_.append('✈️ Inclusief vluchten' + (f' vanaf {d["luchthaven"]}' if d.get('luchthaven') else ''))
     if v:

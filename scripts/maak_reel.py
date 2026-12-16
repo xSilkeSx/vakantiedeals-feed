@@ -45,7 +45,7 @@ def scenes(d):
                               r'cyprus|malta|bonaire|aruba|curacao|curaçao|sicilie|sicilië|sardinie|sardinië|'
                               r'corfu|zakynthos|madeira|bali|mauritius|lefkas|samos|menorca', plaats, re.I) else 'in'
     s = int(d.get('sterren') or 0)
-    eerste = [f'{d["dagen"]} dagen naar een', f'{s} * hotel {in_op} {plaats}'] if s >= 3 else \
+    eerste = [f'{d["dagen"]} dagen naar een' + (' luxe' if s >= 5 else ''), f'{s} * hotel {in_op} {plaats}'] if s >= 3 else \
              [f'{d["dagen"]} dagen naar', f'{plaats}, {land}' if plaats != land else plaats]
     v = (d.get('verzorging') or '').strip()
     tweede = []
