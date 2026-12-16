@@ -1,6 +1,34 @@
 {
- "aantal": 6,
+ "aantal": 8,
  "dagen": [
+  {
+   "datum": "2026-12-16",
+   "titel": "Olympic Palace Resort en Convention Center",
+   "plaats": "Ixia",
+   "land": "Griekenland",
+   "prijs": 498,
+   "dagen": 8,
+   "sterren": 5,
+   "verzorging": "Halfpension",
+   "vertrek": null,
+   "vanaf": true,
+   "foto": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/FVFIS71TCX08VMEK20KR415STFPLMJFYZ83SUIY6.jpg",
+   "extra": 2
+  },
+  {
+   "datum": "2026-12-15",
+   "titel": "Centro Vacanze Villaggio San Francesco",
+   "plaats": "Caorle",
+   "land": "Italië",
+   "prijs": 227,
+   "dagen": 8,
+   "sterren": 5,
+   "verzorging": "Logies",
+   "vertrek": null,
+   "vanaf": true,
+   "foto": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/UCGBDUPGI77KJD15DNLST5GRNRWF9VGBX3AYWFQE.jpg",
+   "extra": 2
+  },
   {
    "datum": "2026-12-14",
    "titel": "Sileks Hotel",
@@ -11,6 +39,7 @@
    "sterren": 4,
    "verzorging": "Logies en ontbijt",
    "vertrek": "2027-06-27",
+   "vanaf": false,
    "foto": "https://images.ctfassets.net/g8yn6gjj7q12/12e0df4b-cf16-428c-96bf-a4cc15c881d2/65597f1e522185f21cea9b487fed104a/001.JPG?w=1600&fm=jpg&q=80",
    "extra": 2
   },

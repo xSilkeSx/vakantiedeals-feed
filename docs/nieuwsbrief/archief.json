@@ -1,5 +1,55 @@
 [
  {
+  "datum": "2026-12-15",
+  "editie": "dinsdag",
+  "bestand": "2026-12-15",
+  "onderwerp": "De beste vakantiedeals van deze week ☀️ vanaf €307",
+  "pubdate": "Tue, 15 Dec 2026 06:04:28 +0000",
+  "hotels": [
+   "panoramakambosvillage",
+   "michel",
+   "izgrevaquapark",
+   "startpakketmiami",
+   "pickalbatroslagunaclub",
+   "bonitaluxury",
+   "cabogatabeach"
+  ],
+  "deals": [
+   {
+    "titel": "Panorama Kambos Village",
+    "aanbieder": "Corendon",
+    "prijs": 307
+   },
+   {
+    "titel": "Michel Apartments",
+    "aanbieder": "Corendon",
+    "prijs": 318
+   },
+   {
+    "titel": "Izgrev Spa & Aquapark",
+    "aanbieder": "Corendon",
+    "prijs": 526
+   },
+   {
+    "titel": "Startpakket Miami",
+    "aanbieder": "Corendon",
+    "prijs": 999
+   },
+   {
+    "titel": "Pickalbatros Laguna Club Resort",
+    "aanbieder": "Corendon",
+    "prijs": 431
+   },
+   {
+    "titel": "Bonita Luxury Resort & Spa",
+    "aanbieder": "Corendon",
+    "prijs": 471
+   }
+  ],
+  "controles": 13,
+  "campagne": "930e063f94"
+ },
+ {
   "datum": "2026-12-13",
   "editie": "zondag",
   "bestand": "2026-12-13",
