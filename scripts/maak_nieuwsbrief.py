@@ -491,6 +491,40 @@ def onderwerp_van(editie, hoofd, aantal):
     return f'{wat} vanaf {prijs} ☀️ + {aantal - 1} andere deals'
 
 
+LAND_EMOJI = {'Curaçao': '🌴', 'Aruba': '🌴', 'Bonaire': '🌴', 'Kaapverdië': '☀️', 'Egypte': '🐪', 'Turkije': '🌊',
+              'Spanje': '☀️', 'Griekenland': '🏛️', 'Mexico': '🌮', 'Thailand': '🐘', 'Duitsland': '🎄', 'België': '🎄',
+              'Frankrijk': '🥐', 'Nederland': '🇳🇱', 'Dominicaanse Republiek': '🌴', 'Marokko': '🕌'}
+
+
+def community_tekst(editie, vandaag, alle):
+    """Kant-en-klaar bericht voor het Instagram-community/broadcastkanaal (Silke 17-12: bij elke nieuwsbrief).
+    Linkt naar de tussenpagina op de eigen site, nooit direct naar de reisorganisatie."""
+    kop = {
+        'dinsdag': '💌 De nieuwsbrief van deze week is net verstuurd, en wat een deals!',
+        'donderdag': '⏰ Last minute alert! De nieuwsbrief is net verstuurd',
+        'zaterdag': '🌴 Weekend = vakantie plannen! Onze nieuwe nieuwsbrief is binnen',
+    }[editie['naam']]
+    if editie.get('special') == 'kerstmarkt':
+        kop = '🎄 Kerstmarkt special! Onze nieuwsbrief vol kerstmarkttrips is net verstuurd'
+    regels = [kop, '']
+    for d in alle:
+        plaats = (d.get('plaats') or '').strip()
+        waar = plaats if plaats and plaats != land_van(d) else land_van(d)
+        if plaats and plaats != land_van(d) and len(plaats) <= 18:
+            waar = f'{plaats}, {land_van(d)}'
+        naam = d['titel'].split(' | ')[0].strip()
+        extra = [f"{d['dagen']} dagen" if d.get('dagen') else '', (d.get('verzorging') or '').lower(),
+                 f"vertrek {datum_kort(d['vertrek'])}" if d.get('vertrek') else '']
+        extra = ', '.join(x for x in extra if x)
+        prijs = 'v.a. ' + euro(d['prijs']) + ('' if d.get('zonder_pp') else ' p.p.')
+        regels.append(f"{'🎄' if editie.get('special') == 'kerstmarkt' else LAND_EMOJI.get(land_van(d), '✈️')} {waar}: {naam}" + (f' ({extra})' if extra else '') + f' {prijs}')
+    eerste = next((d.get('site') for d in alle if d.get('site')), f'{SITE}/nieuwsbrief-deal')
+    regels += ['', 'Alle prijzen vanochtend gecheckt ✅ Wees er snel bij, want op = op!',
+               f'👉 Bekijk de deals: {eerste}', '',
+               'Nog geen nieuwsbrief? Meld je aan via de link in onze bio en mis nooit meer een deal 💙']
+    return '\n'.join(regels) + '\n'
+
+
 def voorvertoning_van(editie, alle):
     """Korte voorvertoningstekst (de regel onder het onderwerp in de inbox)."""
     goedkoopst = euro(min(d['prijs'] for d in alle))
@@ -741,6 +775,8 @@ def main():
         'controles': len(logboek),
         'voorvertoning': voorvertoning_van(editie, alle),
     })
+    with open(os.path.join(MAP, bestand + '-instagram.txt'), 'w', encoding='utf-8') as fh:
+        fh.write(community_tekst(editie, vandaag, alle))
     if not forceer:
         naar_mailchimp(archief[0], editie, vandaag, body)
     archief = archief[:60]
