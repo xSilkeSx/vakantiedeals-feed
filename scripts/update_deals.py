@@ -137,7 +137,8 @@ def datum(s):
 
 MOOIE_NAMEN = {'byjune': 'By June', 'd-reizen': 'D-reizen', 'elizawashere': 'Eliza was here', 'zoweg': 'ZoWeg',
                'beerzebulten': 'Beerze Bulten', 'bungalowspecials': 'BungalowSpecials', '333travel': '333travel',
-               'vakantiediscounter': 'de VakantieDiscounter', 'centerparcs': 'Center Parcs'}
+               'vakantiediscounter': 'de VakantieDiscounter', 'centerparcs': 'Center Parcs',
+               'weekendjeweg': 'Weekendjeweg'}
 TRACKERS = ('tradetracker', 'tradedoubler', 'daisycon', 'ds1.nl', 'lt45.net', 'bdt9.net', 'awin', 'tc.', 'pdt.')
 
 
