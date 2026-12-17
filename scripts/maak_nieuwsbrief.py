@@ -114,15 +114,43 @@ SPECIALS = {
 }
 
 
+# Favotrip heeft geen feed; Silke (17-12) wil hun kerstmarktdeals met haar ref-link. Prijs = "nu vanaf" per persoon
+# op favotrip.nl/packages/kerstmarkten (17-12); de prijscheck controleert hem op de dag zelf opnieuw.
+FAVOTRIP_REF = 'ref=vakantiedealsvoorjou'
+FAVOTRIP_KERST = [
+    # (titel, plaats, land, prijs p.p., pad)
+    ('Kerstmarkt Reims', 'Reims', 'Frankrijk', 69, 'kerstmarkt-reims?q=1120'),
+    ('Kerstmarkt Lille', 'Lille', 'Frankrijk', 69, 'kerstmarkt-lille?q=1022'),
+    ('Kerstmarkt Berlijn', 'Berlijn', 'Duitsland', 79, 'kerstmarkt-berlijn?q=1018'),
+    ('Kerstmarkt Gent', 'Gent', 'België', 89, 'kerstmarkt-gent?q=1024'),
+    ('Kerstmarktbezoek Düsseldorf', 'Düsseldorf', 'Duitsland', 89, 'kerstmarktbezoek-dusseldorf?q=469'),
+    ('Kerstmarktbezoek Brussel', 'Brussel', 'België', 99, 'kerstmarktbezoek-brussel?q=1093'),
+    ('Kerstmarkt Metz', 'Metz', 'Frankrijk', 99, 'kerstmarkt-metz?q=1127'),
+    ('Kerstmarkt Maastricht', 'Maastricht', 'Nederland', 119, 'kerstmarkt-maastricht?q=1118'),
+    ('Kerstmarkt Luik', 'Luik', 'België', 119, 'kerstmarkt-luik?q=1141'),
+    ('Kerstmarkt Brugge', 'Brugge', 'België', 149, 'kerstmarkt-brugge?q=1023'),
+]
+
+
+def favotrip_deals():
+    return [{'titel': t, 'hotel': '', 'plaats': pl, 'land': la, 'prijs': pr, 'sterren': None, 'dagen': None,
+             'vertrek': None, 'verzorging': '', 'vlucht': False, 'luchthaven': '', 'oud': None, 'korting': None,
+             'themas': ['stedentrip', 'weekendjeweg'], 'foto': '', 'aanbieder': 'Favotrip',
+             'link': f'https://www.favotrip.nl/packages/kerstmarkten/{pad}&{FAVOTRIP_REF}'}
+            for t, pl, la, pr, pad in FAVOTRIP_KERST]
+
+
 def kandidaten_special(deals, vandaag, editie, uitsluiten):
     """Hotels in kerstmarktsteden: per stad de goedkoopste eerst, steden om en om, hooguit 2 per stad."""
     eerste = (vandaag + timedelta(days=1)).isoformat()
     per_stad, gezien = {}, set(uitsluiten)
-    for d in sorted(deals, key=lambda d: d.get('prijs') or 9999):
+    fav = favotrip_deals() if editie['special'] == 'kerstmarkt' else []
+    for d in fav + sorted(deals, key=lambda d: d.get('prijs') or 9999):
         plaats = (d.get('plaats') or '').strip()
-        if d['aanbieder'] in GEEN_DATUM or not d.get('foto') or not d.get('link') or not d.get('prijs'):
+        favo = d['aanbieder'] == 'Favotrip'  # geen foto in de lijst: die komt uit de prijscheck (hoofdfoto van de pagina)
+        if d['aanbieder'] in GEEN_DATUM or not (d.get('foto') or favo) or not d.get('link') or not d.get('prijs'):
             continue
-        if not KERSTSTEDEN.search(plaats):
+        if not favo and not KERSTSTEDEN.search(plaats):
             continue
         if d.get('vertrek') and not (eerste <= d['vertrek'][:10] <= editie['tot']):
             continue
@@ -133,7 +161,7 @@ def kandidaten_special(deals, vandaag, editie, uitsluiten):
         titel = d['titel'].split(' | ')[0].strip()
         per_stad.setdefault(plaats.lower(), []).append(
             dict(d, titel=titel, _vergelijking=(0, 0, 0), _special=editie['special'],
-                 zonder_pp=not d.get('vlucht'), vanaf=not d.get('vertrek')))
+                 zonder_pp=not favo and not d.get('vlucht'), vanaf=not d.get('vertrek')))
     rijen = sorted(per_stad.values(), key=lambda l: l[0]['prijs'])
     uit = []
     for ronde in range(2):
@@ -213,6 +241,8 @@ def gecontroleerd(lijst, aantal, editie=None, vandaag=None):
                 d.update(vertrek=None, vanaf=True)
             if r.get('foto_site'):
                 d['foto'] = r['foto_site']
+            if not d.get('foto'):
+                continue
             if per_aanbieder.get(d['aanbieder'], 0) >= MAX_PER_AANBIEDER:
                 reserve.append(d)
                 continue
