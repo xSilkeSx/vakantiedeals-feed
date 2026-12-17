@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Overzicht deals van de dag en TikTok-deals</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f8fb;color:#0b2236}
+main{max-width:1200px;margin:0 auto;padding:28px 18px 60px}
+h1{margin:0 0 4px;font-size:28px;color:#4caac9}
+.sub{margin:0 0 22px;color:#4d6577;font-size:14px}
+.sub a{color:#2b7f9c;font-weight:700}
+.tellers{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
+.teller{background:#fff;border:1px solid #dbe6ee;border-radius:12px;padding:10px 14px;min-width:130px;cursor:pointer;font:inherit;color:inherit;text-align:left}
+.teller b{display:block;font-size:22px;color:#4caac9}
+.teller span{font-size:13px;color:#4d6577}
+.teller.aan{border-color:#4caac9;box-shadow:0 0 0 2px #4caac9}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.filters select,.filters input{font:inherit;font-size:14px;padding:8px 10px;border:1px solid #c9d8e3;border-radius:8px;background:#fff}
+.filters input{flex:1;min-width:180px}
+.tabel{overflow-x:auto;background:#fff;border:1px solid #dbe6ee;border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid #edf2f6;vertical-align:top}
+th{background:#eaf5fa;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:#2b7f9c;position:sticky;top:0}
+tr.nieuwe-dag td{border-top:2px solid #dbe6ee}
+td.datum{white-space:nowrap;font-weight:700}
+.soort{display:inline-block;padding:3px 9px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap;background:#e1f2f8;color:#2b7f9c}
+.soort.tiktok{background:#fde4ef;color:#b0175d}
+.hotel{font-weight:700}
+.klein{font-size:12px;color:#4d6577}
+.prijs{white-space:nowrap;font-weight:700}
+a{color:#2b7f9c}
+.url{font-size:12px;color:#4d6577;word-break:break-all;max-width:360px}
+.leeg{padding:30px;text-align:center;color:#4d6577}
+</style>
+</head>
+<body>
+<main>
+<h1>Alle deals van de dag en TikTok-deals</h1>
+<p class="sub" id="sub">Laden…</p>
+<div class="tellers" id="tellers"></div>
+<div class="filters">
+  <select id="f-soort"><option value="">Alle soorten</option><option>Deal van de dag</option><option>TikTok-deal</option></select>
+  <select id="f-aanbieder"><option value="">Alle aanbieders</option></select>
+  <input id="f-zoek" type="search" placeholder="Zoek op hotel, plaats of land">
+</div>
+<div class="tabel"><table>
+  <thead><tr><th>Datum</th><th>Soort</th><th>Deal</th><th>Prijs</th><th>Aanbieder</th><th>Leidt naar</th><th>Onze pagina</th></tr></thead>
+  <tbody id="rijen"></tbody>
+</table></div>
+</main>
+<script src="deal-overzicht.js"></script>
+</body>
+</html>
