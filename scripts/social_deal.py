@@ -6,6 +6,9 @@ Draait in de dagelijkse workflow na deal_van_de_dag.py. Hoe het werkt:
   30 dagen niet als social deal (of als deal van de dag) voorbijkwam.
 - Ook deze deal moet door de prijscontrole op de site van de aanbieder (scripts/prijscheck.py). Lukt dat bij
   geen enkele, dan blijft de social deal van gisteren staan.
+- Het moet een deal zijn die aanslaat op TikTok (Silke 17-12: "Chambéry in Frankrijk gaat niet aanslaan"):
+  een stedentrip naar een bekende stad, een echte zonvakantie (populaire zonbestemming, warm genoeg) of een
+  vroegboekdeal voor de zomervakantie. Elke dag is een ander soort aan de beurt (zon, stad, zomer), zie leuk().
 - Draait het script vaker op één dag, dan blijft de social deal van die dag staan (zolang hij in de feed staat).
 
 Schrijft:
@@ -23,10 +26,10 @@ import json
 import os
 import re
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from deal_van_de_dag import (DAGNAMEN, MAANDEN, NL, datum_nl, euro, kies_gecontroleerd, land_van, rangorde,
-                             sleutel, teksten, vz_groep)
+                             sleutel, teksten, temperatuur, vz_groep, zonvakantie)
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 DOCS = os.path.join(HIER, '..', 'docs')
@@ -34,6 +37,70 @@ MAP = os.path.join(DOCS, 'social-deal')
 PAD = os.path.join(DOCS, 'social-deal.json')
 SITE = 'https://www.vakantiedealsvoorjou.nl/gezien-op-de-socials'
 BEWAAR_BEELDEN = 14  # zoveel dagen TikTok-teksten bewaren we
+
+
+def schoon(t):
+    import unicodedata
+    t = unicodedata.normalize('NFD', (t or '').lower().replace('-', ' '))
+    return ''.join(c for c in t if not unicodedata.combining(c)).strip()
+
+
+# Bekende steden voor een stedentrip (zonder accenten, kleine letters)
+STEDEN = {
+    'barcelona', 'madrid', 'malaga', 'sevilla', 'valencia', 'lissabon', 'porto', 'rome', 'milaan', 'venetie',
+    'florence', 'napels', 'athene', 'istanbul', 'marrakech', 'parijs', 'londen', 'berlijn', 'praag', 'boedapest',
+    'wenen', 'kopenhagen', 'stockholm', 'krakau', 'edinburgh', 'dublin', 'dubrovnik', 'valletta', 'new york',
+    'dubai', 'hamburg', 'munchen', 'brussel', 'antwerpen', 'nice', 'bologna', 'verona', 'palermo', 'riga',
+    'tallinn', 'warschau', 'oslo', 'reykjavik', 'bangkok', 'tokio', 'las vegas', 'miami',
+}
+# Zonbestemmingen die mensen kennen en waar ze van dromen (geen Bulgarije, Albanië of Gambia)
+ZONLANDEN = {
+    'Griekenland', 'Spanje', 'Egypte', 'Turkije', 'Portugal', 'Italië', 'Cyprus', 'Malta', 'Kroatië', 'Marokko',
+    'Kaapverdië', 'Verenigde Arabische Emiraten', 'Qatar', 'Oman', 'Thailand', 'Indonesië', 'Sri Lanka',
+    'Malediven', 'Tanzania', 'Curaçao', 'Bonaire', 'Aruba', 'Dominicaanse Republiek', 'Jamaica', 'Mexico',
+    'Mauritius', 'Tunesië',
+}
+SOORTEN = ['zon', 'stad', 'zomer']  # elke dag is een ander soort als eerste aan de beurt
+
+
+def soort(d, vandaag):
+    """'stad', 'zomer' (vroegboek zomervakantie), 'zon', of None als de deal niet leuk genoeg is voor TikTok."""
+    themas = set(d.get('themas') or [])
+    if themas & {'wintersport', 'vakantieparken', 'dagjesuit'}:
+        return None
+    plaats = schoon(d.get('plaats'))
+    if plaats in STEDEN and ('stedentrip' in themas or 'weekendjeweg' in themas or d.get('dagen', 9) <= 6):
+        return 'stad'
+    if land_van(d) not in ZONLANDEN or not zonvakantie(d):
+        return None
+    if int(d.get('sterren') or 0) < 4:
+        return None  # zonvakantie op TikTok: minimaal 4 sterren
+    warm = temperatuur(d, vandaag)
+    if warm is None or warm < 22 or warm > 36:
+        return None  # te fris, of juist veel te heet (Dubai in juli)
+    vertrek = d.get('vertrek') or ''
+    if vertrek[5:7] in ('06', '07', '08') and vertrek >= (vandaag.replace(day=1)).isoformat()[:4] + '-05':
+        return 'zomer'
+    if vertrek and vertrek > (vandaag + timedelta(days=150)).isoformat():
+        return None  # zonvakantie pas over een half jaar of later spreekt minder aan (zomer telt wel)
+    return 'zon'
+
+
+def bekend(d):
+    """Kent iedereen deze plek? (eiland zoals Kreta, of een bekende plaats zoals Hurghada of Barcelona)"""
+    from maak_story import BEKEND, eiland
+    p = schoon(d.get('plaats'))
+    return p in STEDEN or p in {schoon(b) for b in BEKEND} or bool(eiland(d))
+
+
+def leuk(kandidaten, vandaag):
+    """Alleen deals die aanslaan op TikTok; het soort van vandaag (zon / stad / zomer) eerst."""
+    eerst = SOORTEN[vandaag.toordinal() % len(SOORTEN)]
+    met = [(k, soort(k[0], vandaag)) for k in kandidaten]
+    met = [(k, s) for k, s in met if s]
+    # volgorde: soort van vandaag eerst, daarbinnen bekende plekken eerst, verder de rangorde (prijs-kwaliteit)
+    return [k for _, k, _ in sorted(((i, k, s) for i, (k, s) in enumerate(met)),
+                                     key=lambda x: (x[2] != eerst, not bekend(x[1][0]), x[0]))]
 
 
 def lees(pad):
@@ -112,12 +179,15 @@ def tiktok_tekst(j):
     Links zijn op TikTok niet klikbaar, dus wie reageert krijgt de link van ons."""
     d = j['deal']
     plaats = (d.get('plaats') or d['land']).strip()
+    from maak_story import eiland
+    # in de openingszin een plek die mensen kennen: het eiland (Kreta), een bekende plaats, anders het land
+    plek = eiland(d) or (plaats if bekend(d) else land_van(d))
     naam = (d.get('hotel') or d['titel']).strip()
     v = (d.get('verzorging') or '').strip()
     s = int(d.get('sterren') or 0)
     dag = datetime.fromisoformat(j['datum']).toordinal()
     prijs = ('vanaf ' if d.get('vanaf') else '') + euro(d['prijs'])
-    opening = OPENINGEN[dag % len(OPENINGEN)].format(p=plaats, d=d['dagen'], e=prijs)
+    opening = OPENINGEN[dag % len(OPENINGEN)].format(p=plek, d=d['dagen'], e=prijs)
     opening = opening.replace('voor maar vanaf', 'vanaf').replace('voor vanaf', 'vanaf')  # geen 'voor vanaf €345'
     regels = [opening, '', 'Benieuwd naar deze deal? Laat een comment achter & wij sturen de link naar je toe! 💬', '',
               f'🏨 {naam}' + (f' ({s} sterren)' if s else '') + (' ✨ Luxe!' if s >= 5 else '')]
@@ -159,7 +229,7 @@ def main():
     links = {d['link'] for d in deals}
 
     if (oud.get('datum') == vandaag.isoformat() and oud.get('deal', {}).get('link') in links
-            and oud['deal'].get('prijs_gecontroleerd')):
+            and oud['deal'].get('prijs_gecontroleerd') and soort(oud['deal'], vandaag)):
         print(f"Social deal stond al: {oud['deal']['titel']}")
         archiveer(oud)
         schrijf_tekst(oud)
@@ -170,7 +240,7 @@ def main():
     # de deals van vandaag zelf horen niet in de geschiedenis (anders tellen ze dubbel als 'recent land')
     geschiedenis = [g for g in samen_geschiedenis(dvdd, {'geschiedenis': social_geschiedenis})
                     if g.get('datum') != vandaag.isoformat()]
-    gekozen, logboek = kies_gecontroleerd(rangorde(deals, vandaag, geschiedenis), 1, al)
+    gekozen, logboek = kies_gecontroleerd(leuk(rangorde(deals, vandaag, geschiedenis), vandaag), 1, al)
     if logboek:
         with open(os.path.join(DOCS, 'prijscheck-social.json'), 'w', encoding='utf-8') as fh:
             json.dump({'datum': vandaag.isoformat(), 'gekozen': gekozen[0][0]['titel'] if gekozen else None,
