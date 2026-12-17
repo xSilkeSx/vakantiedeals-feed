@@ -1,5 +1,5 @@
 {
- "bijgewerkt": "2026-12-17T13:11+00:00",
+ "bijgewerkt": "2026-12-17T13:39+00:00",
  "feeds": [
   {
    "naam": "Prijsvrij",
@@ -1299,7 +1299,7 @@
   {
    "naam": "auto",
    "rijen": 725,
-   "deals": 63,
+   "deals": 64,
    "kolommen": [
     "product id",
     "name",
@@ -1330,32 +1330,34 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "T-MY-0572",
-    "name": "Historisch Malacca",
+    "product id": "H-MY-0514",
+    "name": "Nexus Resort Karambunai",
     "currency": "EUR",
-    "price": "80.00",
-    "description": "Op slechts 2 uur rijden van Kuala Lumpur ligt de historische stad Malacca. Maak ",
+    "price": "56.00",
+    "description": "Het Nexus Resort & Spa Karambunai is een heerlijk resort heeft een adembenemende",
     "producturl": "https://merchant.333travel.nl/c?c=4015&m=1949939&a=466779&r=productfeed&u=https%",
-    "imageurl": "https://static.333travel.nl/web-images/07/2019/5d23194b2b1db/maleisie-malacca-ke",
+    "imageurl": "https://static.333travel.nl/web-images/11/2024/673db16e9ad03/maleisie-kota-kinab",
     "categories": "Verre reizen",
     "duration": "1",
-    "durationtype": "dagen",
+    "durationtype": "nachten",
     "continent": "AS",
     "country": "Maleisië",
     "isocodedeparture": "MY",
     "isocodearrival": "MY",
+    "accommodationtype": "HOT",
     "unittype": "2PK",
-    "categorypath": "Verre reizen > Tour > Maleisië",
-    "subcategories": "Tour",
+    "categorypath": "Verre reizen > Hotel > Maleisië",
+    "subcategories": "Hotel",
     "subsubcategories": "Maleisië",
     "lastminute": "false",
     "flightincluded": "false",
     "unittype_1": "2PK",
     "value": "Boekingskosten a € 15,00 per persoon, met een minimum van € 30,00 per boeking",
-    "latitude": "3.1761674880981",
-    "longitude": "101.69494628906",
+    "stars": "4",
+    "latitude": "5.976474",
+    "longitude": "116.115777",
     "campaignid": "4015",
-    "productid": "T-MY-0572",
+    "productid": "H-MY-0514",
     "unittype1": "2PK"
    },
    "voorbeelden": {
@@ -1373,7 +1375,7 @@
       18
      ],
      [
-      "2",
+      "4.5",
       1
      ],
      [
@@ -1381,7 +1383,7 @@
       1
      ],
      [
-      "4.5",
+      "2",
       1
      ]
     ],
@@ -2241,7 +2243,7 @@
   {
    "naam": "auto",
    "rijen": 20983,
-   "deals": 641,
+   "deals": 640,
    "kolommen": [
     "product id",
     "name",
@@ -2283,47 +2285,47 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "361858",
-    "name": "Grecotel Mykonos Blu",
+    "product id": "462440",
+    "name": "Eastin Ashta",
     "currency": "EUR",
-    "price": "1227.00",
-    "description": "Op zoek naar een stijlvol, kleinschalig boetiekhotel in Mykonos-Stad? Mykonos st",
+    "price": "1062.00",
+    "description": "Verblijven in een aangename accommodatie in Canggu? Eastin Ashta is een luxe 4-s",
     "producturl": "https://www.d-reizen.nl/opvakantie/index.aspx/?tt=37700_2243911_466779_productfe",
-    "imageurl": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/05X5EGKHCZY58XKI5MJ",
-    "categories": "Zonvakantie",
+    "imageurl": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/FCT5FX248YR1Y92CZFK",
+    "categories": "Verre reizen",
     "accommodationtype": "Resort",
-    "departuredate": "2027-05-15T00:00:00",
-    "duration": "8",
-    "facilities": "Zwembad Wellness Fitness Massage Whirlpool 2 restaurants WiFi Beachclub Receptie",
-    "imageurl_large": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/05X5EGKHCZY58XKI5MJ",
-    "imageurl_small": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/05X5EGKHCZY58XKI5MJ",
-    "rating": "9.2",
-    "region": "Mykonos",
-    "servicetype": "LO",
-    "stars": "5",
+    "departuredate": "2027-02-09T00:00:00",
+    "duration": "9",
+    "facilities": "Zwembad Fitnessruimte Bagageruimte Wifi Ligbedden Receptie Kluisje Lounge",
+    "imageurl_large": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/FCT5FX248YR1Y92CZFK",
+    "imageurl_small": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/FCT5FX248YR1Y92CZFK",
+    "rating": "9.1",
+    "region": "Bali",
+    "servicetype": "LG",
+    "stars": "4",
     "childfriendly": "false",
     "transporttype": "vl",
     "airport": "AMS",
-    "subsubcategories": "luxe",
+    "subsubcategories": "verrereizen",
     "adultsonly": "false",
     "allinclusive": "false",
     "boutique": "false",
     "brandnewhotels": "false",
     "centrum": "false",
     "jongeren": "false",
-    "luxe": "true",
+    "luxe": "false",
     "natuurvakantie": "false",
     "splashkids": "false",
-    "ultimateluxury": "true",
+    "ultimateluxury": "false",
     "waterpark": "false",
-    "features": "Zwemplezier vanuit swim-up kamer",
-    "city": "Mykonos-stad",
-    "country": "Griekenland",
+    "features": "Handige badhanddoekenservice",
+    "city": "Canggu",
+    "country": "Indonesie",
     "isocodedeparture": "AMS",
     "campaignid": "37700",
-    "productid": "361858",
-    "imageurllarge": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/05X5EGKHCZY58XKI5MJ",
-    "imageurlsmall": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/05X5EGKHCZY58XKI5MJ"
+    "productid": "462440",
+    "imageurllarge": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/FCT5FX248YR1Y92CZFK",
+    "imageurlsmall": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/FCT5FX248YR1Y92CZFK"
    },
    "voorbeelden": {
     "stars": [
@@ -2382,20 +2384,20 @@
       548
      ],
      [
-      "Thailand",
-      532
-     ],
-     [
-      "Egypte",
-      443
-     ],
-     [
-      "Kroatie",
-      413
-     ],
-     [
       "Oostenrijk",
       408
+     ],
+     [
+      "Verenigde Staten",
+      405
+     ],
+     [
+      "Duitsland",
+      404
+     ],
+     [
+      "Indonesie",
+      373
      ]
     ],
     "duration": [
@@ -2504,7 +2506,7 @@
       15
      ],
      [
-      "Pension",
+      "Chalet",
       8
      ]
     ],
@@ -2584,48 +2586,49 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "40666",
-    "name": "Finikia Memories",
+    "product id": "6163286",
+    "name": "Arpathea Villas",
     "currency": "EUR",
-    "price": "829.00",
+    "price": "1000.00",
     "producturl": "https://www.elizawashere.nl/reizen?tt=241_2081289_466779_productfeed&r=https%3A%",
-    "imageurl": "https://static.elizawashere.nl/products/Images/Original/29100000/32000/29132562-",
+    "imageurl": "https://static.elizawashere.nl/products/Images/Original/49100000/16000/49116156-",
     "country": "Griekenland",
-    "region": "Santorini",
-    "city": "Finikia",
-    "regionurl": "https://www.elizawashere.nl/griekenland/santorini",
-    "stars": "3",
-    "rating": "9",
-    "latitude": "36.462",
-    "longitude": "25.3959",
+    "region": "Karpathos",
+    "city": "Finiki",
+    "regionurl": "https://www.elizawashere.nl/griekenland/karpathos",
+    "stars": "4",
+    "rating": "8.9",
+    "latitude": "35.5047",
+    "longitude": "27.1159",
     "iatadeparture": "AMS",
+    "address": "finiki, karpathos",
     "minpersons": "2",
-    "servicetype": "LO",
-    "facilities": "Restaurant:eetgelegenheden: à-la-carterestaurant;drinkgelegenheden: bar,Sports:w",
-    "accommodationtype": "Hotel",
-    "surroundings": "afstand tot strand circa 2000 meter (ligstoelen",
-    "descriptionlong": "Het is helaas alweer mijn laatste avond in Santorini. De tijd vliegt voorbij! Ik",
-    "usps": "Authentiek hotel;Met verkoelend zwembad;Proef de kookkunsten van de eigenaar;Lic",
-    "departuredate": "10/18/2027",
+    "servicetype": "LG",
+    "facilities": "Regular:check in;kluisje (op de kamer: gratis);parkeerterrein;wi-fi op de kamer ",
+    "accommodationtype": "Villa",
+    "surroundings": "afstand tot strand circa 200 meter",
+    "descriptionlong": "De zon gaat al bijna onder als ik samen met eigenaren Giannis en Maria plaatsnee",
+    "usps": "Moderne villa's;Privézwembad met uitzicht op zee;Even alleen op de wereld;Je zit",
+    "departuredate": "10/03/2027",
     "numberofdays": "8",
-    "surroundings_1": "Afstand tot strand circa 2000 meter (ligstoelen",
-    "surroundings_3": "Afstand tot centrum: circa 1000 meter",
-    "surroundings_4": "Afstand tot luchthaven circa 17000 meter",
+    "surroundings_1": "Afstand tot strand circa 200 meter",
+    "surroundings_2": "Afstand tot centrum: circa 1 kilometer",
+    "surroundings_3": "Afstand tot luchthaven: circa 14 kilometer",
     "price_disclaimer": "Excl. €2,50 calamiteitenfonds per boeking en evt. lokale taxen/heffingen",
-    "imageurl_small": "https://static.elizawashere.nl/products/Images/Original/34500000/20000/34520798-",
-    "imageurl_large": "https://static.elizawashere.nl/products/Images/Original/34500000/20000/34520793-",
+    "imageurl_small": "https://static.elizawashere.nl/products/Images/Original/49100000/16000/49116140-",
+    "imageurl_large": "https://static.elizawashere.nl/products/Images/Original/49100000/16000/49116143-",
     "transporttype": "Flight",
-    "cityurl": "https://www.elizawashere.nl/griekenland/santorini/finikia",
+    "cityurl": "https://www.elizawashere.nl/griekenland/karpathos/finiki",
     "countryurl": "https://www.elizawashere.nl/griekenland",
-    "zipcode": "84702",
+    "zipcode": "85700",
     "campaignid": "241",
-    "productid": "40666",
-    "surroundings1": "Afstand tot strand circa 2000 meter (ligstoelen",
-    "surroundings3": "Afstand tot centrum: circa 1000 meter",
-    "surroundings4": "Afstand tot luchthaven circa 17000 meter",
+    "productid": "6163286",
+    "surroundings1": "Afstand tot strand circa 200 meter",
+    "surroundings2": "Afstand tot centrum: circa 1 kilometer",
+    "surroundings3": "Afstand tot luchthaven: circa 14 kilometer",
     "pricedisclaimer": "Excl. €2,50 calamiteitenfonds per boeking en evt. lokale taxen/heffingen",
-    "imageurlsmall": "https://static.elizawashere.nl/products/Images/Original/34500000/20000/34520798-",
-    "imageurllarge": "https://static.elizawashere.nl/products/Images/Original/34500000/20000/34520793-"
+    "imageurlsmall": "https://static.elizawashere.nl/products/Images/Original/49100000/16000/49116140-",
+    "imageurllarge": "https://static.elizawashere.nl/products/Images/Original/49100000/16000/49116143-"
    },
    "voorbeelden": {
     "stars": [
@@ -2704,11 +2707,11 @@
       2
      ],
      [
-      "Camping",
+      "Glamping",
       1
      ],
      [
-      "Glamping",
+      "Camping",
       1
      ]
     ]
@@ -2745,28 +2748,28 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "AND_Royalsier",
-    "name": "Ameland",
+    "product id": "DCE_heemskercklwo6",
+    "name": "Noordzee Résidence Dishoek",
     "currency": "EUR",
-    "price": "282.30",
+    "price": "602.00",
     "producturl": "https://tc.tradetracker.net/?c=20132&m=1889063&a=466779&r=productfeed&u=https%3A",
-    "imageurl": "https://mss-p-014-delivery.stylelabs.cloud/api/public/content/9172925-original",
+    "imageurl": "https://mss-p-014-delivery.stylelabs.cloud/api/public/content/9521117-original",
     "accommodationtype": "B",
     "country": "NL",
-    "region": "Wadden",
-    "accommodation": "Royalsier",
-    "accommodationname": "Royal Sier",
+    "region": "Zeeland",
+    "accommodation": "heemskercklwo6",
+    "accommodationname": "Van Heemskerck Luxe Wellness Outdoor 6",
     "brand": "Landal",
     "language": "nl-NL",
-    "duration": "2",
-    "parkid": "AND",
-    "place": "Hollum",
-    "postal_code": "9161 CC",
-    "stars": "4.4",
+    "duration": "4",
+    "parkid": "DCE",
+    "place": "Dishoek",
+    "postal_code": "4371 NP",
+    "stars": "4.2",
     "source_market": "NL",
     "campaignid": "20132",
-    "productid": "AND_Royalsier",
-    "postalcode": "9161 CC",
+    "productid": "DCE_heemskercklwo6",
+    "postalcode": "4371 NP",
     "sourcemarket": "NL"
    },
    "voorbeelden": {
@@ -3102,34 +3105,34 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "566227",
-    "name": "Familievilla 12 Luxe",
+    "product id": "560235",
+    "name": "Breeuw 4",
     "currency": "EUR",
-    "price": "824.00",
-    "description": "In deze grote bungalow kun je met maximaal 12 volwassenen logeren. Op 2 slaapkam",
+    "price": "333.00",
+    "description": "Type Breeuw heeft op de begane grond een woonkamer met openslaande tuindeuren na",
     "producturl": "https://www.roompot.nl/tradetracker/?tt=283_1868850_466779_productfeed&r=https%3",
-    "imageurl": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/zeeland/noordzee-re",
+    "imageurl": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/overijssel/waterpar",
     "categories": "accommodation",
-    "longitude": "3.39961",
-    "imageurl_small": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/zeeland/noordzee-re",
-    "city": "Cadzand-Bad",
+    "longitude": "6.09753",
+    "imageurl_small": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/overijssel/waterpar",
+    "city": "Wanneperveen",
     "country": "Nederland",
     "accommodation": "Villa",
-    "arrivaldate": "20251124",
-    "duration": "4",
-    "maxpersons": "12",
-    "numberofnights": "4",
+    "arrivaldate": "20251205",
+    "duration": "3",
+    "maxpersons": "4",
+    "numberofnights": "3",
     "subcategories": "Villa",
-    "parkname": "Noordzee Résidence Cadzand-Bad",
+    "parkname": "Waterpark Belterwiede",
     "brand": "roompot",
-    "province": "Zeeland",
-    "size": "200",
+    "province": "Overijssel",
+    "size": "95",
     "accommodationtype": "Villa",
-    "latitude": "51.3796",
-    "numberofbedrooms": "6",
+    "latitude": "52.6955",
+    "numberofbedrooms": "2",
     "campaignid": "283",
-    "productid": "566227",
-    "imageurlsmall": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/zeeland/noordzee-re"
+    "productid": "560235",
+    "imageurlsmall": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/overijssel/waterpar"
    },
    "voorbeelden": {
     "country": [
