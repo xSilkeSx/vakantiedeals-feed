@@ -34,7 +34,11 @@ SITE = 'https://www.vakantiedealsvoorjou.nl'
 AANTAL = 6                      # deals per nieuwsbrief (naast de deal van de dag op dinsdag)
 MAX_CONTROLES = int(os.environ.get('NIEUWSBRIEF_CONTROLES', '30'))
 # Bij deze aanbieders staat er geen datum in de link, dus ziet de bezoeker een andere prijs: niet proberen.
-GEEN_DATUM = {'Prijsvrij', 'D-reizen', 'Reisknaller'}
+GEEN_DATUM = {'D-reizen', 'Reisknaller'}
+# Prijsvrij mag wel (Silke 17-12, net als bij de deal van de dag): de prijscheck keurt een Prijsvrij-deal goed als de
+# reis op de site niet duurder is, of als de "vanaf"-prijs zonder datum niet hoger is dan de feed. Dan tonen we
+# "v.a. €X" en "kies zelf je datum".
+MAX_PER_AANBIEDER = 3  # voor afwisseling; alleen als er te weinig andere deals kloppen, mag het er meer zijn
 
 # stijl zoals het aanmeldformulier op de site: wit, licht, blauwe koppen en knoppen (#4caac9), Roboto
 BLAUW, DONKER, GEEL, LICHT = '#4caac9', '#333333', '#f5b301', '#eef7fb'
@@ -106,25 +110,44 @@ def kandidaten(deals, vandaag, editie, uitsluiten):
     return uit
 
 
-def gecontroleerd(lijst, aantal):
-    """De eerste `aantal` deals waarvan de prijs op de site van de aanbieder klopt (met die prijs en de hoofdfoto)."""
-    gekozen, logboek = [], []
+def gecontroleerd(lijst, aantal, editie=None, vandaag=None):
+    """De eerste `aantal` deals waarvan de prijs op de site van de aanbieder klopt (met die prijs en de hoofdfoto).
+    Hooguit MAX_PER_AANBIEDER per aanbieder; zijn er te weinig, dan worden de overgeslagen deals alsnog gebruikt."""
+    gekozen, reserve, logboek = [], [], []
     if os.environ.get('PRIJSCHECK') == '0':  # alleen lokaal testen
         return lijst[:aantal], logboek
+    per_aanbieder = {}
     with Controleur() as c:
         for d in lijst[:MAX_CONTROLES]:
+            if per_aanbieder.get(d['aanbieder'], 0) >= MAX_PER_AANBIEDER and len(reserve) >= aantal:
+                continue
             r = c.controleer(d)
             logboek.append(dict(r, titel=d['titel'], aanbieder=d['aanbieder'], feedprijs=d['prijs']))
             print('Prijscheck nieuwsbrief:', json.dumps(logboek[-1], ensure_ascii=False), flush=True)
             if r['status'] != 'ok':
                 continue
             d = dict(d, prijs=r['prijs_op_site'])
+            reis = r.get('reis_van_site')
+            if reis:
+                # Prijsvrij: de bezoeker ziet de voordeligste reis op de site; die gegevens tonen we dan ook
+                d.update(vertrek=reis['vertrek'], dagen=reis['dagen'], verzorging=reis['verzorging'],
+                         luchthaven=reis.get('luchthaven') or d.get('luchthaven'))
+                if vandaag and ((in_dagen(d, vandaag) or 0) < 3 or (editie and not editie['filter'](d, vandaag))):
+                    continue
+            if r.get('vanaf_site'):
+                if editie and editie['naam'] == 'donderdag':
+                    continue  # last minute moet een vaste vertrekdatum binnen 4 weken hebben
+                d.update(vertrek=None, vanaf=True)
             if r.get('foto_site'):
                 d['foto'] = r['foto_site']
+            if per_aanbieder.get(d['aanbieder'], 0) >= MAX_PER_AANBIEDER:
+                reserve.append(d)
+                continue
+            per_aanbieder[d['aanbieder']] = per_aanbieder.get(d['aanbieder'], 0) + 1
             gekozen.append(d)
             if len(gekozen) >= aantal:
                 break
-    return gekozen, logboek
+    return gekozen + reserve[:max(0, aantal - len(gekozen))], logboek
 
 
 # ---------------------------------------------------------------- html
@@ -177,6 +200,8 @@ def details(d):
         delen.append(f"🍽️ {d['verzorging'].capitalize()}")
     if d.get('vertrek'):
         delen.append(f"🛫 {datum_kort(d['vertrek'])}")
+    elif d.get('vanaf'):
+        delen.append('📅 Kies zelf je datum')
     if d.get('vlucht') and d.get('luchthaven'):
         delen.append(f"✈️ vanaf {d['luchthaven']}")
     return delen
@@ -333,7 +358,7 @@ def tussenpaginas(vandaag, deals):
         nieuw.append({'id': did, 'datum': vandaag.isoformat(), 'titel': schoon['titel'], 'land': schoon['land'],
                       'plaats': schoon.get('plaats') or schoon['land'], 'dagen': schoon.get('dagen'),
                       'verzorging': schoon['verzorging'], 'prijs': schoon['prijs'], 'foto': schoon.get('foto'),
-                      'vertrek': schoon.get('vertrek')})
+                      'vertrek': schoon.get('vertrek'), 'vanaf': bool(schoon.get('vanaf'))})
     ids = {n['id'] for n in nieuw}
     lijst = nieuw + [x for x in lijst if x['id'] not in ids]
     with open(pad_lijst, 'w', encoding='utf-8') as fh:
@@ -544,7 +569,7 @@ def main():
     if dvdd:
         uitsluiten.add(sleutel(dvdd['titel']))
     lijst = kandidaten(deals, vandaag, editie, uitsluiten)
-    gekozen, logboek = gecontroleerd(lijst, AANTAL)
+    gekozen, logboek = gecontroleerd(lijst, AANTAL, editie, vandaag)
     if len(gekozen) < 3 and not dvdd:
         print(f'Maar {len(gekozen)} deals met een kloppende prijs; geen nieuwsbrief vandaag (Mailchimp verstuurt dan niets).',
               file=sys.stderr)
