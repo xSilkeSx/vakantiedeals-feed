@@ -3,16 +3,16 @@
  "dagen": [
   {
    "datum": "2026-12-17",
-   "titel": "The Narathiwas Residence Sathorn Bangkok",
-   "plaats": "Bangkok",
-   "land": "Thailand",
-   "prijs": 896,
-   "dagen": 9,
-   "sterren": 4,
-   "verzorging": "Logies",
-   "vertrek": null,
-   "vanaf": true,
-   "foto": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/DHXM7MGHB0SMO3CK9AEH94X1G0Z52LZY5VS9SAZR.jpg"
+   "titel": "True Beach Resort",
+   "plaats": "Marsa Alam",
+   "land": "Egypte",
+   "prijs": 483,
+   "dagen": 6,
+   "sterren": 5,
+   "verzorging": "All inclusive",
+   "vertrek": "2027-01-05",
+   "vanaf": false,
+   "foto": "https://images.ctfassets.net/g8yn6gjj7q12/9475038a-91cc-4481-85d0-7cf2daef7bf4/990942a31049b0413a74e07f858c05d9/001.jpeg?w=1600&fm=jpg&q=80"
   }
  ]
 }
