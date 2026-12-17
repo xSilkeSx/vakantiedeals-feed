@@ -1,5 +1,36 @@
 [
  {
+  "datum": "2026-12-17",
+  "editie": "donderdag",
+  "bestand": "2026-12-17",
+  "onderwerp": "Last minute: binnen 4 weken in de zon, vanaf €1.151",
+  "pubdate": "Thu, 17 Dec 2026 13:09:15 +0000",
+  "hotels": [
+   "meliallana",
+   "flygoritzcuracao",
+   "cruisecuracaocaribischeparels"
+  ],
+  "deals": [
+   {
+    "titel": "Melia Llana Resort & SPA",
+    "aanbieder": "Corendon",
+    "prijs": 1157
+   },
+   {
+    "titel": "Fly & Go The Ritz Curaçao",
+    "aanbieder": "Corendon",
+    "prijs": 1151
+   },
+   {
+    "titel": "Cruise Curaçao & Caribische Parels",
+    "aanbieder": "Corendon",
+    "prijs": 1749
+   }
+  ],
+  "controles": 20,
+  "campagne": "ed2fe23b8b"
+ },
+ {
   "datum": "2026-12-15",
   "editie": "dinsdag",
   "bestand": "2026-12-15",

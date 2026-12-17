@@ -1,6 +1,42 @@
 {
  "deals": [
   {
+   "id": "2026-12-17-1",
+   "datum": "2026-12-17",
+   "titel": "Melia Llana Resort & SPA",
+   "land": "Kaapverdië",
+   "plaats": "Santa Maria",
+   "dagen": 8,
+   "verzorging": "All inclusive",
+   "prijs": 1157,
+   "foto": "https://images.ctfassets.net/g8yn6gjj7q12/4a16b329-c435-42ba-97f6-f6ed9d00a5a7/1d032c76b9c7243ac3a0d52148f529e8/001.jpg?w=1600&fm=jpg&q=80",
+   "vertrek": "2027-01-05"
+  },
+  {
+   "id": "2026-12-17-2",
+   "datum": "2026-12-17",
+   "titel": "Fly & Go The Ritz Curaçao",
+   "land": "Curaçao",
+   "plaats": "Willemstad",
+   "dagen": 7,
+   "verzorging": "Logies",
+   "prijs": 1151,
+   "foto": "https://images.ctfassets.net/g8yn6gjj7q12/db6910fa-9615-4636-896c-1d85ed398e78/d6d5136828d2ffcbe498f695b05f9bc8/001.jpg?w=1600&fm=jpg&q=80",
+   "vertrek": "2027-01-10"
+  },
+  {
+   "id": "2026-12-17-3",
+   "datum": "2026-12-17",
+   "titel": "Cruise Curaçao & Caribische Parels",
+   "land": "Curaçao",
+   "plaats": "Willemstad",
+   "dagen": 9,
+   "verzorging": "Volpension",
+   "prijs": 1749,
+   "foto": "https://images.ctfassets.net/g8yn6gjj7q12/d7007b7d-eeb8-4376-9400-8c805c8cebe0/6c10df7fd46fe630a07bd0a10f5d2443/001.jpg?w=1600&fm=jpg&q=80",
+   "vertrek": "2027-01-08"
+  },
+  {
    "id": "2026-12-15-1",
    "datum": "2026-12-15",
    "titel": "Panorama Kambos Village",
