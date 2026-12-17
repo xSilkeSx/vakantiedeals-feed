@@ -1,49 +1,48 @@
 {
  "datum": "2026-12-17",
  "datum_tekst": "donderdag 17 december",
- "bijgewerkt": "2026-12-17T13:41+00:00",
+ "bijgewerkt": "2026-12-17T13:44+00:00",
  "deal": {
-  "titel": "Club Paradiso",
+  "titel": "The Royale Chulan Hyde Park",
   "hotel": "",
-  "land": "Turkije",
-  "plaats": "Alanya",
-  "sterren": 5,
-  "dagen": 8,
+  "land": "Verenigd Koninkrijk",
+  "plaats": "Londen",
+  "sterren": 3,
+  "dagen": 4,
   "vertrek": null,
   "verzorging": "All inclusive",
   "vlucht": true,
-  "luchthaven": "Düsseldorf",
-  "prijs": 369,
+  "luchthaven": "FMO",
+  "prijs": 131,
   "oud": null,
   "korting": null,
   "themas": [
-   "allinclusive",
-   "zonvakantie",
-   "luxe"
+   "lastminute",
+   "stedentrip"
   ],
-  "foto": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/J46ARXOLSM9Y96FRMCUWFW6952SLKAQU6OB28GD3.jpg",
-  "link": "https://ds1.nl/c/?si=2916&li=1483032&wi=396378&pid=c68efba6b28e61bff4b641121b004d99&dl=vakanties%2Fturkije%2Fturkse-riviera%2Falanya%2Fclub-paradiso&ws=productfeed",
+  "foto": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/WYDFZV85SRKEBQ3724IJS3Y7Z0KRUIQIR9CS5GXJ.jpg",
+  "link": "https://ds1.nl/c/?si=2916&li=1483032&wi=396378&pid=2b912a25df700201184185d52c472a07&dl=vakanties%2Fgroot-brittannie%2Flonden%2Flonden%2Fthe-royale-chulan-hyde-park&ws=productfeed",
   "aanbieder": "Prijsvrij",
-  "prijs_gecontroleerd": "2026-12-17T13:41+00:00",
+  "prijs_gecontroleerd": "2026-12-17T13:44+00:00",
   "vanaf": true,
-  "feedfoto": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/J46ARXOLSM9Y96FRMCUWFW6952SLKAQU6OB28GD3.jpg"
+  "feedfoto": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/WYDFZV85SRKEBQ3724IJS3Y7Z0KRUIQIR9CS5GXJ.jpg"
  },
  "teksten": {
-  "waarom": "Deze deal zag je op onze socials: 42% goedkoper dan vergelijkbare reizen!",
-  "accommodatie": "Club Paradiso is een 5-sterrenaccommodatie in Alanya, Turkije. Je verblijft hier 8 dagen. Je verblijft op basis van all inclusive: ontbijt, lunch, diner, snacks en lokale drankjes zijn bij de prijs inbegrepen. Zo weet je vooraf precies waar je aan toe bent.",
-  "vervoer": "De vluchten zijn bij de prijs inbegrepen. Je vertrekt vanaf Düsseldorf. Of de transfer van het vliegveld naar je accommodatie erbij zit, verschilt per reis: dat zie je bij het boeken. Anders kun je die vaak als extra bijboeken, of een taxi of het openbaar vervoer nemen.",
-  "bestemming": "Turkije is bekend om zijn gastvrijheid, goede hotels en uitstekende prijs-kwaliteitverhouding. In Alanya liggen mooie stranden en is de zee heerlijk warm. Bezoek een bazaar, proef echte Turkse thee en ontdek de antieke ruïnes in de omgeving.",
+  "waarom": "Deze deal zag je op onze socials: 73% goedkoper dan vergelijkbare reizen!",
+  "accommodatie": "The Royale Chulan Hyde Park is een 3-sterrenaccommodatie in Londen, Verenigd Koninkrijk. Je verblijft hier 4 dagen. Je verblijft op basis van logies, dus zonder maaltijden. Zo ben je helemaal vrij om te eten waar en wanneer je wilt.",
+  "vervoer": "De vluchten zijn bij de prijs inbegrepen. Je vertrekt vanaf FMO. Of de transfer van het vliegveld naar je accommodatie erbij zit, verschilt per reis: dat zie je bij het boeken. Anders kun je die vaak als extra bijboeken, of een taxi of het openbaar vervoer nemen.",
+  "bestemming": "Verenigd Koninkrijk is een heerlijke bestemming om er even helemaal tussenuit te gaan. In Londen kun je genieten van de omgeving, de lokale keuken en natuurlijk van een welverdiende vakantie.",
   "boeken": "Wil je meer weten over deze aanbieding of ben je benieuwd naar de foto's van de accommodatie? Klik dan op de knop hieronder om naar de website van Prijsvrij te gaan. Let op: prijzen en beschikbaarheid kunnen snel veranderen."
  },
  "geschiedenis": [
   {
    "datum": "2026-12-17",
-   "titel": "Club Paradiso",
-   "land": "Turkije",
-   "sleutel": "clubparadiso",
-   "vz": "ai",
-   "plaats": "Alanya",
-   "prijs": 369
+   "titel": "The Royale Chulan Hyde Park",
+   "land": "Verenigd Koninkrijk",
+   "sleutel": "royalechulanhydepark",
+   "vz": "lo",
+   "plaats": "Londen",
+   "prijs": 131
   }
  ]
 }
