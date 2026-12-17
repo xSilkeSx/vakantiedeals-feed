@@ -157,12 +157,43 @@ def haal_foto(url):
         return Image.open(os.path.join(DOCS, 'img', 'kop-strand.jpg')).convert('RGB')
 
 
-def vul(img, b, h):
-    """Schaal en snijd bij zodat het hele vlak gevuld is."""
+MODEL = os.path.join(HIER, 'modellen', 'scherper-x4.onnx')
+_sessie = []
+
+
+def ai_x4(img):
+    """Maakt een foto 4x zo groot met Real-ESRGAN (scripts/modellen), zodat hij niet wazig wordt als hij
+    flink vergroot moet worden. Geeft None als onnxruntime of het model er niet is."""
+    try:
+        import numpy as np
+        import onnxruntime as ort
+        if not _sessie:
+            _sessie.append(ort.InferenceSession(MODEL, providers=['CPUExecutionProvider']))
+        x = np.asarray(img.convert('RGB'), np.float32).transpose(2, 0, 1)[None] / 255
+        y = _sessie[0].run(None, {'input': x})[0][0].transpose(1, 2, 0)
+        return Image.fromarray((np.clip(y, 0, 1) * 255 + 0.5).astype(np.uint8))
+    except Exception as e:
+        print(f'Scherper vergroten lukt niet ({e}); gewone vergroting gebruikt.', file=sys.stderr)
+        return None
+
+
+def vul(img, b, h, scherp=True):
+    """Schaal en snijd bij zodat het hele vlak gevuld is. Moet de foto flink vergroot worden (de feedfoto's zijn
+    meestal maar 1200x800), dan wordt eerst het stuk dat in beeld komt met AI scherp vergroot."""
     s = max(b / img.width, h / img.height)
-    img = img.resize((round(img.width * s), round(img.height * s)), Image.LANCZOS)
-    x, y = (img.width - b) // 2, (img.height - h) // 2
-    return img.crop((x, y, x + b, y + h))
+    bw, bh = b / s, h / s  # het stuk van de originele foto dat in beeld komt
+    x, y = (img.width - bw) / 2, (img.height - bh) / 2
+    if scherp and s > 1.15:
+        # een paar pixels marge, zodat de randen van het uitsnede net zo scherp worden als het midden
+        m = 8
+        x0, y0 = max(0, int(x) - m), max(0, int(y) - m)
+        x1, y1 = min(img.width, int(x + bw + 1) + m), min(img.height, int(y + bh + 1) + m)
+        groot = ai_x4(img.crop((x0, y0, x1, y1)))
+        if groot is not None:
+            f = groot.width / (x1 - x0)
+            return groot.resize((b, h), Image.LANCZOS,
+                                box=((x - x0) * f, (y - y0) * f, (x - x0 + bw) * f, (y - y0 + bh) * f))
+    return img.resize((b, h), Image.LANCZOS, box=(x, y, x + bw, y + bh))
 
 
 def regels(draw, tekst, f, breed):
@@ -306,7 +337,7 @@ def main():
             continue
         img = maak(jj)
         for pad in (pad_dag, os.path.join(MAP, f'story{n}.jpg')):
-            img.save(pad, 'JPEG', quality=88, optimize=True, progressive=True)
+            img.save(pad, 'JPEG', quality=94, subsampling=0, optimize=True, progressive=True)
         print(f'Story gemaakt: {pad_dag}')
     ruim_losse_op(['story{n}.jpg'], len(alle))
     opruimen('story', 'jpg', 14)

@@ -45,7 +45,7 @@ def maak(j):
     doek = Image.new('RGBA', (B, H), DONKER + (255,))
     # bovenkant: de hotelfoto zo scherp mogelijk; onderkant: dezelfde foto vervaagd en donker, voor de tekst
     from PIL import ImageFilter
-    achter = vul(foto, B, H).filter(ImageFilter.GaussianBlur(28)).convert('RGBA')
+    achter = vul(foto, B, H, scherp=False).filter(ImageFilter.GaussianBlur(28)).convert('RGBA')
     achter.paste(Image.new('RGBA', (B, H), DONKER + (255,)), (0, 0), Image.new('L', (B, H), 150))
     doek.paste(achter, (0, 0))
     doek.paste(vul(foto, B, FOTO_H), (0, 0))
@@ -128,7 +128,7 @@ def main():
             continue
         img = maak(jj)
         for pad in (pad_dag, os.path.join(MAP, f'facebook{n}.jpg')):
-            img.save(pad, 'JPEG', quality=88, optimize=True, progressive=True)
+            img.save(pad, 'JPEG', quality=94, subsampling=0, optimize=True, progressive=True)
         with open(os.path.join(MAP, f'facebook-tekst{n}.txt'), 'w', encoding='utf-8') as fh:
             fh.write(tekst(jj))
         print(f'Facebook-post gemaakt: {pad_dag}')

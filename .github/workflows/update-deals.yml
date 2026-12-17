@@ -33,7 +33,7 @@ jobs:
       - name: Deal van de dag kiezen (alleen als de prijs op de site van de aanbieder klopt)
         run: python scripts/deal_van_de_dag.py
       - name: Instagram story van de deal maken
-        run: pip install --quiet pillow && python scripts/maak_story.py
+        run: pip install --quiet pillow numpy onnxruntime && python scripts/maak_story.py
       - name: Facebook-post van de deal maken (afbeelding + tekst met link)
         run: python scripts/maak_facebook.py
       - name: TikTok-video / Instagram reel van de deal maken
