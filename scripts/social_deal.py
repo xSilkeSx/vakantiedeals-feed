@@ -118,6 +118,7 @@ def tiktok_tekst(j):
     dag = datetime.fromisoformat(j['datum']).toordinal()
     prijs = ('vanaf ' if d.get('vanaf') else '') + euro(d['prijs'])
     opening = OPENINGEN[dag % len(OPENINGEN)].format(p=plaats, d=d['dagen'], e=prijs)
+    opening = opening.replace('voor maar vanaf', 'vanaf').replace('voor vanaf', 'vanaf')  # geen 'voor vanaf €345'
     regels = [opening, '', 'Benieuwd naar deze deal? Laat een comment achter & wij sturen de link naar je toe! 💬', '',
               f'🏨 {naam}' + (f' ({s} sterren)' if s else '') + (' ✨ Luxe!' if s >= 5 else '')]
     if d.get('vlucht'):
