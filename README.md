@@ -70,7 +70,7 @@ voeg zelf muziek toe in TikTok of Instagram.
 
 ## Nieuwsbrief (3x per week)
 
-`scripts/maak_nieuwsbrief.py` maakt op dinsdag, vrijdag en zondag 's ochtends een nieuwsbrief met 6 deals
+`scripts/maak_nieuwsbrief.py` maakt op dinsdag, donderdag en zaterdag 's ochtends een nieuwsbrief met 6 deals
 (op dinsdag plus de deal van de dag). Net als bij de deal van de dag komt een deal er alleen in als de prijs ook echt
 op de site van de aanbieder staat; aanbieders zonder datum in de link (Prijsvrij, D-reizen, Reisknaller) slaan we over.
 Hotels uit de vorige twee nieuwsbrieven komen niet meteen terug, en er staan hooguit twee deals per land in.
@@ -78,16 +78,16 @@ Hotels uit de vorige twee nieuwsbrieven komen niet meteen terug, en er staan hoo
 | Editie | Verzenden | Inhoud | Feed voor Mailchimp |
 |---|---|---|---|
 | Deals van de week | dinsdag 09:00 | deal van de dag + beste deals | https://xsilkesx.github.io/vakantiedeals-feed/nieuwsbrief/dinsdag.xml |
-| Last minute | vrijdag 09:00 | vertrek binnen 4 weken | https://xsilkesx.github.io/vakantiedeals-feed/nieuwsbrief/vrijdag.xml |
-| Plan je volgende vakantie | zondag 19:30 | verre reizen en vroegboek (vertrek over 2+ maanden) | https://xsilkesx.github.io/vakantiedeals-feed/nieuwsbrief/zondag.xml |
+| Last minute | donderdag 12:00 | vertrek binnen 4 weken | https://xsilkesx.github.io/vakantiedeals-feed/nieuwsbrief/donderdag.xml |
+| Plan je volgende vakantie | zaterdag 10:00 | verre reizen en vroegboek (vertrek over 2+ maanden) | https://xsilkesx.github.io/vakantiedeals-feed/nieuwsbrief/zaterdag.xml |
 
-Waarom deze dagen: dinsdag heeft de meeste opens en kliks (Omnisend, 26 miljard mails; Brevo), vrijdag de meeste aankopen
-(Omnisend; opens pieken tussen 9 en 11 uur), en zondag is volgens Expedia de beste dag om te boeken en zitten er weinig
-andere mails in de inbox. Mailchimp neemt een editie alleen mee als die minstens 3 uur voor het verzendtijdstip in de feed staat; de editie komt rond 05:15-06:00 klaar, dus niet eerder dan 09:00 versturen. Kijk na 4 tot 6 weken in Mailchimp welke editie het best scoort en schuif zo nodig met de tijden.
+Dagen gekozen door Silke (dinsdag, donderdag, zaterdag). Dinsdag en donderdag hebben de meeste opens (Omnisend; Brevo);
+donderdag 12:00 valt in de lunchpauze vlak voor het weekend (last minute), en zaterdagochtend hebben mensen tijd om
+rustig hun volgende vakantie te plannen, met weinig andere mails in de inbox. Mailchimp neemt een editie alleen mee als die minstens 3 uur voor het verzendtijdstip in de feed staat; de editie komt rond 05:15-06:00 klaar, dus niet eerder dan 09:00 versturen. Kijk na 4 tot 6 weken in Mailchimp welke editie het best scoort en schuif zo nodig met de tijden.
 
 **Naar Mailchimp:** het script zet elke editie meteen als **concept** in Mailchimp (lijst `6508f1d3de`, afzender uit de
 standaardinstellingen van de lijst) en stuurt een testmail naar het afzenderadres. Er wordt niets verstuurd zonder goedkeuring:
-open het concept onder Campaigns en klik op Schedule (dinsdag/vrijdag 09:00, zondag 19:30) of Send.
+open het concept onder Campaigns en klik op Schedule (dinsdag 09:00, donderdag 12:00, zaterdag 10:00) of Send.
 Daarvoor is het secret **MAILCHIMP_KEY** nodig (Mailchimp > profiel > Extras > API keys > Create A Key, en dan in GitHub:
 Settings > Secrets and variables > Actions > New repository secret).
 De RSS-feeds blijven ook bestaan, voor wie liever een RSS-automation in Mailchimp gebruikt.
@@ -96,4 +96,4 @@ De RSS-feeds blijven ook bestaan, voor wie liever een RSS-automation in Mailchim
 `https://www.vakantiedealsvoorjou.nl/nieuwsbrief-deal?deal=<datum>-<n>` (blok `blok/nieuwsbrief-deal-pagina.html`, data in
 `docs/nieuwsbrief/deals/`). Oude deals blijven bewaard en staan onder "Eerdere deals uit de nieuwsbrief".
 
-Testen zonder browser: `PRIJSCHECK=0 NIEUWSBRIEF_EDITIE=vrijdag python scripts/maak_nieuwsbrief.py`
+Testen zonder browser: `PRIJSCHECK=0 NIEUWSBRIEF_EDITIE=donderdag python scripts/maak_nieuwsbrief.py`
