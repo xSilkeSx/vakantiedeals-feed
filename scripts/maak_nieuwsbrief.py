@@ -2,12 +2,12 @@
 
 Schema (onderzocht in december 2026, zie README):
   dinsdag 09:00  Deals van de week       deal van de dag + de beste zon- en all-inclusive-deals
-  vrijdag 09:00  Last minute             vertrek binnen 4 weken, net voor het weekend (dan wordt het meest geboekt)
-  zondag  19:30  Plan je volgende reis   verre reizen en vroegboekdeals, voor de zondagavond op de bank
+  donderdag 12:00  Last minute           vertrek binnen 4 weken, net voor het weekend
+  zaterdag 10:00  Plan je volgende reis  verre reizen en vroegboekdeals, rustig in het weekend
 
-Het script draait elke ochtend in de workflow. Op dinsdag, vrijdag en zondag maakt het de editie van die dag:
+Het script draait elke ochtend in de workflow. Op dinsdag, donderdag en zaterdag maakt het de editie van die dag:
 - docs/nieuwsbrief/<datum>.html         de nieuwsbrief als losse pagina (ook "bekijk in je browser")
-- docs/nieuwsbrief/<editie>.xml         RSS-feed per editie (dinsdag.xml, vrijdag.xml, zondag.xml) voor Mailchimp
+- docs/nieuwsbrief/<editie>.xml         RSS-feed per editie (dinsdag.xml, donderdag.xml, zaterdag.xml) voor Mailchimp
 - docs/nieuwsbrief/archief.json         welke edities er zijn gemaakt en welke hotels erin stonden
 Op andere dagen doet het niets. Mailchimp kijkt op het ingestelde tijdstip in de feed en verstuurt alleen
 als er een nieuwe editie in staat.
@@ -57,15 +57,15 @@ EDITIES = {
         'onderwerp': 'De beste vakantiedeals van deze week ☀️ vanaf {prijs}',
         'filter': lambda d, v: True,
     },
-    4: {
-        'naam': 'vrijdag', 'kop': 'Last minute: snel weg', 'tijd': '09:00',
+    3: {
+        'naam': 'donderdag', 'kop': 'Last minute: snel weg', 'tijd': '12:00',
         'intro': 'Zin om er snel tussenuit te gaan? Deze reizen vertrekken binnen 4 weken. Wees er snel bij, '
                  'want last minutes zijn vaak zo weg!',
         'onderwerp': 'Last minute: binnen 4 weken in de zon, vanaf {prijs}',
         'filter': lambda d, v: (in_dagen(d, v) or 999) <= 28,
     },
-    6: {
-        'naam': 'zondag', 'kop': 'Plan je volgende vakantie', 'tijd': '19:30',
+    5: {
+        'naam': 'zaterdag', 'kop': 'Plan je volgende vakantie', 'tijd': '10:00',
         'intro': 'Tijd om lekker weg te dromen. Deze verre reizen en vroegboekdeals zijn nu extra voordelig, '
                  'en je hebt nog volop keus.',
         'onderwerp': 'Plan je volgende vakantie: verre reizen en vroegboekdeals vanaf {prijs}',
@@ -141,10 +141,10 @@ THEMA_KNOPPEN = [
 
 GROET = {
     'dinsdag': 'Hoi reiziger! 👋',
-    'vrijdag': 'Het is bijna weekend! 🎉',
-    'zondag': 'Fijne zondagavond! 🛋️',
+    'donderdag': 'Het weekend komt eraan! 🎉',
+    'zaterdag': 'Fijn weekend! ☀️',
 }
-EMOJI = {'dinsdag': '☀️', 'vrijdag': '⏰', 'zondag': '🌴'}
+EMOJI = {'dinsdag': '☀️', 'donderdag': '⏰', 'zaterdag': '🌴'}
 
 TIPS = {
     'dinsdag': [
@@ -153,13 +153,13 @@ TIPS = {
         'Twijfel je tussen twee hotels? Kijk naar de ligging: 200 meter van het strand voelt heel anders dan 2 kilometer.',
         'All inclusive loont vooral met kinderen of als je graag een drankje aan het zwembad drinkt. Anders is halfpension vaak voordeliger.',
     ],
-    'vrijdag': [
+    'donderdag': [
         'Last minute boeken? Zorg dat je paspoort of ID nog minstens 3 maanden geldig is na terugkomst.',
         'Bij last minutes is de prijs vaak per uur anders. Zie je iets leuks, wacht dan niet te lang.',
         'Neem je handbagage slim mee: met alleen handbagage ben je na de landing meteen weg.',
         'Check vlak voor vertrek de inchecktijden: bij veel maatschappijen kun je 24 tot 48 uur vooraf online inchecken.',
     ],
-    'zondag': [
+    'zaterdag': [
         'Vroeg boeken loont: je hebt de meeste keus in hotels en kamers, en vaak een lagere aanbetaling.',
         'Verre reis? Kijk ruim van tevoren welke vaccinaties of welk visum je nodig hebt.',
         'De mooiste kamers (zeezicht, rustige kant) zijn het eerst weg. Nog een reden om op tijd te boeken.',
@@ -417,7 +417,7 @@ def pagina(titel, body):
 # ---------------------------------------------------------------- rss
 
 def rss(naam, items):
-    kanaal = {'dinsdag': 'dinsdag 09:00', 'vrijdag': 'vrijdag 09:00', 'zondag': 'zondag 19:30'}[naam]
+    kanaal = {'dinsdag': 'dinsdag 09:00', 'donderdag': 'donderdag 12:00', 'zaterdag': 'zaterdag 10:00'}[naam]
     regels = ['<?xml version="1.0" encoding="UTF-8"?>',
               '<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">',
               '<channel>',
@@ -507,7 +507,7 @@ def main():
     elif vandaag.weekday() in EDITIES:
         editie = EDITIES[vandaag.weekday()]
     else:
-        print('Vandaag geen nieuwsbrief (alleen dinsdag, vrijdag en zondag).')
+        print('Vandaag geen nieuwsbrief (alleen dinsdag, donderdag en zaterdag).')
         return
     os.makedirs(MAP, exist_ok=True)
     pad_archief = os.path.join(MAP, 'archief.json')
@@ -577,7 +577,7 @@ def main():
         json.dump(archief, fh, ensure_ascii=False, indent=1)
 
     # feeds: per editie de laatste 4
-    for naam in ('dinsdag', 'vrijdag', 'zondag'):
+    for naam in ('dinsdag', 'donderdag', 'zaterdag'):
         items = [a for a in archief if a['editie'] == naam][:4]
         with open(os.path.join(MAP, f'{naam}.xml'), 'w', encoding='utf-8') as fh:
             fh.write(rss(naam, items))

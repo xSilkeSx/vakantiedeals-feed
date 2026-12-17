@@ -51,7 +51,7 @@ jobs:
           FACEBOOK_TIJDEN: ${{ vars.FACEBOOK_TIJDEN }}
           FACEBOOK_AANTAL: ${{ vars.FACEBOOK_AANTAL }}
         run: python scripts/post_facebook.py
-      - name: Nieuwsbrief maken en als concept in Mailchimp zetten (dinsdag, vrijdag en zondag)
+      - name: Nieuwsbrief maken en als concept in Mailchimp zetten (dinsdag, donderdag en zaterdag)
         env:
           MAILCHIMP_KEY: ${{ secrets.MAILCHIMP_KEY }}
         run: python scripts/maak_nieuwsbrief.py
