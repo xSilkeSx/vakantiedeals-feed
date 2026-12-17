@@ -97,9 +97,10 @@ def e(t):
 
 # Speciale edities op een vaste datum (thema gekozen door Silke). Die gaan voor de gewone editie van die dag;
 # kloppen er minder dan 3 prijzen, dan komt alsnog de gewone editie.
-KERSTSTEDEN = re.compile(r'valkenburg|maastricht|aken|aachen|keulen|k[oö]ln|d[uü]e?sseldorf|monschau|gent|brugge|antwerpen|'
+# Hele woorden, zodat Interlaken (aken) en Zeebrugge (brugge) niet meetellen.
+KERSTSTEDEN = re.compile(r'\b(?:valkenburg|maastricht|aken|aachen|keulen|k[oö]ln|d[uü]e?sseldorf|monschau|gent|brugge|antwerpen|'
                          r'berlijn|berlin|hamburg|bremen|dresden|neurenberg|m[uü]nster|essen|oberhausen|straatsburg|'
-                         r'strasbourg|colmar|wenen|praag|boedapest|kopenhagen|londen|edinburgh', re.I)
+                         r'strasbourg|colmar|wenen|praag|boedapest|kopenhagen|londen|edinburgh)\b', re.I)
 SPECIALS = {
     '2026-12-19': {  # Silke 17-12: "kerstmarkt special"
         'naam': 'zaterdag', 'kop': 'Kerstmarkt special', 'tijd': '10:00', 'special': 'kerstmarkt',
