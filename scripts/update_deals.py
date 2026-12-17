@@ -69,6 +69,11 @@ VERRE_CODE = {'ID','TH','CW','BQ','AW','AE','QA','OM','TZ','KE','MU','SC','MV','
 ADULTS = re.compile(r'adults?[\s-]*only|adult[\s-]*friendly|alleen\s+(?:voor\s+)?volwassenen|volwassenenhotel|only\s+adults|\b(?:16|18)\s?\+\s?(?:hotel|resort|only)', re.I)
 CRUISE = re.compile(r'cruise|riviercruise|zeereis|schiffsreise|cruiseschip|msc |costa crociere|royal caribbean|\baida\b|scheepvaart|bootreis', re.I)
 RONDREIS = re.compile(r'rondreis|round\s?trip|fly\s?(?:&|and|en)\s?drive|autorondreis|groepsreis|treinreis|island\s?hopping|eilandhoppen|safari(?![\s-]?(?:tent|lodge|resort|huis|chalet))', re.I)
+# Kerstmarktdeals (Silke 17-12: "echt de kerstmarktdeals van Favotrip en Weekendjeweg"): arrangementen die de
+# kerstmarkt noemen in titel, categorie, omschrijving of link. Die houden we allemaal (PER_THEMA_KERST), want de
+# kerstmarktenpagina toont alleen deze deals.
+KERSTMARKT = re.compile(r'kerst\s?markt|weihnachtsmarkt|christmas\s?market|march[eé]\s?de\s?no[eë]l|christkindl', re.I)
+PER_THEMA_KERST = int(os.environ.get('PER_THEMA_KERST', '80'))
 SKILANDEN = {'oostenrijk','zwitserland','frankrijk','italie','italië','andorra','slovenie','slovenië','noorwegen','zweden','finland'}
 DAGJE = re.compile(r'dagje|dagjes\s?uit|dagtocht|attractie|pretpark|dierentuin|museum|ticket|entree|toegangs|excursie|activiteit|rondvaart|escape\s?room|kerstmarkt', re.I)
 STAD = re.compile(r'stedentrip|city.?trip|stedenreis', re.I)
@@ -253,6 +258,8 @@ def maak_deal(rij, aanbieder):
         themas.append('rondreizen')
     if not vlucht and (dagen_ruw or 0) <= 1 and land.lower() in ('nederland', 'belgie', 'belgië', 'duitsland', 'nl', 'be', 'de') and DAGJE.search(' '.join([g['type'], g['categorie'], g['titel']])):
         themas.append('dagjesuit')
+    if KERSTMARKT.search(' '.join([tekst, g['hotel'], g['omschrijving'][:3000], g['link']])):
+        themas.append('kerstmarkt')
     if 'beerze' in aanbieder.lower():  # Beerze Bulten is een vakantiepark, geen luxe reis
         if 'vakantieparken' not in themas:
             themas.append('vakantieparken')
@@ -440,7 +447,7 @@ def verwerk(naam, bron):
             for t in sleutels:
                 h = per_thema.setdefault(t, [])
                 heapq.heappush(h, item)
-                if len(h) > PER_THEMA:
+                if len(h) > (PER_THEMA_KERST if t == 'kerstmarkt' else PER_THEMA):
                     heapq.heappop(h)
         gekozen = {id(i[2]): i for i in algemeen}
         for h in per_thema.values():

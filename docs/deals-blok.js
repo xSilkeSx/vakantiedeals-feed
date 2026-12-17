@@ -10,7 +10,9 @@
     plek.setAttribute('data-klaar', '1');
     var s = document.createElement('section');
     s.className = 'vvj-deals';
-    s.setAttribute('data-bron', 'https://xsilkesx.github.io/vakantiedeals-feed/deals.json');
+    var eigenBron = plek.getAttribute('data-bron') || '';
+    /* data-bron: een ander bestand van deze site (bijv. kerstmarkten.json); andere adressen worden genegeerd */
+    s.setAttribute('data-bron', /^https:\/\/xsilkesx\.github\.io\/vakantiedeals-feed\/[\w\/-]+\.json$/.test(eigenBron) ? eigenBron : 'https://xsilkesx.github.io/vakantiedeals-feed/deals.json');
     ['aantal','thema','land','continent','aanbieder','maand','vanaf','tot','volgorde'].forEach(function(k){ s.setAttribute('data-' + k, plek.getAttribute('data-' + k) || ''); });
     s.innerHTML = BINNEN.replace(/vvj-deals-titel/g, 'vvj-deals-titel-' + i);
     s.setAttribute('aria-labelledby', 'vvj-deals-titel-' + i);
@@ -48,7 +50,8 @@
   }
   function kaart(d, i){
     var th = d.themas || [], label = '', klasse = 'vvj-label';
-    if (th.indexOf('lastminute') > -1) { label = 'Last minute'; klasse += ' vvj-label--last'; }
+    if (d.label) { label = d.label; }
+    else if (th.indexOf('lastminute') > -1) { label = 'Last minute'; klasse += ' vvj-label--last'; }
     else if (d.korting >= 15) { label = d.korting + '% korting'; }
     else if (th.indexOf('allinclusive') > -1) { label = 'All inclusive'; klasse += ' vvj-label--ai'; }
     else if (i === 0) { label = 'Tip!'; }
@@ -66,7 +69,7 @@
       + (d.sterren ? '<span class="vvj-sterren" aria-label="' + d.sterren + ' sterren">' + '★★★★★'.slice(0, d.sterren) + '</span>' : '') + '</div>'
       + '<div class="vvj-kaart__body"><h3 class="vvj-kaart__titel">' + esc(d.titel) + '</h3>'
       + (meta ? '<ul class="vvj-kaart__meta">' + meta + '</ul>' : '')
-      + '<div class="vvj-kaart__voet"><span class="vvj-prijs"><small>vanaf' + (d.oud ? ' <s>' + euro(d.oud) + '</s>' : '') + '</small><b>' + euro(d.prijs) + ' <span>' + esc(d.eenheid || 'p.p.') + '</span></b></span>'
+      + '<div class="vvj-kaart__voet"><span class="vvj-prijs"><small>vanaf' + (d.oud ? ' <s>' + euro(d.oud) + '</s>' : '') + '</small><b>' + euro(d.prijs) + ' <span>' + esc(d.eenheid != null ? d.eenheid : 'p.p.') + '</span></b></span>'
       + '<a class="vvj-kaart__knop" href="' + url(d.link) + '" rel="sponsored noopener" target="_blank">Bekijk deal</a></div>'
       + '<p class="vvj-kaart__bron">Gevonden bij ' + bron(d) + '</p></div></li>';
   }
