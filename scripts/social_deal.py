@@ -122,6 +122,12 @@ def leuk(kandidaten, vandaag):
                                      key=lambda x: (not kerst(x[1][0]), x[2] != eerst, not bekend(x[1][0]), x[0]))]
 
 
+def verdacht(deal, feedprijs):
+    """Een 'vanaf'-prijs op de site die veel lager is dan in de feed, is vaak zonder vlucht of een andere reis
+    (17-12: Londen feed €370, site 'vanaf €131'). Die zetten we niet op TikTok."""
+    return bool(deal.get('vanaf') and feedprijs and deal['prijs'] < 0.7 * feedprijs)
+
+
 def lees(pad):
     try:
         return json.load(open(pad, encoding='utf-8'))
@@ -220,7 +226,12 @@ def tiktok_tekst(j):
         lijst = WINTER
     opening = lijst[dag % len(lijst)].format(p=plek, d=d['dagen'], e=prijs)
     opening = opening.replace('voor maar vanaf', 'vanaf').replace('voor vanaf', 'vanaf')  # geen 'voor vanaf €345'
+    e = eiland(d)
+    # waar ligt het: plaats + eiland (Puerto de la Cruz, Tenerife), of plaats + land
+    waar = plaats + (f', {e}' if e and schoon(e) != schoon(plaats) else
+                     (f', {land_van(d)}' if schoon(plaats) != schoon(land_van(d)) else ''))
     regels = [opening, '', 'Benieuwd naar deze deal? Laat een comment achter & wij sturen de link naar je toe! 💬', '',
+              f'📍 {waar}',
               f'🏨 {naam}' + (f' ({s} sterren)' if s else '') + (' ✨ Luxe!' if s >= 5 else '')]
     if d.get('vlucht'):
         regels.append('✈️ Inclusief vluchten' + (f' vanaf {d["luchthaven"]}' if d.get('luchthaven') else ''))
@@ -232,7 +243,9 @@ def tiktok_tekst(j):
         regels.append('📅 Kies zelf je vertrekdatum')
     land = hashtag(d['land'])
     pl = hashtag(plaats)
-    tags = ['#vakantiedeal', '#goedkopevakantie', f'#{land}'] + ([f'#{pl}'] if pl and pl != land else []) + \
+    ei = hashtag(e) if e else ''
+    tags = ['#vakantiedeal', '#goedkopevakantie', f'#{land}'] + ([f'#{ei}'] if ei and ei != land else []) + \
+           ([f'#{pl}'] if pl and pl not in (land, ei) else []) + \
            ['#vakantie', '#reizen', '#vakantietips', '#fyp']
     regels += ['', ' '.join(tags)]
     return '\n'.join(regels) + '\n'
@@ -258,9 +271,11 @@ def main():
     dvdd = lees(os.path.join(DOCS, 'deal-van-de-dag.json'))
     oud = lees(PAD)
     links = {d['link'] for d in deals}
+    feedprijs = {d['link']: d['prijs'] for d in deals}
 
     if (oud.get('datum') == vandaag.isoformat() and oud.get('deal', {}).get('link') in links
-            and oud['deal'].get('prijs_gecontroleerd') and soort(oud['deal'], vandaag)):
+            and oud['deal'].get('prijs_gecontroleerd') and soort(oud['deal'], vandaag)
+            and not verdacht(oud['deal'], feedprijs.get(oud['deal']['link']))):
         print(f"Social deal stond al: {oud['deal']['titel']}")
         archiveer(oud)
         schrijf_tekst(oud)
@@ -271,7 +286,16 @@ def main():
     # de deals van vandaag zelf horen niet in de geschiedenis (anders tellen ze dubbel als 'recent land')
     geschiedenis = [g for g in samen_geschiedenis(dvdd, {'geschiedenis': social_geschiedenis})
                     if g.get('datum') != vandaag.isoformat()]
-    gekozen, logboek = kies_gecontroleerd(leuk(rangorde(deals, vandaag, geschiedenis), vandaag), 1, al)
+    kandidaten = leuk(rangorde(deals, vandaag, geschiedenis), vandaag)
+    gekozen, logboek, afgekeurd = [], [], set()
+    for _ in range(4):  # verdachte vanaf-prijs? dan de volgende kandidaat
+        gekozen, log = kies_gecontroleerd([k for k in kandidaten if k[0]['link'] not in afgekeurd], 1, al)
+        logboek += log
+        if not gekozen or not verdacht(gekozen[0][0], feedprijs.get(gekozen[0][0]['link'])):
+            break
+        print(f"Verdachte vanaf-prijs, volgende: {gekozen[0][0]['titel']}")
+        afgekeurd.add(gekozen[0][0]['link'])
+        gekozen = []
     if logboek:
         with open(os.path.join(DOCS, 'prijscheck-social.json'), 'w', encoding='utf-8') as fh:
             json.dump({'datum': vandaag.isoformat(), 'gekozen': gekozen[0][0]['titel'] if gekozen else None,
