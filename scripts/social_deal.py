@@ -268,7 +268,7 @@ def tiktok_tekst(j):
 
 
 def schrijf_tekst(j):
-    """TikTok-tekst van vandaag (ook per datum bewaard, de laatste 14 dagen). Geen foto: Silke filmt zelf."""
+    """TikTok-tekst van vandaag (ook per datum bewaard, de laatste 14 dagen). De foto van de deal komt als los bestand mee."""
     os.makedirs(MAP, exist_ok=True)
     tekst = tiktok_tekst(j)
     for naam in (f'tiktok-tekst-{j["datum"]}.txt', 'tiktok-tekst.txt'):
@@ -279,6 +279,37 @@ def schrijf_tekst(j):
     for p in bestanden[:-BEWAAR_BEELDEN]:
         os.remove(p)
     print(tekst)
+    bewaar_foto(j)
+
+
+def bewaar_foto(j):
+    """De foto van de deal als los bestand (foto.jpg en foto-<datum>.jpg), zodat Silke hem kan gebruiken als
+    afbeelding voor de pagina of een advertentie (17-12: 'de foto van de deal, niet het logo')."""
+    import urllib.request
+    pad_dag = os.path.join(MAP, f'foto-{j["datum"]}.jpg')
+    if os.path.exists(pad_dag) and os.environ.get('OPNIEUW') != '1':
+        return
+    d = j['deal']
+    for url in (d.get('foto'), d.get('feedfoto')):
+        if not url:
+            continue
+        try:
+            req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (vakantiedeals social deal)'})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                data = r.read()
+            if len(data) < 5000:
+                continue
+            for pad in (pad_dag, os.path.join(MAP, 'foto.jpg')):
+                with open(pad, 'wb') as fh:
+                    fh.write(data)
+            print(f'Foto bewaard: {pad_dag}')
+            break
+        except Exception as e:
+            print(f'Foto niet op te halen ({e})', file=sys.stderr)
+    fotos = sorted(p for p in glob.glob(os.path.join(MAP, 'foto-*.jpg'))
+                   if re.search(r'\d{4}-\d{2}-\d{2}\.', os.path.basename(p)))
+    for p in fotos[:-BEWAAR_BEELDEN]:
+        os.remove(p)
 
 
 def main():
