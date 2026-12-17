@@ -441,6 +441,14 @@ def mailfoto(url, naam, b, h):
         return url
 
 
+def mail_link(d):
+    """Waar een deal in de mail heen linkt: altijd de eigen tussenpagina, behalve Favotrip.
+    Silke (17-12): Favotrip-deals mogen direct naar Favotrip (met haar ref-link), alle andere deals niet."""
+    if d.get('aanbieder') == 'Favotrip' and 'favotrip.nl' in (d.get('link') or ''):
+        return d['link']
+    return d['eigen']
+
+
 def tussenpaginas(vandaag, deals):
     """Elke deal krijgt een eigen, blijvende pagina op de site (/nieuwsbrief-deal?deal=<id>), in de layout van de
     deal van de dag. De mail linkt daarheen, nooit direct naar de reisorganisatie. Deze bestanden blijven altijd
@@ -462,7 +470,8 @@ def tussenpaginas(vandaag, deals):
         with open(os.path.join(map_deals, did + '.json'), 'w', encoding='utf-8') as fh:
             json.dump({'datum': vandaag.isoformat(), 'nieuwsbrief': True, 'deal': schoon, 'teksten': t},
                       fh, ensure_ascii=False, indent=1)
-        d['site'] = f'{SITE}/nieuwsbrief-deal?deal={did}'
+        d['eigen'] = f'{SITE}/nieuwsbrief-deal?deal={did}'
+        d['site'] = mail_link(d)
         d['mailfoto'] = mailfoto(d['foto'], did, 560, 374) if os.environ.get('PRIJSCHECK') != '0' else d['foto']
         nieuw.append({'id': did, 'datum': vandaag.isoformat(), 'titel': schoon['titel'], 'land': schoon['land'],
                       'plaats': schoon.get('plaats') or schoon['land'], 'dagen': schoon.get('dagen'),
@@ -521,7 +530,7 @@ def community_tekst(editie, vandaag, alle):
         extra = ', '.join(x for x in extra if x)
         prijs = 'v.a. ' + euro(d['prijs']) + ('' if d.get('zonder_pp') else ' p.p.')
         regels.append(f"{'🎄' if editie.get('special') == 'kerstmarkt' else LAND_EMOJI.get(land_van(d), '✈️')} {waar}: {naam}" + (f' ({extra})' if extra else '') + f' {prijs}')
-    eerste = next((d.get('site') for d in alle if d.get('site')), f'{SITE}/nieuwsbrief-deal')
+    eerste = next((d.get('eigen') for d in alle if d.get('eigen')), f'{SITE}/nieuwsbrief-deal')
     regels += ['', 'Wees er snel bij, want op = op!', '', f'👉 Bekijk de deals: {eerste}', '',
                'Wil jij deze deals in de toekomst als eerste ontvangen? Meld je aan via onze site '
                '(onderaan de pagina) en mis nooit meer een deal 💙']
@@ -665,7 +674,8 @@ def opnieuw_opmaken(item, editie, vandaag):
             break
         d = json.load(open(pad, encoding='utf-8'))['deal']
         did = f'{vandaag.isoformat()}-{i}'
-        d['site'] = f'{SITE}/nieuwsbrief-deal?deal={did}'
+        d['eigen'] = f'{SITE}/nieuwsbrief-deal?deal={did}'
+        d['site'] = mail_link(d)
         d['mailfoto'] = mailfoto(d['foto'], did, 560, 374)
         deals.append(d)
     dvdd = None
