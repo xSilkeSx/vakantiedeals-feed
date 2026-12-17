@@ -31,8 +31,8 @@ function archiefHtml(lijst,toonDatum,toonId){
     var weg=a.vertrek&&a.vertrek<vandaag;
     return '<li'+(i>=12?' class="vdd-extra" hidden':'')+'><a class="vdd-kaart'+(weg?' vdd-kaart--weg':'')+'" href="'+hier()+(a.id?'?deal='+esc(a.id):'?datum='+esc(a.datum))+'" target="_top">'+
       '<span class="vdd-kaart__beeld"><img src="'+esc(a.foto)+'" alt="" loading="lazy" onerror="this.remove()"><span class="vdd-kaart__datum">'+(a.datum===vandaag?'Vandaag':datum(a.datum))+'</span></span>'+
-      '<span class="vdd-kaart__body"><span class="vdd-kaart__titel">'+esc(a.titel)+'</span><span class="vdd-kaart__info">'+esc(a.plaats)+(a.plaats!==a.land?', '+esc(a.land):'')+' &middot; '+esc(a.dagen)+' dagen'+(a.verzorging?' &middot; '+esc(a.verzorging):'')+'</span>'+
-      '<span class="vdd-kaart__prijs">'+(a.vanaf?'<small>vanaf</small> ':'')+euro(a.prijs)+' <small>p.p.'+(weg?' &middot; vertrokken':'')+'</small></span></span></a></li>';
+      '<span class="vdd-kaart__body"><span class="vdd-kaart__titel">'+esc(a.titel)+'</span><span class="vdd-kaart__info">'+esc(a.plaats)+(a.plaats!==a.land?', '+esc(a.land):'')+(a.dagen?' &middot; '+esc(a.dagen)+' dagen':'')+(a.verzorging?' &middot; '+esc(a.verzorging):'')+'</span>'+
+      '<span class="vdd-kaart__prijs">'+(a.vanaf?'<small>vanaf</small> ':'')+euro(a.prijs)+' <small>'+(a.zonder_pp?'':'p.p.')+(weg?' &middot; vertrokken':'')+'</small></span></span></a></li>';
   }).join('');
   return '<section class="vdd-archief"><h2>'+(NB?'Eerdere deals uit de nieuwsbrief':SOC?'Eerder gezien op onze socials':'Eerdere deals van de dag')+'</h2><ul class="vdd-raster">'+kaarten+'</ul>'+
     (rest.length>12?'<p class="vdd-meer"><a href="#" class="vdd-knop vdd-toonmeer">Toon alle '+rest.length+' deals</a></p>':'')+'</section>';
@@ -65,18 +65,18 @@ function toon(el,j){
   var a='<a href="'+link+'" target="_blank" rel="sponsored noopener"';
   var logo=LOGOS[String(d.aanbieder||'').toLowerCase().replace(/[^a-z0-9]/g,'')];
   var feiten='<li>'+icoon(I.plaats)+'<span>'+esc(plaats)+(plaats!==d.land?', '+esc(d.land):'')+'</span></li>'+
-    '<li>'+icoon(I.dagen)+'<span><b>'+esc(d.dagen)+' dagen</b>'+(d.vertrek?', vertrek '+datum(d.vertrek):(d.vanaf?', vertrekdatum kies je zelf':''))+'</span></li>'+
+    (d.dagen?'<li>'+icoon(I.dagen)+'<span><b>'+esc(d.dagen)+' dagen</b>'+(d.vertrek?', vertrek '+datum(d.vertrek):(d.vanaf?', vertrekdatum kies je zelf':''))+'</span></li>':(d.vanaf?'<li>'+icoon(I.dagen)+'<span>Datum kies je zelf</span></li>':''))+
     (d.verzorging?'<li>'+icoon(I.eten)+'<span>'+esc(d.verzorging)+'</span></li>':'')+
-    '<li>'+icoon(I.vlucht)+'<span>Incl. vluchten'+(d.luchthaven?' vanaf <b>'+esc(d.luchthaven)+'</b>':'')+'</span></li>';
+    (d.vlucht===false?'':'<li>'+icoon(I.vlucht)+'<span>Incl. vluchten'+(d.luchthaven?' vanaf <b>'+esc(d.luchthaven)+'</b>':'')+'</span></li>');
   var oud=j.datum<vandaag,weg=d.vertrek&&d.vertrek<vandaag,nb=!!j.nieuwsbrief;
   var h=(nb?(weg?'<p class="vdd-oud">Deze reis is inmiddels vertrokken. <a href="'+hier()+'" target="_top">Bekijk de deal van vandaag &rarr;</a></p>':''):oud?'<p class="vdd-oud">'+(SOC?'Deze deal stond op '+datum(j.datum)+' op onze socials':'Dit was de deal van de dag op '+datum(j.datum))+'. '+(weg?'Deze reis is inmiddels vertrokken. ':'Prijs en beschikbaarheid kunnen sindsdien veranderd zijn. ')+'<a href="'+hier()+'" target="_top">Bekijk de deal van vandaag &rarr;</a></p>':'')+
     (nb?'<p class="vdd-label">\ud83d\udc8c Uit onze nieuwsbrief &middot; '+datum(j.datum)+'</p>':(SOC?'<p class="vdd-label">\ud83d\udcf1 Gezien op de socials &middot; ':'<p class="vdd-label">\u2b50 Deal van de dag &middot; ')+(oud?datum(j.datum):esc(j.datum_tekst))+'</p>')+
-    '<h1 class="vdd-titel">'+esc(naam)+' | '+esc(d.dagen)+' dagen naar '+esc(plaats)+'</h1>'+
-    '<h2 class="vdd-prijskop">'+(d.vanaf?'vanaf ':'')+euro(d.prijs)+' p.p.'+(d.oud&&d.oud>d.prijs?'<s>'+euro(d.oud)+'</s>':'')+'</h2>'+
+    '<h1 class="vdd-titel">'+esc(naam)+' | '+(d.dagen?esc(d.dagen)+' dagen naar ':'')+esc(plaats)+'</h1>'+
+    '<h2 class="vdd-prijskop">'+(d.vanaf?'vanaf ':'')+euro(d.prijs)+(d.zonder_pp?'':' p.p.')+(d.oud&&d.oud>d.prijs?'<s>'+euro(d.oud)+'</s>':'')+'</h2>'+
     '<div class="vdd-top">'+a+' class="vdd-foto"><img src="'+esc(d.foto)+'" alt="'+esc(naam)+'" loading="eager">'+(d.korting?'<em class="vdd-korting">-'+esc(d.korting)+'%</em>':'')+'<span>Bekijk deze deal &rarr;</span></a>'+
     '<div><h2 class="vdd-naam">'+esc(naam)+'</h2><p class="vdd-sterren" aria-label="'+esc(d.sterren)+' sterren">'+new Array((d.sterren||0)+1).join('\u2605')+'</p>'+
     '<ul class="vdd-feiten">'+feiten+'</ul><p class="vdd-waarom">'+esc(t.waarom)+'</p></div></div>'+
-    '<div class="vdd-midden"><div><p class="vdd-groot">'+(d.vanaf?'vanaf ':'')+euro(d.prijs)+' p.p.</p><p class="vdd-sub">'+esc(d.dagen)+' dagen naar '+esc(plaats)+'!</p>'+a+' class="vdd-knop">Bekijk deze aanbieding</a></div>'+
+    '<div class="vdd-midden"><div><p class="vdd-groot">'+(d.vanaf?'vanaf ':'')+euro(d.prijs)+(d.zonder_pp?'':' p.p.')+'</p><p class="vdd-sub">'+(d.dagen?esc(d.dagen)+' dagen naar ':'Naar ')+esc(plaats)+'!</p>'+a+' class="vdd-knop">Bekijk deze aanbieding</a></div>'+
     '<div><p class="vdd-gespot">Deal gespot bij '+a+'>'+esc(d.aanbieder)+'</a></p>'+(logo?a+'><img class="vdd-logo" src="'+BASIS+'logos/'+logo+'.png" alt="'+esc(d.aanbieder)+'" onerror="this.remove()"></a>':'')+
     a+' class="vdd-knop">'+icoon(I.dagen).replace('#4caac9','#fff')+'Meer data</a></div></div>'+
     '<div class="vdd-blok"><h3>Accommodatie</h3><p>'+esc(t.accommodatie)+'</p></div>'+
