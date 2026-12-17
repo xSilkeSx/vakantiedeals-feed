@@ -55,7 +55,7 @@ jobs:
         env:
           MAILCHIMP_KEY: ${{ secrets.MAILCHIMP_KEY }}
         run: python scripts/maak_nieuwsbrief.py
-      - name: Social deal kiezen (extra deal voor TikTok) en TikTok-foto + tekst maken
+      - name: Social deal kiezen (extra deal voor TikTok) en TikTok-tekst maken
         continue-on-error: true    # lukt dit niet, dan wordt de rest gewoon opgeslagen
         run: python scripts/social_deal.py
       - name: Opslaan als er iets veranderd is

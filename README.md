@@ -76,11 +76,10 @@ de dag, uit een ander land, en geen hotel dat de afgelopen 30 dagen al voorbijkw
 
 - Pagina: https://www.vakantiedealsvoorjou.nl/gezien-op-de-socials (blok `blok/gezien-op-de-socials-pagina.html`, het
   element heeft `data-soort="social"`). Elke dag heeft een eigen pagina: `/gezien-op-de-socials?datum=JJJJ-MM-DD`.
-- TikTok-foto van vandaag (1080x1920): https://xsilkesx.github.io/vakantiedeals-feed/social-deal/tiktok.jpg
-- TikTok-tekst met hashtags: https://xsilkesx.github.io/vakantiedeals-feed/social-deal/tiktok-tekst.txt
+- TikTok-tekst (openingszin, "Benieuwd naar deze deal? Laat een comment achter...", details, hashtags):
+  https://xsilkesx.github.io/vakantiedeals-feed/social-deal/tiktok-tekst.txt (geen foto, die maakt Silke zelf)
 - Data: `docs/social-deal.json`, archief per dag in `docs/social-deal/<datum>.json` + `archief.json` (blijft altijd
-  online); foto's en teksten van de laatste 14 dagen als `tiktok-<datum>.jpg` / `tiktok-tekst-<datum>.txt`.
-  Prijscontrole-log: `docs/prijscheck-social.json`. Foto opnieuw maken: `OPNIEUW=1 python scripts/social_deal.py`.
+  online); teksten van de laatste 14 dagen als `tiktok-tekst-<datum>.txt`. Prijscontrole-log: `docs/prijscheck-social.json`.
 
 ## Nieuwsbrief (3x per week)
 

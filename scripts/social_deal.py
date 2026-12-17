@@ -12,8 +12,8 @@ Schrijft:
 - docs/social-deal.json                     de social deal van vandaag (+ geschiedenis van 60 dagen)
 - docs/social-deal/<datum>.json             elke dag blijft voor altijd online
 - docs/social-deal/archief.json             lijst van alle dagen
-- docs/social-deal/tiktok.jpg               TikTok-foto van vandaag (1080x1920), ook als tiktok-<datum>.jpg
-- docs/social-deal/tiktok-tekst.txt         TikTok-tekst met hashtags, ook als tiktok-tekst-<datum>.txt
+- docs/social-deal/tiktok-tekst.txt         TikTok-tekst: openingszin, oproep om te reageren, details, hashtags
+                                            (ook als tiktok-tekst-<datum>.txt, de laatste 14 dagen)
 
 De pagina is https://www.vakantiedealsvoorjou.nl/gezien-op-de-socials (altijd de deal van vandaag) en elke dag
 heeft een eigen pagina: /gezien-op-de-socials?datum=JJJJ-MM-DD.
@@ -33,7 +33,7 @@ DOCS = os.path.join(HIER, '..', 'docs')
 MAP = os.path.join(DOCS, 'social-deal')
 PAD = os.path.join(DOCS, 'social-deal.json')
 SITE = 'https://www.vakantiedealsvoorjou.nl/gezien-op-de-socials'
-BEWAAR_BEELDEN = 14  # zoveel dagen TikTok-foto's en -teksten bewaren we
+BEWAAR_BEELDEN = 14  # zoveel dagen TikTok-teksten bewaren we
 
 
 def lees(pad):
@@ -95,14 +95,30 @@ def hashtag(woord):
     return ''.join(c for c in w if c.isalnum() and not unicodedata.combining(c))
 
 
+# Openingszinnen: elke dag een andere (op volgorde van de datum). {p} = plaats, {d} = dagen, {e} = prijs.
+OPENINGEN = [
+    'Wie gaat er mee naar {p}? 🌴 {d} dagen voor maar {e} p.p.!',
+    'Dit is je teken om {p} te boeken ✨ {d} dagen voor {e} p.p.',
+    'Zon, zee en {p} voor {e} p.p.? Ja graag! ☀️',
+    'Deze deal naar {p} is te mooi om te laten liggen 😍 {d} dagen voor {e} p.p.',
+    'Tag degene met wie je naar {p} gaat 👀 {d} dagen voor {e} p.p.!',
+    'POV: je zit over een paar weken in {p} 🏝️ {d} dagen voor {e} p.p.',
+    '{d} dagen {p} voor {e} p.p. ... wanneer vertrekken we? ✈️',
+]
+
+
 def tiktok_tekst(j):
-    """Korte TikTok-tekst. Links zijn op TikTok niet klikbaar, dus: link in bio of 'comment LINK'."""
+    """TikTok-tekst: pakkende openingszin, direct de oproep om te reageren, kort de details en hashtags.
+    Links zijn op TikTok niet klikbaar, dus wie reageert krijgt de link van ons."""
     d = j['deal']
     plaats = (d.get('plaats') or d['land']).strip()
     naam = (d.get('hotel') or d['titel']).strip()
     v = (d.get('verzorging') or '').strip()
     s = int(d.get('sterren') or 0)
-    regels = [f'☀️ {d["dagen"]} dagen {plaats} {"vanaf" if d.get("vanaf") else "voor"} {euro(d["prijs"])} p.p.!', '',
+    dag = datetime.fromisoformat(j['datum']).toordinal()
+    prijs = ('vanaf ' if d.get('vanaf') else '') + euro(d['prijs'])
+    opening = OPENINGEN[dag % len(OPENINGEN)].format(p=plaats, d=d['dagen'], e=prijs)
+    regels = [opening, '', 'Benieuwd naar deze deal? Laat een comment achter & wij sturen de link naar je toe! 💬', '',
               f'🏨 {naam}' + (f' ({s} sterren)' if s else '') + (' ✨ Luxe!' if s >= 5 else '')]
     if d.get('vlucht'):
         regels.append('✈️ Inclusief vluchten' + (f' vanaf {d["luchthaven"]}' if d.get('luchthaven') else ''))
@@ -115,38 +131,23 @@ def tiktok_tekst(j):
     land = hashtag(d['land'])
     pl = hashtag(plaats)
     tags = ['#vakantiedeal', '#goedkopevakantie', f'#{land}'] + ([f'#{pl}'] if pl and pl != land else []) + \
-           ['#vakantie', '#reizen', '#fyp']
-    regels += ['', '🔗 Link in bio: kijk bij "Gezien op de socials"', '💬 Of comment LINK & wij sturen de link!', '',
-               ' '.join(tags)]
+           ['#vakantie', '#reizen', '#vakantietips', '#fyp']
+    regels += ['', ' '.join(tags)]
     return '\n'.join(regels) + '\n'
 
 
-def maak_beelden(j, opnieuw=False):
-    """TikTok-foto (zelfde stijl als de Instagram story) + tekst. Bestaat die van vandaag al, dan niet opnieuw."""
+def schrijf_tekst(j):
+    """TikTok-tekst van vandaag (ook per datum bewaard, de laatste 14 dagen). Geen foto: Silke filmt zelf."""
     os.makedirs(MAP, exist_ok=True)
-    pad_dag = os.path.join(MAP, f'tiktok-{j["datum"]}.jpg')
     tekst = tiktok_tekst(j)
     for naam in (f'tiktok-tekst-{j["datum"]}.txt', 'tiktok-tekst.txt'):
         with open(os.path.join(MAP, naam), 'w', encoding='utf-8') as fh:
             fh.write(tekst)
-    if os.path.exists(pad_dag) and not opnieuw:
-        print('TikTok-foto van vandaag bestaat al.')
-    else:
-        try:
-            from maak_tiktok import maak
-        except ImportError as e:  # Pillow ontbreekt (alleen lokaal)
-            print(f'TikTok-foto niet gemaakt: {e}', file=sys.stderr)
-            return
-        img = maak(j)
-        for pad in (pad_dag, os.path.join(MAP, 'tiktok.jpg')):
-            img.save(pad, 'JPEG', quality=88, optimize=True, progressive=True)
-        print(f'TikTok-foto gemaakt: {pad_dag}')
-    # oude foto's en teksten opruimen (de json van elke dag blijft wel bewaard)
-    for soort in ('tiktok-*.jpg', 'tiktok-tekst-*.txt'):
-        bestanden = sorted(p for p in glob.glob(os.path.join(MAP, soort))
-                           if re.search(r'\d{4}-\d{2}-\d{2}\.', os.path.basename(p)))
-        for p in bestanden[:-BEWAAR_BEELDEN]:
-            os.remove(p)
+    bestanden = sorted(p for p in glob.glob(os.path.join(MAP, 'tiktok-tekst-*.txt'))
+                       if re.search(r'\d{4}-\d{2}-\d{2}\.', os.path.basename(p)))
+    for p in bestanden[:-BEWAAR_BEELDEN]:
+        os.remove(p)
+    print(tekst)
 
 
 def main():
@@ -160,7 +161,7 @@ def main():
             and oud['deal'].get('prijs_gecontroleerd')):
         print(f"Social deal stond al: {oud['deal']['titel']}")
         archiveer(oud)
-        maak_beelden(oud, os.environ.get('OPNIEUW') == '1')
+        schrijf_tekst(oud)
         return
 
     social_geschiedenis = [g for g in oud.get('geschiedenis') or [] if g.get('datum') != vandaag.isoformat()]
@@ -194,7 +195,7 @@ def main():
     with open(PAD, 'w', encoding='utf-8') as fh:
         json.dump(uit, fh, ensure_ascii=False, indent=1)
     archiveer(uit)
-    maak_beelden(uit, opnieuw=True)
+    schrijf_tekst(uit)
     print(f"Social deal: {deal['titel']} ({deal['land']}) {euro(deal['prijs'])} bij {deal['aanbieder']} -> {link(uit)}")
 
 
