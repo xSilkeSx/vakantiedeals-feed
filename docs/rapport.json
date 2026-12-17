@@ -1,5 +1,5 @@
 {
- "bijgewerkt": "2026-12-17T13:49+00:00",
+ "bijgewerkt": "2026-12-17T13:52+00:00",
  "feeds": [
   {
    "naam": "Prijsvrij",
@@ -1299,7 +1299,7 @@
   {
    "naam": "auto",
    "rijen": 725,
-   "deals": 64,
+   "deals": 63,
    "kolommen": [
     "product id",
     "name",
@@ -1330,34 +1330,32 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "H-MY-0514",
-    "name": "Nexus Resort Karambunai",
+    "product id": "T-MY-0572",
+    "name": "Historisch Malacca",
     "currency": "EUR",
-    "price": "56.00",
-    "description": "Het Nexus Resort & Spa Karambunai is een heerlijk resort heeft een adembenemende",
+    "price": "80.00",
+    "description": "Op slechts 2 uur rijden van Kuala Lumpur ligt de historische stad Malacca. Maak ",
     "producturl": "https://merchant.333travel.nl/c?c=4015&m=1949939&a=466779&r=productfeed&u=https%",
-    "imageurl": "https://static.333travel.nl/web-images/11/2024/673db16e9ad03/maleisie-kota-kinab",
+    "imageurl": "https://static.333travel.nl/web-images/07/2019/5d23194b2b1db/maleisie-malacca-ke",
     "categories": "Verre reizen",
     "duration": "1",
-    "durationtype": "nachten",
+    "durationtype": "dagen",
     "continent": "AS",
     "country": "Maleisië",
     "isocodedeparture": "MY",
     "isocodearrival": "MY",
-    "accommodationtype": "HOT",
     "unittype": "2PK",
-    "categorypath": "Verre reizen > Hotel > Maleisië",
-    "subcategories": "Hotel",
+    "categorypath": "Verre reizen > Tour > Maleisië",
+    "subcategories": "Tour",
     "subsubcategories": "Maleisië",
     "lastminute": "false",
     "flightincluded": "false",
     "unittype_1": "2PK",
     "value": "Boekingskosten a € 15,00 per persoon, met een minimum van € 30,00 per boeking",
-    "stars": "4",
-    "latitude": "5.976474",
-    "longitude": "116.115777",
+    "latitude": "3.1761674880981",
+    "longitude": "101.69494628906",
     "campaignid": "4015",
-    "productid": "H-MY-0514",
+    "productid": "T-MY-0572",
     "unittype1": "2PK"
    },
    "voorbeelden": {
@@ -1375,7 +1373,7 @@
       18
      ],
      [
-      "4.5",
+      "2",
       1
      ],
      [
@@ -1383,7 +1381,7 @@
       1
      ],
      [
-      "2",
+      "4.5",
       1
      ]
     ],
@@ -1552,15 +1550,15 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "18316",
-    "name": "Wikkelhouse",
+    "product id": "25150",
+    "name": "Heuvel Lodge",
     "currency": "EUR",
-    "price": "364.40",
-    "description": "Klein van formaat, groots in genieten!",
+    "price": "542.40",
+    "description": "Een luxe verblijf in Scandinavische stijl",
     "producturl": "https://www.beerzebulten.nl/tt?tt=33501_1829013_466779_productfeed&r=https%3A%2F",
-    "imageurl": "https://cdn.bookingexperts.com/uploads/image/image/339894/cover_IMG_0268_Barbara",
+    "imageurl": "https://cdn.bookingexperts.com/uploads/image/image/572516/cover_BarbaraTrienenPh",
     "categories": "Other",
-    "descriptionlong": "<p>Bijzonder overnachten midden in het groen? Onze Wikkelhouse is een compacte, ",
+    "descriptionlong": "<p>De Heuvel Lodge is een luxe vierpersoonsaccommodatie, geïnspireerd op het Zwe",
     "isocodedeparture": "NL",
     "isocodearrival": "NL",
     "region": "Overijssel",
@@ -1583,15 +1581,15 @@
     "childfriendly": "1",
     "wifi": "true",
     "swimmingpool": "false",
-    "stars": "5",
-    "rating": "9.3",
+    "stars": "4",
+    "rating": "8.3",
     "lastminute": "false",
     "minpersons": "1",
     "maxpersons": "4",
     "pricetype": "Totaalprijs op basis van een tweepersoons bezetting",
     "durationtype": "Nachten",
     "campaignid": "33501",
-    "productid": "18316"
+    "productid": "25150"
    },
    "voorbeelden": {
     "stars": [
@@ -1797,40 +1795,40 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "14543",
-    "name": "Vallianos Villas",
+    "product id": "13283",
+    "name": "Vista Alegre by Boutique Bonaire Unique Resorts",
     "currency": "EUR",
-    "price": "600.00",
+    "price": "1870.00",
     "producturl": "https://referral.byjune.nl/c?c=38109&m=2315707&a=466779&r=&u=https%3A%2F%2Fwww.b",
-    "imageurl": "https://images.corendonresources.com/L1E14543A1W1600H1066.jpg?v=260930160217",
+    "imageurl": "https://images.corendonresources.com/L1E13283A1W1600H1066.jpg?v=250410120705",
     "categories": "Zonvakantie",
-    "accommodationtype": "Villa",
-    "city": "Lixouri",
-    "country": "Griekenland",
+    "accommodationtype": "Appartement",
+    "city": "Kralendijk",
+    "country": "Bonaire",
     "departureairport": "AMS",
-    "departuredate": "07/05/2027",
-    "duration": "6",
+    "departuredate": "29/06/2027",
+    "duration": "9",
     "durationtype": "dagen",
     "flightincluded": "true",
     "iatadeparture": "AMS",
-    "imageurl_large": "https://images.corendonresources.com/L1E14543A1W1600H1066.jpg?v=260930160217",
-    "imageurl_small": "https://images.corendonresources.com/L1E14543A1W1024H684.jpg?v=260930160217",
-    "latitude": "38.17275033608046",
-    "longitude": "20.422774335453553",
-    "province": "Kefalonia",
-    "rating": "9,0",
-    "region": "Kefalonia",
+    "imageurl_large": "https://images.corendonresources.com/L1E13283A1W1600H1066.jpg?v=250410120705",
+    "imageurl_small": "https://images.corendonresources.com/L1E13283A1W1024H684.jpg?v=250410120705",
+    "latitude": "12.119691801087882",
+    "longitude": "-68.29145442071147",
+    "province": "Kralendijk",
+    "rating": "9,3",
+    "region": "Kralendijk",
     "servicetype": "Logies",
     "stars": "4",
-    "accommodationcode": "KFVAL",
+    "accommodationcode": "BNVAB",
     "categorypath": "Zonvakantie",
-    "extrainfo": "2-kamervilla",
+    "extrainfo": "3-kamerappartement Comfort",
     "lastminute": "false",
     "subcategories": "Zonvakantie",
     "campaignid": "38109",
-    "productid": "14543",
-    "imageurllarge": "https://images.corendonresources.com/L1E14543A1W1600H1066.jpg?v=260930160217",
-    "imageurlsmall": "https://images.corendonresources.com/L1E14543A1W1024H684.jpg?v=260930160217"
+    "productid": "13283",
+    "imageurllarge": "https://images.corendonresources.com/L1E13283A1W1600H1066.jpg?v=250410120705",
+    "imageurlsmall": "https://images.corendonresources.com/L1E13283A1W1024H684.jpg?v=250410120705"
    },
    "voorbeelden": {
     "stars": [
@@ -2246,7 +2244,7 @@
   {
    "naam": "auto",
    "rijen": 20983,
-   "deals": 640,
+   "deals": 641,
    "kolommen": [
     "product id",
     "name",
@@ -2288,47 +2286,47 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "462440",
-    "name": "Eastin Ashta",
+    "product id": "361858",
+    "name": "Grecotel Mykonos Blu",
     "currency": "EUR",
-    "price": "1062.00",
-    "description": "Verblijven in een aangename accommodatie in Canggu? Eastin Ashta is een luxe 4-s",
+    "price": "1227.00",
+    "description": "Op zoek naar een stijlvol, kleinschalig boetiekhotel in Mykonos-Stad? Mykonos st",
     "producturl": "https://www.d-reizen.nl/opvakantie/index.aspx/?tt=37700_2243911_466779_productfe",
-    "imageurl": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/FCT5FX248YR1Y92CZFK",
-    "categories": "Verre reizen",
+    "imageurl": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/05X5EGKHCZY58XKI5MJ",
+    "categories": "Zonvakantie",
     "accommodationtype": "Resort",
-    "departuredate": "2027-02-09T00:00:00",
-    "duration": "9",
-    "facilities": "Zwembad Fitnessruimte Bagageruimte Wifi Ligbedden Receptie Kluisje Lounge",
-    "imageurl_large": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/FCT5FX248YR1Y92CZFK",
-    "imageurl_small": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/FCT5FX248YR1Y92CZFK",
-    "rating": "9.1",
-    "region": "Bali",
-    "servicetype": "LG",
-    "stars": "4",
+    "departuredate": "2027-05-15T00:00:00",
+    "duration": "8",
+    "facilities": "Zwembad Wellness Fitness Massage Whirlpool 2 restaurants WiFi Beachclub Receptie",
+    "imageurl_large": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/05X5EGKHCZY58XKI5MJ",
+    "imageurl_small": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/05X5EGKHCZY58XKI5MJ",
+    "rating": "9.2",
+    "region": "Mykonos",
+    "servicetype": "LO",
+    "stars": "5",
     "childfriendly": "false",
     "transporttype": "vl",
     "airport": "AMS",
-    "subsubcategories": "verrereizen",
+    "subsubcategories": "luxe",
     "adultsonly": "false",
     "allinclusive": "false",
     "boutique": "false",
     "brandnewhotels": "false",
     "centrum": "false",
     "jongeren": "false",
-    "luxe": "false",
+    "luxe": "true",
     "natuurvakantie": "false",
     "splashkids": "false",
-    "ultimateluxury": "false",
+    "ultimateluxury": "true",
     "waterpark": "false",
-    "features": "Handige badhanddoekenservice",
-    "city": "Canggu",
-    "country": "Indonesie",
+    "features": "Zwemplezier vanuit swim-up kamer",
+    "city": "Mykonos-stad",
+    "country": "Griekenland",
     "isocodedeparture": "AMS",
     "campaignid": "37700",
-    "productid": "462440",
-    "imageurllarge": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/FCT5FX248YR1Y92CZFK",
-    "imageurlsmall": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/FCT5FX248YR1Y92CZFK"
+    "productid": "361858",
+    "imageurllarge": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/05X5EGKHCZY58XKI5MJ",
+    "imageurlsmall": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/05X5EGKHCZY58XKI5MJ"
    },
    "voorbeelden": {
     "stars": [
@@ -2387,20 +2385,20 @@
       548
      ],
      [
+      "Thailand",
+      532
+     ],
+     [
+      "Egypte",
+      443
+     ],
+     [
+      "Kroatie",
+      413
+     ],
+     [
       "Oostenrijk",
       408
-     ],
-     [
-      "Verenigde Staten",
-      405
-     ],
-     [
-      "Duitsland",
-      404
-     ],
-     [
-      "Indonesie",
-      373
      ]
     ],
     "duration": [
@@ -2509,7 +2507,7 @@
       15
      ],
      [
-      "Chalet",
+      "Pension",
       8
      ]
     ],
