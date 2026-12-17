@@ -1,6 +1,20 @@
 {
- "aantal": 8,
+ "aantal": 9,
  "dagen": [
+  {
+   "datum": "2026-12-17",
+   "titel": "Best Semiramis",
+   "plaats": "Puerto De La Cruz",
+   "land": "Spanje",
+   "prijs": 358,
+   "dagen": 8,
+   "sterren": 5,
+   "verzorging": "Logies",
+   "vertrek": null,
+   "vanaf": true,
+   "foto": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/GHLFT5FCE7VMRP4OIOJP0WI4ELS5R922S6I9UREO.jpg",
+   "extra": 2
+  },
   {
    "datum": "2026-12-16",
    "titel": "Olympic Palace Resort en Convention Center",
