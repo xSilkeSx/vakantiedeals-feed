@@ -1,0 +1,18 @@
+{
+ "aantal": 1,
+ "dagen": [
+  {
+   "datum": "2026-12-17",
+   "titel": "Kyriad Chambéry Centre - Curial",
+   "plaats": "Chambery",
+   "land": "Frankrijk",
+   "prijs": 345,
+   "dagen": 8,
+   "sterren": 3,
+   "verzorging": "Logies",
+   "vertrek": null,
+   "vanaf": true,
+   "foto": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/AIEGS4KX2NMCRROFWRG4J7KT51OVGSJ0QZZZQG2O.jpg"
+  }
+ ]
+}
