@@ -1,5 +1,5 @@
 {
- "bijgewerkt": "2026-12-17T17:27+00:00",
+ "bijgewerkt": "2026-12-17T18:10+00:00",
  "feeds": [
   {
    "naam": "Prijsvrij",
@@ -970,7 +970,7 @@
   },
   {
    "naam": "ViaLuxury",
-   "rijen": 511,
+   "rijen": 512,
    "deals": 54,
    "kolommen": [
     "id",
@@ -1085,7 +1085,7 @@
     "id": "19222",
     "name": "ViaLuxury",
     "currency": "EUR",
-    "product_count": "511",
+    "product_count": "512",
     "last_modified": "2026-02-12 16:16:52",
     "daisycon_unique_id_since": "2026-02-12 16:16:52",
     "daisycon_unique_id_modified": "true",
@@ -1109,7 +1109,7 @@
     "title": "Inntel Hotels Den Haag Marina Beach | Overnacht in een luxe Spa Kamer met whirlp",
     "image_large": "https://asset.vialuxury.com/assets/13edb591-9d4d-4d36-8251-33efecbf90cb",
     "image_default": "https://asset.vialuxury.com/assets/13edb591-9d4d-4d36-8251-33efecbf90cb",
-    "productcount": "511",
+    "productcount": "512",
     "lastmodified": "2026-02-12 16:16:52",
     "daisyconuniqueidsince": "2026-02-12 16:16:52",
     "daisyconuniqueidmodified": "true",
@@ -1130,7 +1130,7 @@
     "discount_percentage": [
      [
       "0",
-      511
+      512
      ]
     ],
     "price_old": [
@@ -1144,6 +1144,10 @@
      ],
      [
       "229",
+      20
+     ],
+     [
+      "199",
       20
      ],
      [
@@ -1177,10 +1181,6 @@
      [
       "369",
       8
-     ],
-     [
-      "159",
-      8
      ]
     ],
     "destination_country": [
@@ -1190,7 +1190,7 @@
      ],
      [
       "BE",
-      75
+      76
      ],
      [
       "DE",
@@ -1216,7 +1216,7 @@
     "duration_days": [
      [
       "3",
-      245
+      246
      ],
      [
       "2",
@@ -1258,7 +1258,7 @@
      ],
      [
       "Nieuwe hotels",
-      26
+      27
      ],
      [
       "Overnachten in de natuur",
@@ -1267,10 +1267,6 @@
      [
       "Hotels met zwembad",
       22
-     ],
-     [
-      "Hotel met hond",
-      21
      ],
      [
       "Hotels in België",
@@ -1291,6 +1287,10 @@
      [
       "Hotelovernachting in Zuid-Holland",
       11
+     ],
+     [
+      "Hotelovernachting in Limburg",
+      9
      ]
     ]
    },
@@ -1299,7 +1299,7 @@
   {
    "naam": "auto",
    "rijen": 725,
-   "deals": 64,
+   "deals": 63,
    "kolommen": [
     "product id",
     "name",
@@ -1330,34 +1330,32 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "H-MY-0514",
-    "name": "Nexus Resort Karambunai",
+    "product id": "T-MY-0572",
+    "name": "Historisch Malacca",
     "currency": "EUR",
-    "price": "56.00",
-    "description": "Het Nexus Resort & Spa Karambunai is een heerlijk resort heeft een adembenemende",
+    "price": "80.00",
+    "description": "Op slechts 2 uur rijden van Kuala Lumpur ligt de historische stad Malacca. Maak ",
     "producturl": "https://merchant.333travel.nl/c?c=4015&m=1949939&a=466779&r=productfeed&u=https%",
-    "imageurl": "https://static.333travel.nl/web-images/11/2024/673db16e9ad03/maleisie-kota-kinab",
+    "imageurl": "https://static.333travel.nl/web-images/07/2019/5d23194b2b1db/maleisie-malacca-ke",
     "categories": "Verre reizen",
     "duration": "1",
-    "durationtype": "nachten",
+    "durationtype": "dagen",
     "continent": "AS",
     "country": "Maleisië",
     "isocodedeparture": "MY",
     "isocodearrival": "MY",
-    "accommodationtype": "HOT",
     "unittype": "2PK",
-    "categorypath": "Verre reizen > Hotel > Maleisië",
-    "subcategories": "Hotel",
+    "categorypath": "Verre reizen > Tour > Maleisië",
+    "subcategories": "Tour",
     "subsubcategories": "Maleisië",
     "lastminute": "false",
     "flightincluded": "false",
     "unittype_1": "2PK",
     "value": "Boekingskosten a € 15,00 per persoon, met een minimum van € 30,00 per boeking",
-    "stars": "4",
-    "latitude": "5.976474",
-    "longitude": "116.115777",
+    "latitude": "3.1761674880981",
+    "longitude": "101.69494628906",
     "campaignid": "4015",
-    "productid": "H-MY-0514",
+    "productid": "T-MY-0572",
     "unittype1": "2PK"
    },
    "voorbeelden": {
@@ -1375,7 +1373,7 @@
       18
      ],
      [
-      "4.5",
+      "2",
       1
      ],
      [
@@ -1383,7 +1381,7 @@
       1
      ],
      [
-      "2",
+      "4.5",
       1
      ]
     ],
@@ -1675,33 +1673,30 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "77092",
-    "name": "Camping Sant&apos;Angelo",
+    "product id": "95477",
+    "name": "Pierre & Vacances Premium Résidence L&apos;Hévana",
     "currency": "EUR",
     "price": "0.00",
-    "description": "In Cavallino-Treporti, tussen de Adriatische Zee en de Venetiaanse lagune, biedt",
+    "description": "De accommodatie beschikt over een wellnessgedeelte met een verwarmd binnenzwemba",
     "producturl": "https://www.bungalowspecials.nl/bungalow/?tt=688_2451913_466779_&r=https%3A%2F%2",
-    "imageurl": "https://www.bungalowspecials.nl/img/_/landscape-large/77092/ea1d7516-1209-4f55-8",
-    "city": "Cavallino-Treporti",
-    "country": "Italië",
-    "pets_allowed": "no_pets",
-    "latitude": "45.47663",
-    "longitude": "12.55513",
-    "price_after_discount": "186.00",
-    "price_standard": "186.00",
-    "province_region": "Venetië",
+    "imageurl": "https://www.bungalowspecials.nl/img/_/landscape-large/95477/98cab7e5-99b9-4f65-b",
+    "chain": "Pierre & Vacances",
+    "city": "Les Allues",
+    "country": "Frankrijk",
+    "pets_allowed": "pets_allowed",
+    "latitude": "45.3976",
+    "longitude": "6.56489",
+    "price_after_discount": "418.00",
+    "price_standard": "418.00",
+    "province_region": "Rhône-Alpes",
     "rating": "5",
-    "swimmingpool": "outdoor",
-    "distance_from_acco": "0.5",
-    "water_type": "sea",
+    "swimmingpool": "indoor",
     "campaignid": "688",
-    "productid": "77092",
-    "petsallowed": "no_pets",
-    "priceafterdiscount": "186.00",
-    "pricestandard": "186.00",
-    "provinceregion": "Venetië",
-    "distancefromacco": "0.5",
-    "watertype": "sea"
+    "productid": "95477",
+    "petsallowed": "pets_allowed",
+    "priceafterdiscount": "418.00",
+    "pricestandard": "418.00",
+    "provinceregion": "Rhône-Alpes"
    },
    "voorbeelden": {
     "country": [
@@ -1718,11 +1713,11 @@
       85
      ],
      [
-      "Italië",
+      "Duitsland",
       69
      ],
      [
-      "Duitsland",
+      "Italië",
       69
      ],
      [
@@ -1797,40 +1792,40 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "14543",
-    "name": "Vallianos Villas",
+    "product id": "13283",
+    "name": "Vista Alegre by Boutique Bonaire Unique Resorts",
     "currency": "EUR",
-    "price": "600.00",
+    "price": "1870.00",
     "producturl": "https://referral.byjune.nl/c?c=38109&m=2315707&a=466779&r=&u=https%3A%2F%2Fwww.b",
-    "imageurl": "https://images.corendonresources.com/L1E14543A1W1600H1066.jpg?v=260930160217",
+    "imageurl": "https://images.corendonresources.com/L1E13283A1W1600H1066.jpg?v=250410120705",
     "categories": "Zonvakantie",
-    "accommodationtype": "Villa",
-    "city": "Lixouri",
-    "country": "Griekenland",
+    "accommodationtype": "Appartement",
+    "city": "Kralendijk",
+    "country": "Bonaire",
     "departureairport": "AMS",
-    "departuredate": "07/05/2027",
-    "duration": "6",
+    "departuredate": "29/06/2027",
+    "duration": "9",
     "durationtype": "dagen",
     "flightincluded": "true",
     "iatadeparture": "AMS",
-    "imageurl_large": "https://images.corendonresources.com/L1E14543A1W1600H1066.jpg?v=260930160217",
-    "imageurl_small": "https://images.corendonresources.com/L1E14543A1W1024H684.jpg?v=260930160217",
-    "latitude": "38.17275033608046",
-    "longitude": "20.422774335453553",
-    "province": "Kefalonia",
-    "rating": "9,0",
-    "region": "Kefalonia",
+    "imageurl_large": "https://images.corendonresources.com/L1E13283A1W1600H1066.jpg?v=250410120705",
+    "imageurl_small": "https://images.corendonresources.com/L1E13283A1W1024H684.jpg?v=250410120705",
+    "latitude": "12.119691801087882",
+    "longitude": "-68.29145442071147",
+    "province": "Kralendijk",
+    "rating": "9,3",
+    "region": "Kralendijk",
     "servicetype": "Logies",
     "stars": "4",
-    "accommodationcode": "KFVAL",
+    "accommodationcode": "BNVAB",
     "categorypath": "Zonvakantie",
-    "extrainfo": "2-kamervilla",
+    "extrainfo": "3-kamerappartement Comfort",
     "lastminute": "false",
     "subcategories": "Zonvakantie",
     "campaignid": "38109",
-    "productid": "14543",
-    "imageurllarge": "https://images.corendonresources.com/L1E14543A1W1600H1066.jpg?v=260930160217",
-    "imageurlsmall": "https://images.corendonresources.com/L1E14543A1W1024H684.jpg?v=260930160217"
+    "productid": "13283",
+    "imageurllarge": "https://images.corendonresources.com/L1E13283A1W1600H1066.jpg?v=250410120705",
+    "imageurlsmall": "https://images.corendonresources.com/L1E13283A1W1024H684.jpg?v=250410120705"
    },
    "voorbeelden": {
     "stars": [
@@ -3107,34 +3102,34 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "560235",
-    "name": "Breeuw 4",
+    "product id": "566227",
+    "name": "Familievilla 12 Luxe",
     "currency": "EUR",
-    "price": "333.00",
-    "description": "Type Breeuw heeft op de begane grond een woonkamer met openslaande tuindeuren na",
+    "price": "824.00",
+    "description": "In deze grote bungalow kun je met maximaal 12 volwassenen logeren. Op 2 slaapkam",
     "producturl": "https://www.roompot.nl/tradetracker/?tt=283_1868850_466779_productfeed&r=https%3",
-    "imageurl": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/overijssel/waterpar",
+    "imageurl": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/zeeland/noordzee-re",
     "categories": "accommodation",
-    "longitude": "6.09753",
-    "imageurl_small": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/overijssel/waterpar",
-    "city": "Wanneperveen",
+    "longitude": "3.39961",
+    "imageurl_small": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/zeeland/noordzee-re",
+    "city": "Cadzand-Bad",
     "country": "Nederland",
     "accommodation": "Villa",
-    "arrivaldate": "20251205",
-    "duration": "3",
-    "maxpersons": "4",
-    "numberofnights": "3",
+    "arrivaldate": "20251124",
+    "duration": "4",
+    "maxpersons": "12",
+    "numberofnights": "4",
     "subcategories": "Villa",
-    "parkname": "Waterpark Belterwiede",
+    "parkname": "Noordzee Résidence Cadzand-Bad",
     "brand": "roompot",
-    "province": "Overijssel",
-    "size": "95",
+    "province": "Zeeland",
+    "size": "200",
     "accommodationtype": "Villa",
-    "latitude": "52.6955",
-    "numberofbedrooms": "2",
+    "latitude": "51.3796",
+    "numberofbedrooms": "6",
     "campaignid": "283",
-    "productid": "560235",
-    "imageurlsmall": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/overijssel/waterpar"
+    "productid": "566227",
+    "imageurlsmall": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/zeeland/noordzee-re"
    },
    "voorbeelden": {
     "country": [
@@ -3768,7 +3763,7 @@
   {
    "naam": "auto",
    "rijen": 1485,
-   "deals": 126,
+   "deals": 129,
    "kolommen": [
     "product id",
     "name",
@@ -3798,35 +3793,35 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "547338",
-    "name": "Residence Park Solemaremma",
+    "product id": "241645",
+    "name": "Surprise 4*-hotel Maastricht",
     "currency": "EUR",
-    "price": "699.00",
-    "description": "Hier, in het hart van de Maremma, wacht een verborgen parel op je: Residence Sol",
+    "price": "54.50",
+    "description": "Laat je verrassen door Maastricht en proef het goede leven in de meest zuidelijk",
     "producturl": "https://www.weekendjeweg.nl/ttr/?tt=37456_2253638_466779_productfeed&r=https%3A%",
-    "imageurl": "https://d37edykxywilfy.cloudfront.net/mirage/341678?fit=crop-50-50&h=720&q=85&w=",
-    "theme": "Autovakanties",
-    "descriptionshort": "Ontdek 8, 11 of 15 dagen in Italië vanuit een natuurrijk resort in een apparteme",
-    "extrainfo": "Toscaanse kust",
-    "descriptionlong": "**Verken eiland Elba!** \r\nMaak een onvergetelijke dagtrip naar het betoverende e",
-    "discount": "0.00",
-    "ends_at": "2027-10-04 23:59:59",
-    "usp": "7, 10 of 14 overnachtingen o.b.v. logies",
-    "address": "Via Toscana Località Valle Cannucce",
-    "zipcode": "58043",
-    "city": "Castiglione Della Pescaia",
-    "region": "Grosseto",
-    "country": "Italië",
+    "imageurl": "https://d37edykxywilfy.cloudfront.net/mirage/342279?fit=crop-50-50&h=720&q=85&w=",
+    "theme": "Surprise Hotels",
+    "descriptionshort": "Verblijf 2, 3 of 4 dagen in een 4*-Surprise hotel in het bourgondische Maastrich",
+    "extrainfo": "Onze favoriet!",
+    "descriptionlong": "Maastricht is een stad die voelt als een stukje buitenland in eigen land! Flanee",
+    "discount": "31.00",
+    "ends_at": "2027-12-31 23:59:59",
+    "usp": "1, 2 of 3 overnachtingen",
+    "address": "Stationsplein 29",
+    "zipcode": "6221 BT",
+    "city": "Maastricht",
+    "region": "Limburg",
+    "country": "Nederland",
     "stars": "4",
-    "latitude": "42.776173",
-    "longitude": "10.898533",
-    "imageurl_small": "https://d37edykxywilfy.cloudfront.net/mirage/341678?fit=crop-50-50&h=240&q=85&w=",
-    "imageurl_large": "https://d37edykxywilfy.cloudfront.net/mirage/341678?fit=crop-50-50&h=1080&q=85&w",
+    "latitude": "50.8501929",
+    "longitude": "5.7052784",
+    "imageurl_small": "https://d37edykxywilfy.cloudfront.net/mirage/342279?fit=crop-50-50&h=240&q=85&w=",
+    "imageurl_large": "https://d37edykxywilfy.cloudfront.net/mirage/342279?fit=crop-50-50&h=1080&q=85&w",
     "campaignid": "37456",
-    "productid": "547338",
-    "endsat": "2027-10-04 23:59:59",
-    "imageurlsmall": "https://d37edykxywilfy.cloudfront.net/mirage/341678?fit=crop-50-50&h=240&q=85&w=",
-    "imageurllarge": "https://d37edykxywilfy.cloudfront.net/mirage/341678?fit=crop-50-50&h=1080&q=85&w"
+    "productid": "241645",
+    "endsat": "2027-12-31 23:59:59",
+    "imageurlsmall": "https://d37edykxywilfy.cloudfront.net/mirage/342279?fit=crop-50-50&h=240&q=85&w=",
+    "imageurllarge": "https://d37edykxywilfy.cloudfront.net/mirage/342279?fit=crop-50-50&h=1080&q=85&w"
    },
    "voorbeelden": {
     "stars": [
@@ -3901,7 +3896,7 @@
       21
      ],
      [
-      "Luxemburg",
+      "Finland",
       11
      ]
     ]
