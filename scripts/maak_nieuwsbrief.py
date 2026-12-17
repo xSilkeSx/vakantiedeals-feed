@@ -475,13 +475,35 @@ def tussenpaginas(vandaag, deals):
         json.dump({'deals': lijst}, fh, ensure_ascii=False, indent=1)
 
 
+def onderwerp_van(editie, hoofd, aantal):
+    """Silke 17-12: 13% opens bij een algemene onderwerpregel. Daarom een concrete bestemming en prijs van de
+    topdeal bovenaan in het onderwerp (bijv. "Tenerife 8 dagen vanaf €399")."""
+    plaats = (hoofd.get('plaats') or '').strip()
+    waar = plaats if plaats and len(plaats) <= 18 else land_van(hoofd)
+    prijs = euro(hoofd['prijs']) + ('' if hoofd.get('zonder_pp') else ' p.p.')
+    if editie.get('special') == 'kerstmarkt':
+        return f'Kerstmarkt {waar} vanaf {prijs} 🎄 + {aantal - 1} andere tips'
+    wat = f"{waar} {hoofd['dagen']} dagen" if hoofd.get('dagen') else waar
+    if editie['naam'] == 'donderdag':
+        return f'Last minute: {wat} vanaf {prijs} ⏰'
+    if editie['naam'] == 'zaterdag':
+        return f'{wat} vanaf {prijs} 🌴 plan je volgende vakantie'
+    return f'{wat} vanaf {prijs} ☀️ + {aantal - 1} andere deals'
+
+
+def voorvertoning_van(editie, alle):
+    """Korte voorvertoningstekst (de regel onder het onderwerp in de inbox)."""
+    goedkoopst = euro(min(d['prijs'] for d in alle))
+    return f'Plus {len(alle) - 1} andere deals vanaf {goedkoopst}. Prijzen vandaag gecheckt.'
+
+
 def inhoud(editie, vandaag, deals, dvdd=None):
     """De nieuwsbrief zelf (zonder afmeldlink: die zet Mailchimp eronder via de template)."""
     alle = ([dvdd] if dvdd else []) + deals
     goedkoopst = min(d['prijs'] for d in alle)
     landen = {land_van(d) for d in alle}
     warm = max(((graden(d, vandaag) or 0, land_van(d)) for d in alle), default=(0, ''))
-    voorvertoning = f"{len(alle)} deals vanaf {euro(goedkoopst)} p.p. Prijzen vandaag nagekeken. {editie.get('emoji') or EMOJI[editie['naam']]}"
+    voorvertoning = voorvertoning_van(editie, alle)
     datum = f'{DAGNAMEN[vandaag.weekday()]} {vandaag.day} {MAANDEN[vandaag.month - 1]}'
     webversie = f'{PAGES}nieuwsbrief/{vandaag.isoformat()}.html'
     tip = editie.get('tip') or TIPS[editie['naam']][vandaag.isocalendar()[1] % len(TIPS[editie['naam']])]
@@ -585,7 +607,7 @@ def naar_mailchimp(item, editie, vandaag, body):
         return
     from mailchimp_nieuwsbrief import MailchimpFout, inplannen
     n = len(item.get('hotels', []))
-    voorvertoning = f"{n} deals, prijzen vandaag nagekeken. {editie.get('emoji') or EMOJI[editie['naam']]}"
+    voorvertoning = item.get('voorvertoning') or f"{n} deals, prijzen vandaag gecheckt. {editie.get('emoji') or EMOJI[editie['naam']]}"
     try:
         cid, status = inplannen(editie, vandaag, item['onderwerp'], body, voorvertoning)
         item['campagne'] = cid
@@ -701,8 +723,8 @@ def main():
     tussenpaginas(vandaag, gekozen)
     if dvdd and os.environ.get('PRIJSCHECK') != '0':
         dvdd = dict(dvdd, mailfoto=mailfoto(dvdd['foto'], f'{vandaag.isoformat()}-dvdd', 560, 374))
-    goedkoopst = min([d['prijs'] for d in gekozen] + ([dvdd['prijs']] if dvdd else []))
-    onderwerp = editie['onderwerp'].format(prijs=euro(goedkoopst))
+    alle = ([dvdd] if dvdd else []) + gekozen
+    onderwerp = onderwerp_van(editie, alle[0], len(alle))
     body = inhoud(editie, vandaag, gekozen, dvdd)
     bestand = vandaag.isoformat()
     with open(os.path.join(MAP, bestand + '.inhoud.html'), 'w', encoding='utf-8') as fh:
@@ -717,6 +739,7 @@ def main():
         'hotels': [sleutel(d['titel']) for d in gekozen] + ([sleutel(dvdd['titel'])] if dvdd else []),
         'deals': [{'titel': d['titel'], 'aanbieder': d['aanbieder'], 'prijs': d['prijs']} for d in gekozen],
         'controles': len(logboek),
+        'voorvertoning': voorvertoning_van(editie, alle),
     })
     if not forceer:
         naar_mailchimp(archief[0], editie, vandaag, body)
