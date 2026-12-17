@@ -125,7 +125,23 @@ def leuk(kandidaten, vandaag):
 def verdacht(deal, feedprijs):
     """Een 'vanaf'-prijs op de site die veel lager is dan in de feed, is vaak zonder vlucht of een andere reis
     (17-12: Londen feed €370, site 'vanaf €131'). Die zetten we niet op TikTok."""
-    return bool(deal.get('vanaf') and feedprijs and deal['prijs'] < 0.7 * feedprijs)
+    # Silke 17-12 ("met een prijs die klopt aub"): een vanaf-prijs zonder vaste datum (Prijsvrij) is op de site
+    # vaak niet de prijs die de kijker ziet. Op TikTok alleen deals met een vaste datum en precies die prijs.
+    return bool(deal.get('vanaf') or not deal.get('vertrek'))
+
+
+# zonder datum in de link (kijker ziet een andere prijs) of een botcontrole die de prijscheck altijd tegenhoudt
+ZONDER_DATUM = {'Prijsvrij', 'D-reizen', 'Reisknaller', 'de VakantieDiscounter'}
+AFGEKEURD = os.path.join(DOCS, 'social-deal', 'afgekeurd.json')
+
+
+def afgekeurd_door_silke():
+    """Links van social deals die Silke heeft afgekeurd (bijv. omdat de prijs op de site niet klopte).
+    Die komen nooit meer terug als social deal."""
+    try:
+        return {a['link'] for a in json.load(open(AFGEKEURD, encoding='utf-8'))}
+    except Exception:
+        return set()
 
 
 def lees(pad):
@@ -273,7 +289,9 @@ def main():
     links = {d['link'] for d in deals}
     feedprijs = {d['link']: d['prijs'] for d in deals}
 
+    nee = afgekeurd_door_silke()
     if (oud.get('datum') == vandaag.isoformat() and oud.get('deal', {}).get('link') in links
+            and oud['deal']['link'] not in nee
             and oud['deal'].get('prijs_gecontroleerd') and soort(oud['deal'], vandaag)
             and not verdacht(oud['deal'], feedprijs.get(oud['deal']['link']))):
         print(f"Social deal stond al: {oud['deal']['titel']}")
@@ -287,8 +305,11 @@ def main():
     geschiedenis = [g for g in samen_geschiedenis(dvdd, {'geschiedenis': social_geschiedenis})
                     if g.get('datum') != vandaag.isoformat()]
     kandidaten = leuk(rangorde(deals, vandaag, geschiedenis), vandaag)
+    # Alleen aanbieders waarvan we de prijs met datum echt kunnen nakijken (zie ZONDER_DATUM).
+    kandidaten = [k for k in kandidaten if k[0]['link'] not in nee and k[0].get('vertrek')
+                  and k[0]['aanbieder'] not in ZONDER_DATUM]
     gekozen, logboek, afgekeurd = [], [], set()
-    for _ in range(4):  # verdachte vanaf-prijs? dan de volgende kandidaat
+    for _ in range(8):  # verdachte vanaf-prijs? dan de volgende kandidaat
         gekozen, log = kies_gecontroleerd([k for k in kandidaten if k[0]['link'] not in afgekeurd], 1, al)
         logboek += log
         if not gekozen or not verdacht(gekozen[0][0], feedprijs.get(gekozen[0][0]['link'])):
