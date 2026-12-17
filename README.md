@@ -68,6 +68,19 @@ voeg zelf muziek toe in TikTok of Instagram.
   repository secret `PEXELS_KEY`. Zonder sleutel gebruikt het script de foto van de deal.
 - De laatste 7 dagen blijven bewaard als `reel-<datum>.mp4`. Opnieuw maken: `OPNIEUW=1 python scripts/maak_reel.py`.
 
+## Social deal: elke dag een extra deal voor TikTok ("Gezien op de socials")
+
+`scripts/social_deal.py` kiest elke ochtend (na de deal van de dag) nog een vierde deal om op TikTok te delen. Zelfde
+regels als de deal van de dag (prijs-kwaliteit, weer, prijscontrole bij de aanbieder), maar niet een van de 3 deals van
+de dag, uit een ander land, en geen hotel dat de afgelopen 30 dagen al voorbijkwam.
+
+- Pagina: https://www.vakantiedealsvoorjou.nl/gezien-op-de-socials (blok `blok/gezien-op-de-socials-pagina.html`, het
+  element heeft `data-soort="social"`). Elke dag heeft een eigen pagina: `/gezien-op-de-socials?datum=JJJJ-MM-DD`.
+- TikTok-tekst (openingszin, "Benieuwd naar deze deal? Laat een comment achter...", details, hashtags):
+  https://xsilkesx.github.io/vakantiedeals-feed/social-deal/tiktok-tekst.txt (geen foto, die maakt Silke zelf)
+- Data: `docs/social-deal.json`, archief per dag in `docs/social-deal/<datum>.json` + `archief.json` (blijft altijd
+  online); teksten van de laatste 14 dagen als `tiktok-tekst-<datum>.txt`. Prijscontrole-log: `docs/prijscheck-social.json`.
+
 ## Nieuwsbrief (3x per week)
 
 `scripts/maak_nieuwsbrief.py` maakt op dinsdag, donderdag en zaterdag 's ochtends een nieuwsbrief met 6 deals
