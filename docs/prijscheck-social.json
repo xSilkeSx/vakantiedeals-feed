@@ -1,18 +1,141 @@
 {
  "datum": "2026-12-17",
- "gekozen": "The Royale Chulan Hyde Park",
+ "gekozen": "The Narathiwas Residence Sathorn Bangkok",
  "controles": [
   {
-   "status": "ok",
-   "url": "https://www.prijsvrij.nl/vakanties/groot-brittannie/londen/londen/the-royale-chulan-hyde-park",
-   "prijs_op_site": 131,
-   "vanaf_site": true,
-   "foto_site": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/WYDFZV85SRKEBQ3724IJS3Y7Z0KRUIQIR9CS5GXJ.jpg",
-   "titel": "The Royale Chulan Hyde Park",
+   "status": "anders",
+   "url": "https://www.vakantiediscounter.nl/verenigde_arabische_emiraten/dubai/dubai/khalidia_palace_hotel_dubai?departuredate=2026-12-26&room=2_0_0&transporttype=VL&departureairport=AMS&boardingtype=LO&trip_duration=7",
+   "prijzen_op_site": [],
+   "begin_pagina": "www.vakantiediscounter.nl Beveiliging wordt geverifieerd Deze website gebruikt een beveiligingsservice om zich te beschermen tegen schadelijke bots. Deze pagina wordt weergegeven terwijl de website co",
+   "titel": "Khalidia Palace Hotel Dubai",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 809,
+   "vertrek": "2026-12-26",
+   "dagen": 7
+  },
+  {
+   "status": "anders",
+   "url": "https://www.prijsvrij.nl/vakanties/duitsland/berlijn/berlijn/istay-by-nh-berlin-city-ost-hotel",
+   "prijzen_op_site": [],
+   "begin_pagina": "Welkom! Onze website maakt gebruik van cookies Leuk dat je op zoek bent naar de beste vakantiedeal! Geef hier aan welke cookies we mogen plaatsen. De noodzakelijke en statistiek-cookies verzamelen gee",
+   "titel": "iStay by NH Berlin City Ost Hotel",
    "aanbieder": "Prijsvrij",
-   "feedprijs": 370,
-   "vertrek": "2026-12-20",
+   "feedprijs": 249,
+   "vertrek": "2026-12-27",
    "dagen": 4
+  },
+  {
+   "status": "anders",
+   "url": "https://www.d-reizen.nl/vakantie/duitsland/berlijn/berlijn/holiday-inn-berlin-city-west",
+   "prijzen_op_site": [],
+   "begin_pagina": "Welkom! Onze website maakt gebruik van cookies Leuk dat je op zoek bent naar de beste vakantiedeal! Geef hier aan welke cookies we mogen plaatsen. De noodzakelijke en statistiek-cookies verzamelen gee",
+   "titel": "Holiday Inn Berlin City West",
+   "aanbieder": "D-reizen",
+   "feedprijs": 263,
+   "vertrek": "2026-12-27",
+   "dagen": 4
+  },
+  {
+   "status": "anders",
+   "url": "https://www.prijsvrij.nl/vakanties/duitsland/berlijn/berlijn/quentin-design",
+   "prijzen_op_site": [],
+   "begin_pagina": "Welkom! Onze website maakt gebruik van cookies Leuk dat je op zoek bent naar de beste vakantiedeal! Geef hier aan welke cookies we mogen plaatsen. De noodzakelijke en statistiek-cookies verzamelen gee",
+   "titel": "Quentin Design",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 278,
+   "vertrek": "2026-12-27",
+   "dagen": 4
+  },
+  {
+   "status": "ok",
+   "url": "https://www.prijsvrij.nl/vakanties/duitsland/berlijn/berlijn/sorat-hotel-berlin",
+   "prijs_op_site": 59,
+   "vanaf_site": true,
+   "foto_site": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/CT8OZCSD4O8UQG83QHLWPG9VJN0MMLV9RN0RJ3MK.jpg",
+   "titel": "SORAT Hotel Berlin",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 278,
+   "vertrek": "2026-12-27",
+   "dagen": 4
+  },
+  {
+   "status": "anders",
+   "url": "https://www.vakantiediscounter.nl/verenigde_arabische_emiraten/dubai/dubai/khalidia_palace_hotel_dubai?departuredate=2026-12-26&room=2_0_0&transporttype=VL&departureairport=AMS&boardingtype=LO&trip_duration=7",
+   "prijzen_op_site": [],
+   "begin_pagina": "www.vakantiediscounter.nl Beveiliging wordt geverifieerd Deze website gebruikt een beveiligingsservice om zich te beschermen tegen schadelijke bots. Deze pagina wordt weergegeven terwijl de website co",
+   "titel": "Khalidia Palace Hotel Dubai",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 809,
+   "vertrek": "2026-12-26",
+   "dagen": 7
+  },
+  {
+   "status": "anders",
+   "url": "https://www.prijsvrij.nl/vakanties/duitsland/berlijn/berlijn/istay-by-nh-berlin-city-ost-hotel",
+   "prijzen_op_site": [],
+   "begin_pagina": "Welkom! Onze website maakt gebruik van cookies Leuk dat je op zoek bent naar de beste vakantiedeal! Geef hier aan welke cookies we mogen plaatsen. De noodzakelijke en statistiek-cookies verzamelen gee",
+   "titel": "iStay by NH Berlin City Ost Hotel",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 249,
+   "vertrek": "2026-12-27",
+   "dagen": 4
+  },
+  {
+   "status": "anders",
+   "url": "https://www.d-reizen.nl/vakantie/duitsland/berlijn/berlijn/holiday-inn-berlin-city-west",
+   "prijzen_op_site": [],
+   "begin_pagina": "Welkom! Onze website maakt gebruik van cookies Leuk dat je op zoek bent naar de beste vakantiedeal! Geef hier aan welke cookies we mogen plaatsen. De noodzakelijke en statistiek-cookies verzamelen gee",
+   "titel": "Holiday Inn Berlin City West",
+   "aanbieder": "D-reizen",
+   "feedprijs": 263,
+   "vertrek": "2026-12-27",
+   "dagen": 4
+  },
+  {
+   "status": "anders",
+   "url": "https://www.prijsvrij.nl/vakanties/duitsland/berlijn/berlijn/quentin-design",
+   "prijzen_op_site": [],
+   "begin_pagina": "Welkom! Onze website maakt gebruik van cookies Leuk dat je op zoek bent naar de beste vakantiedeal! Geef hier aan welke cookies we mogen plaatsen. De noodzakelijke en statistiek-cookies verzamelen gee",
+   "titel": "Quentin Design",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 278,
+   "vertrek": "2026-12-27",
+   "dagen": 4
+  },
+  {
+   "status": "anders",
+   "url": "https://www.d-reizen.nl/vakantie/duitsland/berlijn/berlijn/arcotel-velvet",
+   "prijzen_op_site": [],
+   "begin_pagina": "Welkom! Onze website maakt gebruik van cookies Leuk dat je op zoek bent naar de beste vakantiedeal! Geef hier aan welke cookies we mogen plaatsen. De noodzakelijke en statistiek-cookies verzamelen gee",
+   "titel": "ARCOTEL Velvet",
+   "aanbieder": "D-reizen",
+   "feedprijs": 280,
+   "vertrek": "2026-12-27",
+   "dagen": 4
+  },
+  {
+   "status": "anders",
+   "url": "https://www.d-reizen.nl/vakantie/thailand/bangkok/bangkok/the-narathiwas-residence-sathorn-bangkok",
+   "prijzen_op_site": [
+    896
+   ],
+   "titel": "Narathiwas Residence Sathorn",
+   "aanbieder": "D-reizen",
+   "feedprijs": 1270,
+   "vertrek": "2026-12-30",
+   "dagen": 9
+  },
+  {
+   "status": "ok",
+   "url": "https://www.prijsvrij.nl/vakanties/thailand/bangkok/bangkok/the-narathiwas-residence-sathorn-bangkok",
+   "prijs_op_site": 896,
+   "vanaf_site": true,
+   "foto_site": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/DHXM7MGHB0SMO3CK9AEH94X1G0Z52LZY5VS9SAZR.jpg",
+   "titel": "The Narathiwas Residence Sathorn Bangkok",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 1270,
+   "vertrek": "2026-12-30",
+   "dagen": 9
   }
  ]
 }
