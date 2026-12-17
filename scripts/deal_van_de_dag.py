@@ -20,7 +20,7 @@ Hoe de keuze werkt:
    zie KLIMAAT). Onder de 20 graden valt hij af, tot 23 graden telt hij minder zwaar. Wintersport en stedentrips
    tellen hier niet mee.
 8. Elke deal blijft daarna online: docs/deal-van-de-dag/<datum>.json, met een lijst van alle dagen in archief.json.
-9. Elke dag lichten we 3 deals uit: de beste (de deal van de dag, die ook in story, reel en Facebook-post komt) en
+9. Elke dag lichten we 3 deals uit: de beste (de deal van de dag, die ook in story en Facebook-post komt) en
    daarna nog 2 topdeals ("extra"). Ook die moeten door de prijscontrole, en ze komen uit een ander land dan de deals
    die al gekozen zijn en het hotel niet in de afgelopen 30 dagen.
 """
