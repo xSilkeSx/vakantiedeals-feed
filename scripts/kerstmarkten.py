@@ -1,9 +1,9 @@
 """Kiest elke ochtend de deals voor de kerstmarktenpagina (Silke 17-12: "een speciale pagina voor kerstmarkten").
 
-Zelfde selectie als de kerstmarkt special van de nieuwsbrief (maak_nieuwsbrief.kandidaten_special):
-- de kerstmarktreizen van Favotrip (met Silke's ref-link)
-- hotels uit de feeds in steden met een bekende kerstmarkt (KERSTSTEDEN), aankomst uiterlijk 24 december
-  of zonder vaste datum
+Silke wil echt de kerstmarktdeals van Favotrip en Weekendjeweg, geen gewone weekendjes weg:
+- de kerstmarktreizen van Favotrip (maak_nieuwsbrief.FAVOTRIP_KERST, met Silke's ref-link)
+- de Weekendjeweg-arrangementen met de kerstmarkt erin (thema 'kerstmarkt' uit update_deals.py),
+  aankomst uiterlijk 24 december of zonder vaste datum
 Net als bij de deal van de dag en de nieuwsbrief komt een deal alleen op de pagina als de prijs op de site van de
 aanbieder klopt (scripts/prijscheck.py). Dan tonen we de prijs en de hoofdfoto van die site.
 
@@ -16,7 +16,7 @@ Testen zonder browser:  PRIJSCHECK=0 python scripts/kerstmarkten.py
 import json
 import os
 import sys
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 
 os.environ.setdefault('NIEUWSBRIEF_CONTROLES', '45')  # voor deze pagina mogen er meer controles zijn
 
@@ -24,7 +24,7 @@ import maak_nieuwsbrief as nb
 from deal_van_de_dag import DOCS
 
 UIT = os.path.join(DOCS, 'kerstmarkten.json')
-AANTAL = 24
+AANTAL = 30
 VELDEN = ('titel', 'hotel', 'plaats', 'land', 'prijs', 'oud', 'korting', 'sterren', 'dagen', 'vertrek', 'verzorging',
           'vlucht', 'luchthaven', 'foto', 'link', 'aanbieder')
 
@@ -44,6 +44,33 @@ def naar_kaart(d):
     return k
 
 
+AANBIEDERS = ('Weekendjeweg',)  # naast Favotrip
+PER_PLAATS = 3
+
+
+def kandidaten(feed, vandaag, tot):
+    """Favotrip eerst, dan de Weekendjeweg-kerstmarktdeals (goedkoopste eerst, hooguit 3 per plaats)."""
+    eerste = (vandaag + timedelta(days=1)).isoformat()
+    uit, per_plaats, gezien = [], {}, set()
+    for d in nb.favotrip_deals() + sorted(feed, key=lambda d: d.get('prijs') or 9999):
+        favo = d['aanbieder'] == 'Favotrip'
+        if not favo and (d['aanbieder'] not in AANBIEDERS or 'kerstmarkt' not in (d.get('themas') or [])):
+            continue
+        if not d.get('link') or not d.get('prijs') or not (favo or d.get('foto')):
+            continue
+        if d.get('vertrek') and not (eerste <= d['vertrek'][:10] <= tot):
+            continue
+        k = nb.sleutel(d['titel'])
+        p = (d.get('plaats') or '').strip().lower()
+        if k in gezien or (not favo and per_plaats.get(p, 0) >= PER_PLAATS):
+            continue
+        gezien.add(k)
+        per_plaats[p] = per_plaats.get(p, 0) + 1
+        uit.append(dict(d, titel=d['titel'].split(' | ')[0].strip(), zonder_pp=not favo and not d.get('vlucht'),
+                        vanaf=not d.get('vertrek')))
+    return uit
+
+
 def main():
     vandaag = datetime.now(nb.NL).date()
     tot = f'{vandaag.year}-12-24'
@@ -52,9 +79,9 @@ def main():
         with open(os.path.join(DOCS, 'deals.json'), encoding='utf-8') as f:
             feed = json.load(f)['deals']
         editie = {'naam': 'kerstmarkten', 'special': 'kerstmarkt', 'tot': tot, 'filter': lambda d, v: True}
-        lijst = nb.kandidaten_special(feed, vandaag, editie, set())
+        lijst = kandidaten(feed, vandaag, tot)
         print(f'{len(lijst)} kerstmarktkandidaten', flush=True)
-        nb.MAX_PER_AANBIEDER = 8  # afwisseling, maar een pagina mag meer deals per aanbieder hebben dan de mail
+        nb.MAX_PER_AANBIEDER = 99
         gekozen, _ = nb.gecontroleerd(lijst, AANTAL, editie, vandaag)
         deals = [naar_kaart(d) for d in gekozen]
 
