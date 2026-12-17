@@ -508,13 +508,13 @@ def main():
             oud = {}
     geschiedenis = oud.get('geschiedenis', [])
 
-    # al een (gecontroleerde) deal gekozen vandaag en staat hij nog in de feed? dan laten we hem staan
-    links = {d['link'] for d in deals}
-    if (oud.get('datum') == vandaag.isoformat() and oud.get('deal', {}).get('link') in links
-            and oud['deal'].get('prijs_gecontroleerd')):
+    # Al (gecontroleerde) deals gekozen vandaag? Dan blijven ze de hele dag staan, ook als ze bij een extra run
+    # niet meer in deals.json zitten (die bewaart maar een deel van elke feed). Silke 17-12: na een extra run
+    # waren deal 2 en 3 ineens anders, en ze wil de deals van de ochtend houden.
+    if oud.get('datum') == vandaag.isoformat() and oud.get('deal', {}).get('prijs_gecontroleerd'):
         print(f"Deal van de dag stond al: {oud['deal']['titel']}")
-        # extra deals die uit de feed verdwenen zijn vallen af; ontbreken er, dan zoeken we ze erbij
-        extra = [e for e in oud.get('extra') or [] if e.get('deal', {}).get('link') in links]
+        # alleen als er extra deals ontbreken, zoeken we ze erbij
+        extra = [e for e in oud.get('extra') or [] if e.get('deal', {}).get('prijs_gecontroleerd')]
         if len(extra) < AANTAL - 1:
             al = [oud['deal']] + [e['deal'] for e in extra]
             gekozen, logboek = kies_gecontroleerd(rangorde(deals, vandaag, geschiedenis[1:]),
