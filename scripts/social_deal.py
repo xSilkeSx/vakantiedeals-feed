@@ -52,6 +52,17 @@ STEDEN = {
     'wenen', 'kopenhagen', 'stockholm', 'krakau', 'edinburgh', 'dublin', 'dubrovnik', 'valletta', 'new york',
     'dubai', 'hamburg', 'munchen', 'brussel', 'antwerpen', 'nice', 'bologna', 'verona', 'palermo', 'riga',
     'tallinn', 'warschau', 'oslo', 'reykjavik', 'bangkok', 'tokio', 'las vegas', 'miami',
+    'london', 'liverpool', 'manchester', 'abu dhabi',
+}
+# Echte wintersportplaatsen (in de feed heten ook stadshotels in Graz of Bern 'wintersport'; die tellen niet)
+WINTERSPORT = {
+    'solden', 'ischgl', 'saalbach', 'hinterglemm', 'zell am see', 'kaprun', 'mayrhofen', 'kitzbuhel', 'obergurgl',
+    'st anton', 'sankt anton', 'lech', 'serfaus', 'gerlos', 'flachau', 'schladming', 'bad gastein', 'bad hofgastein',
+    'bischofshofen', 'obertauern', 'zillertal', 'kuhtai', 'seefeld', 'westendorf', 'soll', 'ellmau', 'alpbach',
+    'val thorens', 'tignes', 'val d isere', 'les deux alpes', 'alpe d huez', 'la plagne', 'les arcs', 'courchevel',
+    'meribel', 'chamonix', 'avoriaz', 'morzine', 'livigno', 'cortina d ampezzo', 'auronzo', 'val di fassa',
+    'canazei', 'selva', 'val gardena', 'bormio', 'cervinia', 'madonna di campiglio', 'zermatt', 'verbier',
+    'grindelwald', 'davos', 'st moritz', 'saas fee', 'laax', 'andorra', 'soldeu', 'pas de la casa', 'arinsal',
 }
 # Zonbestemmingen die mensen kennen en waar ze van dromen (geen Bulgarije, Albanië of Gambia)
 ZONLANDEN = {
@@ -60,15 +71,23 @@ ZONLANDEN = {
     'Malediven', 'Tanzania', 'Curaçao', 'Bonaire', 'Aruba', 'Dominicaanse Republiek', 'Jamaica', 'Mexico',
     'Mauritius', 'Tunesië',
 }
-SOORTEN = ['zon', 'stad', 'zomer']  # elke dag is een ander soort als eerste aan de beurt
+SOORTEN = ['zon', 'stad', 'zomer', 'winter']  # elke dag is een ander soort als eerste aan de beurt
+
+
+def kerst(d):
+    """Vertrek rond de kerst (19 t/m 31 december): die deals gaan in december voor alles."""
+    v = d.get('vertrek') or ''
+    return v[5:7] == '12' and v[8:10] >= '19'
 
 
 def soort(d, vandaag):
-    """'stad', 'zomer' (vroegboek zomervakantie), 'zon', of None als de deal niet leuk genoeg is voor TikTok."""
+    """'stad', 'winter', 'zomer' (vroegboek zomervakantie), 'zon', of None als de deal niet leuk genoeg is."""
     themas = set(d.get('themas') or [])
+    plaats = schoon(d.get('plaats'))
+    if plaats in WINTERSPORT and (d.get('vertrek') or '9') <= (vandaag + timedelta(days=120)).isoformat():
+        return 'winter'
     if themas & {'wintersport', 'vakantieparken', 'dagjesuit'}:
         return None
-    plaats = schoon(d.get('plaats'))
     if plaats in STEDEN and ('stedentrip' in themas or 'weekendjeweg' in themas or d.get('dagen', 9) <= 6):
         return 'stad'
     if land_van(d) not in ZONLANDEN or not zonvakantie(d):
@@ -100,7 +119,7 @@ def leuk(kandidaten, vandaag):
     met = [(k, s) for k, s in met if s]
     # volgorde: soort van vandaag eerst, daarbinnen bekende plekken eerst, verder de rangorde (prijs-kwaliteit)
     return [k for _, k, _ in sorted(((i, k, s) for i, (k, s) in enumerate(met)),
-                                     key=lambda x: (x[2] != eerst, not bekend(x[1][0]), x[0]))]
+                                     key=lambda x: (not kerst(x[1][0]), x[2] != eerst, not bekend(x[1][0]), x[0]))]
 
 
 def lees(pad):
@@ -173,6 +192,13 @@ OPENINGEN = [
     '{d} dagen {p} voor {e} p.p. ... wanneer vertrekken we? ✈️',
 ]
 
+KERST_ZON = ['Kerst onder de zon in {p}? 🎄☀️ {d} dagen voor {e} p.p.!',
+             'Deze kerst ruil je de kou in voor {p} 🎄 {d} dagen voor {e} p.p.']
+KERST = ['Deze kerst naar {p}? 🎄 {d} dagen voor {e} p.p.!',
+         'Kerst vieren in {p} 🎄✨ {d} dagen voor {e} p.p.']
+WINTER = ['Wie gaat er mee skiën in {p}? ⛷️ {d} dagen voor {e} p.p.!',
+          'Sneeuw, pistes en après-ski in {p} 🏔️ {d} dagen voor {e} p.p.']
+
 
 def tiktok_tekst(j):
     """TikTok-tekst: pakkende openingszin, direct de oproep om te reageren, kort de details en hashtags.
@@ -187,7 +213,12 @@ def tiktok_tekst(j):
     s = int(d.get('sterren') or 0)
     dag = datetime.fromisoformat(j['datum']).toordinal()
     prijs = ('vanaf ' if d.get('vanaf') else '') + euro(d['prijs'])
-    opening = OPENINGEN[dag % len(OPENINGEN)].format(p=plek, d=d['dagen'], e=prijs)
+    lijst = OPENINGEN
+    if kerst(d):
+        lijst = KERST_ZON if soort(d, datetime.fromisoformat(j['datum']).date()) == 'zon' else KERST
+    elif soort(d, datetime.fromisoformat(j['datum']).date()) == 'winter':
+        lijst = WINTER
+    opening = lijst[dag % len(lijst)].format(p=plek, d=d['dagen'], e=prijs)
     opening = opening.replace('voor maar vanaf', 'vanaf').replace('voor vanaf', 'vanaf')  # geen 'voor vanaf €345'
     regels = [opening, '', 'Benieuwd naar deze deal? Laat een comment achter & wij sturen de link naar je toe! 💬', '',
               f'🏨 {naam}' + (f' ({s} sterren)' if s else '') + (' ✨ Luxe!' if s >= 5 else '')]
