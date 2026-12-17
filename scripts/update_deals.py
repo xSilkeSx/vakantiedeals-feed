@@ -88,7 +88,7 @@ LANDEN = {'NL': 'Nederland', 'BE': 'België', 'DE': 'Duitsland', 'FR': 'Frankrij
           'JO': 'Jordanië', 'OM': 'Oman', 'QA': 'Qatar', 'MV': 'Malediven', 'LK': 'Sri Lanka', 'GM': 'Gambia', 'ZA': 'Zuid-Afrika',
           'KE': 'Kenia', 'TZ': 'Tanzania', 'MU': 'Mauritius', 'SC': 'Seychellen', 'CU': 'Cuba', 'JM': 'Jamaica', 'BR': 'Brazilië'}
 LUCHTHAVENS = {'AMS': 'Amsterdam', 'EIN': 'Eindhoven', 'RTM': 'Rotterdam', 'GRQ': 'Groningen', 'MST': 'Maastricht',
-               'NRN': 'Weeze', 'DUS': 'Düsseldorf', 'CGN': 'Keulen', 'DTM': 'Dortmund', 'BRE': 'Bremen', 'MSR': 'Münster',
+               'NRN': 'Weeze', 'DUS': 'Düsseldorf', 'CGN': 'Keulen', 'DTM': 'Dortmund', 'BRE': 'Bremen', 'MSR': 'Münster', 'FMO': 'Münster',
                'BRU': 'Brussel', 'CRL': 'Charleroi', 'LIL': 'Rijsel', 'HHN': 'Frankfurt-Hahn', 'FRA': 'Frankfurt', 'ANR': 'Antwerpen', 'LGG': 'Luik', 'OST': 'Oostende'}
 ISO3 = {'NLD': 'NL', 'BEL': 'BE', 'DEU': 'DE', 'FRA': 'FR', 'ESP': 'ES', 'PRT': 'PT', 'ITA': 'IT', 'GRC': 'GR', 'TUR': 'TR',
         'EGY': 'EG', 'AUT': 'AT', 'CHE': 'CH', 'GBR': 'GB', 'LUX': 'LU', 'DNK': 'DK', 'CZE': 'CZ', 'HRV': 'HR', 'CYP': 'CY'}
