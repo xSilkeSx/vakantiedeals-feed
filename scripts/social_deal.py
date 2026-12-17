@@ -95,14 +95,14 @@ def hashtag(woord):
     return ''.join(c for c in w if c.isalnum() and not unicodedata.combining(c))
 
 
-# Openingszinnen: elke dag een andere (op volgorde van de datum). {p} = plaats, {d} = dagen, {e} = prijs.
+# Openingszinnen (passen bij elke bestemming, ook stad of bergen): elke dag een andere (op volgorde van de datum). {p} = plaats, {d} = dagen, {e} = prijs.
 OPENINGEN = [
-    'Wie gaat er mee naar {p}? 🌴 {d} dagen voor maar {e} p.p.!',
+    'Wie gaat er mee naar {p}? 🙋 {d} dagen voor maar {e} p.p.!',
     'Dit is je teken om {p} te boeken ✨ {d} dagen voor {e} p.p.',
-    'Zon, zee en {p} voor {e} p.p.? Ja graag! ☀️',
+    '{d} dagen {p} voor {e} p.p.? Ja graag! 🙌',
     'Deze deal naar {p} is te mooi om te laten liggen 😍 {d} dagen voor {e} p.p.',
     'Tag degene met wie je naar {p} gaat 👀 {d} dagen voor {e} p.p.!',
-    'POV: je zit over een paar weken in {p} 🏝️ {d} dagen voor {e} p.p.',
+    'POV: je zit over een paar weken in {p} 😎 {d} dagen voor {e} p.p.',
     '{d} dagen {p} voor {e} p.p. ... wanneer vertrekken we? ✈️',
 ]
 
