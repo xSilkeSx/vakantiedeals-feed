@@ -243,6 +243,25 @@ def vz_groep(d):
     return 'lo'
 
 
+# Silke 18-12: Noord-Macedonië "trekt niet aan" -> nooit meer kiezen
+UITGESLOTEN_LANDEN = {'Noord-Macedonië'}
+# Silke 18-12: "Egypte ook al teveel gehad" -> na een Egypte-deal (ook als extra) zoveel dagen geen Egypte
+LAND_PAUZE = {'Egypte': 10}
+# Silke 18-12: "liever lekker Valencia ofzo": populaire bestemmingen krijgen voorrang
+POPULAIRE_LANDEN = {'Spanje', 'Portugal', 'Italië', 'Griekenland', 'Frankrijk', 'Kroatië', 'Malta', 'Cyprus'}
+
+
+def toegestaan(d, geschiedenis):
+    """Mag dit land nu (nog)? False bij een uitgesloten land of een land dat nog in zijn pauze zit.
+    Wordt ook gebruikt om de al gekozen deals van vandaag na een regelwijziging opnieuw te keuren."""
+    land = land_van(d)
+    if land in UITGESLOTEN_LANDEN:
+        return False
+    dagen = LAND_PAUZE.get(land)
+    return not (dagen and any(land in [g.get('land')] + [e.get('land') for e in g.get('extra') or []]
+                              for g in geschiedenis[:dagen]))
+
+
 def geschikt(d, eerste_vertrek):
     if d.get('eigen') or not d.get('vlucht') or not d.get('foto') or not d.get('link'):
         return False
@@ -251,6 +270,8 @@ def geschikt(d, eerste_vertrek):
         return False
     land = land_van(d)
     if len(land) < 4 or land.lower() == 'hotel':  # rare landnamen uit de feed (codes, 'hotel') overslaan
+        return False
+    if land in UITGESLOTEN_LANDEN:
         return False
     if d.get('vertrek') and d['vertrek'] < eerste_vertrek:
         return False
@@ -294,6 +315,13 @@ def rangorde(deals, vandaag, geschiedenis):
     recente_plaatsen |= {(e.get('land'), e.get('plaats')) for g in geschiedenis[:14] for e in g.get('extra') or []
                          if e.get('plaats')}
     recente_vz = [g.get('vz') for g in geschiedenis[:2]]
+    for land, dagen in LAND_PAUZE.items():  # langere pauze voor landen die al vaak langskwamen
+        if any(land in [g.get('land')] + [e.get('land') for e in g.get('extra') or []] for g in geschiedenis[:dagen]):
+            recente_landen.add(land)
+    try:
+        from maak_story import BEKEND
+    except Exception:
+        BEKEND = set()
 
     def te_mooi(d):
         # veel te goedkoop vergeleken met de rest is meestal een fout in de feed (verkeerde prijs of reisduur)
@@ -312,6 +340,10 @@ def rangorde(deals, vandaag, geschiedenis):
             s += 5
         if zonvakantie(d) and (temperatuur(d, vandaag) or 99) < 23:
             s -= 15                                         # net warm genoeg: liever een warmere bestemming
+        if land_van(d) in POPULAIRE_LANDEN:
+            s += 10                                         # bestemmingen waar mensen zin in hebben
+        if (d.get('plaats') or '').lower().replace('-', ' ') in BEKEND:
+            s += 8                                          # bekende plaats (Valencia, Rhodos, Tenerife, ...)
         if len(recente_vz) == 2 and all(v == vz_groep(d) for v in recente_vz):
             s -= 15                                         # afwisseling: niet drie dagen dezelfde verzorging
         return s
@@ -511,10 +543,21 @@ def main():
     # Al (gecontroleerde) deals gekozen vandaag? Dan blijven ze de hele dag staan, ook als ze bij een extra run
     # niet meer in deals.json zitten (die bewaart maar een deel van elke feed). Silke 17-12: na een extra run
     # waren deal 2 en 3 ineens anders, en ze wil de deals van de ochtend houden.
+    eerder = geschiedenis[1:] if geschiedenis and geschiedenis[0].get('datum') == vandaag.isoformat() else geschiedenis
+    if (oud.get('datum') == vandaag.isoformat() and oud.get('deal', {}).get('prijs_gecontroleerd')
+            and not toegestaan(oud['deal'], eerder)):
+        # Silke 18-12 ("graag vandaag al aanpassen"): past de deal van vandaag niet meer bij de regels
+        # (uitgesloten land of land in pauze), dan kiezen we vandaag opnieuw
+        print(f"Deal van vandaag past niet meer bij de regels: {oud['deal']['titel']} ({oud['deal']['land']})")
+        oud = dict(oud, datum=None)
     if oud.get('datum') == vandaag.isoformat() and oud.get('deal', {}).get('prijs_gecontroleerd'):
         print(f"Deal van de dag stond al: {oud['deal']['titel']}")
         # alleen als er extra deals ontbreken, zoeken we ze erbij
         extra = [e for e in oud.get('extra') or [] if e.get('deal', {}).get('prijs_gecontroleerd')]
+        if not all(toegestaan(e['deal'], eerder) for e in extra):
+            # een extra deal past niet meer bij de regels: die eruit; de rest blijft op zijn plek
+            extra = [e for e in extra if toegestaan(e['deal'], eerder)]
+            wis_beelden(vandaag, (2, 3))
         if len(extra) < AANTAL - 1:
             al = [oud['deal']] + [e['deal'] for e in extra]
             gekozen, logboek = kies_gecontroleerd(rangorde(deals, vandaag, geschiedenis[1:]),
