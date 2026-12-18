@@ -3,16 +3,16 @@
  "dagen": [
   {
    "datum": "2026-12-18",
-   "titel": "Izgrev Spa & Aquapark",
-   "plaats": "Struga",
-   "land": "Noord-Macedonië",
-   "prijs": 504,
-   "dagen": 8,
+   "titel": "Radisson Blu Krakow",
+   "plaats": "Krakau",
+   "land": "Polen",
+   "prijs": 179,
+   "dagen": 4,
    "sterren": 5,
-   "verzorging": "Logies en ontbijt",
-   "vertrek": "2027-05-23",
-   "vanaf": false,
-   "foto": "https://images.ctfassets.net/g8yn6gjj7q12/9f11d2eb-bde3-480d-ba8e-869a693f4b3e/44017ccb7d0ec4e707b6562e34757a0f/001.jpg?w=1600&fm=jpg&q=80",
+   "verzorging": "Logies",
+   "vertrek": null,
+   "vanaf": true,
+   "foto": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/CAQ4ZOW7EH7RR3WQQS3TUTHN8ULWBSCAJ8UXFS1M.jpg",
    "extra": 2
   },
   {

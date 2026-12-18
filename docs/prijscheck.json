@@ -1,25 +1,11 @@
 {
  "datum": "2026-12-18",
- "gekozen": "Izgrev Spa & Aquapark",
+ "gekozen": "Radisson Blu Krakow",
  "extra": [
-  "Le Meridien Dahab",
+  "Kyriad Chambéry Centre - Curial",
   "Austria Trend Hotel Europa Graz"
  ],
  "controles": [
-  {
-   "status": "anders",
-   "url": "https://www.prijsvrij.nl/vakanties/egypte/rode-zee/hurghada/bellagio-beach-resort-and-spa",
-   "prijzen_op_site": [
-    5020,
-    5000,
-    481
-   ],
-   "titel": "Bellagio Beach Resort and Spa",
-   "aanbieder": "Prijsvrij",
-   "feedprijs": 450,
-   "vertrek": "2027-12-02",
-   "dagen": 9
-  },
   {
    "status": "anders",
    "url": "https://www.prijsvrij.nl/vakanties/mexico/yucatan/playa-del-carmen/bluebay-grand-esmeralda",
@@ -34,14 +20,15 @@
   },
   {
    "status": "anders",
-   "url": "https://www.vakantiediscounter.nl/georgie/zugdidis_raioni/tbilisi/gino_seaside_tbilisi_trademark_collection_by_wyndham?departuredate=2027-09-30&room=2_0_0&transporttype=VL&departureairport=AMS&boardingtype=LO&trip_duration=8",
-   "prijzen_op_site": [],
-   "begin_pagina": "www.vakantiediscounter.nl Beveiliging wordt geverifieerd Deze website gebruikt een beveiligingsservice om zich te beschermen tegen schadelijke bots. Deze pagina wordt weergegeven terwijl de website co",
-   "titel": "Gino Seaside Tbilisi Trademark Collection By",
-   "aanbieder": "de VakantieDiscounter",
-   "feedprijs": 549,
-   "vertrek": "2027-09-30",
-   "dagen": 8
+   "url": "https://www.d-reizen.nl/vakantie/mexico/yucatan/playa-del-carmen/soul-beach-luxury-boutique-hotel-en-spa",
+   "prijzen_op_site": [
+    896
+   ],
+   "titel": "Soul Beach Luxury Boutique",
+   "aanbieder": "D-reizen",
+   "feedprijs": 866,
+   "vertrek": "2027-09-14",
+   "dagen": 9
   },
   {
    "status": "weg",
@@ -54,71 +41,50 @@
   },
   {
    "status": "anders",
-   "url": "https://www.prijsvrij.nl/vakanties/egypte/rode-zee/sharm-el-sheikh/amwaj-oyoun-resort-en-spa",
+   "url": "https://www.prijsvrij.nl/vakanties/turkije/turkse-riviera/alanya/xoria-deluxe",
    "prijzen_op_site": [
-    432
+    398
    ],
-   "titel": "Amwaj Oyoun Resort en Spa",
+   "titel": "Xoria Deluxe",
    "aanbieder": "Prijsvrij",
-   "feedprijs": 422,
-   "vertrek": "2027-02-10",
-   "dagen": 8
+   "feedprijs": 357,
+   "vertrek": "2027-05-03",
+   "dagen": 10
+  },
+  {
+   "status": "ok",
+   "url": "https://www.prijsvrij.nl/vakanties/polen/krakau/krakau/radisson-blu-krakow",
+   "prijs_op_site": 179,
+   "vanaf_site": true,
+   "foto_site": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/CAQ4ZOW7EH7RR3WQQS3TUTHN8ULWBSCAJ8UXFS1M.jpg",
+   "titel": "Radisson Blu Krakow",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 223,
+   "vertrek": "2027-01-11",
+   "dagen": 4
   },
   {
    "status": "anders",
-   "url": "https://www.prijsvrij.nl/vakanties/egypte/rode-zee/sharm-el-sheikh/xperience-kiroseiz-parkland",
-   "prijzen_op_site": [
-    456
-   ],
-   "titel": "Xperience Kiroseiz Parkland",
-   "aanbieder": "Prijsvrij",
-   "feedprijs": 429,
-   "vertrek": "2027-03-03",
-   "dagen": 8
-  },
-  {
-   "status": "anders",
-   "url": "https://www.d-reizen.nl/vakantie/mexico/yucatan/playa-del-carmen/soul-beach-luxury-boutique-hotel-en-spa",
-   "prijzen_op_site": [
-    896
-   ],
-   "titel": "Soul Beach Luxury Boutique",
-   "aanbieder": "D-reizen",
-   "feedprijs": 866,
-   "vertrek": "2027-09-14",
+   "url": "https://www.vakantiediscounter.nl/verenigde_arabische_emiraten/dubai/dubai/concorde_creek_view_hotel?departuredate=2027-01-03&room=2_0_0&transporttype=VL&departureairport=EIN&boardingtype=LG&trip_duration=9",
+   "prijzen_op_site": [],
+   "begin_pagina": "Sorry, you have been blocked You are unable to access vakantiediscounter.nl Why have I been blocked? This website is using a security service to protect itself from online attacks. The action you just",
+   "titel": "Concorde Creek View Hotel",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 859,
+   "vertrek": "2027-01-03",
    "dagen": 9
   },
   {
-   "status": "ok",
-   "url": "https://www.corendon.nl/macedonie/meer-van-ohrid/struga/izgrev-spa-aquapark#4136.OHIZG.AMSOHD.230527.7.DZ-F..",
-   "prijs_op_site": 504,
-   "foto_site": "https://images.ctfassets.net/g8yn6gjj7q12/9f11d2eb-bde3-480d-ba8e-869a693f4b3e/44017ccb7d0ec4e707b6562e34757a0f/001.jpg?w=1600&fm=jpg&q=80",
-   "titel": "Izgrev Spa & Aquapark",
-   "aanbieder": "Corendon",
-   "feedprijs": 504,
-   "vertrek": "2027-05-23",
-   "dagen": 8
-  },
-  {
-   "status": "ok",
-   "url": "https://www.prijsvrij.nl/vakanties/egypte/rode-zee/dahab/le-meridien-dahab",
-   "prijs_op_site": 454,
-   "vanaf_site": true,
-   "foto_site": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/5DLGTR01R23RQ754ACYK6KLULXP7PHL4KIU52AK4.jpg",
-   "titel": "Le Meridien Dahab",
+   "status": "anders",
+   "url": "https://www.prijsvrij.nl/vakanties/cyprus/larnaca/ayia-napa/atlantica-aeneas-resort",
+   "prijzen_op_site": [
+    509
+   ],
+   "titel": "Atlantica Aeneas Resort",
    "aanbieder": "Prijsvrij",
-   "feedprijs": 461,
-   "vertrek": "2027-03-03",
+   "feedprijs": 496,
+   "vertrek": "2027-04-08",
    "dagen": 8
-  },
-  {
-   "status": "overgeslagen",
-   "url": "https://reisknaller.nl/vakantie/united-kingdom/londen-surround-area/londen/tower-suites",
-   "titel": "Tower Suites",
-   "aanbieder": "Reisknaller",
-   "feedprijs": 265,
-   "vertrek": "2027-01-06",
-   "dagen": 5
   },
   {
    "status": "overgeslagen",
@@ -143,30 +109,88 @@
   },
   {
    "status": "anders",
-   "url": "https://www.vakantiediscounter.nl/bulgarije/burgas/sunny_beach/hotel_calypso_sunny_beach?departuredate=2027-06-02&room=2_0_0&transporttype=VL&departureairport=LIL&boardingtype=AI&trip_duration=8",
-   "prijzen_op_site": [],
-   "begin_pagina": "Sorry, you have been blocked You are unable to access vakantiediscounter.nl Why have I been blocked? This website is using a security service to protect itself from online attacks. The action you just",
-   "titel": "Hotel Calypso Sunny Beach",
-   "aanbieder": "de VakantieDiscounter",
-   "feedprijs": 309,
-   "vertrek": "2027-06-02",
+   "url": "https://www.prijsvrij.nl/vakanties/turkije/lycische-kust/marmaris/club-viva",
+   "prijzen_op_site": [
+    400
+   ],
+   "titel": "Club Viva",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 335,
+   "vertrek": "2027-09-17",
+   "dagen": 8
+  },
+  {
+   "status": "ok",
+   "url": "https://www.prijsvrij.nl/vakanties/frankrijk/franse-alpen/chambery/kyriad-chambery-centre-curial",
+   "prijs_op_site": 346,
+   "vanaf_site": true,
+   "foto_site": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/AIEGS4KX2NMCRROFWRG4J7KT51OVGSJ0QZZZQG2O.jpg",
+   "titel": "Kyriad Chambéry Centre - Curial",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 425,
+   "vertrek": "2027-03-08",
    "dagen": 8
   },
   {
    "status": "anders",
-   "url": "https://www.vakantiediscounter.nl/tunesie/mahdia/hiboun/thalassa_mahdia?departuredate=2027-10-02&room=2_0_0&transporttype=VL&departureairport=BRU&boardingtype=AI&trip_duration=8",
+   "url": "https://www.prijsvrij.nl/vakanties/verenigde-arabische-emiraten/dubai/dubai/hilton-dubai-palm-jumeirah",
+   "prijzen_op_site": [
+    902
+   ],
+   "titel": "Hilton Dubai Palm Jumeirah",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 876,
+   "vertrek": "2027-08-31",
+   "dagen": 8
+  },
+  {
+   "status": "anders",
+   "url": "https://www.vakantiediscounter.nl/bulgarije/burgas/sunny_beach/hotel_ivana_palace?departuredate=2027-07-07&room=2_0_0&transporttype=VL&departureairport=LIL&boardingtype=LO&trip_duration=8",
    "prijzen_op_site": [],
    "begin_pagina": "Sorry, you have been blocked You are unable to access vakantiediscounter.nl Why have I been blocked? This website is using a security service to protect itself from online attacks. The action you just",
-   "titel": "Thalassa Mahdia",
+   "titel": "Hotel Ivana Palace",
    "aanbieder": "de VakantieDiscounter",
-   "feedprijs": 419,
-   "vertrek": "2027-10-02",
+   "feedprijs": 329,
+   "vertrek": "2027-07-07",
+   "dagen": 8
+  },
+  {
+   "status": "anders",
+   "url": "https://www.vakantiediscounter.nl/tunesie/medenine/midoun/hotel_golf_beach_spa?departuredate=2027-10-05&room=2_0_0&transporttype=VL&departureairport=BRU&boardingtype=AI&trip_duration=8",
+   "prijzen_op_site": [],
+   "begin_pagina": "Sorry, you have been blocked You are unable to access vakantiediscounter.nl Why have I been blocked? This website is using a security service to protect itself from online attacks. The action you just",
+   "titel": "Hotel Golf Beach & Spa",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 429,
+   "vertrek": "2027-10-05",
+   "dagen": 8
+  },
+  {
+   "status": "anders",
+   "url": "https://www.vakantiediscounter.nl/verenigde_arabische_emiraten/dubai/dubai/first_central_hotel_suites?departuredate=2027-02-20&room=2_0_0&transporttype=VL&departureairport=CGN&boardingtype=LO&trip_duration=7",
+   "prijzen_op_site": [],
+   "begin_pagina": "Sorry, you have been blocked You are unable to access vakantiediscounter.nl Why have I been blocked? This website is using a security service to protect itself from online attacks. The action you just",
+   "titel": "First Central Hotel Suites",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 618,
+   "vertrek": "2027-02-20",
+   "dagen": 7
+  },
+  {
+   "status": "anders",
+   "url": "https://www.vakantiediscounter.nl/verenigde_arabische_emiraten/ras_al_khaimah/ras_al_khaimah/hampton_by_hilton_marjan_island?departuredate=2027-02-28&room=2_0_0&transporttype=VL&departureairport=DUS&boardingtype=LO&trip_duration=8",
+   "prijzen_op_site": [],
+   "begin_pagina": "Sorry, you have been blocked You are unable to access vakantiediscounter.nl Why have I been blocked? This website is using a security service to protect itself from online attacks. The action you just",
+   "titel": "Hampton by Hilton Marjan Island",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 762,
+   "vertrek": "2027-02-28",
    "dagen": 8
   },
   {
    "status": "ok",
    "url": "https://www.prijsvrij.nl/vakanties/oostenrijk/stiermarken/graz/austria-trend-hotel-europa-graz",
-   "prijs_op_site": 379,
+   "prijs_op_site": 376,
    "vanaf_site": true,
    "foto_site": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/IPCO5HLDP119639BPC4VBYW6YAFGMUXDP5L8EZWB.jpg",
    "titel": "Austria Trend Hotel Europa Graz",
