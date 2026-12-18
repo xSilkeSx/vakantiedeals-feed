@@ -1,7 +1,7 @@
 {
- "bijgewerkt": "2026-12-17T23:14:47+01:00",
+ "bijgewerkt": "2026-12-18T06:08:55+01:00",
  "tot": "2026-12-24",
- "aantal": 22,
+ "aantal": 26,
  "deals": [
   {
    "titel": "Kerstmarkt Reims",
@@ -19,30 +19,6 @@
    "luchthaven": "",
    "foto": "https://api.favotrip.nl/uploads/images/1794700119999-8dj39y.jpg",
    "link": "https://www.favotrip.nl/packages/kerstmarkten/kerstmarkt-reims?q=1120&ref=vakantiedealsvoorjou",
-   "aanbieder": "Favotrip",
-   "themas": [
-    "kerstmarkt",
-    "stedentrip",
-    "weekendjeweg"
-   ],
-   "label": "Kerstmarkt"
-  },
-  {
-   "titel": "Kerstmarkt Lille",
-   "hotel": "",
-   "plaats": "Lille",
-   "land": "Frankrijk",
-   "prijs": 69,
-   "oud": null,
-   "korting": null,
-   "sterren": null,
-   "dagen": null,
-   "vertrek": null,
-   "verzorging": "",
-   "vlucht": false,
-   "luchthaven": "",
-   "foto": "https://api.favotrip.nl/uploads/images/1794604198071-abx5jp.jpg",
-   "link": "https://www.favotrip.nl/packages/kerstmarkten/kerstmarkt-lille?q=1022&ref=vakantiedealsvoorjou",
    "aanbieder": "Favotrip",
    "themas": [
     "kerstmarkt",
@@ -436,6 +412,78 @@
    "eenheid": ""
   },
   {
+   "titel": "Hotel NH Maastricht",
+   "hotel": "",
+   "plaats": "Maastricht",
+   "land": "Nederland",
+   "prijs": 107,
+   "oud": null,
+   "korting": null,
+   "sterren": 4,
+   "dagen": null,
+   "vertrek": null,
+   "verzorging": "",
+   "vlucht": false,
+   "luchthaven": "",
+   "foto": "https://d37edykxywilfy.cloudfront.net/mirage/258740?fit=crop-50-50&h=1080&q=85&w=1920&s=ae57588bdc31fddf9df49e2b710fa674",
+   "link": "https://www.weekendjeweg.nl/ttr/?tt=37456_2253638_466779_productfeed&r=https%3A%2F%2Fwww.weekendjeweg.nl%2F445579%2Fkerstsfeer-winterpret-in-maastricht-ontdek-de-magische-kerstmarkt-op-het-vrijthof-incl-ontbijt-ns-treinretour",
+   "aanbieder": "Weekendjeweg",
+   "themas": [
+    "kerstmarkt",
+    "weekendjeweg"
+   ],
+   "label": "Kerstmarkt",
+   "eenheid": ""
+  },
+  {
+   "titel": "Wyndham Garden Berlin Mitte",
+   "hotel": "",
+   "plaats": "Berlijn",
+   "land": "Duitsland",
+   "prijs": 114,
+   "oud": null,
+   "korting": null,
+   "sterren": 4,
+   "dagen": null,
+   "vertrek": null,
+   "verzorging": "",
+   "vlucht": false,
+   "luchthaven": "",
+   "foto": "https://d37edykxywilfy.cloudfront.net/mirage/334854?fit=crop-50-50&h=1080&q=85&w=1920&s=a2b8ac71f12f620c2d5856712a557677",
+   "link": "https://www.weekendjeweg.nl/ttr/?tt=37456_2253638_466779_productfeed&r=https%3A%2F%2Fwww.weekendjeweg.nl%2F440938%2Fbeleef-de-kerstmagie-in-berlijn-luxe-4-hotel-vlak-bij-het-centrum-incl-dagelijks-ontbijt-snelle-ov-verbinding",
+   "aanbieder": "Weekendjeweg",
+   "themas": [
+    "kerstmarkt",
+    "weekendjeweg"
+   ],
+   "label": "Kerstmarkt",
+   "eenheid": ""
+  },
+  {
+   "titel": "Wyndham Garden Lahnstein Koblenz",
+   "hotel": "",
+   "plaats": "Koblenz",
+   "land": "Duitsland",
+   "prijs": 119,
+   "oud": null,
+   "korting": 12,
+   "sterren": 4,
+   "dagen": null,
+   "vertrek": null,
+   "verzorging": "",
+   "vlucht": false,
+   "luchthaven": "",
+   "foto": "https://d37edykxywilfy.cloudfront.net/mirage/4893?fit=crop-49-66&h=1080&q=85&w=1920&s=b08b3722a96436c086395448b831d6fa",
+   "link": "https://www.weekendjeweg.nl/ttr/?tt=37456_2253638_466779_productfeed&r=https%3A%2F%2Fwww.weekendjeweg.nl%2F129754%2Fkerstmarkt-koblenz-genieten-van-een-magisch-winterparadijs-aan-de-rijn-incl-ontbijt-en-diner",
+   "aanbieder": "Weekendjeweg",
+   "themas": [
+    "kerstmarkt",
+    "weekendjeweg"
+   ],
+   "label": "Kerstmarkt",
+   "eenheid": ""
+  },
+  {
    "titel": "Vienna House Easy by Wyndham Trier",
    "hotel": "",
    "plaats": "Trier",
@@ -460,11 +508,11 @@
    "eenheid": ""
   },
   {
-   "titel": "Hotel Busche am Dom",
+   "titel": "Moxy Edinburgh Fountainbridge",
    "hotel": "",
-   "plaats": "MUNSTER",
-   "land": "Duitsland",
-   "prijs": 159,
+   "plaats": "Edinburgh",
+   "land": "Verenigd Koninkrijk",
+   "prijs": 229,
    "oud": null,
    "korting": null,
    "sterren": 4,
@@ -473,32 +521,8 @@
    "verzorging": "",
    "vlucht": false,
    "luchthaven": "",
-   "foto": "https://d37edykxywilfy.cloudfront.net/mirage/85668?fit=crop-50-50&h=1080&q=85&w=1920&s=bb946ec70f0531b3877d2a780dcbebe4",
-   "link": "https://www.weekendjeweg.nl/ttr/?tt=37456_2253638_466779_productfeed&r=https%3A%2F%2Fwww.weekendjeweg.nl%2F542915%2Ftoplocatie-beleef-de-ultieme-kerstmagie-kerstshoppen-in-munster-vanuit-een-luxe-4-hotel-hartje-centrum",
-   "aanbieder": "Weekendjeweg",
-   "themas": [
-    "kerstmarkt",
-    "weekendjeweg"
-   ],
-   "label": "Kerstmarkt",
-   "eenheid": ""
-  },
-  {
-   "titel": "Hotel-Restaurant Les Jumeaux",
-   "hotel": "",
-   "plaats": "Gulpen",
-   "land": "Nederland",
-   "prijs": 175,
-   "oud": null,
-   "korting": 1,
-   "sterren": 3,
-   "dagen": null,
-   "vertrek": null,
-   "verzorging": "",
-   "vlucht": false,
-   "luchthaven": "",
-   "foto": "https://d37edykxywilfy.cloudfront.net/mirage/335295?fit=crop-45-71&h=1080&q=85&w=1920&s=6691e26becd38d7ee757a3287f514ff2",
-   "link": "https://www.weekendjeweg.nl/ttr/?tt=37456_2253638_466779_productfeed&r=https%3A%2F%2Fwww.weekendjeweg.nl%2F542120%2Fmagische-kerstmarkt-in-de-gemeentegrot-van-valkenburg-3-dagen-in-een-sfeervol-hotel-incl-tickets-kerstmarkt-ontbijt-diner-warme-chocomelk-bij-aankomst-en-meer",
+   "foto": "https://d37edykxywilfy.cloudfront.net/mirage/259003?fit=crop-50-50&h=1080&q=85&w=1920&s=90168d77e581922bb29abfd6c3049bcd",
+   "link": "https://www.weekendjeweg.nl/ttr/?tt=37456_2253638_466779_productfeed&r=https%3A%2F%2Fwww.weekendjeweg.nl%2F498163%2Fbeleef-de-betoverende-kerstmarkten-van-het-schotse-edinburgh-in-een-4-hotel-met-rooftopbar-en-prachtig-uitzicht-op-edinburgh-castle-incl-vlucht-en-ontbijt",
    "aanbieder": "Weekendjeweg",
    "themas": [
     "kerstmarkt",
@@ -527,6 +551,79 @@
    "themas": [
     "kerstmarkt",
     "weekendjeweg"
+   ],
+   "label": "Kerstmarkt",
+   "eenheid": ""
+  },
+  {
+   "titel": "Hotel Restaurant Jägerhof",
+   "hotel": "",
+   "plaats": "Kamp-Bornhofen",
+   "land": "Duitsland",
+   "prijs": 279,
+   "oud": null,
+   "korting": null,
+   "sterren": null,
+   "dagen": null,
+   "vertrek": null,
+   "verzorging": "",
+   "vlucht": false,
+   "luchthaven": "",
+   "foto": "https://d37edykxywilfy.cloudfront.net/mirage/14813?fit=crop-60-49&h=1080&q=85&w=1920&s=4e796b88330a0fc446aa88d7f142b42f",
+   "link": "https://www.weekendjeweg.nl/ttr/?tt=37456_2253638_466779_productfeed&r=https%3A%2F%2Fwww.weekendjeweg.nl%2F453808%2Fflashdeal-bezoek-de-kerstmarkten-van-duitsland-koblenz-rudesheim-cochem-obv-all-inclusive-light-verblijf-aan-de-rijn",
+   "aanbieder": "Weekendjeweg",
+   "themas": [
+    "kerstmarkt",
+    "weekendjeweg"
+   ],
+   "label": "Kerstmarkt",
+   "eenheid": ""
+  },
+  {
+   "titel": "Marlin Hotel Stephens Green",
+   "hotel": "",
+   "plaats": "Dublin",
+   "land": "Ierland",
+   "prijs": 399,
+   "oud": null,
+   "korting": null,
+   "sterren": 4,
+   "dagen": null,
+   "vertrek": null,
+   "verzorging": "",
+   "vlucht": false,
+   "luchthaven": "",
+   "foto": "https://d37edykxywilfy.cloudfront.net/mirage/85950?fit=crop-50-50&h=1080&q=85&w=1920&s=c7a52fa2bb48b0f0d7719951535180c7",
+   "link": "https://www.weekendjeweg.nl/ttr/?tt=37456_2253638_466779_productfeed&r=https%3A%2F%2Fwww.weekendjeweg.nl%2F442081%2Fbeleef-een-magische-kerst-vanuit-je-4-hotel-in-het-hart-van-het-bruisende-dublin-incl-vlucht",
+   "aanbieder": "Weekendjeweg",
+   "themas": [
+    "kerstmarkt",
+    "weekendjeweg"
+   ],
+   "label": "Kerstmarkt",
+   "eenheid": ""
+  },
+  {
+   "titel": "Hotel Ilunion Alcora Sevilla",
+   "hotel": "",
+   "plaats": "Sevilla",
+   "land": "Spanje",
+   "prijs": 599,
+   "oud": null,
+   "korting": null,
+   "sterren": 4,
+   "dagen": null,
+   "vertrek": null,
+   "verzorging": "",
+   "vlucht": false,
+   "luchthaven": "",
+   "foto": "https://d37edykxywilfy.cloudfront.net/mirage/267079?fit=crop-50-50&h=1080&q=85&w=1920&s=66fff3104c55188720dd436a335a2868",
+   "link": "https://www.weekendjeweg.nl/ttr/?tt=37456_2253638_466779_productfeed&r=https%3A%2F%2Fwww.weekendjeweg.nl%2F459344%2Fmerry-christmas-in-sevilla-ervaar-samen-de-kerstmagie-van-het-prachtige-sevilla-en-bezoek-de-betoverende-kerstmarkten-vanuit-een-4-hotel-incl-vlucht-en-ontbijt",
+   "aanbieder": "Weekendjeweg",
+   "themas": [
+    "kerstmarkt",
+    "weekendjeweg",
+    "zonvakantie"
    ],
    "label": "Kerstmarkt",
    "eenheid": ""

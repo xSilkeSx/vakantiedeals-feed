@@ -1,6 +1,20 @@
 {
- "aantal": 9,
+ "aantal": 10,
  "dagen": [
+  {
+   "datum": "2026-12-18",
+   "titel": "Izgrev Spa & Aquapark",
+   "plaats": "Struga",
+   "land": "Noord-Macedonië",
+   "prijs": 504,
+   "dagen": 8,
+   "sterren": 5,
+   "verzorging": "Logies en ontbijt",
+   "vertrek": "2027-05-23",
+   "vanaf": false,
+   "foto": "https://images.ctfassets.net/g8yn6gjj7q12/9f11d2eb-bde3-480d-ba8e-869a693f4b3e/44017ccb7d0ec4e707b6562e34757a0f/001.jpg?w=1600&fm=jpg&q=80",
+   "extra": 2
+  },
   {
    "datum": "2026-12-17",
    "titel": "Best Semiramis",

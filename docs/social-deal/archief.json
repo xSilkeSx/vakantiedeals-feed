@@ -1,6 +1,19 @@
 {
- "aantal": 1,
+ "aantal": 2,
  "dagen": [
+  {
+   "datum": "2026-12-18",
+   "titel": "Green Nature Resort & Spa",
+   "plaats": "Marmaris-Centrum",
+   "land": "Turkije",
+   "prijs": 509,
+   "dagen": 8,
+   "sterren": 5,
+   "verzorging": "All inclusive",
+   "vertrek": "2027-05-05",
+   "vanaf": false,
+   "foto": "https://images.ctfassets.net/g8yn6gjj7q12/4e0058f9-0121-4ed4-8f17-87db3fa00a1f/41a7051dddbefad94b37f5c6d53efc7a/001.jpg?w=1600&fm=jpg&q=80"
+  },
   {
    "datum": "2026-12-17",
    "titel": "True Beach Resort",

@@ -1,110 +1,129 @@
 {
- "datum": "2026-12-17",
- "datum_tekst": "donderdag 17 december",
- "bijgewerkt": "2026-12-17T05:03+00:00",
+ "datum": "2026-12-18",
+ "datum_tekst": "vrijdag 18 december",
+ "bijgewerkt": "2026-12-18T05:01+00:00",
  "deal": {
-  "titel": "Best Semiramis",
+  "titel": "Izgrev Spa & Aquapark",
   "hotel": "",
-  "land": "Spanje",
-  "plaats": "Puerto De La Cruz",
+  "land": "Noord-Macedonië",
+  "plaats": "Struga",
   "sterren": 5,
   "dagen": 8,
-  "vertrek": null,
-  "verzorging": "Logies",
+  "vertrek": "2027-05-23",
+  "verzorging": "Logies en ontbijt",
   "vlucht": true,
   "luchthaven": "Amsterdam",
-  "prijs": 358,
+  "prijs": 504,
   "oud": null,
   "korting": null,
   "themas": [
-   "zonvakantie",
    "luxe"
   ],
-  "foto": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/GHLFT5FCE7VMRP4OIOJP0WI4ELS5R922S6I9UREO.jpg",
-  "link": "https://ds1.nl/c/?si=2916&li=1483032&wi=396378&pid=864a0952c24f95f9a7bf9f8f69eb903b&dl=vakanties%2Fcanarische-eilanden%2Ftenerife%2Fpuerto-de-la-cruz%2Fbest-semiramis&ws=productfeed",
-  "aanbieder": "Prijsvrij",
-  "prijs_gecontroleerd": "2026-12-17T05:02+00:00",
-  "vanaf": true,
-  "feedfoto": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/GHLFT5FCE7VMRP4OIOJP0WI4ELS5R922S6I9UREO.jpg"
+  "foto": "https://images.ctfassets.net/g8yn6gjj7q12/9f11d2eb-bde3-480d-ba8e-869a693f4b3e/44017ccb7d0ec4e707b6562e34757a0f/001.jpg?w=1600&fm=jpg&q=80",
+  "link": "https://referral.corendon.nl/c?c=38108&m=2315769&a=466779&r=&u=https%3A%2F%2Fwww.corendon.nl%2Fmacedonie%2Fmeer-van-ohrid%2Fstruga%2Fizgrev-spa-aquapark%234136.OHIZG.AMSOHD.230527.7.DZ-F..",
+  "aanbieder": "Corendon",
+  "prijs_gecontroleerd": "2026-12-18T05:00+00:00",
+  "feedfoto": "https://images.corendonresources.com/L1E4136A2W0H0.jpg?v=220624132627"
  },
  "teksten": {
-  "waarom": "Dit is de beste deal van vandaag: 45% goedkoper dan vergelijkbare reizen!",
-  "accommodatie": "Best Semiramis is een 5-sterrenaccommodatie in Puerto De La Cruz, Spanje. Je verblijft hier 8 dagen. Je verblijft op basis van logies, dus zonder maaltijden. Zo ben je helemaal vrij om te eten waar en wanneer je wilt.",
+  "waarom": "Dit is de beste deal van vandaag!",
+  "accommodatie": "Izgrev Spa & Aquapark is een 5-sterrenaccommodatie in Struga, Noord-Macedonië. Je verblijft hier 8 dagen met vertrek op 23 mei 2027. Je verblijft op basis van logies en ontbijt, zodat je elke dag goed begint. Lunch en diner kies je zelf, in het hotel of in een van de restaurantjes in de buurt.",
   "vervoer": "De vluchten zijn bij de prijs inbegrepen. Je vertrekt vanaf Amsterdam. Of de transfer van het vliegveld naar je accommodatie erbij zit, verschilt per reis: dat zie je bij het boeken. Anders kun je die vaak als extra bijboeken, of een taxi of het openbaar vervoer nemen.",
-  "bestemming": "Spanje heeft voor iedereen iets: zonnige stranden, levendige boulevards, tapasbars en mooie oude stadjes. In Puerto De La Cruz geniet je van veel zonuren en een relaxte sfeer. Overdag naar het strand of het zwembad, 's avonds lekker laat uit eten, zoals de Spanjaarden dat doen.",
-  "boeken": "Wil je meer weten over deze aanbieding of ben je benieuwd naar de foto's van de accommodatie? Klik dan op de knop hieronder om naar de website van Prijsvrij te gaan. Let op: prijzen en beschikbaarheid kunnen snel veranderen."
+  "bestemming": "Noord-Macedonië is een heerlijke bestemming om er even helemaal tussenuit te gaan. In Struga kun je genieten van de omgeving, de lokale keuken en natuurlijk van een welverdiende vakantie.",
+  "boeken": "Wil je meer weten over deze aanbieding of ben je benieuwd naar de foto's van de accommodatie? Klik dan op de knop hieronder om naar de website van Corendon te gaan. Let op: prijzen en beschikbaarheid kunnen snel veranderen."
  },
  "extra": [
   {
    "deal": {
-    "titel": "Maistra Vestar Mobile Homes",
+    "titel": "Le Meridien Dahab",
     "hotel": "",
-    "land": "Kroatië",
-    "plaats": "Rovinj",
+    "land": "Egypte",
+    "plaats": "Dahab",
     "sterren": 5,
     "dagen": 8,
     "vertrek": null,
-    "verzorging": "Logies",
+    "verzorging": "Logies en ontbijt",
     "vlucht": true,
-    "luchthaven": "Charleroi",
-    "prijs": 281,
+    "luchthaven": "Amsterdam",
+    "prijs": 454,
     "oud": null,
     "korting": null,
     "themas": [
      "zonvakantie",
      "luxe"
     ],
-    "foto": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/Q51IMOMQLHM7IV99P5KNSBQCW2T4NAZS2VM1KG92.jpg",
-    "link": "https://ds1.nl/c/?si=2916&li=1483032&wi=396378&pid=33f336d8e6d516e045146947e913006a&dl=vakanties%2Fkroatie%2Fistrie%2Frovinj%2Fmaistra-vestar-mobile-homes&ws=productfeed",
+    "foto": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/5DLGTR01R23RQ754ACYK6KLULXP7PHL4KIU52AK4.jpg",
+    "link": "https://ds1.nl/c/?si=2916&li=1483032&wi=396378&pid=5432931681464cdc455a117e2f1ef603&dl=vakanties%2Fegypte%2Frode-zee%2Fdahab%2Fle-meridien-dahab&ws=productfeed",
     "aanbieder": "Prijsvrij",
-    "prijs_gecontroleerd": "2026-12-17T05:03+00:00",
+    "prijs_gecontroleerd": "2026-12-18T05:00+00:00",
     "vanaf": true,
-    "feedfoto": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/Q51IMOMQLHM7IV99P5KNSBQCW2T4NAZS2VM1KG92.jpg"
+    "feedfoto": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/5DLGTR01R23RQ754ACYK6KLULXP7PHL4KIU52AK4.jpg"
    },
    "teksten": {
-    "waarom": "Ook een topdeal van vandaag!",
-    "accommodatie": "Maistra Vestar Mobile Homes is een 5-sterrenaccommodatie in Rovinj, Kroatië. Je verblijft hier 8 dagen. Je verblijft op basis van logies, dus zonder maaltijden. Zo ben je helemaal vrij om te eten waar en wanneer je wilt.",
-    "vervoer": "De vluchten zijn bij de prijs inbegrepen. Je vertrekt vanaf Charleroi. Of de transfer van het vliegveld naar je accommodatie erbij zit, verschilt per reis: dat zie je bij het boeken. Anders kun je die vaak als extra bijboeken, of een taxi of het openbaar vervoer nemen.",
-    "bestemming": "Kroatië heeft een prachtige kust met honderden eilanden, helder water en historische steden. Rond Rovinj geniet je van de zon, verse vis en de mooie Adriatische Zee.",
+    "waarom": "Ook een topdeal van vandaag: 32% goedkoper dan vergelijkbare reizen!",
+    "accommodatie": "Le Meridien Dahab is een 5-sterrenaccommodatie in Dahab, Egypte. Je verblijft hier 8 dagen. Je verblijft op basis van logies en ontbijt, zodat je elke dag goed begint. Lunch en diner kies je zelf, in het hotel of in een van de restaurantjes in de buurt.",
+    "vervoer": "De vluchten zijn bij de prijs inbegrepen. Je vertrekt vanaf Amsterdam. Of de transfer van het vliegveld naar je accommodatie erbij zit, verschilt per reis: dat zie je bij het boeken. Anders kun je die vaak als extra bijboeken, of een taxi of het openbaar vervoer nemen.",
+    "bestemming": "Egypte is in de winter een topbestemming: ook dan is het lekker warm. Langs de Rode Zee vind je prachtige koraalriffen om te snorkelen en te duiken. Vanuit Dahab kun je ook een excursie maken naar de piramides of de tempels van Luxor.",
     "boeken": "Wil je meer weten over deze aanbieding of ben je benieuwd naar de foto's van de accommodatie? Klik dan op de knop hieronder om naar de website van Prijsvrij te gaan. Let op: prijzen en beschikbaarheid kunnen snel veranderen."
    }
   },
   {
    "deal": {
-    "titel": "Grand Hotel Beau Rivage Interlaken",
+    "titel": "Austria Trend Hotel Europa Graz",
     "hotel": "",
-    "land": "Zwitserland",
-    "plaats": "Interlaken",
-    "sterren": 5,
+    "land": "Oostenrijk",
+    "plaats": "Graz",
+    "sterren": 4,
     "dagen": 8,
     "vertrek": null,
-    "verzorging": "Logies en ontbijt",
+    "verzorging": "Logies",
     "vlucht": true,
-    "luchthaven": "Düsseldorf",
-    "prijs": 1030,
+    "luchthaven": "Keulen",
+    "prijs": 379,
     "oud": null,
     "korting": null,
     "themas": [
-     "wintersport",
-     "luxe"
+     "wintersport"
     ],
-    "foto": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/KLBAZCCP5M5B3TC0BGHVXBSCZKEJLPZOFETWT00T.jpg",
-    "link": "https://ds1.nl/c/?si=2916&li=1483032&wi=396378&pid=8060da7f4a20d61019d6cd2f12b2b05f&dl=vakanties%2Fzwitserland%2Fbern%2Finterlaken%2Fgrand-hotel-beau-rivage-interlaken&ws=productfeed",
+    "foto": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/IPCO5HLDP119639BPC4VBYW6YAFGMUXDP5L8EZWB.jpg",
+    "link": "https://ds1.nl/c/?si=2916&li=1483032&wi=396378&pid=126c39a5de6a050b9d03136d748190b8&dl=vakanties%2Foostenrijk%2Fstiermarken%2Fgraz%2Faustria-trend-hotel-europa-graz&ws=productfeed",
     "aanbieder": "Prijsvrij",
-    "prijs_gecontroleerd": "2026-12-17T05:03+00:00",
+    "prijs_gecontroleerd": "2026-12-18T05:01+00:00",
     "vanaf": true,
-    "feedfoto": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/KLBAZCCP5M5B3TC0BGHVXBSCZKEJLPZOFETWT00T.jpg"
+    "feedfoto": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/IPCO5HLDP119639BPC4VBYW6YAFGMUXDP5L8EZWB.jpg"
    },
    "teksten": {
-    "waarom": "Ook een topdeal van vandaag: 57% goedkoper dan vergelijkbare reizen!",
-    "accommodatie": "Grand Hotel Beau Rivage Interlaken is een 5-sterrenaccommodatie in Interlaken, Zwitserland. Je verblijft hier 8 dagen. Je verblijft op basis van logies en ontbijt, zodat je elke dag goed begint. Lunch en diner kies je zelf, in het hotel of in een van de restaurantjes in de buurt.",
-    "vervoer": "De vluchten zijn bij de prijs inbegrepen. Je vertrekt vanaf Düsseldorf. Of de transfer van het vliegveld naar je accommodatie erbij zit, verschilt per reis: dat zie je bij het boeken. Anders kun je die vaak als extra bijboeken, of een taxi of het openbaar vervoer nemen.",
-    "bestemming": "Zwitserland is het land van indrukwekkende bergen, heldere meren en gezellige dorpjes. In Interlaken geniet je van de frisse berglucht en de prachtige natuur.",
+    "waarom": "Ook een topdeal van vandaag: 49% goedkoper dan vergelijkbare reizen!",
+    "accommodatie": "Austria Trend Hotel Europa Graz is een 4-sterrenaccommodatie in Graz, Oostenrijk. Je verblijft hier 8 dagen. Je verblijft op basis van logies, dus zonder maaltijden. Zo ben je helemaal vrij om te eten waar en wanneer je wilt.",
+    "vervoer": "De vluchten zijn bij de prijs inbegrepen. Je vertrekt vanaf Keulen. Of de transfer van het vliegveld naar je accommodatie erbij zit, verschilt per reis: dat zie je bij het boeken. Anders kun je die vaak als extra bijboeken, of een taxi of het openbaar vervoer nemen.",
+    "bestemming": "Oostenrijk is in de winter een paradijs voor wintersporters, met goed onderhouden pistes en gezellige après-ski. In de zomer kun je er prachtig wandelen. Vanuit Graz heb je de bergen letterlijk voor de deur.",
     "boeken": "Wil je meer weten over deze aanbieding of ben je benieuwd naar de foto's van de accommodatie? Klik dan op de knop hieronder om naar de website van Prijsvrij te gaan. Let op: prijzen en beschikbaarheid kunnen snel veranderen."
    }
   }
  ],
  "geschiedenis": [
+  {
+   "datum": "2026-12-18",
+   "titel": "Izgrev Spa & Aquapark",
+   "land": "Noord-Macedonië",
+   "sleutel": "izgrevaquapark",
+   "vz": "lo",
+   "plaats": "Struga",
+   "prijs": 504,
+   "link": "https://referral.corendon.nl/c?c=38108&m=2315769&a=466779&r=&u=https%3A%2F%2Fwww.corendon.nl%2Fmacedonie%2Fmeer-van-ohrid%2Fstruga%2Fizgrev-spa-aquapark%234136.OHIZG.AMSOHD.230527.7.DZ-F..",
+   "extra": [
+    {
+     "sleutel": "lemeridiendahab",
+     "land": "Egypte",
+     "plaats": "Dahab"
+    },
+    {
+     "sleutel": "austriatrendeuropagraz",
+     "land": "Oostenrijk",
+     "plaats": "Graz"
+    }
+   ]
+  },
   {
    "datum": "2026-12-17",
    "titel": "Best Semiramis",
