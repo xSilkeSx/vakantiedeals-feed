@@ -340,6 +340,8 @@ def rangorde(deals, vandaag, geschiedenis):
             s += 5
         if zonvakantie(d) and (temperatuur(d, vandaag) or 99) < 23:
             s -= 15                                         # net warm genoeg: liever een warmere bestemming
+        if zonvakantie(d) and (temperatuur(d, vandaag) or 0) >= 23:
+            s += 20                                         # Silke 18-12: echte zon (bijv. Canarische Eilanden) voorrang
         if land_van(d) in POPULAIRE_LANDEN:
             s += 10                                         # bestemmingen waar mensen zin in hebben
         if (d.get('plaats') or '').lower().replace('-', ' ') in BEKEND:
