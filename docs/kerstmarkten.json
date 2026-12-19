@@ -1,7 +1,7 @@
 {
- "bijgewerkt": "2026-12-19T06:04:02+01:00",
+ "bijgewerkt": "2026-12-19T14:58:44+01:00",
  "tot": "2026-12-24",
- "aantal": 19,
+ "aantal": 18,
  "deals": [
   {
    "titel": "Kerstmarkt Gent",
@@ -379,30 +379,6 @@
    "luchthaven": "",
    "foto": "https://d37edykxywilfy.cloudfront.net/mirage/258883?fit=crop-50-50&h=1080&q=85&w=1920&s=c28b5866ea4f118fb2c8375077678947",
    "link": "https://www.weekendjeweg.nl/ttr/?tt=37456_2253638_466779_productfeed&r=https%3A%2F%2Fwww.weekendjeweg.nl%2F440785%2Fontdek-de-magische-kerstsfeer-van-trier-de-oudste-stad-van-duitsland-incl-4-hotel-ontbijt-en-welkomstdrankje",
-   "aanbieder": "Weekendjeweg",
-   "themas": [
-    "kerstmarkt",
-    "weekendjeweg"
-   ],
-   "label": "Kerstmarkt",
-   "eenheid": ""
-  },
-  {
-   "titel": "Hotel Busche am Dom",
-   "hotel": "",
-   "plaats": "MUNSTER",
-   "land": "Duitsland",
-   "prijs": 159,
-   "oud": null,
-   "korting": null,
-   "sterren": 4,
-   "dagen": null,
-   "vertrek": null,
-   "verzorging": "",
-   "vlucht": false,
-   "luchthaven": "",
-   "foto": "https://d37edykxywilfy.cloudfront.net/mirage/85668?fit=crop-50-50&h=1080&q=85&w=1920&s=bb946ec70f0531b3877d2a780dcbebe4",
-   "link": "https://www.weekendjeweg.nl/ttr/?tt=37456_2253638_466779_productfeed&r=https%3A%2F%2Fwww.weekendjeweg.nl%2F542915%2Ftoplocatie-beleef-de-ultieme-kerstmagie-kerstshoppen-in-munster-vanuit-een-luxe-4-hotel-hartje-centrum",
    "aanbieder": "Weekendjeweg",
    "themas": [
     "kerstmarkt",
