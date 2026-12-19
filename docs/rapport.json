@@ -1,5 +1,5 @@
 {
- "bijgewerkt": "2026-12-19T13:53+00:00",
+ "bijgewerkt": "2026-12-19T14:01+00:00",
  "feeds": [
   {
    "naam": "Prijsvrij",
@@ -1927,7 +1927,7 @@
   {
    "naam": "auto",
    "rijen": 20986,
-   "deals": 629,
+   "deals": 628,
    "kolommen": [
     "product id",
     "name",
@@ -1969,30 +1969,30 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "441903",
-    "name": "CanneBianche Lifestyle",
+    "product id": "471529",
+    "name": "Lanterne Magiche Ortigia",
     "currency": "EUR",
-    "price": "776.00",
-    "description": "Verblijven in een aangename accommodatie in Torre Canne? CanneBianche Lifestyle ",
+    "price": "315.00",
+    "description": "Verblijven in een aangename accommodatie in Siracusa? Lanterne Magiche Ortigia i",
     "producturl": "https://www.d-reizen.nl/opvakantie/index.aspx/?tt=37700_2243911_466779_productfe",
-    "imageurl": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/EM03JB4KP2040K9K09K",
+    "imageurl": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/L5WDZTBCB7UPYIITT7D",
     "categories": "Zonvakantie",
     "accommodationtype": "Hotel",
-    "departuredate": "2027-12-14T00:00:00",
+    "departuredate": "2027-02-14T00:00:00",
     "duration": "8",
-    "facilities": "Spa",
-    "imageurl_large": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/EM03JB4KP2040K9K09K",
-    "imageurl_small": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/EM03JB4KP2040K9K09K",
-    "rating": "9.5",
-    "region": "Puglia",
-    "servicetype": "LO",
+    "imageurl_large": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/L5WDZTBCB7UPYIITT7D",
+    "imageurl_small": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/L5WDZTBCB7UPYIITT7D",
+    "rating": "9.1",
+    "region": "Sicilie",
+    "servicetype": "LG",
     "stars": "4",
     "childfriendly": "false",
     "transporttype": "vl",
-    "airport": "AMS",
+    "airport": "CRL",
+    "subsubcategories": "boutique",
     "adultsonly": "false",
     "allinclusive": "false",
-    "boutique": "false",
+    "boutique": "true",
     "brandnewhotels": "false",
     "centrum": "false",
     "jongeren": "false",
@@ -2001,14 +2001,14 @@
     "splashkids": "false",
     "ultimateluxury": "false",
     "waterpark": "false",
-    "features": "Kom als herboren terug uit de spa",
-    "city": "Torre Canne",
+    "features": "Benut alle faciliteiten!",
+    "city": "Siracusa",
     "country": "Italie",
-    "isocodedeparture": "AMS",
+    "isocodedeparture": "CRL",
     "campaignid": "37700",
-    "productid": "441903",
-    "imageurllarge": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/EM03JB4KP2040K9K09K",
-    "imageurlsmall": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/EM03JB4KP2040K9K09K"
+    "productid": "471529",
+    "imageurllarge": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/L5WDZTBCB7UPYIITT7D",
+    "imageurlsmall": "https://objectstore.true.nl/prijsvrij:accommodations/400x266/L5WDZTBCB7UPYIITT7D"
    },
    "voorbeelden": {
     "stars": [
@@ -2047,10 +2047,6 @@
       2554
      ],
      [
-      "Turkije",
-      1593
-     ],
-     [
       "Portugal",
       1034
      ],
@@ -2067,20 +2063,24 @@
       547
      ],
      [
-      "Thailand",
-      535
-     ],
-     [
       "Egypte",
       443
      ],
      [
-      "Kroatie",
-      412
+      "Duitsland",
+      404
      ],
      [
-      "Verenigde Staten",
-      406
+      "Oostenrijk",
+      401
+     ],
+     [
+      "Marokko",
+      301
+     ],
+     [
+      "Tsjechie",
+      177
      ]
     ],
     "duration": [
@@ -2269,47 +2269,51 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "6227142",
-    "name": "Ardea Purpurea Lodge",
+    "product id": "6266679",
+    "name": "Aroa Eco Living Experience",
     "currency": "EUR",
-    "price": "547.00",
+    "price": "1051.00",
     "producturl": "https://www.elizawashere.nl/reizen?tt=241_2081289_466779_productfeed&r=https%3A%",
-    "imageurl": "https://static.elizawashere.nl/products/Images/Original/44700000/79000/44779150-",
-    "country": "Spanje",
-    "region": "Andalusië",
-    "city": "Villamanrique de la Condesa",
-    "regionurl": "https://www.elizawashere.nl/spanje/andalusie",
+    "imageurl": "https://static.elizawashere.nl/products/Images/Original/51200000/9000/51209803-O",
+    "country": "Griekenland",
+    "region": "Zakynthos",
+    "city": "Volimes",
+    "regionurl": "https://www.elizawashere.nl/griekenland/zakynthos",
     "stars": "4",
-    "rating": "8",
-    "latitude": "37.2412",
-    "longitude": "-6.29368",
-    "iatadeparture": "CRL",
-    "address": "camino vereda de los labrados, s/n villamanrique de la condesa, sevilla",
+    "rating": "9.5",
+    "latitude": "37.8807",
+    "longitude": "20.6813",
+    "iatadeparture": "AMS",
+    "address": "ano volimes, zakynthos, greece",
     "minpersons": "2",
-    "servicetype": "LO",
-    "facilities": "Optional:babybedje: voor deelnemers met leeftijd t/m 1 jaar; op aanvraag circa 1",
-    "accommodationtype": "Aparthotel",
-    "surroundings": "afstand tot strand circa 42 kilometer",
-    "descriptionlong": "<p>Ik heb een prachtig plekje ontdekt midden in natuurpark Doñana. Dankzij deze ",
-    "usps": "Perfecte uitvalsbasis voor uitstapjes;Opladen bij het mooie zwembad;Proef de koo",
-    "departuredate": "01/15/2027",
+    "servicetype": "LG",
+    "facilities": "Kids:babybedje (beperkt beschikbaar);kinderstoel (beperkt beschikbaar),Regular:c",
+    "accommodationtype": "Villa",
+    "surroundings": "afstand tot luchthaven circa 35 kilometer",
+    "descriptionlong": "<p>Toen ik de kronkelige wegen naar Volimes opreed, merkte ik hoe de wereld lang",
+    "usps": "Privévilla's met zwembad en panoramisch uitzicht op zee;Eco-vriendelijk ontwerp ",
+    "departuredate": "04/07/2027",
     "numberofdays": "8",
-    "surroundings_1": "Afstand tot strand circa 42 kilometer",
-    "surroundings_2": "Afstand tot centrum: villamanrique de la condesa circa 2 kilometer",
+    "surroundings_1": "Afstand tot luchthaven circa 35 kilometer",
+    "surroundings_2": "Afstand tot haven circa 35 kilometer",
+    "surroundings_3": "Afstand tot pinautomaat circa 12 meter",
+    "surroundings_4": "Afstand tot dichtstbijzijnde winkels circa 8 kilometer",
     "price_disclaimer": "Excl. €2,50 calamiteitenfonds per boeking en evt. lokale taxen/heffingen",
-    "imageurl_small": "https://static.elizawashere.nl/products/Images/Original/44700000/79000/44779160-",
-    "imageurl_large": "https://static.elizawashere.nl/products/Images/Original/44700000/79000/44779157-",
+    "imageurl_small": "https://static.elizawashere.nl/products/Images/Original/51200000/9000/51209806-O",
+    "imageurl_large": "https://static.elizawashere.nl/products/Images/Original/51200000/9000/51209797-O",
     "transporttype": "Flight",
-    "cityurl": "https://www.elizawashere.nl/spanje/andalusie/villamanrique-de-la-condesa",
-    "countryurl": "https://www.elizawashere.nl/spanje",
-    "zipcode": "41850",
+    "cityurl": "https://www.elizawashere.nl/griekenland/zakynthos/volimes",
+    "countryurl": "https://www.elizawashere.nl/griekenland",
+    "zipcode": "29091",
     "campaignid": "241",
-    "productid": "6227142",
-    "surroundings1": "Afstand tot strand circa 42 kilometer",
-    "surroundings2": "Afstand tot centrum: villamanrique de la condesa circa 2 kilometer",
+    "productid": "6266679",
+    "surroundings1": "Afstand tot luchthaven circa 35 kilometer",
+    "surroundings2": "Afstand tot haven circa 35 kilometer",
+    "surroundings3": "Afstand tot pinautomaat circa 12 meter",
+    "surroundings4": "Afstand tot dichtstbijzijnde winkels circa 8 kilometer",
     "pricedisclaimer": "Excl. €2,50 calamiteitenfonds per boeking en evt. lokale taxen/heffingen",
-    "imageurlsmall": "https://static.elizawashere.nl/products/Images/Original/44700000/79000/44779160-",
-    "imageurllarge": "https://static.elizawashere.nl/products/Images/Original/44700000/79000/44779157-"
+    "imageurlsmall": "https://static.elizawashere.nl/products/Images/Original/51200000/9000/51209806-O",
+    "imageurllarge": "https://static.elizawashere.nl/products/Images/Original/51200000/9000/51209797-O"
    },
    "voorbeelden": {
     "stars": [
@@ -2581,33 +2585,33 @@
     "value"
    ],
    "voorbeeldrij": {
-    "id": "51583",
+    "id": "784",
     "campaignid": "36474",
-    "name": "Vista Club",
-    "price": "196.34",
+    "name": "CHC Marilena Hotel",
+    "price": "214.09",
     "url": "https://reisknaller.nl/reizen/?tt=36474_2386688_466779_productfeed&r=https%3A%2F",
-    "image": "https://static.reisknaller.nl/51583/000022a_hb_p_012_original_prod.jpg",
-    "description": "<span itemprop=\"description\"><h3> Ligging</h3><p>Vista Club Apartments bevindt z",
-    "category": "spanje > mallorca > santa-ponsa",
-    "categorypath": "spanje > mallorca > santa-ponsa",
-    "value": "spanje > mallorca > santa-ponsa",
-    "city": "Santa Ponsa",
+    "image": "https://static.reisknaller.nl/784/077220a_hb_p_005_original_prod.jpg",
+    "description": "<span itemprop=\"description\"><h3> Ligging</h3><p>\n<p data-start=\"484\" data-end=\"",
+    "category": "griekenland > kreta > amoudara",
+    "categorypath": "griekenland > kreta > amoudara",
+    "value": "griekenland > kreta > amoudara",
+    "city": "Amoudara",
     "continent": "Europa",
-    "country": "Spanje",
-    "departuredate": "2027-10-05",
+    "country": "Griekenland",
+    "departuredate": "2027-04-07",
     "duration": "5",
     "durationtype": "dagen",
     "flightincluded": "1",
-    "isocodearrival": "ES",
+    "isocodearrival": "GR",
     "isocodedeparture": "NL",
-    "latitude": "39.5204",
-    "longitude": "2.476414",
+    "latitude": "35.33502189187",
+    "longitude": "25.078695474869",
     "minpersons": "2",
-    "province": "Mallorca",
-    "rating": "7.9",
-    "region": "Mallorca",
-    "servicetype": "Logies",
-    "stars": "3",
+    "province": "Kreta",
+    "rating": "8",
+    "region": "Kreta",
+    "servicetype": "All Inclusive",
+    "stars": "4",
     "transporttype": "vl"
    },
    "voorbeelden": {
@@ -2701,52 +2705,52 @@
     ],
     "category": [
      [
-      "italie > latium > rome",
-      485
+      "griekenland > kreta > chersonissos",
+      89
      ],
      [
-      "spanje > omgeving-barcelona > barcelona",
-      356
+      "griekenland > kreta > rethimnon",
+      75
      ],
      [
-      "spanje > madrid > madrid",
-      290
+      "griekenland > kreta > malia",
+      71
      ],
      [
-      "griekenland > attica-athene-en-omgeving ",
-      263
+      "griekenland > mykonos > mykonos-stad",
+      49
      ],
      [
-      "italie > veneto > venetie",
-      257
+      "griekenland > kreta > stalis",
+      39
      ],
      [
-      "italie > lombardije > milaan",
-      205
+      "griekenland > kreta > georgioupolis",
+      32
      ],
      [
-      "italie > tuscany > florence",
-      186
+      "griekenland > kreta > plakias",
+      18
      ],
      [
-      "spanje > andalusie > sevilla",
-      110
+      "griekenland > kreta > amoudara",
+      17
      ],
      [
-      "portugal > madeira > funchal",
-      76
+      "griekenland > mykonos > platys-gialos",
+      17
      ],
      [
-      "turkije > turkse-egeische-zee > kusadasi",
-      65
+      "griekenland > mykonos > ornos",
+      17
      ],
      [
-      "oostenrijk > wenen-en-omgeving > wenen",
-      60
+      "griekenland > naxos > naxos-city",
+      16
      ],
      [
-      "spanje > minorca > ciutadella",
-      31
+      "griekenland > kreta > anissaras",
+      15
      ]
     ]
    },
@@ -2785,34 +2789,34 @@
     "campaignid"
    ],
    "voorbeeldrij": {
-    "product id": "560235",
-    "name": "Breeuw 4",
+    "product id": "566227",
+    "name": "Familievilla 12 Luxe",
     "currency": "EUR",
-    "price": "333.00",
-    "description": "Type Breeuw heeft op de begane grond een woonkamer met openslaande tuindeuren na",
+    "price": "824.00",
+    "description": "In deze grote bungalow kun je met maximaal 12 volwassenen logeren. Op 2 slaapkam",
     "producturl": "https://www.roompot.nl/tradetracker/?tt=283_1868850_466779_productfeed&r=https%3",
-    "imageurl": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/overijssel/waterpar",
+    "imageurl": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/zeeland/noordzee-re",
     "categories": "accommodation",
-    "longitude": "6.09753",
-    "imageurl_small": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/overijssel/waterpar",
-    "city": "Wanneperveen",
+    "longitude": "3.39961",
+    "imageurl_small": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/zeeland/noordzee-re",
+    "city": "Cadzand-Bad",
     "country": "Nederland",
     "accommodation": "Villa",
-    "arrivaldate": "20251205",
-    "duration": "3",
-    "maxpersons": "4",
-    "numberofnights": "3",
+    "arrivaldate": "20251124",
+    "duration": "4",
+    "maxpersons": "12",
+    "numberofnights": "4",
     "subcategories": "Villa",
-    "parkname": "Waterpark Belterwiede",
+    "parkname": "Noordzee Résidence Cadzand-Bad",
     "brand": "roompot",
-    "province": "Overijssel",
-    "size": "95",
+    "province": "Zeeland",
+    "size": "200",
     "accommodationtype": "Villa",
-    "latitude": "52.6955",
-    "numberofbedrooms": "2",
+    "latitude": "51.3796",
+    "numberofbedrooms": "6",
     "campaignid": "283",
-    "productid": "560235",
-    "imageurlsmall": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/overijssel/waterpar"
+    "productid": "566227",
+    "imageurlsmall": "https://cdn.roompot.com/assets/imgs/vakantieparken/nederland/zeeland/noordzee-re"
    },
    "voorbeelden": {
     "country": [
