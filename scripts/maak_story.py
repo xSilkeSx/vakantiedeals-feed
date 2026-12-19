@@ -87,10 +87,18 @@ def eiland(d):
     return None
 
 
+def cruise(d):
+    """Is de deal een cruise? (Silke 19-12: dat moet op de story staan)"""
+    tekst = ' '.join([d.get('titel') or '', d.get('plaats') or ''] + list(d.get('themas') or [])).lower()
+    return 'cruise' in tekst
+
+
 def kop(d):
     """De grote tekst op story en Facebook-post: het eiland als de deal op een eiland ligt, anders de plaats als die
     bekend is, anders het land. (Eiland eerst: 'Las Vegas' op Tenerife moet TENERIFE worden.)"""
     plaats = (d.get('plaats') or '').strip()
+    if cruise(d):
+        return 'CRUISE'
     e = eiland(d)
     if e:
         return e.upper()
@@ -307,6 +315,10 @@ def maak(j):
     # subregel: verzorging + vlucht (de bestemming staat al groot)
     v = (d.get('verzorging') or '').strip()
     sub = (v + (' incl. vlucht' if d.get('vlucht') else '')) if v else ('Incl. vlucht' if d.get('vlucht') else plaats)
+    if cruise(d):
+        # route uit de titel, bijv. 'Cruise langs de Spaanse & Portugese kust' -> 'Langs de Spaanse & Portugese kust'
+        route = re.sub(r'^\s*cruise\s*', '', d.get('titel') or '', flags=re.I).strip()
+        sub = route or sub
     sub = sub[0].upper() + sub[1:]
     f_sub = passend(draw, sub, False, 66, B - 140, minimaal=44)
     y += 10
