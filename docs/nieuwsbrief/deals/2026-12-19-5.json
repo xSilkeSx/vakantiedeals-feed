@@ -1,0 +1,35 @@
+{
+ "datum": "2026-12-19",
+ "nieuwsbrief": true,
+ "deal": {
+  "titel": "Kerstmarkt Maastricht",
+  "hotel": "",
+  "plaats": "Maastricht",
+  "land": "Nederland",
+  "prijs": 119,
+  "sterren": null,
+  "dagen": null,
+  "vertrek": null,
+  "verzorging": "",
+  "vlucht": false,
+  "luchthaven": "",
+  "oud": null,
+  "korting": null,
+  "themas": [
+   "stedentrip",
+   "weekendjeweg"
+  ],
+  "foto": "https://api.favotrip.nl/uploads/images/1794644568714-5i8d85.jpg",
+  "aanbieder": "Favotrip",
+  "link": "https://www.favotrip.nl/packages/kerstmarkten/kerstmarkt-maastricht?q=1118&ref=vakantiedealsvoorjou",
+  "zonder_pp": false,
+  "vanaf": true
+ },
+ "teksten": {
+  "waarom": "Een kerstmarkt-tip uit onze nieuwsbrief!",
+  "accommodatie": "Kerstmarkt Maastricht ligt in Maastricht, Nederland. De datum kies je zelf bij het boeken.",
+  "vervoer": "Dit is een hotelaanbieding zonder vlucht. Vanuit Nederland ben je er zo met de auto of de trein.",
+  "bestemming": "In december is Maastricht op zijn gezelligst, met kerstverlichting, kraampjes en glühwein. Kijk voor vertrek even welke dagen de kerstmarkt open is.",
+  "boeken": "Wil je meer weten of de foto's van het hotel bekijken? Klik dan op de knop hieronder om naar de website van Favotrip te gaan. Let op: prijzen en beschikbaarheid kunnen snel veranderen."
+ }
+}

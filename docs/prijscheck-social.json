@@ -1,29 +1,17 @@
 {
- "datum": "2026-12-18",
- "gekozen": "Green Nature Resort & Spa",
+ "datum": "2026-12-19",
+ "gekozen": "Resort Bonaire",
  "controles": [
   {
-   "status": "anders",
-   "url": "https://www.corendon.nl/cyprus/ayia-napa/faros-hotel#14797.CSFAR.AMSLCA.080427.7.DZL-F..",
-   "prijzen_op_site": [
-    300
-   ],
-   "titel": "Faros Hotel",
-   "aanbieder": "Corendon",
-   "feedprijs": 458,
-   "vertrek": "2027-04-08",
-   "dagen": 8
-  },
-  {
    "status": "ok",
-   "url": "https://www.corendon.nl/turkije/egeische-kust/marmaris/marmaris-centrum/green-nature-resort-spa#79.MAGNR.AMSBJV.050527.7.DCL-A..",
-   "prijs_op_site": 509,
-   "foto_site": "https://images.ctfassets.net/g8yn6gjj7q12/4e0058f9-0121-4ed4-8f17-87db3fa00a1f/41a7051dddbefad94b37f5c6d53efc7a/001.jpg?w=1600&fm=jpg&q=80",
-   "titel": "Green Nature Resort & Spa",
+   "url": "https://www.corendon.nl/bonaire/kralendijk/resort-bonaire#12415.BNRSB.AMSBON.160327.7.DZ-U..",
+   "prijs_op_site": 1061,
+   "foto_site": "https://images.ctfassets.net/g8yn6gjj7q12/bc50b688-e084-48de-895e-b24825e54074/a9309606a1f02c9a63ea93d3879ba89f/001.jpg?w=1600&fm=jpg&q=80",
+   "titel": "Resort Bonaire",
    "aanbieder": "Corendon",
-   "feedprijs": 509,
-   "vertrek": "2027-05-05",
-   "dagen": 8
+   "feedprijs": 1061,
+   "vertrek": "2027-03-16",
+   "dagen": 9
   }
  ]
 }

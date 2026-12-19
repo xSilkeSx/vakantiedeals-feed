@@ -1,0 +1,35 @@
+{
+ "datum": "2026-12-19",
+ "nieuwsbrief": true,
+ "deal": {
+  "titel": "Hotel Busche am Dom",
+  "hotel": "",
+  "land": "Duitsland",
+  "plaats": "MUNSTER",
+  "sterren": 4,
+  "dagen": null,
+  "vertrek": null,
+  "verzorging": "",
+  "vlucht": false,
+  "luchthaven": "",
+  "prijs": 159,
+  "oud": null,
+  "korting": null,
+  "themas": [
+   "weekendjeweg",
+   "kerstmarkt"
+  ],
+  "foto": "https://d37edykxywilfy.cloudfront.net/mirage/85668?fit=crop-50-50&h=1080&q=85&w=1920&s=bb946ec70f0531b3877d2a780dcbebe4",
+  "link": "https://www.weekendjeweg.nl/ttr/?tt=37456_2253638_466779_productfeed&r=https%3A%2F%2Fwww.weekendjeweg.nl%2F542915%2Ftoplocatie-beleef-de-ultieme-kerstmagie-kerstshoppen-in-munster-vanuit-een-luxe-4-hotel-hartje-centrum",
+  "aanbieder": "Weekendjeweg",
+  "zonder_pp": true,
+  "vanaf": true
+ },
+ "teksten": {
+  "waarom": "Een kerstmarkt-tip uit onze nieuwsbrief!",
+  "accommodatie": "Hotel Busche am Dom ligt in MUNSTER, Duitsland. De datum kies je zelf bij het boeken.",
+  "vervoer": "Dit is een hotelaanbieding zonder vlucht. Vanuit Nederland ben je er zo met de auto of de trein.",
+  "bestemming": "In december is MUNSTER op zijn gezelligst, met kerstverlichting, kraampjes en glühwein. Kijk voor vertrek even welke dagen de kerstmarkt open is.",
+  "boeken": "Wil je meer weten of de foto's van het hotel bekijken? Klik dan op de knop hieronder om naar de website van Weekendjeweg te gaan. Let op: prijzen en beschikbaarheid kunnen snel veranderen."
+ }
+}

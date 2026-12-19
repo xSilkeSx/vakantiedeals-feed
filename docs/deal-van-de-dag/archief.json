@@ -1,6 +1,20 @@
 {
- "aantal": 10,
+ "aantal": 11,
  "dagen": [
+  {
+   "datum": "2026-12-19",
+   "titel": "Napa Plaza",
+   "plaats": "Ayia Napa",
+   "land": "Cyprus",
+   "prijs": 423,
+   "dagen": 8,
+   "sterren": 4,
+   "verzorging": "Halfpension",
+   "vertrek": null,
+   "vanaf": true,
+   "foto": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/OGC8DGQ8PCCKJUA6U4JAS6DYHL9WMW8UHMGZBSYK.jpg",
+   "extra": 2
+  },
   {
    "datum": "2026-12-18",
    "titel": "Radisson Blu Krakow",

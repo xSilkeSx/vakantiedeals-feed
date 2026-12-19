@@ -1,6 +1,19 @@
 {
- "aantal": 2,
+ "aantal": 3,
  "dagen": [
+  {
+   "datum": "2026-12-19",
+   "titel": "Resort Bonaire",
+   "plaats": "Kralendijk",
+   "land": "Bonaire",
+   "prijs": 1061,
+   "dagen": 9,
+   "sterren": 4,
+   "verzorging": "Logies",
+   "vertrek": "2027-03-16",
+   "vanaf": false,
+   "foto": "https://images.ctfassets.net/g8yn6gjj7q12/bc50b688-e084-48de-895e-b24825e54074/a9309606a1f02c9a63ea93d3879ba89f/001.jpg?w=1600&fm=jpg&q=80"
+  },
   {
    "datum": "2026-12-18",
    "titel": "Green Nature Resort & Spa",

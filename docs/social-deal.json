@@ -1,40 +1,48 @@
 {
- "datum": "2026-12-18",
- "datum_tekst": "vrijdag 18 december",
- "bijgewerkt": "2026-12-18T05:03+00:00",
+ "datum": "2026-12-19",
+ "datum_tekst": "zaterdag 19 december",
+ "bijgewerkt": "2026-12-19T04:58+00:00",
  "deal": {
-  "titel": "Green Nature Resort & Spa",
+  "titel": "Resort Bonaire",
   "hotel": "",
-  "land": "Turkije",
-  "plaats": "Marmaris-Centrum",
-  "sterren": 5,
-  "dagen": 8,
-  "vertrek": "2027-05-05",
-  "verzorging": "All inclusive",
+  "land": "Bonaire",
+  "plaats": "Kralendijk",
+  "sterren": 4,
+  "dagen": 9,
+  "vertrek": "2027-03-16",
+  "verzorging": "Logies",
   "vlucht": true,
   "luchthaven": "Amsterdam",
-  "prijs": 509,
+  "prijs": 1061,
   "oud": null,
   "korting": null,
   "themas": [
-   "allinclusive",
    "zonvakantie",
-   "luxe"
+   "verrereizen"
   ],
-  "foto": "https://images.ctfassets.net/g8yn6gjj7q12/4e0058f9-0121-4ed4-8f17-87db3fa00a1f/41a7051dddbefad94b37f5c6d53efc7a/001.jpg?w=1600&fm=jpg&q=80",
-  "link": "https://referral.corendon.nl/c?c=38108&m=2315769&a=466779&r=&u=https%3A%2F%2Fwww.corendon.nl%2Fturkije%2Fegeische-kust%2Fmarmaris%2Fmarmaris-centrum%2Fgreen-nature-resort-spa%2379.MAGNR.AMSBJV.050527.7.DCL-A..",
+  "foto": "https://images.ctfassets.net/g8yn6gjj7q12/bc50b688-e084-48de-895e-b24825e54074/a9309606a1f02c9a63ea93d3879ba89f/001.jpg?w=1600&fm=jpg&q=80",
+  "link": "https://referral.corendon.nl/c?c=38108&m=2315769&a=466779&r=&u=https%3A%2F%2Fwww.corendon.nl%2Fbonaire%2Fkralendijk%2Fresort-bonaire%2312415.BNRSB.AMSBON.160327.7.DZ-U..",
   "aanbieder": "Corendon",
-  "prijs_gecontroleerd": "2026-12-18T05:03+00:00",
-  "feedfoto": "https://images.corendonresources.com/L1E79A2W0H0.jpg?v=261006122316"
+  "prijs_gecontroleerd": "2026-12-19T04:58+00:00",
+  "feedfoto": "https://images.corendonresources.com/L1E12415A2W0H0.jpg?v=260706074538"
  },
  "teksten": {
-  "waarom": "Deze deal zag je op onze socials: 21% goedkoper dan vergelijkbare reizen!",
-  "accommodatie": "Green Nature Resort & Spa is een 5-sterrenaccommodatie in Marmaris-Centrum, Turkije. Je verblijft hier 8 dagen met vertrek op 5 mei 2027. Je verblijft op basis van all inclusive: ontbijt, lunch, diner, snacks en lokale drankjes zijn bij de prijs inbegrepen. Zo weet je vooraf precies waar je aan toe bent.",
+  "waarom": "Deze deal zag je op onze socials: 18% goedkoper dan vergelijkbare reizen!",
+  "accommodatie": "Resort Bonaire is een 4-sterrenaccommodatie in Kralendijk, Bonaire. Je verblijft hier 9 dagen met vertrek op 16 maart 2027. Je verblijft op basis van logies, dus zonder maaltijden. Zo ben je helemaal vrij om te eten waar en wanneer je wilt.",
   "vervoer": "De vluchten zijn bij de prijs inbegrepen. Je vertrekt vanaf Amsterdam. Of de transfer van het vliegveld naar je accommodatie erbij zit, verschilt per reis: dat zie je bij het boeken. Anders kun je die vaak als extra bijboeken, of een taxi of het openbaar vervoer nemen.",
-  "bestemming": "Turkije is bekend om zijn gastvrijheid, goede hotels en uitstekende prijs-kwaliteitverhouding. In Marmaris-Centrum liggen mooie stranden en is de zee heerlijk warm. Bezoek een bazaar, proef echte Turkse thee en ontdek de antieke ruïnes in de omgeving.",
+  "bestemming": "Bonaire is een duikersparadijs met het hele jaar door zon. Het eiland is rustig en ongerept, met flamingo's, zoutpannen en kristalhelder water. In Kralendijk kom je helemaal tot rust.",
   "boeken": "Wil je meer weten over deze aanbieding of ben je benieuwd naar de foto's van de accommodatie? Klik dan op de knop hieronder om naar de website van Corendon te gaan. Let op: prijzen en beschikbaarheid kunnen snel veranderen."
  },
  "geschiedenis": [
+  {
+   "datum": "2026-12-19",
+   "titel": "Resort Bonaire",
+   "land": "Bonaire",
+   "sleutel": "bonaire",
+   "vz": "lo",
+   "plaats": "Kralendijk",
+   "prijs": 1061
+  },
   {
    "datum": "2026-12-18",
    "titel": "Green Nature Resort & Spa",

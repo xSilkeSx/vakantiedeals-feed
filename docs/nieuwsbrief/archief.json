@@ -1,5 +1,55 @@
 [
  {
+  "datum": "2026-12-19",
+  "editie": "zaterdag",
+  "bestand": "2026-12-19",
+  "onderwerp": "Kerstmarkt Valkenburg vanaf €61 🎄 + 5 andere tips",
+  "pubdate": "Sat, 19 Dec 2026 04:58:08 +0000",
+  "hotels": [
+   "valkenburg",
+   "leonardoantwerpen",
+   "kerstmarktgent",
+   "kerstmarktbezoekdusseldorf",
+   "kerstmarktmaastricht",
+   "buscheamdom"
+  ],
+  "deals": [
+   {
+    "titel": "Appartementen Valkenburg",
+    "aanbieder": "ZoWeg",
+    "prijs": 61
+   },
+   {
+    "titel": "Leonardo Hotel Antwerpen",
+    "aanbieder": "Weekendjeweg",
+    "prijs": 62
+   },
+   {
+    "titel": "Kerstmarkt Gent",
+    "aanbieder": "Favotrip",
+    "prijs": 89
+   },
+   {
+    "titel": "Kerstmarktbezoek Düsseldorf",
+    "aanbieder": "Favotrip",
+    "prijs": 89
+   },
+   {
+    "titel": "Kerstmarkt Maastricht",
+    "aanbieder": "Favotrip",
+    "prijs": 119
+   },
+   {
+    "titel": "Hotel Busche am Dom",
+    "aanbieder": "Weekendjeweg",
+    "prijs": 159
+   }
+  ],
+  "controles": 15,
+  "voorvertoning": "Plus 5 andere deals vanaf €61. Prijzen vandaag gecheckt.",
+  "campagne": "743e3e0acc"
+ },
+ {
   "datum": "2026-12-17",
   "editie": "donderdag",
   "bestand": "2026-12-17",
