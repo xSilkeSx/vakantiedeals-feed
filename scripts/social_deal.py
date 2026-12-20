@@ -130,8 +130,11 @@ def verdacht(deal, feedprijs):
     return bool(deal.get('vanaf') or not deal.get('vertrek'))
 
 
-# zonder datum in de link (kijker ziet een andere prijs) of een botcontrole die de prijscheck altijd tegenhoudt
-ZONDER_DATUM = {'Prijsvrij', 'D-reizen', 'Reisknaller', 'de VakantieDiscounter'}
+# zonder datum in de link (kijker ziet een andere prijs) of een botcontrole die de prijscheck altijd tegenhoudt.
+# Prijsvrij mag weer (Silke 20-12), maar alleen als de prijscheck op de site een reis met vaste datum en prijs vindt
+# (reis_van_site); een losse 'vanaf'-prijs zonder datum keurt verdacht() af. VakantieDiscounter toont de prijscheck
+# een botcontrole ('Beveiliging wordt geverifieerd'); die omzeilen we niet, dus hun prijs is niet na te kijken.
+ZONDER_DATUM = {'D-reizen', 'Reisknaller', 'de VakantieDiscounter'}
 AFGEKEURD = os.path.join(DOCS, 'social-deal', 'afgekeurd.json')
 
 
