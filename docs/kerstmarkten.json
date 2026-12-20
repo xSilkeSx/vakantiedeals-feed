@@ -1,7 +1,7 @@
 {
- "bijgewerkt": "2026-12-20T14:00:29+01:00",
+ "bijgewerkt": "2026-12-20T14:25:17+01:00",
  "tot": "2026-12-24",
- "aantal": 16,
+ "aantal": 12,
  "deals": [
   {
    "titel": "Kerstmarktbezoek Düsseldorf",
@@ -28,30 +28,6 @@
    "label": "Kerstmarkt"
   },
   {
-   "titel": "Surprise 4*-hotel Maastricht",
-   "hotel": "",
-   "plaats": "Maastricht",
-   "land": "Nederland",
-   "prijs": 55,
-   "oud": null,
-   "korting": 30,
-   "sterren": 4,
-   "dagen": null,
-   "vertrek": null,
-   "verzorging": "",
-   "vlucht": false,
-   "luchthaven": "",
-   "foto": "https://d37edykxywilfy.cloudfront.net/mirage/306928?fit=crop-50-50&h=1080&q=85&w=1920&s=d48d6c817fea27e657463aafd423e450",
-   "link": "https://www.weekendjeweg.nl/ttr/?tt=37456_2253638_466779_productfeed&r=https%3A%2F%2Fwww.weekendjeweg.nl%2F284613%2Fontsnap-naar-de-kerststad-ervaar-de-unieke-limburgse-kerstmagie-in-maastricht-vanuit-een-verrassend-en-4-surprise-hotel-incl-ontbijt",
-   "aanbieder": "Weekendjeweg",
-   "themas": [
-    "kerstmarkt",
-    "weekendjeweg"
-   ],
-   "label": "Kerstmarkt",
-   "eenheid": ""
-  },
-  {
    "titel": "DoubleTree by Hilton Hotel Luxembourg",
    "hotel": "",
    "plaats": "Luxemburg",
@@ -67,30 +43,6 @@
    "luchthaven": "",
    "foto": "https://d37edykxywilfy.cloudfront.net/mirage/306588?fit=crop-50-50&h=1080&q=85&w=1920&s=c20745b1079d5d719298b7145428a9cf",
    "link": "https://www.weekendjeweg.nl/ttr/?tt=37456_2253638_466779_productfeed&r=https%3A%2F%2Fwww.weekendjeweg.nl%2F499215%2Fwinter-wonderland-in-luxemburg-ontdek-de-fonkelende-kerstmarkten-en-verblijf-in-een-luxe-4-hilton-hotel-met-wellness-en-zwembad-incl-ontbijt",
-   "aanbieder": "Weekendjeweg",
-   "themas": [
-    "kerstmarkt",
-    "weekendjeweg"
-   ],
-   "label": "Kerstmarkt",
-   "eenheid": ""
-  },
-  {
-   "titel": "Hyllit Hotel Antwerp",
-   "hotel": "",
-   "plaats": "Antwerpen",
-   "land": "België",
-   "prijs": 65,
-   "oud": null,
-   "korting": 34,
-   "sterren": 4,
-   "dagen": null,
-   "vertrek": null,
-   "verzorging": "",
-   "vlucht": false,
-   "luchthaven": "",
-   "foto": "https://d37edykxywilfy.cloudfront.net/mirage/186489?fit=crop-50-50&h=1080&q=85&w=1920&s=bdea21cdec40ded1b2603b4493aa75e3",
-   "link": "https://www.weekendjeweg.nl/ttr/?tt=37456_2253638_466779_productfeed&r=https%3A%2F%2Fwww.weekendjeweg.nl%2F543359%2Fontdek-de-kerstmarkten-van-antwerpen-verblijf-op-een-toplocatie-in-winkelstraat-het-diamantkwartier-in-een-luxe-4-hotel-aan-de-rand-van-het-centrum",
    "aanbieder": "Weekendjeweg",
    "themas": [
     "kerstmarkt",
@@ -148,78 +100,6 @@
    "eenheid": ""
   },
   {
-   "titel": "Radisson Liège City Centre",
-   "hotel": "",
-   "plaats": "Luik",
-   "land": "België",
-   "prijs": 76,
-   "oud": null,
-   "korting": 10,
-   "sterren": 4,
-   "dagen": null,
-   "vertrek": null,
-   "verzorging": "",
-   "vlucht": false,
-   "luchthaven": "",
-   "foto": "https://d37edykxywilfy.cloudfront.net/mirage/131958?fit=crop-50-50&h=1080&q=85&w=1920&s=cc95acc56fa16bdac85bb161815c839f",
-   "link": "https://www.weekendjeweg.nl/ttr/?tt=37456_2253638_466779_productfeed&r=https%3A%2F%2Fwww.weekendjeweg.nl%2F497961%2Fontdek-de-betoverende-kerstmarkt-van-belgie-in-luik-incl-ontbijt",
-   "aanbieder": "Weekendjeweg",
-   "themas": [
-    "kerstmarkt",
-    "weekendjeweg"
-   ],
-   "label": "Kerstmarkt",
-   "eenheid": ""
-  },
-  {
-   "titel": "Golden Tulip Hotel Central",
-   "hotel": "",
-   "plaats": "Den Bosch",
-   "land": "Nederland",
-   "prijs": 77,
-   "oud": null,
-   "korting": null,
-   "sterren": 4,
-   "dagen": null,
-   "vertrek": null,
-   "verzorging": "",
-   "vlucht": false,
-   "luchthaven": "",
-   "foto": "https://d37edykxywilfy.cloudfront.net/mirage/305368?fit=crop-50-50&h=1080&q=85&w=1920&s=428f79991daa3f1cdb266b5df372fb36",
-   "link": "https://www.weekendjeweg.nl/ttr/?tt=37456_2253638_466779_productfeed&r=https%3A%2F%2Fwww.weekendjeweg.nl%2F497999%2Fkerstmagie-in-den-bosch-verblijf-in-een-luxe-4-hotel-direct-aan-de-markt-in-hartje-den-bosch-incl-ontbijt-en-borrelplank",
-   "aanbieder": "Weekendjeweg",
-   "themas": [
-    "kerstmarkt",
-    "weekendjeweg"
-   ],
-   "label": "Kerstmarkt",
-   "eenheid": ""
-  },
-  {
-   "titel": "Hotel de la Jatte",
-   "hotel": "",
-   "plaats": "Parijs",
-   "land": "Frankrijk",
-   "prijs": 85,
-   "oud": null,
-   "korting": 57,
-   "sterren": 3,
-   "dagen": null,
-   "vertrek": null,
-   "verzorging": "",
-   "vlucht": false,
-   "luchthaven": "",
-   "foto": "https://d37edykxywilfy.cloudfront.net/mirage/258971?fit=crop-50-50&h=1080&q=85&w=1920&s=6afb32acbc5a92b4b53cc222150466cb",
-   "link": "https://www.weekendjeweg.nl/ttr/?tt=37456_2253638_466779_productfeed&r=https%3A%2F%2Fwww.weekendjeweg.nl%2F374427%2Flaat-je-betoveren-door-de-kerstsfeer-in-parijs-hotel-vlakbij-het-centrum-kerstmarkten-en-op-loopafstand-van-de-metro-incl-ontbijt-rondvaart-over-de-seine",
-   "aanbieder": "Weekendjeweg",
-   "themas": [
-    "kerstmarkt",
-    "weekendjeweg"
-   ],
-   "label": "Kerstmarkt",
-   "eenheid": ""
-  },
-  {
    "titel": "Fletcher Hotel-Restaurant Parkstad-Zuid Limburg",
    "hotel": "",
    "plaats": "Kerkrade",
@@ -259,30 +139,6 @@
    "luchthaven": "",
    "foto": "https://d37edykxywilfy.cloudfront.net/mirage/338121?fit=crop-50-50&h=1080&q=85&w=1920&s=c1ad069f8600f40d6146c420398b4d43",
    "link": "https://www.weekendjeweg.nl/ttr/?tt=37456_2253638_466779_productfeed&r=https%3A%2F%2Fwww.weekendjeweg.nl%2F544278%2Fprachtig-4-landgoedhotel-met-zwembad-op-de-veluwe-tussen-arnhem-en-zutphen-incl-ontbijt-hoofdgerecht-en-gratis-parkeren",
-   "aanbieder": "Weekendjeweg",
-   "themas": [
-    "kerstmarkt",
-    "weekendjeweg"
-   ],
-   "label": "Kerstmarkt",
-   "eenheid": ""
-  },
-  {
-   "titel": "Fletcher Hotel-Restaurant Kasteel Erenstein",
-   "hotel": "",
-   "plaats": "Kerkrade",
-   "land": "Nederland",
-   "prijs": 99,
-   "oud": null,
-   "korting": null,
-   "sterren": 4,
-   "dagen": null,
-   "vertrek": null,
-   "verzorging": "",
-   "vlucht": false,
-   "luchthaven": "",
-   "foto": "https://d37edykxywilfy.cloudfront.net/mirage/305684?fit=crop-50-50&h=1080&q=85&w=1920&s=0c1c29bccd1f9ca35b2f7c3d2c16e2d8",
-   "link": "https://www.weekendjeweg.nl/ttr/?tt=37456_2253638_466779_productfeed&r=https%3A%2F%2Fwww.weekendjeweg.nl%2F498353%2Fkerstdeal-bezoek-3-dagen-de-kerstmarkten-van-aken-valkenburg-en-maastricht-vanuit-een-4-kasteelhotel-in-zuid-limburg-incl-ontbijt-en-1-x-hoofdgerecht-gratis-parkeren",
    "aanbieder": "Weekendjeweg",
    "themas": [
     "kerstmarkt",
@@ -340,6 +196,54 @@
    "eenheid": ""
   },
   {
+   "titel": "Hotel-Restaurant Les Jumeaux",
+   "hotel": "",
+   "plaats": "Gulpen",
+   "land": "Nederland",
+   "prijs": 125,
+   "oud": null,
+   "korting": null,
+   "sterren": 3,
+   "dagen": null,
+   "vertrek": null,
+   "verzorging": "",
+   "vlucht": false,
+   "luchthaven": "",
+   "foto": "https://d37edykxywilfy.cloudfront.net/mirage/303571?fit=crop-50-50&h=1080&q=85&w=1920&s=c436066a3bb39dbf2a115efd44f15cfe",
+   "link": "https://www.weekendjeweg.nl/ttr/?tt=37456_2253638_466779_productfeed&r=https%3A%2F%2Fwww.weekendjeweg.nl%2F360466%2Fkerstshoppen-in-betoverend-valkenburg-incl-entree-kerstmarkt-gemeentegrot-ontbijt-3-gangendiner-meer",
+   "aanbieder": "Weekendjeweg",
+   "themas": [
+    "kerstmarkt",
+    "weekendjeweg"
+   ],
+   "label": "Kerstmarkt",
+   "eenheid": ""
+  },
+  {
+   "titel": "Moxy Edinburgh Fountainbridge",
+   "hotel": "",
+   "plaats": "Edinburgh",
+   "land": "Verenigd Koninkrijk",
+   "prijs": 239,
+   "oud": null,
+   "korting": null,
+   "sterren": 4,
+   "dagen": null,
+   "vertrek": null,
+   "verzorging": "",
+   "vlucht": false,
+   "luchthaven": "",
+   "foto": "https://d37edykxywilfy.cloudfront.net/mirage/259003?fit=crop-50-50&h=1080&q=85&w=1920&s=90168d77e581922bb29abfd6c3049bcd",
+   "link": "https://www.weekendjeweg.nl/ttr/?tt=37456_2253638_466779_productfeed&r=https%3A%2F%2Fwww.weekendjeweg.nl%2F498163%2Fbeleef-de-betoverende-kerstmarkten-van-het-schotse-edinburgh-in-een-4-hotel-met-rooftopbar-en-prachtig-uitzicht-op-edinburgh-castle-incl-vlucht-en-ontbijt",
+   "aanbieder": "Weekendjeweg",
+   "themas": [
+    "kerstmarkt",
+    "weekendjeweg"
+   ],
+   "label": "Kerstmarkt",
+   "eenheid": ""
+  },
+  {
    "titel": "Green Resort Mooi Bemelen",
    "hotel": "",
    "plaats": "Bemelen",
@@ -364,11 +268,11 @@
    "eenheid": ""
   },
   {
-   "titel": "Eurostars Acteón",
+   "titel": "Marlin Hotel Stephens Green",
    "hotel": "",
-   "plaats": "Valencia",
-   "land": "Spanje",
-   "prijs": 499,
+   "plaats": "Dublin",
+   "land": "Ierland",
+   "prijs": 389,
    "oud": null,
    "korting": null,
    "sterren": 4,
@@ -377,13 +281,12 @@
    "verzorging": "",
    "vlucht": false,
    "luchthaven": "",
-   "foto": "https://d37edykxywilfy.cloudfront.net/mirage/259098?fit=crop-50-50&h=1080&q=85&w=1920&s=829b3867e77614002040eb6ce3e8fae8",
-   "link": "https://www.weekendjeweg.nl/ttr/?tt=37456_2253638_466779_productfeed&r=https%3A%2F%2Fwww.weekendjeweg.nl%2F441473%2Fbeleef-de-kerstmagie-in-valencia-vanuit-een-4-hotel-vlak-bij-de-sfeervolle-kerstmarkten-incl-vlucht-en-ontbijt",
+   "foto": "https://d37edykxywilfy.cloudfront.net/mirage/85950?fit=crop-50-50&h=1080&q=85&w=1920&s=c7a52fa2bb48b0f0d7719951535180c7",
+   "link": "https://www.weekendjeweg.nl/ttr/?tt=37456_2253638_466779_productfeed&r=https%3A%2F%2Fwww.weekendjeweg.nl%2F442081%2Fbeleef-een-magische-kerst-vanuit-je-4-hotel-in-het-hart-van-het-bruisende-dublin-incl-vlucht",
    "aanbieder": "Weekendjeweg",
    "themas": [
     "kerstmarkt",
-    "weekendjeweg",
-    "zonvakantie"
+    "weekendjeweg"
    ],
    "label": "Kerstmarkt",
    "eenheid": ""
