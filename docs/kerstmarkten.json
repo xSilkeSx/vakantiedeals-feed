@@ -1,7 +1,7 @@
 {
- "bijgewerkt": "2026-12-20T13:07:48+01:00",
+ "bijgewerkt": "2026-12-20T13:53:03+01:00",
  "tot": "2026-12-24",
- "aantal": 20,
+ "aantal": 16,
  "deals": [
   {
    "titel": "Kerstmarktbezoek Düsseldorf",
@@ -52,30 +52,6 @@
    "eenheid": ""
   },
   {
-   "titel": "Four Elements Hotel Amsterdam",
-   "hotel": "",
-   "plaats": "Amsterdam",
-   "land": "Nederland",
-   "prijs": 59,
-   "oud": null,
-   "korting": 67,
-   "sterren": 4,
-   "dagen": null,
-   "vertrek": null,
-   "verzorging": "",
-   "vlucht": false,
-   "luchthaven": "",
-   "foto": "https://d37edykxywilfy.cloudfront.net/mirage/182297?fit=crop-50-50&h=1080&q=85&w=1920&s=e34aa3c1d925d267045ab6cc420f9193",
-   "link": "https://www.weekendjeweg.nl/ttr/?tt=37456_2253638_466779_productfeed&r=https%3A%2F%2Fwww.weekendjeweg.nl%2F365634%2Fbeleef-amsterdam-in-kerstsfeer-vanuit-een-prachtig-4-hotel-aan-het-ijmeer-incl-ontbijt",
-   "aanbieder": "Weekendjeweg",
-   "themas": [
-    "kerstmarkt",
-    "weekendjeweg"
-   ],
-   "label": "Kerstmarkt",
-   "eenheid": ""
-  },
-  {
    "titel": "DoubleTree by Hilton Hotel Luxembourg",
    "hotel": "",
    "plaats": "Luxemburg",
@@ -91,78 +67,6 @@
    "luchthaven": "",
    "foto": "https://d37edykxywilfy.cloudfront.net/mirage/306588?fit=crop-50-50&h=1080&q=85&w=1920&s=c20745b1079d5d719298b7145428a9cf",
    "link": "https://www.weekendjeweg.nl/ttr/?tt=37456_2253638_466779_productfeed&r=https%3A%2F%2Fwww.weekendjeweg.nl%2F499215%2Fwinter-wonderland-in-luxemburg-ontdek-de-fonkelende-kerstmarkten-en-verblijf-in-een-luxe-4-hilton-hotel-met-wellness-en-zwembad-incl-ontbijt",
-   "aanbieder": "Weekendjeweg",
-   "themas": [
-    "kerstmarkt",
-    "weekendjeweg"
-   ],
-   "label": "Kerstmarkt",
-   "eenheid": ""
-  },
-  {
-   "titel": "Fletcher Waldhotel Nordrhein-Westfalen",
-   "hotel": "",
-   "plaats": "Heiligenhaus",
-   "land": "Duitsland",
-   "prijs": 59,
-   "oud": null,
-   "korting": null,
-   "sterren": 4,
-   "dagen": null,
-   "vertrek": null,
-   "verzorging": "",
-   "vlucht": false,
-   "luchthaven": "",
-   "foto": "https://d37edykxywilfy.cloudfront.net/mirage/3768?fit=crop-45-71&h=1080&q=85&w=1920&s=70166b0660bdff00376cad38c49157db",
-   "link": "https://www.weekendjeweg.nl/ttr/?tt=37456_2253638_466779_productfeed&r=https%3A%2F%2Fwww.weekendjeweg.nl%2F543819%2Fontdek-de-betoverende-kerstmarkten-van-dusseldorf-oberhausen-duisburg-en-essen-vanuit-een-sfeervol-4-hotel-incl-ontbijt-en-hoofdgerecht",
-   "aanbieder": "Weekendjeweg",
-   "themas": [
-    "kerstmarkt",
-    "weekendjeweg"
-   ],
-   "label": "Kerstmarkt",
-   "eenheid": ""
-  },
-  {
-   "titel": "Hotel Parc Plaza",
-   "hotel": "",
-   "plaats": "Luxemburg",
-   "land": "Luxemburg",
-   "prijs": 59,
-   "oud": null,
-   "korting": null,
-   "sterren": 3,
-   "dagen": null,
-   "vertrek": null,
-   "verzorging": "",
-   "vlucht": false,
-   "luchthaven": "",
-   "foto": "https://d37edykxywilfy.cloudfront.net/mirage/342449?fit=crop-50-50&h=1080&q=85&w=1920&s=43b9814f7cb3ca0f389334297bf071a2",
-   "link": "https://www.weekendjeweg.nl/ttr/?tt=37456_2253638_466779_productfeed&r=https%3A%2F%2Fwww.weekendjeweg.nl%2F547988%2Fbeleef-luxemburg-winterlights-overnacht-op-een-toplocatie-in-luxemburg-stad-bezoek-de-magische-kerstmarkten",
-   "aanbieder": "Weekendjeweg",
-   "themas": [
-    "kerstmarkt",
-    "weekendjeweg"
-   ],
-   "label": "Kerstmarkt",
-   "eenheid": ""
-  },
-  {
-   "titel": "Ibis styles Cologne Airport Troisdorf",
-   "hotel": "",
-   "plaats": "Keulen",
-   "land": "Duitsland",
-   "prijs": 59,
-   "oud": null,
-   "korting": null,
-   "sterren": 3,
-   "dagen": null,
-   "vertrek": null,
-   "verzorging": "",
-   "vlucht": false,
-   "luchthaven": "",
-   "foto": "https://d37edykxywilfy.cloudfront.net/mirage/3747?fit=crop-50-50&h=1080&q=85&w=1920&s=25b06a44810e07ac7fb87d63571432ac",
-   "link": "https://www.weekendjeweg.nl/ttr/?tt=37456_2253638_466779_productfeed&r=https%3A%2F%2Fwww.weekendjeweg.nl%2F497450%2Fgeniet-van-de-magische-kerstsfeer-tijdens-de-kerstmarkten-in-keulen-en-bonn-met-een-verblijf-in-een-sfeervol-hotel-incl-welkomstdrankje-en-ontbijt",
    "aanbieder": "Weekendjeweg",
    "themas": [
     "kerstmarkt",
