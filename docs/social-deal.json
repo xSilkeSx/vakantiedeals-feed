@@ -1,39 +1,48 @@
 {
- "datum": "2026-12-19",
- "datum_tekst": "zaterdag 19 december",
- "bijgewerkt": "2026-12-19T04:58+00:00",
+ "datum": "2026-12-20",
+ "datum_tekst": "zondag 20 december",
+ "bijgewerkt": "2026-12-20T09:31+00:00",
  "deal": {
-  "titel": "Resort Bonaire",
+  "titel": "Livingstone Curaçao",
   "hotel": "",
-  "land": "Bonaire",
-  "plaats": "Kralendijk",
+  "land": "Curaçao",
+  "plaats": "Jan Thiel Baai",
   "sterren": 4,
-  "dagen": 9,
-  "vertrek": "2027-03-16",
+  "dagen": 7,
+  "vertrek": "2027-07-02",
   "verzorging": "Logies",
   "vlucht": true,
   "luchthaven": "Amsterdam",
-  "prijs": 1061,
+  "prijs": 950,
   "oud": null,
   "korting": null,
   "themas": [
    "zonvakantie",
    "verrereizen"
   ],
-  "foto": "https://images.ctfassets.net/g8yn6gjj7q12/bc50b688-e084-48de-895e-b24825e54074/a9309606a1f02c9a63ea93d3879ba89f/001.jpg?w=1600&fm=jpg&q=80",
-  "link": "https://referral.corendon.nl/c?c=38108&m=2315769&a=466779&r=&u=https%3A%2F%2Fwww.corendon.nl%2Fbonaire%2Fkralendijk%2Fresort-bonaire%2312415.BNRSB.AMSBON.160327.7.DZ-U..",
+  "foto": "https://images.ctfassets.net/g8yn6gjj7q12/0a749133-89c7-4d30-a7bf-0f45b94fe8f6/d0bdf622aa9318be659ea055d113dca0/001.jpg?w=1600&fm=jpg&q=80",
+  "link": "https://referral.corendon.nl/c?c=38108&m=2315769&a=466779&r=&u=https%3A%2F%2Fwww.corendon.nl%2Fcuracao%2Fjan-thiel-baai%2Flivingstone-curacao%233845.CWLIS.AMSCUR.020727.5.DE-U..",
   "aanbieder": "Corendon",
-  "prijs_gecontroleerd": "2026-12-19T04:58+00:00",
-  "feedfoto": "https://images.corendonresources.com/L1E12415A2W0H0.jpg?v=260706074538"
+  "prijs_gecontroleerd": "2026-12-20T09:31+00:00",
+  "feedfoto": "https://images.corendonresources.com/L1E3845A2W0H0.jpg?v=260408092056"
  },
  "teksten": {
-  "waarom": "Deze deal zag je op onze socials: 18% goedkoper dan vergelijkbare reizen!",
-  "accommodatie": "Resort Bonaire is een 4-sterrenaccommodatie in Kralendijk, Bonaire. Je verblijft hier 9 dagen met vertrek op 16 maart 2027. Je verblijft op basis van logies, dus zonder maaltijden. Zo ben je helemaal vrij om te eten waar en wanneer je wilt.",
+  "waarom": "Deze deal zag je op onze socials: 17% goedkoper dan vergelijkbare reizen!",
+  "accommodatie": "Livingstone Curaçao is een 4-sterrenaccommodatie in Jan Thiel Baai, Curaçao. Je verblijft hier 7 dagen met vertrek op 2 juli 2027. Je verblijft op basis van logies, dus zonder maaltijden. Zo ben je helemaal vrij om te eten waar en wanneer je wilt.",
   "vervoer": "De vluchten zijn bij de prijs inbegrepen. Je vertrekt vanaf Amsterdam. Of de transfer van het vliegveld naar je accommodatie erbij zit, verschilt per reis: dat zie je bij het boeken. Anders kun je die vaak als extra bijboeken, of een taxi of het openbaar vervoer nemen.",
-  "bestemming": "Bonaire is een duikersparadijs met het hele jaar door zon. Het eiland is rustig en ongerept, met flamingo's, zoutpannen en kristalhelder water. In Kralendijk kom je helemaal tot rust.",
+  "bestemming": "Curaçao heeft het hele jaar door tropisch weer, kleurrijke huisjes in Willemstad en idyllische baaitjes. Rond Jan Thiel Baai snorkel je tussen schildpadden en tropische vissen. En Nederlands spreken ze er ook nog!",
   "boeken": "Wil je meer weten over deze aanbieding of ben je benieuwd naar de foto's van de accommodatie? Klik dan op de knop hieronder om naar de website van Corendon te gaan. Let op: prijzen en beschikbaarheid kunnen snel veranderen."
  },
  "geschiedenis": [
+  {
+   "datum": "2026-12-20",
+   "titel": "Livingstone Curaçao",
+   "land": "Curaçao",
+   "sleutel": "livingstonecuracao",
+   "vz": "lo",
+   "plaats": "Jan Thiel Baai",
+   "prijs": 950
+  },
   {
    "datum": "2026-12-19",
    "titel": "Resort Bonaire",

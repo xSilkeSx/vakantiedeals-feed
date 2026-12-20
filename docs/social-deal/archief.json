@@ -1,6 +1,19 @@
 {
- "aantal": 3,
+ "aantal": 4,
  "dagen": [
+  {
+   "datum": "2026-12-20",
+   "titel": "Livingstone Curaçao",
+   "plaats": "Jan Thiel Baai",
+   "land": "Curaçao",
+   "prijs": 950,
+   "dagen": 7,
+   "sterren": 4,
+   "verzorging": "Logies",
+   "vertrek": "2027-07-02",
+   "vanaf": false,
+   "foto": "https://images.ctfassets.net/g8yn6gjj7q12/0a749133-89c7-4d30-a7bf-0f45b94fe8f6/d0bdf622aa9318be659ea055d113dca0/001.jpg?w=1600&fm=jpg&q=80"
+  },
   {
    "datum": "2026-12-19",
    "titel": "Resort Bonaire",
