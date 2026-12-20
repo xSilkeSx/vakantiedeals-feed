@@ -18,7 +18,12 @@ function icoon(pad){return '<svg viewBox="0 0 24 24" fill="none" stroke="#4caac9
 var I={dagen:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',eten:'<path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 8h3.5"/>',vlucht:'<path d="M21 15.5l-8-5V5a1.5 1.5 0 0 0-3 0v5.5l-8 5v2l8-2.5V20l-2.5 1.5V23L12 22l4.5 1v-1.5L14 20v-5l7 2.5z"/>',plaats:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'};
 function nlDatum(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 var vandaag=nlDatum();
-var gekozen=(function(){var m=/[?&]datum=(\d{4}-\d{2}-\d{2})/.exec(location.search);return m&&m[1]<=vandaag?m[1]:null})();
+/* Korte link (Silke 20-12, voor Facebook): ?20-12 = de deals van 20 december, ?20-12-2 = daarvan deal 2.
+   Het jaar is het laatste jaar waarin die dag niet in de toekomst ligt. */
+var kort=(function(){var m=/^\?(\d{1,2})-(\d{1,2})(?:-([23]))?$/.exec(location.search);if(!m)return null;
+  var dm=('0'+m[2]).slice(-2)+'-'+('0'+m[1]).slice(-2),j=+vandaag.slice(0,4),iso=j+'-'+dm;if(iso>vandaag)iso=(j-1)+'-'+dm;
+  return {datum:iso,nr:m[3]||null}})();
+var gekozen=kort?kort.datum:(function(){var m=/[?&]datum=(\d{4}-\d{2}-\d{2})/.exec(location.search);return m&&m[1]<=vandaag?m[1]:null})();
 var nbDeal=(function(){var m=/[?&]deal=([0-9a-z-]{6,40})/i.exec(location.search);return m?m[1]:null})();
 var NB=!!(nbDeal||document.querySelector('.vdd[data-soort="nieuwsbrief"]'));
 var SOC=!NB&&!!document.querySelector('.vdd[data-soort="social"]');
@@ -54,8 +59,8 @@ function ookHtml(j){
 }
 /* Met #deal-2 of #deal-3 in de link scrolt de pagina meteen naar die topdeal. */
 function naarAnker(el){
-  var m=/^#deal-(\d)$/.exec(location.hash||'');if(!m)return;
-  var doel=el.querySelector('#deal-'+m[1]);if(!doel)return;
+  var m=/^#deal-(\d)$/.exec(location.hash||'');var nr=m?m[1]:(kort&&kort.nr);if(!nr)return;
+  var doel=el.querySelector('#deal-'+nr);if(!doel)return;
   doel.classList.add('vdd-doel');
   var spring=function(){doel.scrollIntoView({block:'start'})};
   spring();setTimeout(spring,600);setTimeout(spring,1500);

@@ -22,6 +22,7 @@ B, H = 1080, 1350
 FOTO_H = 760
 BLAUW, LABEL, DONKER = (25, 150, 230), (76, 170, 201), (11, 34, 54)
 SITE = 'https://www.vakantiedealsvoorjou.nl/deal-van-de-dag'
+KORT = 'vakantiedealsvoorjou.nl/deal-van-de-dag'  # zonder https://www: Facebook maakt er zelf een link van
 
 
 def hashtag(woord):
@@ -31,8 +32,10 @@ def hashtag(woord):
 
 
 def link(j):
-    # deal 2 en 3 staan lager op de pagina: met #deal-2 / #deal-3 kom je er direct
-    return f'{SITE}?datum={j["datum"]}' + (f'#deal-{j["nr"]}' if j.get('nr', 1) > 1 else '')
+    # Korte link (Silke 20-12: "kunnen die links wat leuker?"): vakantiedealsvoorjou.nl/deal-van-de-dag?20-12
+    # voor de deal van de dag, ?20-12-2 / ?20-12-3 springt direct naar deal 2 of 3 (docs/deal-van-de-dag.js)
+    d = j['datum']
+    return (f'{KORT}?{int(d[8:10])}-{int(d[5:7])}' + (f'-{j["nr"]}' if j.get('nr', 1) > 1 else ''))
 
 
 def label(j):
