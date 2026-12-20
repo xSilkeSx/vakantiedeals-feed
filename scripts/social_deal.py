@@ -263,9 +263,11 @@ def tiktok_tekst(j):
     land = hashtag(d['land'])
     pl = hashtag(plaats)
     ei = hashtag(e) if e else ''
-    # maximaal 3 hashtags (Silke 17-12): #vakantiedeal, het eiland of de plaats, en het land
-    plek_tag = ei if ei and ei != land else (pl if pl and pl != land else 'goedkopevakantie')
-    tags = ['#vakantiedeal', f'#{plek_tag}', f'#{land}']
+    # precies 5 hashtags (Silke 20-12, was max 3): #vakantiedeal, eiland/plaats, land, aangevuld met vaste tags
+    tags = []
+    for t in ['vakantiedeal', ei, pl, land, 'goedkopevakantie', 'reizen', 'vakantie']:
+        if t and f'#{t}' not in tags and len(tags) < 5:
+            tags.append(f'#{t}')
     regels += ['', ' '.join(tags)]
     return '\n'.join(regels) + '\n'
 
