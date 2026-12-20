@@ -130,8 +130,11 @@ def verdacht(deal, feedprijs):
     return bool(deal.get('vanaf') or not deal.get('vertrek'))
 
 
-# zonder datum in de link (kijker ziet een andere prijs) of een botcontrole die de prijscheck altijd tegenhoudt
-ZONDER_DATUM = {'Prijsvrij', 'D-reizen', 'Reisknaller', 'de VakantieDiscounter'}
+# zonder datum in de link (kijker ziet een andere prijs) of een botcontrole die de prijscheck altijd tegenhoudt.
+# Prijsvrij mag weer (Silke 20-12), maar alleen als de prijscheck op de site een reis met vaste datum en prijs vindt
+# (reis_van_site); een losse 'vanaf'-prijs zonder datum keurt verdacht() af. VakantieDiscounter toont de prijscheck
+# een botcontrole ('Beveiliging wordt geverifieerd'); die omzeilen we niet, dus hun prijs is niet na te kijken.
+ZONDER_DATUM = {'D-reizen', 'Reisknaller', 'de VakantieDiscounter'}
 AFGEKEURD = os.path.join(DOCS, 'social-deal', 'afgekeurd.json')
 
 
@@ -260,15 +263,17 @@ def tiktok_tekst(j):
     land = hashtag(d['land'])
     pl = hashtag(plaats)
     ei = hashtag(e) if e else ''
-    # maximaal 3 hashtags (Silke 17-12): #vakantiedeal, het eiland of de plaats, en het land
-    plek_tag = ei if ei and ei != land else (pl if pl and pl != land else 'goedkopevakantie')
-    tags = ['#vakantiedeal', f'#{plek_tag}', f'#{land}']
+    # precies 5 hashtags (Silke 20-12, was max 3): #vakantiedeal, eiland/plaats, land, aangevuld met vaste tags
+    tags = []
+    for t in ['vakantiedeal', ei, pl, land, 'goedkopevakantie', 'reizen', 'vakantie']:
+        if t and f'#{t}' not in tags and len(tags) < 5:
+            tags.append(f'#{t}')
     regels += ['', ' '.join(tags)]
     return '\n'.join(regels) + '\n'
 
 
 def schrijf_tekst(j):
-    """TikTok-tekst van vandaag (ook per datum bewaard, de laatste 14 dagen). Geen foto: Silke filmt zelf."""
+    """TikTok-tekst van vandaag (ook per datum bewaard, de laatste 14 dagen). De foto van de deal komt als los bestand mee."""
     os.makedirs(MAP, exist_ok=True)
     tekst = tiktok_tekst(j)
     for naam in (f'tiktok-tekst-{j["datum"]}.txt', 'tiktok-tekst.txt'):
@@ -279,6 +284,37 @@ def schrijf_tekst(j):
     for p in bestanden[:-BEWAAR_BEELDEN]:
         os.remove(p)
     print(tekst)
+    bewaar_foto(j)
+
+
+def bewaar_foto(j):
+    """De foto van de deal als los bestand (foto.jpg en foto-<datum>.jpg), zodat Silke hem kan gebruiken als
+    afbeelding voor de pagina of een advertentie (17-12: 'de foto van de deal, niet het logo')."""
+    import urllib.request
+    pad_dag = os.path.join(MAP, f'foto-{j["datum"]}.jpg')
+    if os.path.exists(pad_dag) and os.environ.get('OPNIEUW') != '1':
+        return
+    d = j['deal']
+    for url in (d.get('foto'), d.get('feedfoto')):
+        if not url:
+            continue
+        try:
+            req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (vakantiedeals social deal)'})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                data = r.read()
+            if len(data) < 5000:
+                continue
+            for pad in (pad_dag, os.path.join(MAP, 'foto.jpg')):
+                with open(pad, 'wb') as fh:
+                    fh.write(data)
+            print(f'Foto bewaard: {pad_dag}')
+            break
+        except Exception as e:
+            print(f'Foto niet op te halen ({e})', file=sys.stderr)
+    fotos = sorted(p for p in glob.glob(os.path.join(MAP, 'foto-*.jpg'))
+                   if re.search(r'\d{4}-\d{2}-\d{2}\.', os.path.basename(p)))
+    for p in fotos[:-BEWAAR_BEELDEN]:
+        os.remove(p)
 
 
 def main():
