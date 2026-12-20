@@ -190,7 +190,9 @@ def vul(img, b, h, scherp=True):
     meestal maar 1200x800), dan wordt eerst het stuk dat in beeld komt met AI scherp vergroot."""
     s = max(b / img.width, h / img.height)
     bw, bh = b / s, h / s  # het stuk van de originele foto dat in beeld komt
-    x, y = (img.width - bw) / 2, (img.height - bh) / 2
+    # afronding kan net een fractie buiten de foto uitkomen (bijv. x = -0.0000001): binnen de foto houden
+    bw, bh = min(bw, img.width), min(bh, img.height)
+    x, y = max(0.0, (img.width - bw) / 2), max(0.0, (img.height - bh) / 2)
     if scherp and s > 1.15:
         # een paar pixels marge, zodat de randen van het uitsnede net zo scherp worden als het midden
         m = 8
