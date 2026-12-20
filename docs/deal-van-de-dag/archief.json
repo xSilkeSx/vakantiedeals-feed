@@ -1,6 +1,20 @@
 {
- "aantal": 11,
+ "aantal": 12,
  "dagen": [
+  {
+   "datum": "2026-12-20",
+   "titel": "Anesis Blue Boutique Hotel",
+   "plaats": "Chersonissos",
+   "land": "Griekenland",
+   "prijs": 245,
+   "dagen": 8,
+   "sterren": 4,
+   "verzorging": "Logies en ontbijt",
+   "vertrek": "2027-07-31",
+   "vanaf": false,
+   "foto": "https://images.ctfassets.net/g8yn6gjj7q12/ad5b8ebe-b326-4984-bff7-964156dd4db1/5f178de18155f05d24c5860dca1445b9/001.jpg?w=1600&fm=jpg&q=80",
+   "extra": 2
+  },
   {
    "datum": "2026-12-19",
    "titel": "Napa Plaza",

@@ -1,17 +1,17 @@
 {
- "datum": "2026-12-19",
- "gekozen": "Resort Bonaire",
+ "datum": "2026-12-20",
+ "gekozen": "Livingstone Curaçao",
  "controles": [
   {
    "status": "ok",
-   "url": "https://www.corendon.nl/bonaire/kralendijk/resort-bonaire#12415.BNRSB.AMSBON.160327.7.DZ-U..",
-   "prijs_op_site": 1061,
-   "foto_site": "https://images.ctfassets.net/g8yn6gjj7q12/bc50b688-e084-48de-895e-b24825e54074/a9309606a1f02c9a63ea93d3879ba89f/001.jpg?w=1600&fm=jpg&q=80",
-   "titel": "Resort Bonaire",
+   "url": "https://www.corendon.nl/curacao/jan-thiel-baai/livingstone-curacao#3845.CWLIS.AMSCUR.020727.5.DE-U..",
+   "prijs_op_site": 950,
+   "foto_site": "https://images.ctfassets.net/g8yn6gjj7q12/0a749133-89c7-4d30-a7bf-0f45b94fe8f6/d0bdf622aa9318be659ea055d113dca0/001.jpg?w=1600&fm=jpg&q=80",
+   "titel": "Livingstone Curaçao",
    "aanbieder": "Corendon",
-   "feedprijs": 1061,
-   "vertrek": "2027-03-16",
-   "dagen": 9
+   "feedprijs": 950,
+   "vertrek": "2027-07-02",
+   "dagen": 7
   }
  ]
 }
