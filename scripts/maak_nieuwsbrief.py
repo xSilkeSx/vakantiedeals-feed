@@ -112,7 +112,20 @@ SPECIALS = {
                'en sommige zijn op eerste kerstdag dicht.',
         'filter': lambda d, v: True,
     },
+    '2026-12-22': {  # Silke 20-12: "weekendje weg editie met Landal en Center Parcs deals"
+        'naam': 'dinsdag', 'kop': 'Weekendje weg special', 'tijd': '09:00', 'special': 'weekendjeweg',
+        'tot': '2027-03-31', 'emoji': '🏡', 'groet': 'Hoi reiziger! 👋', 'label': 'Weekendje-weg-tip',
+        'intro': 'Even er tussenuit, zonder vliegen: een huisje in het bos, aan zee of bij een subtropisch zwemparadijs. '
+                 'We zochten de leukste deals van Landal en Center Parcs voor je uit.',
+        'onderwerp': 'Weekendje weg special 🏡 Landal en Center Parcs vanaf {prijs}',
+        'tip': 'Kijk bij een huisje altijd wat er nog bij komt: schoonmaak, beddengoed en toeristenbelasting '
+               'staan niet altijd in de prijs. De prijs is voor het hele huisje, niet per persoon.',
+        'filter': lambda d, v: True,
+    },
 }
+
+# Weekendje weg special: alleen deze vakantieparken (Silke 20-12). Landal ook via BungalowSpecials.
+PARKAANBIEDERS = ('Landal', 'Center Parcs')
 
 
 # Favotrip heeft geen feed; Silke (17-12) wil hun kerstmarktdeals met haar ref-link. Prijs = "nu vanaf" per persoon
@@ -141,8 +154,49 @@ def favotrip_deals():
             for t, pl, la, pr, pad in FAVOTRIP_KERST]
 
 
+def park_aankomst(d):
+    """Landal zet de aankomstdatum alleen in de link (arrival%3D21-12-2026)."""
+    m = re.search(r'arrival(?:%3D|=)(\d{2})-(\d{2})-(\d{4})', d.get('link') or '')
+    return f'{m.group(3)}-{m.group(2)}-{m.group(1)}' if m else None
+
+
+def kandidaten_parken(deals, vandaag, editie, uitsluiten):
+    """Landal en Center Parcs: elk park één keer, goedkoopste eerst, Landal en Center Parcs om en om.
+    Eerst deals met een vaste aankomstdatum (prijs klopt dan precies), daarna Landal-parken via BungalowSpecials."""
+    eerste = (vandaag + timedelta(days=3)).isoformat()
+    rijen, gezien = {'Landal': [], 'Center Parcs': [], 'BungalowSpecials': []}, set(uitsluiten)
+    for d in sorted(deals, key=lambda d: d.get('prijs') or 9999):
+        a = d['aanbieder']
+        if a not in rijen or (a == 'BungalowSpecials' and not d['titel'].startswith('Landal')):
+            continue
+        if not d.get('foto') or not d.get('link') or not d.get('prijs'):
+            continue
+        if land_van(d) not in ('Nederland', 'België', 'Duitsland'):
+            continue  # een weekendje weg moet met de auto te doen zijn
+        vertrek = d.get('vertrek') or park_aankomst(d)
+        if vertrek and not (eerste <= vertrek[:10] <= editie['tot']):
+            continue
+        k = sleutel(d['titel'])
+        if k in gezien:
+            continue
+        gezien.add(k)
+        titel = d['titel'].split(' | ')[0].strip()
+        if a == 'Landal' and not titel.startswith('Landal'):
+            titel = f'Landal {titel}'
+        if a == 'Center Parcs' and not titel.startswith('Center Parcs'):
+            titel = f'Center Parcs {titel}'
+        rijen[a].append(dict(d, titel=titel, vertrek=vertrek, vlucht=False, _vergelijking=(0, 0, 0),
+                             _special=editie['special'], zonder_pp=True, vanaf=not vertrek))
+    uit, twee = [], sorted((rijen['Landal'], rijen['Center Parcs']), key=lambda l: l[0]['prijs'] if l else 9999)
+    for i in range(max(len(l) for l in twee)):
+        uit += [l[i] for l in twee if len(l) > i]
+    return uit + rijen['BungalowSpecials']
+
+
 def kandidaten_special(deals, vandaag, editie, uitsluiten):
     """Hotels in kerstmarktsteden: per stad de goedkoopste eerst, steden om en om, hooguit 2 per stad."""
+    if editie['special'] == 'weekendjeweg':
+        return kandidaten_parken(deals, vandaag, editie, uitsluiten)
     eerste = (vandaag + timedelta(days=1)).isoformat()
     per_stad, gezien = {}, set(uitsluiten)
     fav = favotrip_deals() if editie['special'] == 'kerstmarkt' else []
@@ -170,7 +224,26 @@ def kandidaten_special(deals, vandaag, editie, uitsluiten):
     return uit
 
 
+def teksten_parken(d):
+    plaats, land = (d.get('plaats') or '').strip() or land_van(d), land_van(d)
+    acc = f'{d["titel"]} ligt in {plaats}' + (f', {land}' if land and land != plaats else '') + '. '
+    if d.get('dagen'):
+        acc += f'Je verblijft hier {d["dagen"]} dagen. '
+    acc += 'De datum kies je zelf bij het boeken.' if not d.get('vertrek') else f'Aankomst op {datum_kort(d["vertrek"])}.'
+    return {
+        'waarom': 'Een weekendje-weg-tip uit onze nieuwsbrief!',
+        'accommodatie': acc,
+        'vervoer': 'Je gaat met de auto of de trein, dus geen gedoe met vliegen. De prijs is voor het hele huisje.',
+        'bestemming': (f'Bij een vakantiepark als dit heb je alles bij de hand: een eigen huisje, natuur om je heen en '
+                       'genoeg te doen voor jong en oud. Perfect om even helemaal bij te komen.'),
+        'boeken': ('Wil je meer weten of de foto\'s van het park bekijken? Klik dan op de knop hieronder om naar de '
+                   'website van ' + d['aanbieder'] + ' te gaan. Let op: prijzen en beschikbaarheid kunnen snel veranderen.'),
+    }
+
+
 def teksten_special(d):
+    if d.get('_special') == 'weekendjeweg':
+        return teksten_parken(d)
     plaats, land = (d.get('plaats') or '').strip() or land_van(d), land_van(d)
     naam = (d.get('hotel') or '').strip() or d['titel']
     acc = f'{naam} ligt in {plaats}' + (f', {land}' if land and land != plaats else '') + '. '
@@ -303,10 +376,12 @@ def details(d):
     if d.get('verzorging'):
         delen.append(f"🍽️ {d['verzorging'].capitalize()}")
     if d.get('vertrek'):
-        delen.append(f"🛫 {datum_kort(d['vertrek'])}")
+        delen.append(f"{'📅' if d.get('vlucht') is False else '🛫'} {datum_kort(d['vertrek'])}")
     elif d.get('vanaf'):
         delen.append('📅 Kies zelf je datum')
-    if d.get('vlucht') is False:
+    if d.get('_special') == 'weekendjeweg':
+        delen.append('🏡 Prijs voor het hele huisje')
+    elif d.get('vlucht') is False:
         delen.append('🏨 Hotel, zonder vlucht')
     if d.get('vlucht') and d.get('luchthaven'):
         delen.append(f"✈️ vanaf {d['luchthaven']}")
@@ -492,6 +567,9 @@ def onderwerp_van(editie, hoofd, aantal):
     prijs = euro(hoofd['prijs']) + ('' if hoofd.get('zonder_pp') else ' p.p.')
     if editie.get('special') == 'kerstmarkt':
         return f'Kerstmarkt {waar} vanaf {prijs} 🎄 + {aantal - 1} andere tips'
+    if editie.get('special') == 'weekendjeweg':
+        park = 'Center Parcs' if hoofd['aanbieder'] == 'Center Parcs' else 'Landal'
+        return f'Weekendje weg: {park} {waar} vanaf {prijs} 🏡 + {aantal - 1} andere parken'
     wat = f"{waar} {hoofd['dagen']} dagen" if hoofd.get('dagen') else waar
     if editie['naam'] == 'donderdag':
         return f'Last minute: {wat} vanaf {prijs} ⏰'
@@ -515,6 +593,8 @@ def community_tekst(editie, vandaag, alle):
     }[editie['naam']]
     if editie.get('special') == 'kerstmarkt':
         kop = '🎄 Kerstmarkt special!'
+    if editie.get('special') == 'weekendjeweg':
+        kop = '🏡 Weekendje weg special!'
     # opbouw zoals Silke hem zelf aanpaste (17-12)
     kop += ' Onze nieuwsbrief is vandaag verstuurd en dit zijn de beste deals:'
     regels = [kop, '']
@@ -525,11 +605,13 @@ def community_tekst(editie, vandaag, alle):
             waar = f'{plaats}, {land_van(d)}'
         naam = re.sub(r'^Fly & Go ', '', d['titel'].split(' | ')[0].strip())
         vertrek = d.get('vertrek') or ''
-        vertrek = f"vertrek {int(vertrek[8:10])} {MAANDEN[int(vertrek[5:7]) - 1][:3]}" if vertrek else ''
+        woord = 'aankomst' if d.get('vlucht') is False else 'vertrek'
+        vertrek = f"{woord} {int(vertrek[8:10])} {MAANDEN[int(vertrek[5:7]) - 1][:3]}" if vertrek else ''
         extra = [f"{d['dagen']} dagen" if d.get('dagen') else '', (d.get('verzorging') or '').lower(), vertrek]
         extra = ', '.join(x for x in extra if x)
         prijs = 'v.a. ' + euro(d['prijs']) + ('' if d.get('zonder_pp') else ' p.p.')
-        regels.append(f"{'🎄' if editie.get('special') == 'kerstmarkt' else LAND_EMOJI.get(land_van(d), '✈️')} {waar}: {naam}" + (f' ({extra})' if extra else '') + f' {prijs}')
+        icoon = {'kerstmarkt': '🎄', 'weekendjeweg': '🏡'}.get(editie.get('special')) or LAND_EMOJI.get(land_van(d), '✈️')
+        regels.append(f"{icoon} {waar}: {naam}" + (f' ({extra})' if extra else '') + f' {prijs}')
     eerste = next((d.get('eigen') for d in alle if d.get('eigen')), f'{SITE}/nieuwsbrief-deal')
     regels += ['', 'Wees er snel bij, want op = op!', '', f'👉 Bekijk de deals: {eerste}', '',
                'Wil jij deze deals in de toekomst als eerste ontvangen? Meld je aan via onze site '
@@ -758,6 +840,8 @@ def main():
         if len(gekozen) < 3:
             print(f'Special: maar {len(gekozen)} kloppende prijzen; dan de gewone editie.', file=sys.stderr)
             editie = next(v for v in EDITIES.values() if v['naam'] == editie['naam'])
+    if editie.get('special'):
+        dvdd = None  # een special gaat helemaal over zijn thema, zonder deal van de dag erboven
     if not editie.get('special'):
         lijst = kandidaten(deals, vandaag, editie, uitsluiten)
         gekozen, meer = gecontroleerd(lijst, AANTAL, editie, vandaag)
