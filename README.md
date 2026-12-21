@@ -110,3 +110,13 @@ De RSS-feeds blijven ook bestaan, voor wie liever een RSS-automation in Mailchim
 `docs/nieuwsbrief/deals/`). Oude deals blijven bewaard en staan onder "Eerdere deals uit de nieuwsbrief".
 
 Testen zonder browser: `PRIJSCHECK=0 NIEUWSBRIEF_EDITIE=donderdag python scripts/maak_nieuwsbrief.py`
+
+## Alleen echte klikken (uitlink.js)
+
+Corendon / By June willen geen clicks van crawlers, prefetch of link-previews (21-12-2026). Daarom staat bij een deal
+nooit de affiliate-link als `href` in de pagina: `href` is de gewone link naar de aanbieder en de affiliate-link staat in
+`data-vvj-uit`. `docs/uitlink.js` zet die pas bij een echte klik van een bezoeker (isTrusted, geen bot of headless
+browser) heel even in de link. `deals-blok.js` en `deal-van-de-dag.js` laden uitlink.js zelf. Losse affiliate-links
+(zoekbalk, JouwWeb-blokken) worden omgezet zodra ze in de pagina komen, en gewone links naar Corendon, By June,
+Stip Reizen en GoFun gaan bij een echte klik via de affiliate-link (voor de footer). Nieuwe Daisycon- of
+TradeTracker-programma's zonder doel-URL in de link: domein toevoegen aan `DAISYCON` / `TRADETRACKER` in uitlink.js.
