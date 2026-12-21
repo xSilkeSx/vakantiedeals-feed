@@ -255,7 +255,7 @@ def tiktok_tekst(j):
     if d.get('vlucht'):
         regels.append('✈️ Inclusief vluchten' + (f' vanaf {d["luchthaven"]}' if d.get('luchthaven') else ''))
     if v:
-        regels.append(f'🍽️ {v[0].upper() + v[1:]}')
+        regels.append(f'🍕 {v[0].upper() + v[1:]}')
     if d.get('vertrek'):
         regels.append(f'📅 Vertrek {datum_nl(d["vertrek"])}')
     elif d.get('vanaf'):
