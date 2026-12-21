@@ -23,6 +23,7 @@ Hoe de keuze werkt:
 9. Elke dag lichten we 3 deals uit: de beste (de deal van de dag, die ook in story, reel en Facebook-post komt) en
    daarna nog 2 topdeals ("extra"). Ook die moeten door de prijscontrole, en ze komen uit een ander land dan de deals
    die al gekozen zijn en het hotel niet in de afgelopen 30 dagen.
+10. Prijsvrij en de VakantieDiscounter krijgen extra punten (VOORKEUR_AANBIEDERS).
 """
 import json
 import os
@@ -250,6 +251,11 @@ LAND_PAUZE = {'Egypte': 10}
 # Silke 18-12: "liever lekker Valencia ofzo": populaire bestemmingen krijgen voorrang
 POPULAIRE_LANDEN = {'Spanje', 'Portugal', 'Italië', 'Griekenland', 'Frankrijk', 'Kroatië', 'Malta', 'Cyprus'}
 
+# Silke 21-12: "graag meer focus op prijsvrij en vakantiediscounter deals": bij ongeveer gelijke deals gaan deze voor.
+# Een duidelijk betere deal van een ander kan nog steeds winnen, en de prijscontrole geldt ook voor deze twee.
+VOORKEUR_AANBIEDERS = {'Prijsvrij', 'de VakantieDiscounter'}
+VOORKEUR_PUNTEN = 15
+
 
 def toegestaan(d, geschiedenis):
     """Mag dit land nu (nog)? False bij een uitgesloten land of een land dat nog in zijn pauze zit.
@@ -278,8 +284,9 @@ def geschikt(d, eerste_vertrek):
     return True
 
 
-def rangorde(deals, vandaag, geschiedenis):
-    """Alle geschikte deals, de beste eerst, als lijst van (deal, vergelijking)."""
+def rangorde(deals, vandaag, geschiedenis, voorkeur=VOORKEUR_AANBIEDERS):
+    """Alle geschikte deals, de beste eerst, als lijst van (deal, vergelijking).
+    Aanbieders in `voorkeur` krijgen VOORKEUR_PUNTEN extra."""
     eerste_vertrek = (vandaag + timedelta(days=3)).isoformat()
     kandidaten = [d for d in deals if geschikt(d, eerste_vertrek)]
     # te koud voor een zonvakantie? dan niet (bijv. Turkije in december: rond de 15 graden)
@@ -346,6 +353,8 @@ def rangorde(deals, vandaag, geschiedenis):
             s += 10                                         # bestemmingen waar mensen zin in hebben
         if (d.get('plaats') or '').lower().replace('-', ' ') in BEKEND:
             s += 8                                          # bekende plaats (Valencia, Rhodos, Tenerife, ...)
+        if d.get('aanbieder') in voorkeur:
+            s += VOORKEUR_PUNTEN
         if len(recente_vz) == 2 and all(v == vz_groep(d) for v in recente_vz):
             s -= 15                                         # afwisseling: niet drie dagen dezelfde verzorging
         return s

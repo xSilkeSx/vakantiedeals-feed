@@ -268,9 +268,11 @@ def teksten_special(d):
 
 
 def kandidaten(deals, vandaag, editie, uitsluiten):
-    """Geschikte deals voor deze editie, beste eerst, met hooguit 2 per land en elk hotel één keer."""
+    """Geschikte deals voor deze editie, beste eerst, met hooguit 2 per land en elk hotel één keer.
+    Alleen Prijsvrij krijgt hier voorrang: de VakantieDiscounter houdt de prijscheck tegen en zou zo plekken per land
+    innemen van deals die we wel kunnen controleren."""
     uit, per_land = [], {}
-    for d, vergelijking in rangorde(deals, vandaag, []):
+    for d, vergelijking in rangorde(deals, vandaag, [], voorkeur={'Prijsvrij'}):
         if d['aanbieder'] in GEEN_DATUM or not editie['filter'](d, vandaag):
             continue
         if sleutel(d['titel']) in uitsluiten:

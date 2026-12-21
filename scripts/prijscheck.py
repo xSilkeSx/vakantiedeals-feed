@@ -44,6 +44,10 @@ VOOR = re.compile(r'(?:€|eur|v\.a\.|vanaf|voor|prijs(?: p\.p\.)?|totaal)\s*\*?
 NA = re.compile(r'^\s*(?:,\s*[-–]|,00|€|euro|p\.\s?p\.|per persoon|pp\b)', re.I)             # direct na het bedrag
 GETAL = r'(?<![\d.,])(?:{})(?![\d.]?\d)'
 OVERSLAAN = ('reisknaller.nl',)
+# De aanbieder houdt onze controle tegen (VakantieDiscounter). Dat omzeilen we niet: na MAX_BOTCONTROLE keer slaan we
+# die site de rest van de run over, zodat we niet blijven aankloppen en de controles naar andere deals gaan.
+BOTCONTROLE = re.compile(r'sorry, you have been blocked|beveiliging wordt geverifieerd', re.I)
+MAX_BOTCONTROLE = 2
 MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober',
            'november', 'december']
 # Prijsvrij, bovenaan de pagina: "Do 7 januari (9 dagen, Logies & ontbijt) p.p. vanaf * 379,- Vanaf Brussel Charleroi"
@@ -130,6 +134,7 @@ class Controleur:
     """Eén browser voor alle controles van een run. Gebruik: with Controleur() as c: c.controleer(deal)."""
 
     def __enter__(self):
+        self._botcontroles = {}  # per site: hoe vaak we een botcontrole kregen
         from playwright.sync_api import sync_playwright
         self._pw = sync_playwright().start()
         pad = os.environ.get('CHROMIUM_PAD')
@@ -175,12 +180,17 @@ class Controleur:
         url = bestemming(deal.get('link'))
         if not url:
             return {'status': 'onbekend', 'reden': 'geen pagina van de aanbieder in de link'}
-        if any(h in urlparse(url).netloc.lower() for h in OVERSLAAN):
+        site = urlparse(url).netloc.lower()
+        if any(h in site for h in OVERSLAAN):
             return {'status': 'overgeslagen', 'url': url}
+        if self._botcontroles.get(site, 0) >= MAX_BOTCONTROLE:
+            return {'status': 'overgeslagen', 'url': url, 'reden': 'botcontrole van de aanbieder'}
         try:
             tekst, foto = self.tekst(url)
         except Exception as e:  # time-out, geblokkeerd, ...
             return {'status': 'onbekend', 'url': url, 'reden': f'pagina laadde niet: {type(e).__name__}'}
+        if BOTCONTROLE.search(tekst[:1000]):
+            self._botcontroles[site] = self._botcontroles.get(site, 0) + 1
         gevonden = zoek_prijs(tekst, deal['prijs'])
         if gevonden is not None:
             uit = {'status': 'ok', 'url': url, 'prijs_op_site': gevonden}

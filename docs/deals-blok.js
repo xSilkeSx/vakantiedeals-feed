@@ -90,7 +90,26 @@
   /* Elke dag een andere selectie: de eigen deals (eigen-deals.json) staan altijd vooraan in deals.json,
      dus zonder dit toonde het blok elke dag dezelfde kaarten. Nu: per dag een andere volgorde,
      ongeveer 1 op de 3 kaarten een eigen deal, de rest uit de beste ~150 deals van de feeds.
+     Minstens de helft van de feed-kaarten komt van Prijsvrij en de VakantieDiscounter (Silke 21-12), om en om.
      Wie de vaste volgorde van deals.json wil: data-volgorde="vast" op de plek-div. */
+  var VOORRANG = ['prijsvrij', 'vakantiediscounter'];
+  /* om en om: een deal van Prijsvrij of de VakantieDiscounter (die twee ook om en om), dan de eerstvolgende andere deal */
+  function voorrang(lijst){
+    var groepen = VOORRANG.map(function(){ return []; }), rest = [], uit = [], beurt = 0;
+    lijst.forEach(function(d){
+      var naam = String(d.aanbieder || '').toLowerCase(), i = -1;
+      VOORRANG.forEach(function(v, k){ if (naam.indexOf(v) > -1) i = k; });
+      (i > -1 ? groepen[i] : rest).push(d);
+    });
+    while (rest.length || groepen.some(function(g){ return g.length; })) {
+      for (var k = 0; k < groepen.length; k++) {
+        var g = groepen[(beurt + k) % groepen.length];
+        if (g.length) { uit.push(g.shift()); beurt = (beurt + k + 1) % groepen.length; break; }
+      }
+      if (rest.length) uit.push(rest.shift());
+    }
+    return uit;
+  }
   function dagVolgorde(lijst, aantal, volgorde){
     if (String(volgorde || '').toLowerCase() === 'vast') return lijst;
     var n = new Date(), zaad = n.getFullYear() * 10000 + (n.getMonth() + 1) * 100 + n.getDate();
@@ -99,7 +118,7 @@
     var eigen = [], feed = [];
     lijst.forEach(function(d){ (d.aanbieder === 'Vakantiedeals voor jou' ? eigen : feed).push(d); });
     var top = Math.max(150, aantal * 4);
-    eigen = schud(eigen); feed = schud(feed.slice(0, top)).concat(feed.slice(top));
+    eigen = schud(eigen); feed = voorrang(schud(feed.slice(0, top))).concat(feed.slice(top));
     var uit = [];
     while (eigen.length || feed.length) {
       if (eigen.length && (uit.length % 3 === 0 || !feed.length)) uit.push(eigen.shift()); else uit.push(feed.shift());
