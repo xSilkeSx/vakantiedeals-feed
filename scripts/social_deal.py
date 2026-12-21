@@ -207,68 +207,63 @@ def hashtag(woord):
 
 
 # Openingszinnen (passen bij elke bestemming, ook stad of bergen): elke dag een andere (op volgorde van de datum). {p} = plaats, {d} = dagen, {e} = prijs.
+# Openingszinnen (passen bij elke bestemming): elke dag een andere. Daarachter komt altijd, zoals Silke het wil
+# (21-12): " 🤩 8 dagen voor €865,- per persoon 😱".
 OPENINGEN = [
-    'Wie gaat er mee naar {p}? 🙋 {d} dagen voor maar {e} p.p.!',
-    'Dit is je teken om {p} te boeken ✨ {d} dagen voor {e} p.p.',
-    '{d} dagen {p} voor {e} p.p.? Ja graag! 🙌',
-    'Deze deal naar {p} is te mooi om te laten liggen 😍 {d} dagen voor {e} p.p.',
-    'Tag degene met wie je naar {p} gaat 👀 {d} dagen voor {e} p.p.!',
-    'POV: je zit over een paar weken in {p} 😎 {d} dagen voor {e} p.p.',
-    '{d} dagen {p} voor {e} p.p. ... wanneer vertrekken we? ✈️',
+    'Wie gaat er mee naar {p}?',
+    'Dit is je teken om {p} te boeken',
+    'Deze deal naar {p} is te mooi om te laten liggen',
+    'Tag degene met wie je naar {p} gaat',
+    'POV: je zit over een paar weken in {p}',
+    'Wanneer vertrekken we naar {p}?',
+    '{p} roept!',
 ]
-
-KERST_ZON = ['Kerst onder de zon in {p}? 🎄☀️ {d} dagen voor {e} p.p.!',
-             'Deze kerst ruil je de kou in voor {p} 🎄 {d} dagen voor {e} p.p.']
-KERST = ['Deze kerst naar {p}? 🎄 {d} dagen voor {e} p.p.!',
-         'Kerst vieren in {p} 🎄✨ {d} dagen voor {e} p.p.']
-WINTER = ['Wie gaat er mee skiën in {p}? ⛷️ {d} dagen voor {e} p.p.!',
-          'Sneeuw, pistes en après-ski in {p} 🏔️ {d} dagen voor {e} p.p.']
+KERST_ZON = ['Kerst onder de zon in {p}? 🎄', 'Deze kerst ruil je de kou in voor {p} 🎄']
+KERST = ['Deze kerst naar {p}? 🎄', 'Kerst vieren in {p} 🎄']
+WINTER = ['Wie gaat er mee skiën in {p}? ⛷️', 'Sneeuw, pistes en après-ski in {p} 🏔️']
 
 
 def tiktok_tekst(j):
-    """TikTok-tekst: pakkende openingszin, direct de oproep om te reageren, kort de details en hashtags.
+    """TikTok-tekst precies in Silke's format (21-12):
+    openingszin 🤩 X dagen voor €Y per persoon 😱 / oproep om te reageren / 📍 plaats / 🏨 4⭐ hotel /
+    ✈ vluchten / 🍕 verzorging / hashtags. Geen hotelnaam en geen vertrekdatum.
     Links zijn op TikTok niet klikbaar, dus wie reageert krijgt de link van ons."""
     d = j['deal']
     plaats = (d.get('plaats') or d['land']).strip()
     from maak_story import eiland
     # in de openingszin een plek die mensen kennen: het eiland (Kreta), een bekende plaats, anders het land
     plek = eiland(d) or (plaats if bekend(d) else land_van(d))
-    naam = (d.get('hotel') or d['titel']).strip()
     v = (d.get('verzorging') or '').strip()
     s = int(d.get('sterren') or 0)
     dag = datetime.fromisoformat(j['datum']).toordinal()
-    prijs = ('vanaf ' if d.get('vanaf') else '') + euro(d['prijs'])
+    prijs = ('vanaf ' if d.get('vanaf') else 'voor ') + euro(d['prijs'])
     lijst = OPENINGEN
     if kerst(d):
         lijst = KERST_ZON if soort(d, datetime.fromisoformat(j['datum']).date()) == 'zon' else KERST
     elif soort(d, datetime.fromisoformat(j['datum']).date()) == 'winter':
         lijst = WINTER
-    opening = lijst[dag % len(lijst)].format(p=plek, d=d['dagen'], e=prijs)
-    opening = opening.replace('voor maar vanaf', 'vanaf').replace('voor vanaf', 'vanaf')  # geen 'voor vanaf €345'
+    opening = f"{lijst[dag % len(lijst)].format(p=plek)} 🤩 {d['dagen']} dagen {prijs} per persoon 😱"
     e = eiland(d)
     # waar ligt het: plaats + eiland (Puerto de la Cruz, Tenerife), of plaats + land
     waar = plaats + (f', {e}' if e and schoon(e) != schoon(plaats) else
                      (f', {land_van(d)}' if schoon(plaats) != schoon(land_van(d)) else ''))
     regels = [opening, '', 'Benieuwd naar deze deal? Laat een comment achter & wij sturen de link naar je toe! 💬', '',
-              f'📍 {waar}',
-              f'🏨 {naam}' + (f' ({s} sterren)' if s else '') + (' ✨ Luxe!' if s >= 5 else '')]
+              f'📍 {waar}']
+    if s:
+        regels.append(f'🏨 {s}⭐ hotel')
     if d.get('vlucht'):
-        regels.append('✈️ Inclusief vluchten' + (f' vanaf {d["luchthaven"]}' if d.get('luchthaven') else ''))
+        regels.append('✈ Inclusief vluchten' + (f' vanaf {d["luchthaven"]}' if d.get('luchthaven') else ''))
     if v:
         regels.append(f'🍕 {v[0].upper() + v[1:]}')
-    if d.get('vertrek'):
-        regels.append(f'📅 Vertrek {datum_nl(d["vertrek"])}')
-    elif d.get('vanaf'):
-        regels.append('📅 Kies zelf je vertrekdatum')
     land = hashtag(d['land'])
     pl = hashtag(plaats)
     ei = hashtag(e) if e else ''
-    # precies 5 hashtags (Silke 20-12, was max 3): #vakantiedeal, eiland/plaats, land, aangevuld met vaste tags
+    # precies 5 hashtags (Silke 20-12): #vakantiedeal, eiland/plaats, land, aangevuld met vaste tags
     tags = []
     for t in ['vakantiedeal', ei, pl, land, 'goedkopevakantie', 'reizen', 'vakantie']:
         if t and f'#{t}' not in tags and len(tags) < 5:
             tags.append(f'#{t}')
-    regels += ['', ' '.join(tags)]
+    regels += ['', '', ' '.join(tags)]
     return '\n'.join(regels) + '\n'
 
 
