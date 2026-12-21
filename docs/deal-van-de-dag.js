@@ -16,6 +16,20 @@ function euro(n){return '\u20ac'+String(Math.round(n)).replace(/\B(?=(\d{3})+(?!
 function datum(iso){var p=String(iso).split('-');return (+p[2])+' '+MAANDEN[+p[1]-1]+' '+p[0]}
 function icoon(pad){return '<svg viewBox="0 0 24 24" fill="none" stroke="#4caac9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+pad+'</svg>'}
 var I={dagen:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',eten:'<path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 8h3.5"/>',vlucht:'<path d="M21 15.5l-8-5V5a1.5 1.5 0 0 0-3 0v5.5l-8 5v2l8-2.5V20l-2.5 1.5V23L12 22l4.5 1v-1.5L14 20v-5l7 2.5z"/>',plaats:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'};
+  /* Uitgaande links: alleen echte klikken tellen (uitlink.js, zie daar). De kaarten worden pas gebouwd als uitlink.js
+     er is, zodat er nooit een affiliate-link als gewone link in de pagina staat. */
+  function metUit(f){
+    var klaar = false, een = function(){ if (!klaar) { klaar = true; f(); } };
+    if (window.vvjUit) return een();
+    (window.vvjUitWacht = window.vvjUitWacht || []).push(een);
+    if (!document.getElementById('vvj-uitlink')) {
+      var s = document.createElement('script'); s.id = 'vvj-uitlink'; s.async = true;
+      s.src = 'https://xsilkesx.github.io/vakantiedeals-feed/uitlink.js?v=1'; s.onerror = een;
+      document.head.appendChild(s);
+    }
+    setTimeout(een, 4000);
+  }
+  function linkAttr(link){ return window.vvjUit ? window.vvjUit.attr(link) : ' href="' + esc(link) + '"'; }
 function nlDatum(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 var vandaag=nlDatum();
 /* Korte link (Silke 20-12, voor Facebook): ?20-12 = de deals van 20 december, ?20-12-2 = daarvan deal 2.
@@ -48,7 +62,7 @@ function ookHtml(j){
   var oud=j.datum<vandaag;
   var kaarten=ex.map(function(e,i){
     var d=e.deal,t=e.teksten||{},naam=d.hotel||d.titel,plaats=d.plaats||d.land,weg=d.vertrek&&d.vertrek<vandaag;
-    return '<a id="deal-'+(i+2)+'" class="vdd-kaart'+(weg?' vdd-kaart--weg':'')+'" href="'+esc(d.link)+'" target="_blank" rel="sponsored noopener">'+
+    return '<a id="deal-'+(i+2)+'" class="vdd-kaart'+(weg?' vdd-kaart--weg':'')+'" '+linkAttr(d.link)+' target="_blank" rel="sponsored nofollow noopener">'+
       '<span class="vdd-kaart__beeld"><img src="'+esc(d.foto)+'" alt="'+esc(naam)+'" loading="lazy" onerror="this.remove()"><span class="vdd-kaart__datum">\u2b50 Topdeal '+(i+2)+'</span></span>'+
       '<span class="vdd-kaart__body"><span class="vdd-kaart__titel">'+esc(naam)+' '+new Array((d.sterren||0)+1).join('\u2605')+'</span>'+
       '<span class="vdd-kaart__info">'+esc(plaats)+(plaats!==d.land?', '+esc(d.land):'')+' &middot; '+esc(d.dagen)+' dagen'+(d.verzorging?' &middot; '+esc(d.verzorging):'')+(d.vertrek?' &middot; vertrek '+datum(d.vertrek):'')+(d.luchthaven?' &middot; incl. vlucht vanaf '+esc(d.luchthaven):' &middot; incl. vluchten')+'</span>'+
@@ -66,8 +80,8 @@ function naarAnker(el){
   spring();setTimeout(spring,600);setTimeout(spring,1500);
 }
 function toon(el,j){
-  var d=j.deal,t=j.teksten,link=esc(d.link),naam=d.hotel||d.titel,plaats=d.plaats||d.land;
-  var a='<a href="'+link+'" target="_blank" rel="sponsored noopener"';
+  var d=j.deal,t=j.teksten,naam=d.hotel||d.titel,plaats=d.plaats||d.land;
+  var a='<a'+linkAttr(d.link)+' target="_blank" rel="sponsored nofollow noopener"';
   var logo=LOGOS[String(d.aanbieder||'').toLowerCase().replace(/[^a-z0-9]/g,'')];
   var feiten='<li>'+icoon(I.plaats)+'<span>'+esc(plaats)+(plaats!==d.land?', '+esc(d.land):'')+'</span></li>'+
     (d.dagen?'<li>'+icoon(I.dagen)+'<span><b>'+esc(d.dagen)+' dagen</b>'+(d.vertrek?', vertrek '+datum(d.vertrek):(d.vanaf?', vertrekdatum kies je zelf':''))+'</span></li>':(d.vanaf?'<li>'+icoon(I.dagen)+'<span>Datum kies je zelf</span></li>':''))+
@@ -111,7 +125,7 @@ function haal(pad){return fetch(BASIS+pad+'?d='+vandaag).then(function(r){if(!r.
 var nbLijst=NB?haal('nieuwsbrief/deals/archief.json').then(function(a){return a.deals||[]},function(){return []}):null;
 var hoofd=NB?nbLijst.then(function(l){var id=nbDeal||(l[0]&&l[0].id);if(!id)throw new Error('leeg');return haal('nieuwsbrief/deals/'+id+'.json').then(function(j){j.id=id;return j})}):gekozen?haal(MAPJE+'/'+gekozen+'.json').catch(function(){return haal(MAPJE+'.json')}):haal(MAPJE+'.json');
 Promise.all([hoofd,NB?nbLijst:haal(MAPJE+'/archief.json').then(function(a){return a.dagen||[]},function(){return []})])
-  .then(function(r){archief=r[1];data=r[0];vul()}).catch(function(){fout=true;vul()});
+  .then(function(r){metUit(function(){archief=r[1];data=r[0];vul()})}).catch(function(){fout=true;vul()});
 /* JouwWeb kan het blok later in de pagina zetten: blijf even kijken of er een lege plek bij komt */
 var t=0;(function kijk(){if(data||fout)vul();if(++t<40)setTimeout(kijk,250)})();
 })();

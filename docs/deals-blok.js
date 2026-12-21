@@ -23,6 +23,20 @@
     plek.appendChild(s);
   });
 
+  /* Uitgaande links: alleen echte klikken tellen (uitlink.js, zie daar). De kaarten worden pas gebouwd als uitlink.js
+     er is, zodat er nooit een affiliate-link als gewone link in de pagina staat. */
+  function metUit(f){
+    var klaar = false, een = function(){ if (!klaar) { klaar = true; f(); } };
+    if (window.vvjUit) return een();
+    (window.vvjUitWacht = window.vvjUitWacht || []).push(een);
+    if (!document.getElementById('vvj-uitlink')) {
+      var s = document.createElement('script'); s.id = 'vvj-uitlink'; s.async = true;
+      s.src = 'https://xsilkesx.github.io/vakantiedeals-feed/uitlink.js?v=1'; s.onerror = een;
+      document.head.appendChild(s);
+    }
+    setTimeout(een, 4000);
+  }
+  function linkAttr(link){ return window.vvjUit ? window.vvjUit.attr(link) : ' href="' + url(link) + '"'; }
   var MAANDEN = ['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function url(s){ return /^https:\/\//.test(s || '') ? esc(s) : ''; }
@@ -70,7 +84,7 @@
       + '<div class="vvj-kaart__body"><h3 class="vvj-kaart__titel">' + esc(d.titel) + '</h3>'
       + (meta ? '<ul class="vvj-kaart__meta">' + meta + '</ul>' : '')
       + '<div class="vvj-kaart__voet"><span class="vvj-prijs"><small>vanaf' + (d.oud ? ' <s>' + euro(d.oud) + '</s>' : '') + '</small><b>' + euro(d.prijs) + ' <span>' + esc(d.eenheid != null ? d.eenheid : 'p.p.') + '</span></b></span>'
-      + '<a class="vvj-kaart__knop" href="' + url(d.link) + '" rel="sponsored noopener" target="_blank">Bekijk deal</a></div>'
+      + '<a class="vvj-kaart__knop"' + linkAttr(d.link) + ' rel="sponsored nofollow noopener" target="_blank">Bekijk deal</a></div>'
       + '<p class="vvj-kaart__bron">Gevonden bij ' + bron(d) + '</p></div></li>';
   }
   /* Elke dag een andere selectie: de eigen deals (eigen-deals.json) staan altijd vooraan in deals.json,
@@ -115,7 +129,7 @@
     var bron = blok.getAttribute('data-bron');
     window.vvjData = window.vvjData || {};
     if (!window.vvjData[bron]) window.vvjData[bron] = fetch(bron, {cache: 'no-cache'}).then(function(r){ if (!r.ok) throw r.status; return r.json(); });
-    window.vvjData[bron].then(function(data){
+    window.vvjData[bron].then(function(data){ return new Promise(function(ok){ metUit(function(){ ok(data); }); }); }).then(function(data){
       var deals = (data.deals || []).filter(function(d){
         return url(d.link) && url(d.foto) && (!thema || (d.themas || []).indexOf(thema) > -1)
           && (!land || landen.indexOf(kaal(d.land)) > -1)
