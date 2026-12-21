@@ -27,6 +27,7 @@ jobs:
       - name: Feeds ophalen en deals kiezen
         env:
           FEEDS: ${{ secrets.FEEDS }}
+          FEEDS_EXTRA: ${{ secrets.FEEDS_EXTRA }}
         run: python scripts/update_deals.py
       - name: Browser installeren voor de prijscheck
         run: pip install --quiet playwright && python -m playwright install --with-deps chromium

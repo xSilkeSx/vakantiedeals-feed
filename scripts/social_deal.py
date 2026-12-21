@@ -220,7 +220,7 @@ OPENINGEN = [
 ]
 KERST_ZON = ['Kerst onder de zon in {p}? 🎄', 'Deze kerst ruil je de kou in voor {p} 🎄']
 KERST = ['Deze kerst naar {p}? 🎄', 'Kerst vieren in {p} 🎄']
-WINTER = ['Wie gaat er mee skiën in {p}? ⛷️', 'Sneeuw, pistes en après-ski in {p} 🏔️']
+WINTER = ['Wie gaat er mee skiën in {p}?', 'Sneeuw, pistes en après-ski in {p}']
 
 
 def tiktok_tekst(j):
@@ -232,7 +232,7 @@ def tiktok_tekst(j):
     plaats = (d.get('plaats') or d['land']).strip()
     from maak_story import eiland
     # in de openingszin een plek die mensen kennen: het eiland (Kreta), een bekende plaats, anders het land
-    plek = eiland(d) or (plaats if bekend(d) else land_van(d))
+    plek = eiland(d) or (plaats if bekend(d) or schoon(plaats) in WINTERSPORT else land_van(d))
     v = (d.get('verzorging') or '').strip()
     s = int(d.get('sterren') or 0)
     dag = datetime.fromisoformat(j['datum']).toordinal()
@@ -240,7 +240,7 @@ def tiktok_tekst(j):
     lijst = OPENINGEN
     if kerst(d):
         lijst = KERST_ZON if soort(d, datetime.fromisoformat(j['datum']).date()) == 'zon' else KERST
-    elif soort(d, datetime.fromisoformat(j['datum']).date()) == 'winter':
+    elif soort(d, datetime.fromisoformat(j['datum']).date()) == 'winter' or 'skipas' in (d.get('themas') or []):
         lijst = WINTER
     opening = f"{lijst[dag % len(lijst)].format(p=plek)} 🤩 {d['dagen']} dagen {prijs} per persoon 😱"
     e = eiland(d)
@@ -255,6 +255,8 @@ def tiktok_tekst(j):
         regels.append('✈ Inclusief vluchten' + (f' vanaf {d["luchthaven"]}' if d.get('luchthaven') else ''))
     if v:
         regels.append(f'🍕 {v[0].upper() + v[1:]}')
+    if 'skipas' in (d.get('themas') or []):
+        regels.append('⛷️ Inclusief skipas')
     land = hashtag(d['land'])
     pl = hashtag(plaats)
     ei = hashtag(e) if e else ''
@@ -312,8 +314,41 @@ def bewaar_foto(j):
         os.remove(p)
 
 
+WENS = os.path.join(DOCS, 'social-deal', 'wens.json')
+
+
+def wens_van(vandaag):
+    """Een speciale wens van Silke voor een dag, uit docs/social-deal/wens.json, bijv.
+    {"2026-12-22": {"soort": "skipas", "vertrek_uiterlijk": "2027-03-31"}} (21-12: skivakantie incl. skipas,
+    vertrek uiterlijk maart). Zonder wens: None."""
+    return lees(WENS).get(vandaag.isoformat())
+
+
+def past_bij_wens(d, wens, vandaag):
+    if not wens:
+        return False
+    if wens.get('soort') == 'skipas' and 'skipas' not in (d.get('themas') or []):
+        return False
+    v = d.get('vertrek') or ''
+    if not v or v < (vandaag + timedelta(days=3)).isoformat():
+        return False
+    if wens.get('vertrek_uiterlijk') and v > wens['vertrek_uiterlijk']:
+        return False
+    return bool(d.get('prijs') and d.get('link') and d.get('foto') and 2 <= (d.get('dagen') or 0) <= 16)
+
+
+def wens_kandidaten(deals, wens, vandaag, nee):
+    """Kandidaten voor een wensdag: meeste sterren eerst, dan laagste prijs per dag. Ook zonder vlucht (ski
+    met eigen vervoer), maar wel met vaste datum en een prijs die we op de site nakijken."""
+    ks = [d for d in deals if past_bij_wens(d, wens, vandaag) and d['link'] not in nee
+          and d['aanbieder'] not in ZONDER_DATUM]
+    ks.sort(key=lambda d: (-(d.get('sterren') or 0), d['prijs'] / d['dagen']))
+    return [(d, (d['prijs'] / d['dagen'], 1, 0)) for d in ks]
+
+
 def main():
     vandaag = datetime.now(NL).date()
+    wens = wens_van(vandaag)
     deals = json.load(open(os.path.join(DOCS, 'deals.json'), encoding='utf-8'))['deals']
     dvdd = lees(os.path.join(DOCS, 'deal-van-de-dag.json'))
     oud = lees(PAD)
@@ -323,7 +358,8 @@ def main():
     nee = afgekeurd_door_silke()
     if (oud.get('datum') == vandaag.isoformat() and oud.get('deal', {}).get('link') in links
             and oud['deal']['link'] not in nee
-            and oud['deal'].get('prijs_gecontroleerd') and soort(oud['deal'], vandaag)
+            and oud['deal'].get('prijs_gecontroleerd')
+            and (past_bij_wens(oud['deal'], wens, vandaag) if wens else soort(oud['deal'], vandaag))
             and not verdacht(oud['deal'], feedprijs.get(oud['deal']['link']))):
         print(f"Social deal stond al: {oud['deal']['titel']}")
         archiveer(oud)
@@ -336,6 +372,11 @@ def main():
     geschiedenis = [g for g in samen_geschiedenis(dvdd, {'geschiedenis': social_geschiedenis})
                     if g.get('datum') != vandaag.isoformat()]
     kandidaten = leuk(rangorde(deals, vandaag, geschiedenis), vandaag)
+    if wens:
+        eigen = wens_kandidaten(deals, wens, vandaag, nee)
+        print(f'Wens voor vandaag: {wens} -> {len(eigen)} kandidaten')
+        if eigen:
+            kandidaten = eigen  # lukt geen enkele, dan blijft het bij 'geen deal' en zien we dat in het log
     # Alleen aanbieders waarvan we de prijs met datum echt kunnen nakijken (zie ZONDER_DATUM).
     kandidaten = [k for k in kandidaten if k[0]['link'] not in nee and k[0].get('vertrek')
                   and k[0]['aanbieder'] not in ZONDER_DATUM]

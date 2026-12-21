@@ -63,6 +63,7 @@ VERZORGING = [
     (r'ontbijt|breakfast|\blo\b|\bbb\b', 'Logies en ontbijt'),
     (r'logies|room.?only|zonder maaltijd|\blg\b|\bro\b', 'Logies'),
 ]
+SKIPAS = re.compile(r'(?<!excl\. )(?<!exclusief )(?<!zonder )\b(?:incl(?:\.|usief)?\s+)?(?:ski|lift)[ -]?pas(?:s|sen)?\b', re.I)
 WINTER = re.compile(r'wintersport|\bski(?:en|ën|vakantie|gebied|pas|reis|resort|dorp|piste|s)?\b|skiën|sneeuw|snow|apr[eè]s.?ski|\bpiste', re.I)
 VERRE = re.compile(r'\b(?:indonesi|bali\b|thailand|curacao|curaçao|bonaire|aruba|emiraten|dubai|abu dhabi|qatar|oman|tanzania|zanzibar|kenia|mauritius|seychellen|malediven|maleisi|sri lanka|india|vietnam|cambodja|laos|filipijnen|japan|china|singapore|zuid-afrika|namibi|botswana|madagaskar|verenigde staten|amerika|^vs$|^usa$|canada|mexico|cuba|jamaica|dominicaanse|costa rica|brazili|peru|argentini|chili|colombia|australi|nieuw-zeeland|suriname|sint maarten|barbados|bahama)', re.I)
 VERRE_CODE = {'ID','TH','CW','BQ','AW','AE','QA','OM','TZ','KE','MU','SC','MV','MY','LK','IN','VN','KH','LA','PH','JP','CN','SG','ZA','NA','BW','MG','US','CA','MX','CU','JM','DO','CR','BR','PE','AR','CL','CO','AU','NZ','SR','SX','BB','BS'}
@@ -258,6 +259,8 @@ def maak_deal(rij, aanbieder):
         themas.append('rondreizen')
     if not vlucht and (dagen_ruw or 0) <= 1 and land.lower() in ('nederland', 'belgie', 'belgië', 'duitsland', 'nl', 'be', 'de') and DAGJE.search(' '.join([g['type'], g['categorie'], g['titel']])):
         themas.append('dagjesuit')
+    if 'wintersport' in themas and SKIPAS.search(' '.join([tekst, g['hotel'], g['omschrijving'][:4000]])):
+        themas.append('skipas')  # skipas zit bij de prijs (Silke 21-12: skivakantie incl. skipas)
     if KERSTMARKT.search(' '.join([tekst, g['hotel'], g['omschrijving'][:3000], g['link']])):
         themas.append('kerstmarkt')
     if 'beerze' in aanbieder.lower():  # Beerze Bulten is een vakantiepark, geen luxe reis
@@ -487,6 +490,12 @@ def eigen_deals():
 def main():
     feeds = os.environ.get('FEEDS')
     feeds = json.loads(feeds) if feeds else json.load(open(os.path.join(HIER, '..', 'feeds.example.json')))
+    # extra feeds uit een tweede secret (FEEDS_EXTRA, zelfde JSON-vorm), bijv. Sunweb winter (Silke 21-12)
+    if os.environ.get('FEEDS_EXTRA'):
+        try:
+            feeds = feeds + json.loads(os.environ['FEEDS_EXTRA'])
+        except Exception as e:
+            print(f'FEEDS_EXTRA niet te lezen: {e}', file=sys.stderr)
     alle, rapport, fouten = [], [], 0
     for f in feeds:
         try:
