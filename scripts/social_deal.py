@@ -344,14 +344,19 @@ def main():
     # Alleen aanbieders waarvan we de prijs met datum echt kunnen nakijken (zie ZONDER_DATUM).
     kandidaten = [k for k in kandidaten if k[0]['link'] not in nee and k[0].get('vertrek')
                   and k[0]['aanbieder'] not in ZONDER_DATUM]
-    gekozen, logboek, afgekeurd = [], [], set()
-    for _ in range(8):  # verdachte vanaf-prijs? dan de volgende kandidaat
-        gekozen, log = kies_gecontroleerd([k for k in kandidaten if k[0]['link'] not in afgekeurd], 1, al)
+    gekozen, logboek, afgekeurd, geen_datum = [], [], set(), set()
+    for _ in range(12):  # verdachte vanaf-prijs? dan de volgende kandidaat
+        gekozen, log = kies_gecontroleerd([k for k in kandidaten if k[0]['link'] not in afgekeurd
+                                           and k[0]['aanbieder'] not in geen_datum], 1, al)
         logboek += log
         if not gekozen or not verdacht(gekozen[0][0], feedprijs.get(gekozen[0][0]['link'])):
             break
         print(f"Verdachte vanaf-prijs, volgende: {gekozen[0][0]['titel']}")
         afgekeurd.add(gekozen[0][0]['link'])
+        if gekozen[0][0].get('vanaf') or not gekozen[0][0].get('vertrek'):
+            # 21-12: alle 8 pogingen gingen op aan Prijsvrij-hotels die alleen een 'vanaf'-prijs zonder datum tonen,
+            # dus geen social deal. Toont een aanbieder geen datum, dan slaan we de rest van die aanbieder vandaag over.
+            geen_datum.add(gekozen[0][0]['aanbieder'])
         gekozen = []
     if logboek:
         with open(os.path.join(DOCS, 'prijscheck-social.json'), 'w', encoding='utf-8') as fh:
