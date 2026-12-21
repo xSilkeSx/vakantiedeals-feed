@@ -3,6 +3,11 @@
   "uitleg": "Nieuwste filmpje bovenaan. Nieuw filmpje toevoegen: zet een regel bovenaan met id (het nummer uit de TikTok-link), titel en datum, en zet de cover in docs/tiktok/<id>.jpg. Zonder cover-bestand toont het blok een blauwe kaart.",
   "videos": [
     {
+      "id": "7721861468706082081",
+      "titel": "Dit is je teken om Kaapverdië te boeken 🤩 8 dagen voor €865,- per persoon 😱…",
+      "datum": "2026-12-21"
+    },
+    {
       "id": "7721366756937321767",
       "titel": "Wie gaat er mee naar Curaçao? 🙋",
       "datum": "2026-12-20"
@@ -72,11 +77,6 @@
       "id": "7544733452780817697",
       "titel": "Mega deal Antwerpen: hotel met ontbijt voor €37,50 😱",
       "datum": "2025-08-31"
-    },
-    {
-      "id": "7515796938684484886",
-      "titel": "Voor €25 uit eten in een wijngaard op Zakynthos 🍇",
-      "datum": "2025-06-14"
     }
   ]
 }
