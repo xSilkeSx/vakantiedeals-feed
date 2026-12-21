@@ -118,5 +118,5 @@ nooit de affiliate-link als `href` in de pagina: `href` is de gewone link naar d
 `data-vvj-uit`. `docs/uitlink.js` zet die pas bij een echte klik van een bezoeker (isTrusted, geen bot of headless
 browser) heel even in de link. `deals-blok.js` en `deal-van-de-dag.js` laden uitlink.js zelf. Losse affiliate-links
 (zoekbalk, JouwWeb-blokken) worden omgezet zodra ze in de pagina komen, en gewone links naar Corendon, By June,
-Stip Reizen en GoFun gaan bij een echte klik via de affiliate-link (voor de footer). Nieuwe Daisycon- of
+Stip Reizen en GoFun, en naar de homepage van de footer-aanbieders (`THUIS`), gaan bij een echte klik via de affiliate-link (voor de footer). Nieuwe Daisycon- of
 TradeTracker-programma's zonder doel-URL in de link: domein toevoegen aan `DAISYCON` / `TRADETRACKER` in uitlink.js.

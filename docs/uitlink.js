@@ -11,8 +11,9 @@
      bekende bots tellen niet mee. Rechtsklik / lang indrukken doet niets: dan kopieert iemand de gewone link.
    - Losse affiliate-links die nog ergens in de pagina staan (bijv. door de zoekbalk of een JouwWeb-blok) worden
      direct omgezet naar dit systeem, zodra ze in de pagina verschijnen.
-   - Gewone links naar Corendon, By June, Stip Reizen en GoFun (bijv. in de footer) gaan bij een echte klik via de
-     affiliate-link. Zo kan de footer gewone links bevatten en telt de klik toch.
+   - Gewone links naar Corendon, By June, Stip Reizen en GoFun gaan bij een echte klik via de affiliate-link. Gewone
+     links naar de homepage van de andere aanbieders uit de footer (THUIS) ook. Zo kan de footer gewone links bevatten
+     en telt de klik toch.
 
    Gebruik: <script src="https://xsilkesx.github.io/vakantiedeals-feed/uitlink.js"></script> (mag vaker op een pagina
    staan; deals-blok.js en deal-van-de-dag.js laden hem zelf). Andere scripts kunnen window.vvjUit.attr(link)
@@ -21,9 +22,30 @@
   if (window.vvjUit) return;
 
   /* Daisycon (ds1.nl, lt45.net, ...): het domein hoort bij het programma (si=), de link geeft alleen het pad (dl=). */
-  var DAISYCON = {'2916': 'https://www.prijsvrij.nl/', '7805': 'https://www.vakantiediscounter.nl/', '19222': 'https://www.vialuxury.nl/', '7887': 'https://www.bebsy.nl/'};
+  var DAISYCON = {'2916': 'https://www.prijsvrij.nl/', '7805': 'https://www.vakantiediscounter.nl/', '19222': 'https://www.vialuxury.nl/',
+    '7887': 'https://www.bebsy.nl/', '951': 'https://www.suntip.nl/', '11172': 'https://www.tix.nl/', '10764': 'https://www.cruisereizen.nl/'};
   /* TradeTracker (tc.tradetracker.net): het domein hoort bij de campagne (c=), de link geeft soms alleen een pad (u=/). */
-  var TRADETRACKER = {'20132': 'https://www.landal.nl'};
+  var TRADETRACKER = {'20132': 'https://www.landal.nl', '14392': 'https://www.trivago.nl', '32870': 'https://www.belvilla.nl',
+    '35596': 'https://www.zoover.nl'};
+  /* Commission Junction (dpbolvw.net e.d.): het domein hoort bij de link zelf. */
+  var CJ = {'/click-101099121-15231602': 'https://www.booking.com/'};
+  /* Gewone link naar de homepage van deze sites (bijv. in de footer) -> bij een echte klik deze affiliate-link.
+     Dit zijn precies de links die in de footer stonden (21-12-2026). */
+  var THUIS = {
+    'booking.com': 'https://www.dpbolvw.net/click-101099121-15231602',
+    'vakantiediscounter.nl': 'https://ds1.nl/c/?si=7805&li=1362777&wi=22848&ws=&co=no',
+    'trivago.nl': 'https://tc.tradetracker.net/?c=14392&m=12&a=466779&r=&u=%2F',
+    'getyourguide.nl': 'https://www.getyourguide.nl?partner_id=IAI2SQI&cmp=share_to_earn',
+    'suntip.nl': 'https://ds1.nl/c/?si=951&li=57956&wi=22848&ws=&co=no',
+    'tix.nl': 'https://lt45.net/c/?si=11172&li=1495780&wi=22848&ws=&co=no',
+    'belvilla.nl': 'https://tc.tradetracker.net/?c=32870&m=12&a=466779&r=&u=',
+    'cruisereizen.nl': 'https://lt45.net/c/?si=10764&li=1477952&wi=22848&ws=&co=no',
+    'zoover.nl': 'https://tc.tradetracker.net/?c=35596&m=12&a=466779&r=&u=%2F',
+    'prijsvrij.nl': 'https://ds1.nl/c/?si=2916&li=168050&wi=396378&dl=',
+    'corendon.nl': 'https://referral.corendon.nl/c?c=38108&m=12&a=466779&r=&u=',
+    'stipreizen.nl': 'https://referral.stipreizen.nl/c?c=38110&m=12&a=466779&r=&u=',
+    'gofun.nl': 'https://referral.gofun.nl/c?c=38111&m=12&a=466779&r=&u='
+  };
   /* Gewone links naar deze sites gaan bij een echte klik via de affiliate-link. */
   var VIA = {
     'corendon.nl': 'https://referral.corendon.nl/c?c=38108&m=12&a=466779&r=&u=',
@@ -40,7 +62,8 @@
   function isAffiliate(link){
     try {
       var u = new URL(link);
-      return NETWERK.test(u.hostname) || /^referral\./i.test(u.hostname) || u.searchParams.has('tt');
+      return NETWERK.test(u.hostname) || /^referral\./i.test(u.hostname) || u.searchParams.has('tt')
+        || (/getyourguide\./i.test(u.hostname) && u.searchParams.has('partner_id'));
     } catch (e) { return false; }
   }
 
@@ -61,6 +84,8 @@
     }
     var m = /url\((https?(?::|%3A)[^)]+)\)/i.exec(link);           /* tradedoubler: ...url(https%3A%2F%2F...) */
     if (m) { try { return decodeURIComponent(m[1]); } catch (e) { return m[1]; } }
+    if (CJ[u.pathname] && /(dpbolvw|anrdoezrs|jdoqocy|tkqlhce|kqzyfj)\.(net|com)$/i.test(host)) return CJ[u.pathname];
+    if (/getyourguide\./i.test(host)) return u.origin + '/';
     if (DAISYCON[q.get('si')]) return DAISYCON[q.get('si')] + (q.get('dl') || '').replace(/^\/+/, '');
     return thuis ? thuis + '/' : '';
   }
@@ -99,8 +124,11 @@
   }
   function viaLink(href){
     try {
-      var u = new URL(href, location.href), t = VIA[kaal(u.hostname)];
-      return t && /^https?:$/.test(u.protocol) ? t + encodeURIComponent(u.href) : '';
+      var u = new URL(href, location.href), host = kaal(u.hostname), t = VIA[host];
+      if (!/^https?:$/.test(u.protocol)) return '';
+      if (THUIS[host] && (u.pathname === '/' || u.pathname === '') && !u.search) return THUIS[host];
+      if (t) return t + encodeURIComponent(u.href);
+      return '';
     } catch (e) { return ''; }
   }
   function klik(e){
