@@ -1,7 +1,7 @@
 {
- "bijgewerkt": "2026-12-21T06:25:05+01:00",
+ "bijgewerkt": "2026-12-21T18:48:37+01:00",
  "tot": "2026-12-24",
- "aantal": 19,
+ "aantal": 15,
  "deals": [
   {
    "titel": "Kerstmarktbezoek Düsseldorf",
@@ -43,30 +43,6 @@
    "luchthaven": "",
    "foto": "https://d37edykxywilfy.cloudfront.net/mirage/306928?fit=crop-50-50&h=1080&q=85&w=1920&s=d48d6c817fea27e657463aafd423e450",
    "link": "https://www.weekendjeweg.nl/ttr/?tt=37456_2253638_466779_productfeed&r=https%3A%2F%2Fwww.weekendjeweg.nl%2F284613%2Fontsnap-naar-de-kerststad-ervaar-de-unieke-limburgse-kerstmagie-in-maastricht-vanuit-een-verrassend-en-4-surprise-hotel-incl-ontbijt",
-   "aanbieder": "Weekendjeweg",
-   "themas": [
-    "kerstmarkt",
-    "weekendjeweg"
-   ],
-   "label": "Kerstmarkt",
-   "eenheid": ""
-  },
-  {
-   "titel": "Hilton Düsseldorf",
-   "hotel": "",
-   "plaats": "Düsseldorf",
-   "land": "Duitsland",
-   "prijs": 59,
-   "oud": null,
-   "korting": null,
-   "sterren": 4,
-   "dagen": null,
-   "vertrek": null,
-   "verzorging": "",
-   "vlucht": false,
-   "luchthaven": "",
-   "foto": "https://d37edykxywilfy.cloudfront.net/mirage/333557?fit=crop-50-50&h=1080&q=85&w=1920&s=e0a3e3f9b75674a63454194f6abc3cf8",
-   "link": "https://www.weekendjeweg.nl/ttr/?tt=37456_2253638_466779_productfeed&r=https%3A%2F%2Fwww.weekendjeweg.nl%2F129443%2Fdusseldorf-kerstdeal-kerstshoppen-in-dusseldorf-incl-luxe-4-hilton-hotel-ontbijt-gratis-parkeren",
    "aanbieder": "Weekendjeweg",
    "themas": [
     "kerstmarkt",
@@ -124,30 +100,6 @@
    "eenheid": ""
   },
   {
-   "titel": "Radisson Liège City Centre",
-   "hotel": "",
-   "plaats": "Luik",
-   "land": "België",
-   "prijs": 76,
-   "oud": null,
-   "korting": 10,
-   "sterren": 4,
-   "dagen": null,
-   "vertrek": null,
-   "verzorging": "",
-   "vlucht": false,
-   "luchthaven": "",
-   "foto": "https://d37edykxywilfy.cloudfront.net/mirage/131958?fit=crop-50-50&h=1080&q=85&w=1920&s=cc95acc56fa16bdac85bb161815c839f",
-   "link": "https://www.weekendjeweg.nl/ttr/?tt=37456_2253638_466779_productfeed&r=https%3A%2F%2Fwww.weekendjeweg.nl%2F497961%2Fontdek-de-betoverende-kerstmarkt-van-belgie-in-luik-incl-ontbijt",
-   "aanbieder": "Weekendjeweg",
-   "themas": [
-    "kerstmarkt",
-    "weekendjeweg"
-   ],
-   "label": "Kerstmarkt",
-   "eenheid": ""
-  },
-  {
    "titel": "Golden Tulip Hotel Central",
    "hotel": "",
    "plaats": "Den Bosch",
@@ -196,30 +148,6 @@
    "eenheid": ""
   },
   {
-   "titel": "Grand Hotel Monopole",
-   "hotel": "",
-   "plaats": "Valkenburg",
-   "land": "Nederland",
-   "prijs": 85,
-   "oud": null,
-   "korting": 55,
-   "sterren": 4,
-   "dagen": null,
-   "vertrek": null,
-   "verzorging": "",
-   "vlucht": false,
-   "luchthaven": "",
-   "foto": "https://d37edykxywilfy.cloudfront.net/mirage/337014?fit=crop-50-50&h=1080&q=85&w=1920&s=853e34ba58c500ef7194b0178d8c608f",
-   "link": "https://www.weekendjeweg.nl/ttr/?tt=37456_2253638_466779_productfeed&r=https%3A%2F%2Fwww.weekendjeweg.nl%2F543543%2Fbetoverend-kerstshoppen-in-kerststad-valkenburg-overnacht-op-een-toplocatie-in-het-centrum-nabij-alle-kerstmagie-incl-ontbijt",
-   "aanbieder": "Weekendjeweg",
-   "themas": [
-    "kerstmarkt",
-    "weekendjeweg"
-   ],
-   "label": "Kerstmarkt",
-   "eenheid": ""
-  },
-  {
    "titel": "Novotel Leuven",
    "hotel": "",
    "plaats": "Leuven",
@@ -235,6 +163,30 @@
    "luchthaven": "",
    "foto": "https://d37edykxywilfy.cloudfront.net/mirage/309552?fit=crop-50-50&h=1080&q=85&w=1920&s=746c6e6c7a3a7120947b0469de24a43e",
    "link": "https://www.weekendjeweg.nl/ttr/?tt=37456_2253638_466779_productfeed&r=https%3A%2F%2Fwww.weekendjeweg.nl%2F500688%2Fkerstshoppen-in-leuven-beleef-de-sfeervolle-kerstmarkt-vanuit-een-modern-4-hotel-op-een-toplocatie-op-loopafstand-van-de-kerstmarkt-incl-ontbijt-3-gangendiner",
+   "aanbieder": "Weekendjeweg",
+   "themas": [
+    "kerstmarkt",
+    "weekendjeweg"
+   ],
+   "label": "Kerstmarkt",
+   "eenheid": ""
+  },
+  {
+   "titel": "Grand Hotel Monopole",
+   "hotel": "",
+   "plaats": "Valkenburg",
+   "land": "Nederland",
+   "prijs": 85,
+   "oud": null,
+   "korting": 55,
+   "sterren": 4,
+   "dagen": null,
+   "vertrek": null,
+   "verzorging": "",
+   "vlucht": false,
+   "luchthaven": "",
+   "foto": "https://d37edykxywilfy.cloudfront.net/mirage/337014?fit=crop-50-50&h=1080&q=85&w=1920&s=853e34ba58c500ef7194b0178d8c608f",
+   "link": "https://www.weekendjeweg.nl/ttr/?tt=37456_2253638_466779_productfeed&r=https%3A%2F%2Fwww.weekendjeweg.nl%2F543543%2Fbetoverend-kerstshoppen-in-kerststad-valkenburg-overnacht-op-een-toplocatie-in-het-centrum-nabij-alle-kerstmagie-incl-ontbijt",
    "aanbieder": "Weekendjeweg",
    "themas": [
     "kerstmarkt",
@@ -316,30 +268,6 @@
    "eenheid": ""
   },
   {
-   "titel": "Hotel NH Maastricht",
-   "hotel": "",
-   "plaats": "Maastricht",
-   "land": "Nederland",
-   "prijs": 107,
-   "oud": null,
-   "korting": null,
-   "sterren": 4,
-   "dagen": null,
-   "vertrek": null,
-   "verzorging": "",
-   "vlucht": false,
-   "luchthaven": "",
-   "foto": "https://d37edykxywilfy.cloudfront.net/mirage/258740?fit=crop-50-50&h=1080&q=85&w=1920&s=ae57588bdc31fddf9df49e2b710fa674",
-   "link": "https://www.weekendjeweg.nl/ttr/?tt=37456_2253638_466779_productfeed&r=https%3A%2F%2Fwww.weekendjeweg.nl%2F445579%2Fkerstsfeer-winterpret-in-maastricht-ontdek-de-magische-kerstmarkt-op-het-vrijthof-incl-ontbijt-ns-treinretour",
-   "aanbieder": "Weekendjeweg",
-   "themas": [
-    "kerstmarkt",
-    "weekendjeweg"
-   ],
-   "label": "Kerstmarkt",
-   "eenheid": ""
-  },
-  {
    "titel": "Wyndham Garden Berlin Mitte",
    "hotel": "",
    "plaats": "Berlijn",
@@ -355,30 +283,6 @@
    "luchthaven": "",
    "foto": "https://d37edykxywilfy.cloudfront.net/mirage/334854?fit=crop-50-50&h=1080&q=85&w=1920&s=a2b8ac71f12f620c2d5856712a557677",
    "link": "https://www.weekendjeweg.nl/ttr/?tt=37456_2253638_466779_productfeed&r=https%3A%2F%2Fwww.weekendjeweg.nl%2F440938%2Fbeleef-de-kerstmagie-in-berlijn-luxe-4-hotel-vlak-bij-het-centrum-incl-dagelijks-ontbijt-snelle-ov-verbinding",
-   "aanbieder": "Weekendjeweg",
-   "themas": [
-    "kerstmarkt",
-    "weekendjeweg"
-   ],
-   "label": "Kerstmarkt",
-   "eenheid": ""
-  },
-  {
-   "titel": "Haus Moselliebe",
-   "hotel": "",
-   "plaats": "Ediger-Eller",
-   "land": "Duitsland",
-   "prijs": 115,
-   "oud": null,
-   "korting": null,
-   "sterren": null,
-   "dagen": null,
-   "vertrek": null,
-   "verzorging": "",
-   "vlucht": false,
-   "luchthaven": "",
-   "foto": "https://d37edykxywilfy.cloudfront.net/mirage/266896?fit=crop-50-50&h=1080&q=85&w=1920&s=b49d5f76478bf5188259fa582b74d6eb",
-   "link": "https://www.weekendjeweg.nl/ttr/?tt=37456_2253638_466779_productfeed&r=https%3A%2F%2Fwww.weekendjeweg.nl%2F544439%2Fgeniet-van-een-knusse-winter-escape-in-charmante-bb-in-wijndorp-aan-de-moezel-tussen-cochem-en-trier-incl-ontbijt-gratis-gebruik-ov-parkeren",
    "aanbieder": "Weekendjeweg",
    "themas": [
     "kerstmarkt",

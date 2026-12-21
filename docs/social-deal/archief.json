@@ -1,6 +1,19 @@
 {
- "aantal": 4,
+ "aantal": 5,
  "dagen": [
+  {
+   "datum": "2026-12-21",
+   "titel": "Oasis Belorizonte",
+   "plaats": "Santa Maria",
+   "land": "Kaapverdië",
+   "prijs": 865,
+   "dagen": 8,
+   "sterren": 4,
+   "verzorging": "All inclusive",
+   "vertrek": "2027-02-09",
+   "vanaf": false,
+   "foto": "https://images.ctfassets.net/g8yn6gjj7q12/507a250f-04dc-4f56-8d0e-4da5761b2dad/6addb80475b4da054ad6308a53f5abe0/001.jpg?w=1600&fm=jpg&q=80"
+  },
   {
    "datum": "2026-12-20",
    "titel": "Livingstone Curaçao",
