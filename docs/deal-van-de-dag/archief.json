@@ -1,6 +1,20 @@
 {
- "aantal": 12,
+ "aantal": 13,
  "dagen": [
+  {
+   "datum": "2026-12-21",
+   "titel": "Grand Panoramic",
+   "plaats": "Montecatini Terme",
+   "land": "Italië",
+   "prijs": 317,
+   "dagen": 8,
+   "sterren": 4,
+   "verzorging": "Logies en ontbijt",
+   "vertrek": null,
+   "vanaf": true,
+   "foto": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/ALRT0ML1MDD080AO5I8DN92TPEF5ZYDEGJ6XC8GV.jpg",
+   "extra": 2
+  },
   {
    "datum": "2026-12-20",
    "titel": "Anesis Blue Boutique Hotel",

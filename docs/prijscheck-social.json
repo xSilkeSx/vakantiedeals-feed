@@ -1,17 +1,102 @@
 {
- "datum": "2026-12-20",
- "gekozen": "Livingstone Curaçao",
+ "datum": "2026-12-21",
+ "gekozen": null,
  "controles": [
   {
    "status": "ok",
-   "url": "https://www.corendon.nl/curacao/jan-thiel-baai/livingstone-curacao#3845.CWLIS.AMSCUR.020727.5.DE-U..",
-   "prijs_op_site": 950,
-   "foto_site": "https://images.ctfassets.net/g8yn6gjj7q12/0a749133-89c7-4d30-a7bf-0f45b94fe8f6/d0bdf622aa9318be659ea055d113dca0/001.jpg?w=1600&fm=jpg&q=80",
-   "titel": "Livingstone Curaçao",
-   "aanbieder": "Corendon",
-   "feedprijs": 950,
-   "vertrek": "2027-07-02",
-   "dagen": 7
+   "url": "https://www.prijsvrij.nl/vakanties/groot-brittannie/londen/londen/the-bentley",
+   "prijs_op_site": 362,
+   "vanaf_site": true,
+   "foto_site": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/HTWZGHT2ZO7M3R6S99O2NIXWCZ8EH085VVJL25DY.jpg",
+   "titel": "The Bentley",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 639,
+   "vertrek": "2026-12-25",
+   "dagen": 4
+  },
+  {
+   "status": "ok",
+   "url": "https://www.prijsvrij.nl/vakanties/thailand/midden-thailand/pattaya/siamsiam-design-hotel-pattaya",
+   "prijs_op_site": 977,
+   "vanaf_site": true,
+   "foto_site": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/VH358YENXPDW6WWKSAA3MWB8F9R3Y5PTOXTCY0WV.jpg",
+   "titel": "Siam@Siam Design Hotel Pattaya",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 1772,
+   "vertrek": "2026-12-30",
+   "dagen": 9
+  },
+  {
+   "status": "ok",
+   "url": "https://www.prijsvrij.nl/vakanties/oostenrijk/salzburgerland/bischofshofen/harrys-home-bischofshofen",
+   "prijs_op_site": 248,
+   "vanaf_site": true,
+   "foto_site": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/CH77KC0A9SMPVN72VBEEEDNTGPF5HBICQFOHLGJT.jpg",
+   "titel": "harrys home Bischofshofen",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 523,
+   "vertrek": "2027-04-04",
+   "dagen": 8
+  },
+  {
+   "status": "ok",
+   "url": "https://www.prijsvrij.nl/vakanties/oostenrijk/stiermarken/schladming/alpine-club",
+   "prijs_op_site": 438,
+   "vanaf_site": true,
+   "foto_site": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/FTFWUQ280XL70NYNKUSOC6E3VRDT2NW9PZCPVVC4.jpg",
+   "titel": "Alpine Club",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 515,
+   "vertrek": "2027-04-04",
+   "dagen": 8
+  },
+  {
+   "status": "ok",
+   "url": "https://www.prijsvrij.nl/vakanties/oostenrijk/tirol/seefeld/alpenhotel-fall-in-love",
+   "prijs_op_site": 558,
+   "vanaf_site": true,
+   "foto_site": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/EQCBCN2L866KVR5ZS4QBRSQUHW6UT06A6IBT1N9H.jpg",
+   "titel": "Alpenhotel Fall in Love",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 732,
+   "vertrek": "2027-04-04",
+   "dagen": 8
+  },
+  {
+   "status": "ok",
+   "url": "https://www.prijsvrij.nl/vakanties/oostenrijk/tirol/kitzbuhel/henri-kitzbuhel",
+   "prijs_op_site": 648,
+   "vanaf_site": true,
+   "foto_site": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/Q84MCWQY4Z72BFV61EVS15W9494AJKFTGGRVA67R.jpg",
+   "titel": "HENRI Kitzbuhel",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 800,
+   "vertrek": "2027-04-04",
+   "dagen": 8
+  },
+  {
+   "status": "ok",
+   "url": "https://www.prijsvrij.nl/vakanties/oostenrijk/salzburgerland/zell-am-see/heitzmann",
+   "prijs_op_site": 474,
+   "vanaf_site": true,
+   "foto_site": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/8O0WECM26PRRS2FPN0Z8IE6QETG92D4BI1CJCNNE.jpg",
+   "titel": "Heitzmann",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 1155,
+   "vertrek": "2027-01-02",
+   "dagen": 8
+  },
+  {
+   "status": "ok",
+   "url": "https://www.prijsvrij.nl/vakanties/oostenrijk/salzburgerland/zell-am-see/two-timez",
+   "prijs_op_site": 474,
+   "vanaf_site": true,
+   "foto_site": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/S9450MRBRPKJ78UJ92DDSNNXNL9X0AVVZM5Y7Y8S.jpg",
+   "titel": "Two Timez",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 1156,
+   "vertrek": "2027-01-02",
+   "dagen": 8
   }
  ]
 }
