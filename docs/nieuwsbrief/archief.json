@@ -1,5 +1,55 @@
 [
  {
+  "datum": "2026-12-22",
+  "editie": "dinsdag",
+  "bestand": "2026-12-22",
+  "onderwerp": "Weekendje weg: Center Parcs Soltau vanaf €170 🏡 + 5 andere parken",
+  "pubdate": "Tue, 22 Dec 2026 05:11:04 +0000",
+  "hotels": [
+   "centerparcsbispingerheide",
+   "centerparcsparkhochsauerland",
+   "centerparcsparcsandur",
+   "landalstroombroek",
+   "landalhoogvaals",
+   "landalamelandstate"
+  ],
+  "deals": [
+   {
+    "titel": "Center Parcs Bispinger Heide",
+    "aanbieder": "Center Parcs",
+    "prijs": 170
+   },
+   {
+    "titel": "Center Parcs Park Hochsauerland",
+    "aanbieder": "Center Parcs",
+    "prijs": 200
+   },
+   {
+    "titel": "Center Parcs Parc Sandur",
+    "aanbieder": "Center Parcs",
+    "prijs": 204
+   },
+   {
+    "titel": "Landal Stroombroek",
+    "aanbieder": "BungalowSpecials",
+    "prijs": 243
+   },
+   {
+    "titel": "Landal Hoog Vaals",
+    "aanbieder": "BungalowSpecials",
+    "prijs": 248
+   },
+   {
+    "titel": "Landal Ameland State",
+    "aanbieder": "BungalowSpecials",
+    "prijs": 266
+   }
+  ],
+  "controles": 19,
+  "voorvertoning": "Plus 5 andere deals vanaf €170. Prijzen vandaag gecheckt.",
+  "campagne": "4c0e120664"
+ },
+ {
   "datum": "2026-12-19",
   "editie": "zaterdag",
   "bestand": "2026-12-19",

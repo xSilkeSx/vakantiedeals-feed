@@ -1,0 +1,35 @@
+{
+ "datum": "2026-12-22",
+ "nieuwsbrief": true,
+ "deal": {
+  "titel": "Center Parcs Parc Sandur",
+  "hotel": "",
+  "land": "Nederland",
+  "plaats": "Emmen",
+  "sterren": null,
+  "dagen": 3,
+  "vertrek": "2027-01-26",
+  "verzorging": "",
+  "vlucht": false,
+  "luchthaven": "",
+  "prijs": 204,
+  "oud": 240,
+  "korting": 15,
+  "themas": [
+   "vakantieparken",
+   "weekendjeweg"
+  ],
+  "foto": "https://s3-eu-west-3.amazonaws.com/channable-pvcp-images/pvcp_images/media_CP_SUMMER_2021_SR369_800x600_WEB_85610_43.jpg",
+  "link": "https://pdt.tradedoubler.com/click?a(3386041)p(275221)product(41269-SR1351)ttid(19)url(https%3A%2F%2Fwww.centerparcs.nl%2Fnl-nl%2Fnederland%2Ffp_SR_vakantiepark-parc-sandur%2Fcottage%2FSR1351)",
+  "aanbieder": "Center Parcs",
+  "zonder_pp": true,
+  "vanaf": false
+ },
+ "teksten": {
+  "waarom": "Een kerstmarkt-tip uit onze nieuwsbrief!",
+  "accommodatie": "Center Parcs Parc Sandur ligt in Emmen, Nederland. Je verblijft hier 3 dagen. Aankomst op 26 jan 2027.",
+  "vervoer": "Dit is een hotelaanbieding zonder vlucht. Vanuit Nederland ben je er zo met de auto of de trein.",
+  "bestemming": "In december is Emmen op zijn gezelligst, met kerstverlichting, kraampjes en glühwein. Kijk voor vertrek even welke dagen de kerstmarkt open is.",
+  "boeken": "Wil je meer weten of de foto's van het hotel bekijken? Klik dan op de knop hieronder om naar de website van Center Parcs te gaan. Let op: prijzen en beschikbaarheid kunnen snel veranderen."
+ }
+}

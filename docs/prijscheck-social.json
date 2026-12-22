@@ -1,29 +1,29 @@
 {
- "datum": "2026-12-21",
- "gekozen": "Oasis Belorizonte",
+ "datum": "2026-12-22",
+ "gekozen": "Fly & Go Kunuku Aqua Resort - Trademark Collection by Wyndham",
  "controles": [
   {
    "status": "ok",
-   "url": "https://www.prijsvrij.nl/vakanties/groot-brittannie/londen/londen/the-bentley",
-   "prijs_op_site": 472,
+   "url": "https://www.prijsvrij.nl/vakanties/groot-brittannie/londen/londen/libere-london-edgware-road",
+   "prijs_op_site": 102,
    "vanaf_site": true,
-   "foto_site": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/HTWZGHT2ZO7M3R6S99O2NIXWCZ8EH085VVJL25DY.jpg",
-   "titel": "The Bentley",
+   "foto_site": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/VROP1IT56XUX61IVQLG2VYMN89MZK3T4H7NITN0Z.jpg",
+   "titel": "Líbere London Edgware Road",
    "aanbieder": "Prijsvrij",
-   "feedprijs": 639,
-   "vertrek": "2026-12-25",
+   "feedprijs": 492,
+   "vertrek": "2026-12-26",
    "dagen": 4
   },
   {
    "status": "ok",
-   "url": "https://www.corendon.nl/kaapverdie/sal/santa-maria/oasis-belorizonte#9779.CVBEL.AMSSID.090227.7.DB-A..",
-   "prijs_op_site": 865,
-   "foto_site": "https://images.ctfassets.net/g8yn6gjj7q12/507a250f-04dc-4f56-8d0e-4da5761b2dad/6addb80475b4da054ad6308a53f5abe0/001.jpg?w=1600&fm=jpg&q=80",
-   "titel": "Oasis Belorizonte",
+   "url": "https://www.corendon.nl/curacao/sint-willibrordus/fly-go-kunuku-aqua-resort-trademark-collection-by-wyndham#13335.CWKUNF.AMSCUR.130627.5.DZ-A..",
+   "prijs_op_site": 1110,
+   "foto_site": "https://images.ctfassets.net/g8yn6gjj7q12/735b2f08-92f5-4d92-afd4-28c6ed2a72d0/00138a22d53a5d29adca48b72f9da810/001.jpg?w=1600&fm=jpg&q=80",
+   "titel": "Fly & Go Kunuku Aqua Resort - Trademark Collection by Wyndham",
    "aanbieder": "Corendon",
-   "feedprijs": 865,
-   "vertrek": "2027-02-09",
-   "dagen": 8
+   "feedprijs": 1110,
+   "vertrek": "2027-06-13",
+   "dagen": 7
   }
  ]
 }

@@ -1,109 +1,131 @@
 {
- "datum": "2026-12-21",
- "datum_tekst": "maandag 21 december",
- "bijgewerkt": "2026-12-21T05:15+00:00",
+ "datum": "2026-12-22",
+ "datum_tekst": "dinsdag 22 december",
+ "bijgewerkt": "2026-12-22T05:06+00:00",
  "deal": {
-  "titel": "Grand Panoramic",
+  "titel": "Arena One 99 Glamping",
   "hotel": "",
-  "land": "Italië",
-  "plaats": "Montecatini Terme",
+  "land": "Kroatië",
+  "plaats": "Pomer",
   "sterren": 4,
   "dagen": 8,
   "vertrek": null,
-  "verzorging": "Logies en ontbijt",
+  "verzorging": "Logies",
   "vlucht": true,
-  "luchthaven": "Brussel",
-  "prijs": 317,
+  "luchthaven": "Rotterdam",
+  "prijs": 324,
   "oud": null,
   "korting": null,
   "themas": [
    "zonvakantie"
   ],
-  "foto": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/ALRT0ML1MDD080AO5I8DN92TPEF5ZYDEGJ6XC8GV.jpg",
-  "link": "https://ds1.nl/c/?si=2916&li=1483032&wi=396378&pid=4dafaae6866e63d74f45d9e9ea027e25&dl=vakanties%2Fitalie%2Ftoscane%2Fmontecatini-terme%2Fgrand-panoramic&ws=productfeed",
+  "foto": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/BWXSM8TL8D07UPLGSKCE1CE7VQ8RKJDUJEQK2TIR.jpg",
+  "link": "https://ds1.nl/c/?si=2916&li=1483032&wi=396378&pid=76a5b0259e802c8fa7dd70f5d785c4d4&dl=vakanties%2Fkroatie%2Fistrie%2Fpomer%2Farena-one-99-glamping&ws=productfeed",
   "aanbieder": "Prijsvrij",
-  "prijs_gecontroleerd": "2026-12-21T05:14+00:00",
+  "prijs_gecontroleerd": "2026-12-22T05:04+00:00",
   "vanaf": true,
-  "feedfoto": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/ALRT0ML1MDD080AO5I8DN92TPEF5ZYDEGJ6XC8GV.jpg"
+  "feedfoto": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/BWXSM8TL8D07UPLGSKCE1CE7VQ8RKJDUJEQK2TIR.jpg"
  },
  "teksten": {
-  "waarom": "Dit is de beste deal van vandaag: 53% goedkoper dan vergelijkbare reizen!",
-  "accommodatie": "Grand Panoramic is een 4-sterrenaccommodatie in Montecatini Terme, Italië. Je verblijft hier 8 dagen. Je verblijft op basis van logies en ontbijt, zodat je elke dag goed begint. Lunch en diner kies je zelf, in het hotel of in een van de restaurantjes in de buurt.",
-  "vervoer": "De vluchten zijn bij de prijs inbegrepen. Je vertrekt vanaf Brussel. Of de transfer van het vliegveld naar je accommodatie erbij zit, verschilt per reis: dat zie je bij het boeken. Anders kun je die vaak als extra bijboeken, of een taxi of het openbaar vervoer nemen.",
-  "bestemming": "Italië staat voor lekker eten, mooie natuur en veel cultuur. In Montecatini Terme proef je echte pasta, pizza en gelato, en ontdek je oude stadjes en mooie uitzichten. La dolce vita in optima forma!",
+  "waarom": "Dit is de beste deal van vandaag!",
+  "accommodatie": "Arena One 99 Glamping is een 4-sterrenaccommodatie in Pomer, Kroatië. Je verblijft hier 8 dagen. Je verblijft op basis van logies, dus zonder maaltijden. Zo ben je helemaal vrij om te eten waar en wanneer je wilt.",
+  "vervoer": "De vluchten zijn bij de prijs inbegrepen. Je vertrekt vanaf Rotterdam. Of de transfer van het vliegveld naar je accommodatie erbij zit, verschilt per reis: dat zie je bij het boeken. Anders kun je die vaak als extra bijboeken, of een taxi of het openbaar vervoer nemen.",
+  "bestemming": "Kroatië heeft een prachtige kust met honderden eilanden, helder water en historische steden. Rond Pomer geniet je van de zon, verse vis en de mooie Adriatische Zee.",
   "boeken": "Wil je meer weten over deze aanbieding of ben je benieuwd naar de foto's van de accommodatie? Klik dan op de knop hieronder om naar de website van Prijsvrij te gaan. Let op: prijzen en beschikbaarheid kunnen snel veranderen."
  },
  "extra": [
   {
    "deal": {
-    "titel": "Coral Los Alisios",
+    "titel": "Turquoise Hotel Oludeniz",
     "hotel": "",
-    "land": "Spanje",
-    "plaats": "Los Cristianos",
-    "sterren": 3,
+    "land": "Turkije",
+    "plaats": "Oludeniz",
+    "sterren": 5,
     "dagen": 9,
     "vertrek": null,
-    "verzorging": "Logies",
+    "verzorging": "All inclusive",
     "vlucht": true,
     "luchthaven": "Amsterdam",
-    "prijs": 374,
+    "prijs": 501,
     "oud": null,
     "korting": null,
     "themas": [
-     "zonvakantie"
+     "allinclusive",
+     "zonvakantie",
+     "luxe"
     ],
-    "foto": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/9XAVQLVJI3R7MLC2OYVWT4XVSL2CU3554D93FPTF.jpg",
-    "link": "https://ds1.nl/c/?si=2916&li=1483032&wi=396378&pid=f1aa628ef29c00bc4c0a041eb3186aa7&dl=vakanties%2Fcanarische-eilanden%2Ftenerife%2Flos-cristianos%2Fcoral-los-alisios&ws=productfeed",
+    "foto": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/IIE1LTTI2XNOW8R8GW9HGMPRWDOLJW0DKXWZL3M0.jpg",
+    "link": "https://ds1.nl/c/?si=2916&li=1483032&wi=396378&pid=71b422bc66ab7cb497b11ab8f12c5689&dl=vakanties%2Fturkije%2Flycische-kust%2Foludeniz%2Fturquoise-hotel-oludeniz&ws=productfeed",
     "aanbieder": "Prijsvrij",
-    "prijs_gecontroleerd": "2026-12-21T05:14+00:00",
+    "prijs_gecontroleerd": "2026-12-22T05:05+00:00",
     "vanaf": true,
-    "feedfoto": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/9XAVQLVJI3R7MLC2OYVWT4XVSL2CU3554D93FPTF.jpg"
+    "feedfoto": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/IIE1LTTI2XNOW8R8GW9HGMPRWDOLJW0DKXWZL3M0.jpg"
    },
    "teksten": {
-    "waarom": "Ook een topdeal van vandaag: 52% goedkoper dan vergelijkbare reizen!",
-    "accommodatie": "Coral Los Alisios is een 3-sterrenaccommodatie in Los Cristianos, Spanje. Je verblijft hier 9 dagen. Je verblijft op basis van logies, dus zonder maaltijden. Zo ben je helemaal vrij om te eten waar en wanneer je wilt.",
+    "waarom": "Ook een topdeal van vandaag: 27% goedkoper dan vergelijkbare reizen!",
+    "accommodatie": "Turquoise Hotel Oludeniz is een 5-sterrenaccommodatie in Oludeniz, Turkije. Je verblijft hier 9 dagen. Je verblijft op basis van all inclusive: ontbijt, lunch, diner, snacks en lokale drankjes zijn bij de prijs inbegrepen. Zo weet je vooraf precies waar je aan toe bent.",
     "vervoer": "De vluchten zijn bij de prijs inbegrepen. Je vertrekt vanaf Amsterdam. Of de transfer van het vliegveld naar je accommodatie erbij zit, verschilt per reis: dat zie je bij het boeken. Anders kun je die vaak als extra bijboeken, of een taxi of het openbaar vervoer nemen.",
-    "bestemming": "Spanje heeft voor iedereen iets: zonnige stranden, levendige boulevards, tapasbars en mooie oude stadjes. In Los Cristianos geniet je van veel zonuren en een relaxte sfeer. Overdag naar het strand of het zwembad, 's avonds lekker laat uit eten, zoals de Spanjaarden dat doen.",
+    "bestemming": "Turkije is bekend om zijn gastvrijheid, goede hotels en uitstekende prijs-kwaliteitverhouding. In Oludeniz liggen mooie stranden en is de zee heerlijk warm. Bezoek een bazaar, proef echte Turkse thee en ontdek de antieke ruïnes in de omgeving.",
     "boeken": "Wil je meer weten over deze aanbieding of ben je benieuwd naar de foto's van de accommodatie? Klik dan op de knop hieronder om naar de website van Prijsvrij te gaan. Let op: prijzen en beschikbaarheid kunnen snel veranderen."
    }
   },
   {
    "deal": {
-    "titel": "Fairmont Fujairah",
+    "titel": "Canary Nungwi Hotel en SPA",
     "hotel": "",
-    "land": "Verenigde Arabische Emiraten",
-    "plaats": "Fujairah",
-    "sterren": 5,
-    "dagen": 10,
+    "land": "Tanzania",
+    "plaats": "Nungwi",
+    "sterren": 4,
+    "dagen": 9,
     "vertrek": null,
     "verzorging": "Logies en ontbijt",
     "vlucht": true,
-    "luchthaven": "Düsseldorf",
-    "prijs": 942,
+    "luchthaven": "Amsterdam",
+    "prijs": 949,
     "oud": null,
     "korting": null,
     "themas": [
-     "zonvakantie",
-     "verrereizen",
-     "luxe"
+     "verrereizen"
     ],
-    "foto": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/XVAHQ6J3G91BCVPCC4Q9NPXB63SGCHTTL0L9QYDQ.jpg",
-    "link": "https://ds1.nl/c/?si=2916&li=1483032&wi=396378&pid=b478bca600b5d9e66c63aac185bdc710&dl=vakanties%2Fverenigde-arabische-emiraten%2Ffujairah%2Ffujairah%2Ffairmont-fujairah&ws=productfeed",
+    "foto": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/IWKXG6Z73P9W9E0URJILGG34U3JU5JZNT9VXW9EL.jpg",
+    "link": "https://ds1.nl/c/?si=2916&li=1483032&wi=396378&pid=2463d3ba04c52eeb1634abef998dcf53&dl=vakanties%2Ftanzania%2Fzanzibar%2Fnungwi%2Fcanary-nungwi-hotel-en-spa&ws=productfeed",
     "aanbieder": "Prijsvrij",
-    "prijs_gecontroleerd": "2026-12-21T05:15+00:00",
+    "prijs_gecontroleerd": "2026-12-22T05:06+00:00",
     "vanaf": true,
-    "feedfoto": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/XVAHQ6J3G91BCVPCC4Q9NPXB63SGCHTTL0L9QYDQ.jpg"
+    "feedfoto": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/IWKXG6Z73P9W9E0URJILGG34U3JU5JZNT9VXW9EL.jpg"
    },
    "teksten": {
-    "waarom": "Ook een topdeal van vandaag: 42% goedkoper dan vergelijkbare reizen!",
-    "accommodatie": "Fairmont Fujairah is een 5-sterrenaccommodatie in Fujairah, Verenigde Arabische Emiraten. Je verblijft hier 10 dagen. Je verblijft op basis van logies en ontbijt, zodat je elke dag goed begint. Lunch en diner kies je zelf, in het hotel of in een van de restaurantjes in de buurt.",
-    "vervoer": "De vluchten zijn bij de prijs inbegrepen. Je vertrekt vanaf Düsseldorf. Of de transfer van het vliegveld naar je accommodatie erbij zit, verschilt per reis: dat zie je bij het boeken. Anders kun je die vaak als extra bijboeken, of een taxi of het openbaar vervoer nemen.",
-    "bestemming": "De Emiraten combineren luxe, zon en spectaculaire architectuur. In Fujairah vind je witte stranden, enorme malls en woestijnsafari's. Van oktober tot april is het er ideaal weer: warm, maar niet te heet.",
+    "waarom": "Ook een topdeal van vandaag: 29% goedkoper dan vergelijkbare reizen!",
+    "accommodatie": "Canary Nungwi Hotel en SPA is een 4-sterrenaccommodatie in Nungwi, Tanzania. Je verblijft hier 9 dagen. Je verblijft op basis van logies en ontbijt, zodat je elke dag goed begint. Lunch en diner kies je zelf, in het hotel of in een van de restaurantjes in de buurt.",
+    "vervoer": "De vluchten zijn bij de prijs inbegrepen. Je vertrekt vanaf Amsterdam. Of de transfer van het vliegveld naar je accommodatie erbij zit, verschilt per reis: dat zie je bij het boeken. Anders kun je die vaak als extra bijboeken, of een taxi of het openbaar vervoer nemen.",
+    "bestemming": "Tanzania is het land van de safari en van het paradijselijke Zanzibar. Rond Nungwi vind je witte stranden, turquoise water en een ontspannen eilandsfeer.",
     "boeken": "Wil je meer weten over deze aanbieding of ben je benieuwd naar de foto's van de accommodatie? Klik dan op de knop hieronder om naar de website van Prijsvrij te gaan. Let op: prijzen en beschikbaarheid kunnen snel veranderen."
    }
   }
  ],
  "geschiedenis": [
+  {
+   "datum": "2026-12-22",
+   "titel": "Arena One 99 Glamping",
+   "land": "Kroatië",
+   "sleutel": "arenaone99glamping",
+   "vz": "lo",
+   "plaats": "Pomer",
+   "prijs": 324,
+   "link": "https://ds1.nl/c/?si=2916&li=1483032&wi=396378&pid=76a5b0259e802c8fa7dd70f5d785c4d4&dl=vakanties%2Fkroatie%2Fistrie%2Fpomer%2Farena-one-99-glamping&ws=productfeed",
+   "extra": [
+    {
+     "sleutel": "turquoiseoludeniz",
+     "land": "Turkije",
+     "plaats": "Oludeniz"
+    },
+    {
+     "sleutel": "canarynungwi",
+     "land": "Tanzania",
+     "plaats": "Nungwi"
+    }
+   ]
+  },
   {
    "datum": "2026-12-21",
    "titel": "Grand Panoramic",
