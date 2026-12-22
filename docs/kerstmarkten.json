@@ -1,7 +1,7 @@
 {
- "bijgewerkt": "2026-12-22T15:57:31+01:00",
+ "bijgewerkt": "2026-12-22T18:44:51+01:00",
  "tot": "2026-12-24",
- "aantal": 10,
+ "aantal": 11,
  "deals": [
   {
    "titel": "Kerstmarktbezoek Brussel",
@@ -52,11 +52,11 @@
    "label": "Kerstmarkt"
   },
   {
-   "titel": "Kerstmarkt Brugge",
+   "titel": "Kerstmarkt Maastricht",
    "hotel": "",
-   "plaats": "Brugge",
-   "land": "België",
-   "prijs": 149,
+   "plaats": "Maastricht",
+   "land": "Nederland",
+   "prijs": 119,
    "oud": null,
    "korting": null,
    "sterren": null,
@@ -65,8 +65,8 @@
    "verzorging": "",
    "vlucht": false,
    "luchthaven": "",
-   "foto": "https://api.favotrip.nl/uploads/images/1794605923947-3pdjoc.jpg",
-   "link": "https://www.favotrip.nl/packages/kerstmarkten/kerstmarkt-brugge?q=1023&ref=vakantiedealsvoorjou",
+   "foto": "https://api.favotrip.nl/uploads/images/1794644568714-5i8d85.jpg",
+   "link": "https://www.favotrip.nl/packages/kerstmarkten/kerstmarkt-maastricht?q=1118&ref=vakantiedealsvoorjou",
    "aanbieder": "Favotrip",
    "themas": [
     "kerstmarkt",
@@ -76,28 +76,28 @@
    "label": "Kerstmarkt"
   },
   {
-   "titel": "Surprise 4*-hotel Maastricht",
+   "titel": "Kerstmarkt Luik",
    "hotel": "",
-   "plaats": "Maastricht",
-   "land": "Nederland",
-   "prijs": 55,
+   "plaats": "Luik",
+   "land": "België",
+   "prijs": 119,
    "oud": null,
-   "korting": 30,
-   "sterren": 4,
+   "korting": null,
+   "sterren": null,
    "dagen": null,
    "vertrek": null,
    "verzorging": "",
    "vlucht": false,
    "luchthaven": "",
-   "foto": "https://d37edykxywilfy.cloudfront.net/mirage/306928?fit=crop-50-50&h=1080&q=85&w=1920&s=d48d6c817fea27e657463aafd423e450",
-   "link": "https://www.weekendjeweg.nl/ttr/?tt=37456_2253638_466779_productfeed&r=https%3A%2F%2Fwww.weekendjeweg.nl%2F284613%2Fontsnap-naar-de-kerststad-ervaar-de-unieke-limburgse-kerstmagie-in-maastricht-vanuit-een-verrassend-en-4-surprise-hotel-incl-ontbijt",
-   "aanbieder": "Weekendjeweg",
+   "foto": "https://api.favotrip.nl/uploads/images/sfeer-df-liege-15-7ae73e5b9f.jpg",
+   "link": "https://www.favotrip.nl/packages/kerstmarkten/kerstmarkt-luik?q=1141&ref=vakantiedealsvoorjou",
+   "aanbieder": "Favotrip",
    "themas": [
     "kerstmarkt",
+    "stedentrip",
     "weekendjeweg"
    ],
-   "label": "Kerstmarkt",
-   "eenheid": ""
+   "label": "Kerstmarkt"
   },
   {
    "titel": "Hyllit Hotel Antwerp",
@@ -211,6 +211,30 @@
    "luchthaven": "",
    "foto": "https://d37edykxywilfy.cloudfront.net/mirage/338121?fit=crop-50-50&h=1080&q=85&w=1920&s=c1ad069f8600f40d6146c420398b4d43",
    "link": "https://www.weekendjeweg.nl/ttr/?tt=37456_2253638_466779_productfeed&r=https%3A%2F%2Fwww.weekendjeweg.nl%2F544278%2Fprachtig-4-landgoedhotel-met-zwembad-op-de-veluwe-tussen-arnhem-en-zutphen-incl-ontbijt-hoofdgerecht-en-gratis-parkeren",
+   "aanbieder": "Weekendjeweg",
+   "themas": [
+    "kerstmarkt",
+    "weekendjeweg"
+   ],
+   "label": "Kerstmarkt",
+   "eenheid": ""
+  },
+  {
+   "titel": "Hotel NH Maastricht",
+   "hotel": "",
+   "plaats": "Maastricht",
+   "land": "Nederland",
+   "prijs": 107,
+   "oud": null,
+   "korting": null,
+   "sterren": 4,
+   "dagen": null,
+   "vertrek": null,
+   "verzorging": "",
+   "vlucht": false,
+   "luchthaven": "",
+   "foto": "https://d37edykxywilfy.cloudfront.net/mirage/258740?fit=crop-50-50&h=1080&q=85&w=1920&s=ae57588bdc31fddf9df49e2b710fa674",
+   "link": "https://www.weekendjeweg.nl/ttr/?tt=37456_2253638_466779_productfeed&r=https%3A%2F%2Fwww.weekendjeweg.nl%2F445579%2Fkerstsfeer-winterpret-in-maastricht-ontdek-de-magische-kerstmarkt-op-het-vrijthof-incl-ontbijt-ns-treinretour",
    "aanbieder": "Weekendjeweg",
    "themas": [
     "kerstmarkt",
