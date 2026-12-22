@@ -402,9 +402,11 @@ def main():
     # Alleen aanbieders waarvan we de prijs met datum echt kunnen nakijken (zie ZONDER_DATUM).
     kandidaten = [k for k in kandidaten if k[0]['link'] not in nee and k[0].get('vertrek')
                   and k[0]['aanbieder'] not in ZONDER_DATUM]
-    # niet te vaak hetzelfde land achter elkaar (Silke 22-12): de landen van de afgelopen week overslaan,
-    # tenzij er dan niets overblijft
-    kandidaten = [k for k in kandidaten if land_van(k[0]) not in recente_landen] or kandidaten
+    # niet te vaak hetzelfde land achter elkaar (Silke 22-12): landen van de afgelopen week komen achteraan.
+    # Alleen als geen enkele andere deal door de prijscheck komt, valt hij daarop terug (22-12: alleen Prijsvrij
+    # zonder datum over, dus geen nieuwe deal en Curaçao bleef staan).
+    kandidaten = ([k for k in kandidaten if land_van(k[0]) not in recente_landen]
+                  + [k for k in kandidaten if land_van(k[0]) in recente_landen])
     gekozen, logboek, afgekeurd, geen_datum = [], [], set(), set()
     for _ in range(12):  # verdachte vanaf-prijs? dan de volgende kandidaat
         gekozen, log = kies_gecontroleerd([k for k in kandidaten if k[0]['link'] not in afgekeurd

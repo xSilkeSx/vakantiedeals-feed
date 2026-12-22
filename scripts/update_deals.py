@@ -198,6 +198,14 @@ def maak_deal(rij, aanbieder):
     if not g['link'].startswith('http') or not g['foto'].startswith('http'):
         return None
     vertrek = datum(g['vertrek'])
+    # Sunweb en Eliza was here: de feed geeft geen duur en een andere vertrekdatum dan de link.
+    # De link opent precies de reis met Duration[0] en DepartureDate[0]; die nemen we over (22-12).
+    from urllib.parse import unquote
+    _link = unquote(unquote(g['link'] or ''))
+    _duur = re.search(r'[?&]Duration\[0\]=(\d{1,2})\b', _link)
+    _datum = re.search(r'[?&]DepartureDate\[0\]=(\d{4}-\d{2}-\d{2})', _link)
+    if _datum and datum(_datum.group(1)):
+        vertrek = datum(_datum.group(1))
     vandaag = date.today()
     if vertrek and vertrek < vandaag:
         return None
@@ -220,6 +228,8 @@ def maak_deal(rij, aanbieder):
         dagen += 1
     if not dagen and getal(g['nachten']):
         dagen = getal(g['nachten']) + 1
+    if not dagen and _duur:
+        dagen = int(_duur.group(1))
     verz = VERZORGING_CODE.get(g['verzorging'].upper(), '')
     if not verz:
         m = re.search(r'verzorging:\s*([^\n•|;]{2,30})', g['omschrijving'], re.I)
