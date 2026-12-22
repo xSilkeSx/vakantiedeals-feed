@@ -80,9 +80,25 @@ def kerst(d):
     return v[5:7] == '12' and v[8:10] >= '19'
 
 
+# Verre bestemmingen: daar gaat de social deal minimaal 8 dagen heen (Silke 22-12)
+VER_WEG = {
+    'Curaçao', 'Bonaire', 'Aruba', 'Sint Maarten', 'Dominicaanse Republiek', 'Jamaica', 'Mexico', 'Cuba',
+    'Thailand', 'Indonesië', 'Sri Lanka', 'Malediven', 'Tanzania', 'Mauritius', 'Seychellen', 'Vietnam',
+    'Maleisië', 'Japan', 'Verenigde Staten', 'Canada', 'Zuid-Afrika', 'Kenia', 'Filipijnen', 'Brazilië',
+}
+MIN_DAGEN_VER = 8
+LAND_PAUZE = 7  # zoveel dagen komt hetzelfde land niet terug als social deal (Silke 22-12)
+
+
+def ver_weg(d):
+    return land_van(d) in VER_WEG or 'verrereizen' in (d.get('themas') or [])
+
+
 def soort(d, vandaag):
     """'stad', 'winter', 'zomer' (vroegboek zomervakantie), 'zon', of None als de deal niet leuk genoeg is."""
     themas = set(d.get('themas') or [])
+    if ver_weg(d) and (d.get('dagen') or 0) < MIN_DAGEN_VER:
+        return None  # verre reis korter dan 8 dagen: niet als social deal
     plaats = schoon(d.get('plaats'))
     if plaats in WINTERSPORT and (d.get('vertrek') or '9') <= (vandaag + timedelta(days=120)).isoformat():
         return 'winter'
@@ -356,10 +372,16 @@ def main():
     feedprijs = {d['link']: d['prijs'] for d in deals}
 
     nee = afgekeurd_door_silke()
+    # landen van de social deals van de afgelopen dagen (vandaag zelf niet meegeteld)
+    recente_landen = {g.get('land') for g in (oud.get('geschiedenis') or [])
+                      if g.get('datum') and g['datum'] != vandaag.isoformat()
+                      and g['datum'] >= (vandaag - timedelta(days=LAND_PAUZE)).isoformat()}
+    wens_mogelijk = bool(wens and wens_kandidaten(deals, wens, vandaag, nee))
     if (oud.get('datum') == vandaag.isoformat() and oud.get('deal', {}).get('link') in links
             and oud['deal']['link'] not in nee
             and oud['deal'].get('prijs_gecontroleerd')
-            and (past_bij_wens(oud['deal'], wens, vandaag) if wens else soort(oud['deal'], vandaag))
+            and (past_bij_wens(oud['deal'], wens, vandaag) if wens_mogelijk
+                 else (soort(oud['deal'], vandaag) and land_van(oud['deal']) not in recente_landen))
             and not verdacht(oud['deal'], feedprijs.get(oud['deal']['link']))):
         print(f"Social deal stond al: {oud['deal']['titel']}")
         archiveer(oud)
@@ -380,6 +402,9 @@ def main():
     # Alleen aanbieders waarvan we de prijs met datum echt kunnen nakijken (zie ZONDER_DATUM).
     kandidaten = [k for k in kandidaten if k[0]['link'] not in nee and k[0].get('vertrek')
                   and k[0]['aanbieder'] not in ZONDER_DATUM]
+    # niet te vaak hetzelfde land achter elkaar (Silke 22-12): de landen van de afgelopen week overslaan,
+    # tenzij er dan niets overblijft
+    kandidaten = [k for k in kandidaten if land_van(k[0]) not in recente_landen] or kandidaten
     gekozen, logboek, afgekeurd, geen_datum = [], [], set(), set()
     for _ in range(12):  # verdachte vanaf-prijs? dan de volgende kandidaat
         gekozen, log = kies_gecontroleerd([k for k in kandidaten if k[0]['link'] not in afgekeurd
