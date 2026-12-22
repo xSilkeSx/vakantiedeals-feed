@@ -1,29 +1,18 @@
 {
  "datum": "2026-12-22",
- "gekozen": "Fly & Go Kunuku Aqua Resort - Trademark Collection by Wyndham",
+ "gekozen": null,
  "controles": [
   {
    "status": "ok",
-   "url": "https://www.prijsvrij.nl/vakanties/groot-brittannie/londen/londen/libere-london-edgware-road",
-   "prijs_op_site": 102,
+   "url": "https://www.prijsvrij.nl/vakanties/portugal/porto/porto/noma-living-icon-apartments",
+   "prijs_op_site": 98,
    "vanaf_site": true,
-   "foto_site": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/VROP1IT56XUX61IVQLG2VYMN89MZK3T4H7NITN0Z.jpg",
-   "titel": "Líbere London Edgware Road",
+   "foto_site": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/B0JQ4I0UWJFATJRGHHIUDBR5P2QPPIWRR3CPDMJK.jpg",
+   "titel": "Noma Living Icon Apartments",
    "aanbieder": "Prijsvrij",
-   "feedprijs": 492,
-   "vertrek": "2026-12-26",
+   "feedprijs": 369,
+   "vertrek": "2026-12-27",
    "dagen": 4
-  },
-  {
-   "status": "ok",
-   "url": "https://www.corendon.nl/curacao/sint-willibrordus/fly-go-kunuku-aqua-resort-trademark-collection-by-wyndham#13335.CWKUNF.AMSCUR.130627.5.DZ-A..",
-   "prijs_op_site": 1110,
-   "foto_site": "https://images.ctfassets.net/g8yn6gjj7q12/735b2f08-92f5-4d92-afd4-28c6ed2a72d0/00138a22d53a5d29adca48b72f9da810/001.jpg?w=1600&fm=jpg&q=80",
-   "titel": "Fly & Go Kunuku Aqua Resort - Trademark Collection by Wyndham",
-   "aanbieder": "Corendon",
-   "feedprijs": 1110,
-   "vertrek": "2027-06-13",
-   "dagen": 7
   }
  ]
 }
