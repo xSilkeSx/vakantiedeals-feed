@@ -130,3 +130,11 @@ opgeslagen JSON staat bij een deal `link` = gewone link van de aanbieder en `uit
 uitlink.js en balk-aanbieders.js zijn versleuteld. De zoekbalk (in JouwWeb geplakt) hoeft niet opnieuw: uitlink.js
 haalt deals.json zelf op als `#vdj-zoek` op de pagina staat en zoekt bij een klik de affiliate-link op.
 Lokaal testen met de echte bestanden: eerst `python scripts/links_verbergen.py open`, daarna weer `dicht`.
+
+## Dealblokken per stad, eiland of streek
+
+`deals-blok.js` kent `data-plaats="Kreta"` (of meerdere met komma's): alleen deals waarvan de plaats of een deel van de link zo heet.
+De blokken voor o.a. Kreta, Mallorca en Rome staan in `blok/bestemmingen/`; lijst aanpassen en opnieuw maken met
+`python blok/bestemmingen/maak_blokken.py`.
+Bij Center Parcs, Landal, Roompot, BungalowSpecials en Beerze Bulten staat "per verblijf" in plaats van "p.p.", want hun feeds
+geven de prijs voor het hele huisje of de plek. De zoekbalk in JouwWeb heeft dezelfde lijst (`eenheidVan`).
