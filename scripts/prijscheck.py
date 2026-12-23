@@ -151,6 +151,20 @@ class Controleur:
         finally:
             self._pw.stop()
 
+    @staticmethod
+    def _cookies_weg(pagina):
+        """Klikt een cookieknop weg (alleen noodzakelijke cookies als dat kan). True als er geklikt is."""
+        for naam in (r'alleen (functionele|noodzakelijke)', r'weigeren', r'alles? accepteren', r'accepteren',
+                     r'akkoord', r'accept all', r'accept'):
+            try:
+                knop = pagina.get_by_role('button', name=re.compile(naam, re.I)).first
+                if knop.count() and knop.is_visible():
+                    knop.click(timeout=3000)
+                    return True
+            except Exception:
+                pass
+        return False
+
     def tekst(self, url):
         """Geeft (tekst van de pagina, hoofdfoto van de pagina of None)."""
         pagina = self._ctx.new_page()
@@ -162,6 +176,15 @@ class Controleur:
                 pass
             pagina.wait_for_timeout(4000)  # prijzen worden vaak pas na het laden opgehaald
             tekst = pagina.inner_text('body', timeout=10000)
+            if len(tekst) < 400 or re.search(r'gebruik van cookies|cookie-?instellingen|cookies accepteren', tekst[:600], re.I):
+                # Sunweb (22-12) toont eerst alleen een cookiemelding en laadt de reis pas na een keuze
+                if self._cookies_weg(pagina):
+                    try:
+                        pagina.wait_for_load_state('networkidle', timeout=20000)
+                    except Exception:
+                        pass
+                    pagina.wait_for_timeout(5000)
+                    tekst = pagina.inner_text('body', timeout=10000)
             foto = None
             for sel in ('meta[property="og:image"]', 'meta[name="og:image"]', 'meta[name="twitter:image"]'):
                 el = pagina.query_selector(sel)
