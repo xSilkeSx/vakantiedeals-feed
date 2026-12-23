@@ -49,6 +49,7 @@ Elke deal krijgt thema's waarop het blok kan filteren: `zonvakantie`, `lastminut
 ## Afbeeldingen
 `docs/img/kop-strand.jpg`: foto van Sean Oulashin via Unsplash (Unsplash-licentie, vrij te gebruiken, ook commercieel).
 `docs/img/vakanties/*.jpg`: kopfoto's per soort vakantie, via Unsplash (Unsplash-licentie, vrij te gebruiken, ook commercieel).
+`docs/img/koppen/*.jpg`: foto's in de banner van de bestemmings- en vertrekmaandpagina's, via Unsplash (Unsplash-licentie, vrij te gebruiken, ook commercieel, geen naamsvermelding nodig). `docs/kop-foto.js` kiest de foto op het laatste deel van het adres (`/bestemmingen/europa/spanje` -> `spanje.jpg`, `/vertrekmaand/maart-2027` -> `maart.jpg`). Andere foto of nieuwe pagina: liggende jpg van 1600x800 met die naam erin zetten; zonder foto blijft de banner blauw. Hetzelfde script maakt ook de kopfoto's op `/vakanties/...` en `/dagje-uit` zichtbaar (die bleven blauw door een tikfout in de geplakte code).
 `docs/img/bestemmingen/*.jpg`: foto's voor het blok populaire bestemmingen, via Unsplash (Unsplash-licentie, vrij te gebruiken, ook commercieel).
 
 ## Blok populaire bestemmingen
