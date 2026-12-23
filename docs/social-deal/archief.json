@@ -1,6 +1,19 @@
 {
- "aantal": 6,
+ "aantal": 7,
  "dagen": [
+  {
+   "datum": "2026-12-23",
+   "titel": "Hotel Le Shalimar CLUB AQUAPARK",
+   "plaats": "Hammamet",
+   "land": "Tunesië",
+   "prijs": 495,
+   "dagen": 8,
+   "sterren": 4,
+   "verzorging": "All inclusive",
+   "vertrek": "2027-05-16",
+   "vanaf": false,
+   "foto": "https://static.sunweb.nl/products/Images/Original/46800000/86000/46886132-Original.jpg?width=1200&height=630&mode=crop&scale=both"
+  },
   {
    "datum": "2026-12-22",
    "titel": "Fly & Go Kunuku Aqua Resort - Trademark Collection by Wyndham",

@@ -1,40 +1,48 @@
 {
- "datum": "2026-12-22",
- "datum_tekst": "dinsdag 22 december",
- "bijgewerkt": "2026-12-22T05:11+00:00",
+ "datum": "2026-12-23",
+ "datum_tekst": "woensdag 23 december",
+ "bijgewerkt": "2026-12-23T05:11+00:00",
  "deal": {
-  "titel": "Fly & Go Kunuku Aqua Resort - Trademark Collection by Wyndham",
+  "titel": "Hotel Le Shalimar CLUB AQUAPARK",
   "hotel": "",
-  "land": "Curaçao",
-  "plaats": "Sint Willibrordus",
+  "land": "Tunesië",
+  "plaats": "Hammamet",
   "sterren": 4,
-  "dagen": 7,
-  "vertrek": "2027-06-13",
+  "dagen": 8,
+  "vertrek": "2027-05-16",
   "verzorging": "All inclusive",
   "vlucht": true,
-  "luchthaven": "Amsterdam",
-  "prijs": 1110,
+  "luchthaven": "Brussel",
+  "prijs": 495,
   "oud": null,
   "korting": null,
   "themas": [
    "allinclusive",
-   "zonvakantie",
-   "verrereizen"
+   "zonvakantie"
   ],
-  "foto": "https://images.ctfassets.net/g8yn6gjj7q12/735b2f08-92f5-4d92-afd4-28c6ed2a72d0/00138a22d53a5d29adca48b72f9da810/001.jpg?w=1600&fm=jpg&q=80",
-  "link": "https://referral.corendon.nl/c?c=38108&m=2315769&a=466779&r=&u=https%3A%2F%2Fwww.corendon.nl%2Fcuracao%2Fsint-willibrordus%2Ffly-go-kunuku-aqua-resort-trademark-collection-by-wyndham%2313335.CWKUNF.AMSCUR.130627.5.DZ-A..",
-  "aanbieder": "Corendon",
-  "prijs_gecontroleerd": "2026-12-22T05:11+00:00",
-  "feedfoto": "https://images.corendonresources.com/L1E13335A2W0H0.jpg?v=261118142637"
+  "foto": "https://static.sunweb.nl/products/Images/Original/46800000/86000/46886132-Original.jpg?width=1200&height=630&mode=crop&scale=both",
+  "link": "https://www.sunweb.nl/vakantie/reizen?tt=1271_1785281_466779_productfeed&r=https%3A%2F%2Fwww.sunweb.nl%2Fvakantie%2Ftunesie%2Fgolf-van-hammamet%2Fhammamet%2Fhotel-le-shalimar-club-aquapark%3FDuration%5B0%5D%3D8%26TransportType%5B0%5D%3DFlight%26Mealplan%5B0%5D%3DAI%26DepartureAirport%5B0%5D%3DBRU%26DepartureDate%5B0%5D%3D2027-05-16%26Participants%5B0%5D%5B0%5D%3D1996-12-22%26Participants%5B0%5D%5B1%5D%3D1996-12-22",
+  "aanbieder": "Sunweb",
+  "prijs_gecontroleerd": "2026-12-23T05:11+00:00",
+  "feedfoto": "https://static.sunweb.nl/products/Images/Original/46800000/86000/46886133-Original.jpg?width=640&height=640&mode=crop"
  },
  "teksten": {
-  "waarom": "Deze deal zag je op onze socials: 5% goedkoper dan vergelijkbare reizen!",
-  "accommodatie": "Fly & Go Kunuku Aqua Resort - Trademark Collection by Wyndham is een 4-sterrenaccommodatie in Sint Willibrordus, Curaçao. Je verblijft hier 7 dagen met vertrek op 13 juni 2027. Je verblijft op basis van all inclusive: ontbijt, lunch, diner, snacks en lokale drankjes zijn bij de prijs inbegrepen. Zo weet je vooraf precies waar je aan toe bent.",
-  "vervoer": "De vluchten zijn bij de prijs inbegrepen. Je vertrekt vanaf Amsterdam. Of de transfer van het vliegveld naar je accommodatie erbij zit, verschilt per reis: dat zie je bij het boeken. Anders kun je die vaak als extra bijboeken, of een taxi of het openbaar vervoer nemen.",
-  "bestemming": "Curaçao heeft het hele jaar door tropisch weer, kleurrijke huisjes in Willemstad en idyllische baaitjes. Rond Sint Willibrordus snorkel je tussen schildpadden en tropische vissen. En Nederlands spreken ze er ook nog!",
-  "boeken": "Wil je meer weten over deze aanbieding of ben je benieuwd naar de foto's van de accommodatie? Klik dan op de knop hieronder om naar de website van Corendon te gaan. Let op: prijzen en beschikbaarheid kunnen snel veranderen."
+  "waarom": "Deze deal zag je op onze socials: 1% goedkoper dan vergelijkbare reizen!",
+  "accommodatie": "Hotel Le Shalimar CLUB AQUAPARK is een 4-sterrenaccommodatie in Hammamet, Tunesië. Je verblijft hier 8 dagen met vertrek op 16 mei 2027. Je verblijft op basis van all inclusive: ontbijt, lunch, diner, snacks en lokale drankjes zijn bij de prijs inbegrepen. Zo weet je vooraf precies waar je aan toe bent.",
+  "vervoer": "De vluchten zijn bij de prijs inbegrepen. Je vertrekt vanaf Brussel. Of de transfer van het vliegveld naar je accommodatie erbij zit, verschilt per reis: dat zie je bij het boeken. Anders kun je die vaak als extra bijboeken, of een taxi of het openbaar vervoer nemen.",
+  "bestemming": "Tunesië is een betaalbare zonbestemming met lange zandstranden en een rijke geschiedenis. Rond Hammamet bezoek je oude medina's en souks, en geniet je van de Noord-Afrikaanse keuken.",
+  "boeken": "Wil je meer weten over deze aanbieding of ben je benieuwd naar de foto's van de accommodatie? Klik dan op de knop hieronder om naar de website van Sunweb te gaan. Let op: prijzen en beschikbaarheid kunnen snel veranderen."
  },
  "geschiedenis": [
+  {
+   "datum": "2026-12-23",
+   "titel": "Hotel Le Shalimar CLUB AQUAPARK",
+   "land": "Tunesië",
+   "sleutel": "leshalimarclubaquapark",
+   "vz": "ai",
+   "plaats": "Hammamet",
+   "prijs": 495
+  },
   {
    "datum": "2026-12-22",
    "titel": "Fly & Go Kunuku Aqua Resort - Trademark Collection by Wyndham",
