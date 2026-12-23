@@ -29,7 +29,7 @@ var I={dagen:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 1
     }
     setTimeout(een, 4000);
   }
-  function linkAttr(link){ return window.vvjUit ? window.vvjUit.attr(link) : ' href="' + esc(link) + '"'; }
+  function linkAttr(d){ var link = d && d.link; return window.vvjUit ? window.vvjUit.attr(d) : ' href="' + esc(link) + '"'; }
 function nlDatum(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 var vandaag=nlDatum();
 /* Korte link (Silke 20-12, voor Facebook): ?20-12 = de deals van 20 december, ?20-12-2 = daarvan deal 2.
@@ -62,7 +62,7 @@ function ookHtml(j){
   var oud=j.datum<vandaag;
   var kaarten=ex.map(function(e,i){
     var d=e.deal,t=e.teksten||{},naam=d.hotel||d.titel,plaats=d.plaats||d.land,weg=d.vertrek&&d.vertrek<vandaag;
-    return '<a id="deal-'+(i+2)+'" class="vdd-kaart'+(weg?' vdd-kaart--weg':'')+'" '+linkAttr(d.link)+' target="_blank" rel="sponsored nofollow noopener">'+
+    return '<a id="deal-'+(i+2)+'" class="vdd-kaart'+(weg?' vdd-kaart--weg':'')+'" '+linkAttr(d)+' target="_blank" rel="sponsored nofollow noopener">'+
       '<span class="vdd-kaart__beeld"><img src="'+esc(d.foto)+'" alt="'+esc(naam)+'" loading="lazy" onerror="this.remove()"><span class="vdd-kaart__datum">\u2b50 Topdeal '+(i+2)+'</span></span>'+
       '<span class="vdd-kaart__body"><span class="vdd-kaart__titel">'+esc(naam)+' '+new Array((d.sterren||0)+1).join('\u2605')+'</span>'+
       '<span class="vdd-kaart__info">'+esc(plaats)+(plaats!==d.land?', '+esc(d.land):'')+' &middot; '+esc(d.dagen)+' dagen'+(d.verzorging?' &middot; '+esc(d.verzorging):'')+(d.vertrek?' &middot; vertrek '+datum(d.vertrek):'')+(d.luchthaven?' &middot; incl. vlucht vanaf '+esc(d.luchthaven):' &middot; incl. vluchten')+'</span>'+
@@ -81,7 +81,7 @@ function naarAnker(el){
 }
 function toon(el,j){
   var d=j.deal,t=j.teksten,naam=d.hotel||d.titel,plaats=d.plaats||d.land;
-  var a='<a'+linkAttr(d.link)+' target="_blank" rel="sponsored nofollow noopener"';
+  var a='<a'+linkAttr(d)+' target="_blank" rel="sponsored nofollow noopener"';
   var logo=LOGOS[String(d.aanbieder||'').toLowerCase().replace(/[^a-z0-9]/g,'')];
   var feiten='<li>'+icoon(I.plaats)+'<span>'+esc(plaats)+(plaats!==d.land?', '+esc(d.land):'')+'</span></li>'+
     (d.dagen?'<li>'+icoon(I.dagen)+'<span><b>'+esc(d.dagen)+' dagen</b>'+(d.vertrek?', vertrek '+datum(d.vertrek):(d.vanaf?', vertrekdatum kies je zelf':''))+'</span></li>':(d.vanaf?'<li>'+icoon(I.dagen)+'<span>Datum kies je zelf</span></li>':''))+
