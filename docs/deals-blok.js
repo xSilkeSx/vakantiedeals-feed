@@ -13,7 +13,7 @@
     var eigenBron = plek.getAttribute('data-bron') || '';
     /* data-bron: een ander bestand van deze site (bijv. kerstmarkten.json); andere adressen worden genegeerd */
     s.setAttribute('data-bron', /^https:\/\/xsilkesx\.github\.io\/vakantiedeals-feed\/[\w\/-]+\.json$/.test(eigenBron) ? eigenBron : 'https://xsilkesx.github.io/vakantiedeals-feed/deals.json');
-    ['aantal','thema','land','continent','aanbieder','maand','vanaf','tot','volgorde'].forEach(function(k){ s.setAttribute('data-' + k, plek.getAttribute('data-' + k) || ''); });
+    ['aantal','thema','land','plaats','continent','aanbieder','maand','vanaf','tot','volgorde'].forEach(function(k){ s.setAttribute('data-' + k, plek.getAttribute('data-' + k) || ''); });
     s.innerHTML = BINNEN.replace(/vvj-deals-titel/g, 'vvj-deals-titel-' + i);
     s.setAttribute('aria-labelledby', 'vvj-deals-titel-' + i);
     var titel = plek.getAttribute('data-titel'), alles = plek.getAttribute('data-alles');
@@ -62,6 +62,13 @@
     /* elk logo krijgt een eigen hoogte, zodat smalle en brede logo's ongeveer even groot ogen */
     return '<img class="vvj-logo" src="https://xsilkesx.github.io/vakantiedeals-feed/logos/' + logo[0] + '.png" alt="' + esc(naam) + '" style="height:' + logo[1] + 'px!important" onerror="this.replaceWith(this.alt)">';
   }
+  /* Vakantieparken geven de prijs voor het hele verblijf (huisje of plek), niet per persoon.
+     Een deal met een eigen d.eenheid (kerstmarkten.json) houdt die. */
+  var PARKEN = ['centerparcs','landal','roompot','bungalowspecials','beerzebulten'];
+  function eenheid(d){
+    if (d.eenheid != null) return d.eenheid;
+    return PARKEN.indexOf(String(d.aanbieder || '').toLowerCase().replace(/[^a-z0-9]/g, '')) > -1 ? 'per verblijf' : 'p.p.';
+  }
   function kaart(d, i){
     var th = d.themas || [], label = '', klasse = 'vvj-label';
     if (d.label) { label = d.label; klasse += ' vvj-label--eigen'; }
@@ -83,7 +90,7 @@
       + (d.sterren ? '<span class="vvj-sterren" aria-label="' + d.sterren + ' sterren">' + '★★★★★'.slice(0, d.sterren) + '</span>' : '') + '</div>'
       + '<div class="vvj-kaart__body"><h3 class="vvj-kaart__titel">' + esc(d.titel) + '</h3>'
       + (meta ? '<ul class="vvj-kaart__meta">' + meta + '</ul>' : '')
-      + '<div class="vvj-kaart__voet"><span class="vvj-prijs"><small>vanaf' + (d.oud ? ' <s>' + euro(d.oud) + '</s>' : '') + '</small><b>' + euro(d.prijs) + ' <span>' + esc(d.eenheid != null ? d.eenheid : 'p.p.') + '</span></b></span>'
+      + '<div class="vvj-kaart__voet"><span class="vvj-prijs"><small>vanaf' + (d.oud ? ' <s>' + euro(d.oud) + '</s>' : '') + '</small><b>' + euro(d.prijs) + ' <span>' + esc(eenheid(d)) + '</span></b></span>'
       + '<a class="vvj-kaart__knop"' + linkAttr(d) + ' rel="sponsored nofollow noopener" target="_blank">Bekijk deal</a></div>'
       + '<p class="vvj-kaart__bron">Gevonden bij ' + bron(d) + '</p></div></li>';
   }
@@ -132,6 +139,15 @@
     /* data-land: één land of meerdere met komma's ("Engeland, Groot-Brittannie"); hoofdletters en accenten tellen niet mee */
     function kaal(t){ return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim(); }
     var landen = (blok.getAttribute('data-land') || '').split(',').map(kaal).filter(Boolean), land = landen.length;
+    /* data-plaats: stad, eiland of streek ("Kreta", of meerdere met komma's: "Boedapest, Budapest"). Telt mee als de plaats
+       van de deal zo heet, of als een deel van de link zo heet (/griekenland/kreta/malia/...). Een deel van een woord telt
+       niet, zodat "Kos" geen deals uit Vassilikos geeft. */
+    function slug(t){ return kaal(t).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+    var plaatsen = (blok.getAttribute('data-plaats') || '').split(',').map(slug).filter(Boolean);
+    function inPlaats(d){
+      if (plaatsen.indexOf(slug(d.plaats)) > -1) return true;
+      return String(d.link || '').replace(/^https?:\/\/[^\/]+/, '').split(/[?#]/)[0].split('/').some(function(deel){ return plaatsen.indexOf(slug(deel)) > -1; });
+    }
     var aanbieder = (blok.getAttribute('data-aanbieder') || '').toLowerCase();
     /* data-maand: "december" (eerstvolgende december) of "2026-12" -> alleen deals met vertrek in die maand */
     var maand = (blok.getAttribute('data-maand') || '').toLowerCase().trim();
@@ -152,6 +168,7 @@
       var deals = (data.deals || []).filter(function(d){
         return url(d.link) && url(d.foto) && (!thema || (d.themas || []).indexOf(thema) > -1)
           && (!land || landen.indexOf(kaal(d.land)) > -1)
+          && (!plaatsen.length || inPlaats(d))
           && (!continent || werelddeel(d.land) === continent)
           && (!aanbieder || (d.aanbieder || '').toLowerCase().indexOf(aanbieder) > -1)
           && (!maand || String(d.vertrek || '').slice(0, 7) === maand)
