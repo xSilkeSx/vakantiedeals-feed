@@ -1,5 +1,10 @@
 /* Deals van vandaag: laadt de dealkaarten in elk <div class="vvj-deals-plek">. Gemaakt voor vakantiedealsvoorjou.nl */
 (function(){
+  /* Echte foto in de blauwe banner van de bestemmings- en maandpagina's (zie kop-foto.js) */
+  if (!document.getElementById('vvj-kop-foto-js')) {
+    var kf = document.createElement('script'); kf.id = 'vvj-kop-foto-js'; kf.async = true;
+    kf.src = 'https://xsilkesx.github.io/vakantiedeals-feed/kop-foto.js?v=1'; document.head.appendChild(kf);
+  }
   if (!document.getElementById('vvj-deals-css')) {
     var lt = document.createElement('link'); lt.rel = 'stylesheet';
     lt.href = 'https://fonts.googleapis.com/css2?family=Oxygen:wght@400;700&display=swap'; document.head.appendChild(lt);
