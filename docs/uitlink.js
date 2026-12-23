@@ -30,34 +30,51 @@
   /* Commission Junction (dpbolvw.net e.d.): het domein hoort bij de link zelf. */
   var CJ = {'/click-101099121-15231602': 'https://www.booking.com/'};
   /* Gewone link naar de homepage van deze sites (bijv. in de footer) -> bij een echte klik deze affiliate-link.
-     Dit zijn precies de links die in de footer stonden (21-12-2026). */
+     Dit zijn precies de links die in de footer stonden (21-12-2026), versleuteld (zie ontsleutel()). */
   var THUIS = {
-    'booking.com': 'https://www.dpbolvw.net/click-101099121-15231602',
-    'vakantiediscounter.nl': 'https://ds1.nl/c/?si=7805&li=1362777&wi=22848&ws=&co=no',
-    'trivago.nl': 'https://tc.tradetracker.net/?c=14392&m=12&a=466779&r=&u=%2F',
-    'getyourguide.nl': 'https://www.getyourguide.nl?partner_id=IAI2SQI&cmp=share_to_earn',
-    'suntip.nl': 'https://ds1.nl/c/?si=951&li=57956&wi=22848&ws=&co=no',
-    'tix.nl': 'https://lt45.net/c/?si=11172&li=1495780&wi=22848&ws=&co=no',
-    'belvilla.nl': 'https://tc.tradetracker.net/?c=32870&m=12&a=466779&r=&u=',
-    'cruisereizen.nl': 'https://lt45.net/c/?si=10764&li=1477952&wi=22848&ws=&co=no',
-    'zoover.nl': 'https://tc.tradetracker.net/?c=35596&m=12&a=466779&r=&u=%2F',
-    'prijsvrij.nl': 'https://ds1.nl/c/?si=2916&li=168050&wi=396378&dl=',
-    'corendon.nl': 'https://referral.corendon.nl/c?c=38108&m=12&a=466779&r=&u=',
-    'stipreizen.nl': 'https://referral.stipreizen.nl/c?c=38110&m=12&a=466779&r=&u=',
-    'gofun.nl': 'https://referral.gofun.nl/c?c=38111&m=12&a=466779&r=&u='
+    'booking.com': 'MjA2MTMyNTEtMTIxOTkwMTAxLWtjaWxjL3Rlbi53dmxvYnBkLnd3dy8vOnNwdHRo',
+    'vakantiediscounter.nl': 'b249b2MmPXN3Jjg0ODIyPWl3Jjc3NzI2MzE9aWwmNTA4Nz1pcz8vYy9sbi4xc2QvLzpzcHR0aA==',
+    'trivago.nl': 'RjIlPXUmPXImOTc3NjY0PWEmMjE9bSYyOTM0MT1jPy90ZW4ucmVrY2FydGVkYXJ0LmN0Ly86c3B0dGg=',
+    'getyourguide.nl': 'bnJhZV9vdF9lcmFocz1wbWMmSVFTMklBST1kaV9yZW50cmFwP2xuLmVkaXVncnVveXRlZy53d3cvLzpzcHR0aA==',
+    'suntip.nl': 'b249b2MmPXN3Jjg0ODIyPWl3JjY1OTc1PWlsJjE1OT1pcz8vYy9sbi4xc2QvLzpzcHR0aA==',
+    'tix.nl': 'b249b2MmPXN3Jjg0ODIyPWl3JjA4NzU5NDE9aWwmMjcxMTE9aXM/L2MvdGVuLjU0dGwvLzpzcHR0aA==',
+    'belvilla.nl': 'PXUmPXImOTc3NjY0PWEmMjE9bSYwNzgyMz1jPy90ZW4ucmVrY2FydGVkYXJ0LmN0Ly86c3B0dGg=',
+    'cruisereizen.nl': 'b249b2MmPXN3Jjg0ODIyPWl3JjI1OTc3NDE9aWwmNDY3MDE9aXM/L2MvdGVuLjU0dGwvLzpzcHR0aA==',
+    'zoover.nl': 'RjIlPXUmPXImOTc3NjY0PWEmMjE9bSY2OTU1Mz1jPy90ZW4ucmVrY2FydGVkYXJ0LmN0Ly86c3B0dGg=',
+    'prijsvrij.nl': 'PWxkJjg3MzY5Mz1pdyYwNTA4NjE9aWwmNjE5Mj1pcz8vYy9sbi4xc2QvLzpzcHR0aA==',
+    'corendon.nl': 'PXUmPXImOTc3NjY0PWEmMjE9bSY4MDE4Mz1jP2MvbG4ubm9kbmVyb2MubGFycmVmZXIvLzpzcHR0aA==',
+    'stipreizen.nl': 'PXUmPXImOTc3NjY0PWEmMjE9bSYwMTE4Mz1jP2MvbG4ubmV6aWVycGl0cy5sYXJyZWZlci8vOnNwdHRo',
+    'gofun.nl': 'PXUmPXImOTc3NjY0PWEmMjE9bSYxMTE4Mz1jP2MvbG4ubnVmb2cubGFycmVmZXIvLzpzcHR0aA=='
   };
-  /* Gewone links naar deze sites gaan bij een echte klik via de affiliate-link. */
+  /* Gewone links naar deze sites gaan bij een echte klik via de affiliate-link (versleuteld, zie ontsleutel()). */
   var VIA = {
-    'corendon.nl': 'https://referral.corendon.nl/c?c=38108&m=12&a=466779&r=&u=',
-    'byjune.nl': 'https://referral.byjune.nl/c?c=38109&m=12&a=466779&r=&u=',
-    'stipreizen.nl': 'https://referral.stipreizen.nl/c?c=38110&m=12&a=466779&r=&u=',
-    'gofun.nl': 'https://referral.gofun.nl/c?c=38111&m=12&a=466779&r=&u='
+    'corendon.nl': 'PXUmPXImOTc3NjY0PWEmMjE9bSY4MDE4Mz1jP2MvbG4ubm9kbmVyb2MubGFycmVmZXIvLzpzcHR0aA==',
+    'byjune.nl': 'PXUmPXImOTc3NjY0PWEmMjE9bSY5MDE4Mz1jP2MvbG4uZW51anliLmxhcnJlZmVyLy86c3B0dGg=',
+    'stipreizen.nl': 'PXUmPXImOTc3NjY0PWEmMjE9bSYwMTE4Mz1jP2MvbG4ubmV6aWVycGl0cy5sYXJyZWZlci8vOnNwdHRo',
+    'gofun.nl': 'PXUmPXImOTc3NjY0PWEmMjE9bSYxMTE4Mz1jP2MvbG4ubnVmb2cubGFycmVmZXIvLzpzcHR0aA=='
   };
   var NETWERK = /(^|\.)(ds1\.nl|lt45\.net|bdt9\.net|daisycon\.io|tradedoubler\.com|tradetracker\.net|awin1\.com|dpbolvw\.net|anrdoezrs\.net|jdoqocy\.com|tkqlhce\.com|kqzyfj\.com)$/i;
   var BOT = /bot\b|bot\/|crawl|spider|slurp|facebookexternalhit|embedly|preview|headless|phantom|lighthouse|pagespeed|prerender|python|curl|wget/i;
 
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function kaal(host){ return String(host || '').toLowerCase().replace(/^www\./, ''); }
+
+  /* Versleuteling (23-12-2026, kliks uit China): affiliate-links staan nergens meer leesbaar, ook niet in data-vvj-uit,
+     deals.json of dit script. Achterstevoren + base64; gelijk aan scripts/links_verbergen.py. */
+  function versleutel(link){
+    var b = new TextEncoder().encode(String(link).split('').reverse().join('')), s = '';
+    for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+    return btoa(s);
+  }
+  function ontsleutel(tekst){
+    if (!tekst) return '';
+    if (/^https?:\/\//i.test(tekst)) return tekst;      /* oude, onversleutelde waarde */
+    try {
+      var s = atob(tekst), b = new Uint8Array(s.length);
+      for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i);
+      return new TextDecoder().decode(b).split('').reverse().join('');
+    } catch (e) { return ''; }
+  }
 
   function isAffiliate(link){
     try {
@@ -90,12 +107,16 @@
     return thuis ? thuis + '/' : '';
   }
 
-  /* ' href="..." data-vvj-uit="..."' voor een deal-link (voor scripts die HTML bouwen). */
-  function attr(link){
-    if (!/^https:\/\//i.test(link || '')) return ' href="#"';
+  /* ' href="..." data-vvj-uit="..."' voor een deal (voor scripts die HTML bouwen). Geef het deal-object (met link en
+     uit uit deals.json) of alleen een link. */
+  function attr(d){
+    var link = typeof d === 'string' ? d : (d && d.link) || '', uit = typeof d === 'object' && d ? d.uit : '';
+    if (uit && /^https?:\/\//i.test(link)) return ' href="' + esc(link) + '" data-vvj-uit="' + esc(uit) + '"';
+    if (uit) return ' href="#" data-vvj-uit="' + esc(uit) + '"';
+    if (!/^https?:\/\//i.test(link)) return ' href="#"';
     var s = isAffiliate(link) ? schoon(link) : '';
     if (!s) return ' href="' + esc(link) + '"';
-    return ' href="' + esc(s) + '" data-vvj-uit="' + esc(link) + '"';
+    return ' href="' + esc(s) + '" data-vvj-uit="' + esc(versleutel(link)) + '"';
   }
 
   /* Zet losse affiliate-links in de pagina om (href = gewone link, affiliate-link naar data-vvj-uit). */
@@ -105,7 +126,7 @@
     if (!h || !isAffiliate(h)) return;
     var s = schoon(h);
     if (!s) return;
-    a.setAttribute('data-vvj-uit', h);
+    a.setAttribute('data-vvj-uit', versleutel(h));
     a.setAttribute('href', s);
     var rel = (a.getAttribute('rel') || '').split(/\s+/).filter(Boolean);
     ['sponsored', 'nofollow', 'noopener'].forEach(function(r){ if (rel.indexOf(r) < 0) rel.push(r); });
@@ -126,8 +147,9 @@
     try {
       var u = new URL(href, location.href), host = kaal(u.hostname), t = VIA[host];
       if (!/^https?:$/.test(u.protocol)) return '';
-      if (THUIS[host] && (u.pathname === '/' || u.pathname === '') && !u.search) return THUIS[host];
-      if (t) return t + encodeURIComponent(u.href);
+      if (THUIS[host] && (u.pathname === '/' || u.pathname === '') && !u.search) return ontsleutel(THUIS[host]);
+      if (KAART[u.href]) return ontsleutel(KAART[u.href]);
+      if (t) return ontsleutel(t) + encodeURIComponent(u.href);
       return '';
     } catch (e) { return ''; }
   }
@@ -135,12 +157,26 @@
     if (e.type === 'auxclick' && e.button !== 1) return;          /* alleen middelklik, geen rechtsklik */
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
     if (!a || !echteBezoeker(e)) return;
-    var uit = a.getAttribute('data-vvj-uit') || viaLink(a.getAttribute('href'));
+    var uit = ontsleutel(a.getAttribute('data-vvj-uit')) || viaLink(a.getAttribute('href'));
     if (!uit) return;
     var gewoon = a.getAttribute('href');
     a.setAttribute('href', uit);
     clearTimeout(a._vvjTerug);
     a._vvjTerug = setTimeout(function(){ if (a.getAttribute('href') === uit) a.setAttribute('href', gewoon); }, 1000);
+  }
+  /* De zoekbalk (in JouwWeb geplakt) bouwt zijn kaarten zelf uit deals.json, met de gewone link. Staat hij op de
+     pagina, dan halen we deals.json ook (zelfde bestand, meestal uit de cache) en onthouden per gewone link de
+     versleutelde affiliate-link, zodat een echte klik in de zoekbalk ook meetelt. */
+  var KAART = {};
+  function laadKaart(){
+    if (laadKaart.bezig || !document.getElementById('vdj-zoek')) return;
+    laadKaart.bezig = true;
+    fetch('https://xsilkesx.github.io/vakantiedeals-feed/deals.json').then(function(r){ return r.json(); }).then(function(j){
+      (j.deals || []).forEach(function(d){
+        if (!d.uit || !d.link) return;
+        try { KAART[new URL(d.link).href] = d.uit; } catch (e) {}
+      });
+    }).catch(function(){});
   }
   window.addEventListener('click', klik, true);
   window.addEventListener('auxclick', klik, true);
@@ -153,9 +189,11 @@
     }).observe(document.documentElement, {childList: true, subtree: true});
   }
   verwerk(document.documentElement);
-  document.addEventListener('DOMContentLoaded', function(){ verwerk(document.documentElement); });
+  document.addEventListener('DOMContentLoaded', function(){ verwerk(document.documentElement); laadKaart(); });
+  laadKaart();
+  setTimeout(laadKaart, 3000);
 
-  window.vvjUit = {schoon: schoon, attr: attr, isAffiliate: isAffiliate, verwerk: verwerk};
+  window.vvjUit = {schoon: schoon, attr: attr, isAffiliate: isAffiliate, verwerk: verwerk, versleutel: versleutel, ontsleutel: ontsleutel};
   (window.vvjUitWacht || []).forEach(function(f){ try { f(); } catch (e) {} });
   window.vvjUitWacht = null;
 })();

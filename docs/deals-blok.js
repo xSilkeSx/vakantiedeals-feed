@@ -36,7 +36,7 @@
     }
     setTimeout(een, 4000);
   }
-  function linkAttr(link){ return window.vvjUit ? window.vvjUit.attr(link) : ' href="' + url(link) + '"'; }
+  function linkAttr(d){ var link = d && d.link; return window.vvjUit ? window.vvjUit.attr(d) : ' href="' + url(link) + '"'; }
   var MAANDEN = ['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function url(s){ return /^https:\/\//.test(s || '') ? esc(s) : ''; }
@@ -84,7 +84,7 @@
       + '<div class="vvj-kaart__body"><h3 class="vvj-kaart__titel">' + esc(d.titel) + '</h3>'
       + (meta ? '<ul class="vvj-kaart__meta">' + meta + '</ul>' : '')
       + '<div class="vvj-kaart__voet"><span class="vvj-prijs"><small>vanaf' + (d.oud ? ' <s>' + euro(d.oud) + '</s>' : '') + '</small><b>' + euro(d.prijs) + ' <span>' + esc(d.eenheid != null ? d.eenheid : 'p.p.') + '</span></b></span>'
-      + '<a class="vvj-kaart__knop"' + linkAttr(d.link) + ' rel="sponsored nofollow noopener" target="_blank">Bekijk deal</a></div>'
+      + '<a class="vvj-kaart__knop"' + linkAttr(d) + ' rel="sponsored nofollow noopener" target="_blank">Bekijk deal</a></div>'
       + '<p class="vvj-kaart__bron">Gevonden bij ' + bron(d) + '</p></div></li>';
   }
   /* Elke dag een andere selectie: de eigen deals (eigen-deals.json) staan altijd vooraan in deals.json,

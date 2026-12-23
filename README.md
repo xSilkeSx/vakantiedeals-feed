@@ -120,3 +120,13 @@ browser) heel even in de link. `deals-blok.js` en `deal-van-de-dag.js` laden uit
 (zoekbalk, JouwWeb-blokken) worden omgezet zodra ze in de pagina komen, en gewone links naar Corendon, By June,
 Stip Reizen en GoFun, en naar de homepage van de footer-aanbieders (`THUIS`), gaan bij een echte klik via de affiliate-link (voor de footer). Nieuwe Daisycon- of
 TradeTracker-programma's zonder doel-URL in de link: domein toevoegen aan `DAISYCON` / `TRADETRACKER` in uitlink.js.
+
+### Affiliate-links ook niet leesbaar in docs/ (23-12-2026)
+
+De bestanden in `docs/` zijn openbaar (GitHub Pages en de openbare repo). Bots lazen daar de affiliate-links uit.
+Daarom draait de workflow `scripts/links_verbergen.py open` voor de scripts en `... dicht` voor het opslaan: in de
+opgeslagen JSON staat bij een deal `link` = gewone link van de aanbieder en `uit` = de affiliate-link versleuteld
+(achterstevoren + base64). `uitlink.js` ontsleutelt pas bij een echte klik. Ook `data-vvj-uit` en de lijsten in
+uitlink.js en balk-aanbieders.js zijn versleuteld. De zoekbalk (in JouwWeb geplakt) hoeft niet opnieuw: uitlink.js
+haalt deals.json zelf op als `#vdj-zoek` op de pagina staat en zoekt bij een klik de affiliate-link op.
+Lokaal testen met de echte bestanden: eerst `python scripts/links_verbergen.py open`, daarna weer `dicht`.
