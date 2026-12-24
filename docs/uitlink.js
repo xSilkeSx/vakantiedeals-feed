@@ -53,7 +53,7 @@
     'stipreizen.nl': 'PXUmPXImOTc3NjY0PWEmMjE9bSYwMTE4Mz1jP2MvbG4ubmV6aWVycGl0cy5sYXJyZWZlci8vOnNwdHRo',
     'gofun.nl': 'PXUmPXImOTc3NjY0PWEmMjE9bSYxMTE4Mz1jP2MvbG4ubnVmb2cubGFycmVmZXIvLzpzcHR0aA=='
   };
-  var NETWERK = /(^|\.)(ds1\.nl|lt45\.net|bdt9\.net|daisycon\.io|tradedoubler\.com|tradetracker\.net|awin1\.com|dpbolvw\.net|anrdoezrs\.net|jdoqocy\.com|tkqlhce\.com|kqzyfj\.com)$/i;
+  var NETWERK = /(^|\.)(ds1\.nl|lt45\.net|bdt9\.net|daisycon\.io|tradedoubler\.com|tradetracker\.(?:net|com)|awin1\.com|dpbolvw\.net|anrdoezrs\.net|jdoqocy\.com|tkqlhce\.com|kqzyfj\.com|glp8\.net|pzz\.to|pzz\.io)$/i;
   var BOT = /bot\b|bot\/|crawl|spider|slurp|facebookexternalhit|embedly|preview|headless|phantom|lighthouse|pagespeed|prerender|python|curl|wget/i;
 
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -168,6 +168,11 @@
      pagina, dan halen we deals.json ook (zelfde bestand, meestal uit de cache) en onthouden per gewone link de
      versleutelde affiliate-link, zodat een echte klik in de zoekbalk ook meetelt. */
   var KAART = {};
+  /* Losse links die Silke in JouwWeb-pagina's heeft vervangen door de gewone link (24-12-2026): docs/linkjes/vast.json
+     zegt per gewone link welke affiliate-link erbij hoort. */
+  fetch('https://xsilkesx.github.io/vakantiedeals-feed/linkjes/vast.json').then(function(r){ return r.json(); }).then(function(j){
+    (j.links || []).forEach(function(d){ try { if (d.link && d.uit) KAART[new URL(d.link).href] = d.uit; } catch (e) {} });
+  }).catch(function(){});
   function laadKaart(){
     if (laadKaart.bezig || !document.getElementById('vdj-zoek')) return;
     laadKaart.bezig = true;
