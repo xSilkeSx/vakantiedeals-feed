@@ -1,116 +1,136 @@
 {
- "datum": "2026-12-23",
- "datum_tekst": "woensdag 23 december",
- "bijgewerkt": "2026-12-23T05:08+00:00",
+ "datum": "2026-12-24",
+ "datum_tekst": "donderdag 24 december",
+ "bijgewerkt": "2026-12-24T05:06+00:00",
  "deal": {
-  "titel": "Q hotels Zahara beach",
+  "titel": "Blue Aegean",
   "hotel": "",
-  "land": "Spanje",
-  "plaats": "Zahara De Los Atunes",
+  "land": "Griekenland",
+  "plaats": "Gouves",
   "sterren": 5,
   "dagen": 8,
   "vertrek": null,
-  "verzorging": "Logies en ontbijt",
+  "verzorging": "Halfpension",
   "vlucht": true,
-  "luchthaven": "Rotterdam",
-  "prijs": 561,
+  "luchthaven": "Amsterdam",
+  "prijs": 501,
   "oud": null,
   "korting": null,
   "themas": [
    "zonvakantie",
    "luxe"
   ],
-  "foto": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/4XK5HGMCRZUIX43M1I6IL8BDL95TSLUFHT2P1DQ6.jpg",
-  "link": "https://www.prijsvrij.nl/vakanties/spanje/costa-de-la-luz/zahara-de-los-atunes/q-hotels-zahara-beach",
+  "foto": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/IEI3G7MUVH72SMFCM2P7PU82S43ADZC5BL1NG2BV.jpg",
+  "link": "https://www.prijsvrij.nl/vakanties/griekenland/kreta/gouves/blue-aegean",
   "aanbieder": "Prijsvrij",
-  "prijs_gecontroleerd": "2026-12-23T05:04+00:00",
+  "prijs_gecontroleerd": "2026-12-24T05:06+00:00",
   "vanaf": true,
-  "feedfoto": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/4XK5HGMCRZUIX43M1I6IL8BDL95TSLUFHT2P1DQ6.jpg",
-  "uit": "ZGVlZnRjdWRvcnA9c3cmaGNhZWItYXJhaGF6LXNsZXRvaC1xRjIlc2VudXRhLXNvbC1lZC1hcmFoYXpGMiV6dWwtYWwtZWQtYXRzb2NGMiVlam5hcHNGMiVzZWl0bmFrYXY9bGQmYjdmNGZhMjZjNWE4OTBkNGI1YmI5YmI1NjE0YjEyMzk9ZGlwJjg3MzY5Mz1pdyYyMzAzODQxPWlsJjYxOTI9aXM/L2MvbG4uMXNkLy86c3B0dGg="
+  "feedfoto": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/IEI3G7MUVH72SMFCM2P7PU82S43ADZC5BL1NG2BV.jpg",
+  "uit": "ZGVlZnRjdWRvcnA9c3cmbmFlZ2VhLWV1bGJGMiVzZXZ1b2dGMiVhdGVya0YyJWRuYWxuZWtlaXJnRjIlc2VpdG5ha2F2PWxkJjQ3OTQwMmRhNDgxZmE1MTFhM2U5NjFjNjk2ZGIxZTdjPWRpcCY4NzM2OTM9aXcmMjMwMzg0MT1pbCY2MTkyPWlzPy9jL2xuLjFzZC8vOnNwdHRo"
  },
  "teksten": {
-  "waarom": "Dit is de beste deal van vandaag: 34% goedkoper dan vergelijkbare reizen!",
-  "accommodatie": "Q hotels Zahara beach is een 5-sterrenaccommodatie in Zahara De Los Atunes, Spanje. Je verblijft hier 8 dagen. Je verblijft op basis van logies en ontbijt, zodat je elke dag goed begint. Lunch en diner kies je zelf, in het hotel of in een van de restaurantjes in de buurt.",
-  "vervoer": "De vluchten zijn bij de prijs inbegrepen. Je vertrekt vanaf Rotterdam. Of de transfer van het vliegveld naar je accommodatie erbij zit, verschilt per reis: dat zie je bij het boeken. Anders kun je die vaak als extra bijboeken, of een taxi of het openbaar vervoer nemen.",
-  "bestemming": "Spanje heeft voor iedereen iets: zonnige stranden, levendige boulevards, tapasbars en mooie oude stadjes. In Zahara De Los Atunes geniet je van veel zonuren en een relaxte sfeer. Overdag naar het strand of het zwembad, 's avonds lekker laat uit eten, zoals de Spanjaarden dat doen.",
+  "waarom": "Dit is de beste deal van vandaag: 29% goedkoper dan vergelijkbare reizen!",
+  "accommodatie": "Blue Aegean is een 5-sterrenaccommodatie in Gouves, Griekenland. Je verblijft hier 8 dagen. Je verblijft op basis van halfpension: ontbijt en diner zijn bij de prijs inbegrepen. Overdag ben je vrij om de omgeving te ontdekken en ergens een hapje te eten.",
+  "vervoer": "De vluchten zijn bij de prijs inbegrepen. Je vertrekt vanaf Amsterdam. Of de transfer van het vliegveld naar je accommodatie erbij zit, verschilt per reis: dat zie je bij het boeken. Anders kun je die vaak als extra bijboeken, of een taxi of het openbaar vervoer nemen.",
+  "bestemming": "Griekenland is een van de fijnste zonbestemmingen van Europa. Denk aan witte dorpjes, helderblauw water, verse vis aan de haven en eeuwenoude tempels. In Gouves kun je heerlijk aan het strand liggen, en s avonds eet je souvlaki of moussaka op een gezellig terras.",
   "boeken": "Wil je meer weten over deze aanbieding of ben je benieuwd naar de foto's van de accommodatie? Klik dan op de knop hieronder om naar de website van Prijsvrij te gaan. Let op: prijzen en beschikbaarheid kunnen snel veranderen."
  },
  "extra": [
   {
    "deal": {
-    "titel": "Donatello",
+    "titel": "Sousse Palace Hotel en Spa",
     "hotel": "",
-    "land": "Verenigde Arabische Emiraten",
-    "plaats": "Dubai",
+    "land": "Tunesië",
+    "plaats": "Sousse",
     "sterren": 5,
     "dagen": 9,
-    "vertrek": null,
-    "verzorging": "Logies",
-    "vlucht": true,
-    "luchthaven": "Düsseldorf",
-    "prijs": 760,
-    "oud": null,
-    "korting": null,
-    "themas": [
-     "zonvakantie",
-     "verrereizen",
-     "luxe"
-    ],
-    "foto": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/WHCQYUNEHU7MBQPRJPHUEHHNPK0Y2C0MCOC2UA6P.jpg",
-    "link": "https://www.prijsvrij.nl/vakanties/verenigde-arabische-emiraten/dubai/dubai/donatello",
-    "aanbieder": "Prijsvrij",
-    "prijs_gecontroleerd": "2026-12-23T05:07+00:00",
-    "vanaf": true,
-    "feedfoto": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/WHCQYUNEHU7MBQPRJPHUEHHNPK0Y2C0MCOC2UA6P.jpg",
-    "uit": "ZGVlZnRjdWRvcnA9c3cmb2xsZXRhbm9kRjIlaWFidWRGMiVpYWJ1ZEYyJW5ldGFyaW1lLWVoY3NpYmFyYS1lZGdpbmVyZXZGMiVzZWl0bmFrYXY9bGQmNzFjZTc5NjVkNTBkZGEyNzI4ODRlNzk0MDgxOTI0Yzg9ZGlwJjg3MzY5Mz1pdyYyMzAzODQxPWlsJjYxOTI9aXM/L2MvbG4uMXNkLy86c3B0dGg="
-   },
-   "teksten": {
-    "waarom": "Ook een topdeal van vandaag: 28% goedkoper dan vergelijkbare reizen!",
-    "accommodatie": "Donatello is een 5-sterrenaccommodatie in Dubai, Verenigde Arabische Emiraten. Je verblijft hier 9 dagen. Je verblijft op basis van logies, dus zonder maaltijden. Zo ben je helemaal vrij om te eten waar en wanneer je wilt.",
-    "vervoer": "De vluchten zijn bij de prijs inbegrepen. Je vertrekt vanaf Düsseldorf. Of de transfer van het vliegveld naar je accommodatie erbij zit, verschilt per reis: dat zie je bij het boeken. Anders kun je die vaak als extra bijboeken, of een taxi of het openbaar vervoer nemen.",
-    "bestemming": "De Emiraten combineren luxe, zon en spectaculaire architectuur. In Dubai vind je witte stranden, enorme malls en woestijnsafari's. Van oktober tot april is het er ideaal weer: warm, maar niet te heet.",
-    "boeken": "Wil je meer weten over deze aanbieding of ben je benieuwd naar de foto's van de accommodatie? Klik dan op de knop hieronder om naar de website van Prijsvrij te gaan. Let op: prijzen en beschikbaarheid kunnen snel veranderen."
-   }
-  },
-  {
-   "deal": {
-    "titel": "Melia Llana Beach Resort en Spa",
-    "hotel": "",
-    "land": "Kaapverdië",
-    "plaats": "Santa Maria",
-    "sterren": 5,
-    "dagen": 8,
-    "vertrek": null,
+    "vertrek": "2027-10-02",
     "verzorging": "All inclusive",
     "vlucht": true,
-    "luchthaven": "Amsterdam",
-    "prijs": 769,
+    "luchthaven": "Brussel",
+    "prijs": 539,
     "oud": null,
     "korting": null,
     "themas": [
      "allinclusive",
      "zonvakantie",
-     "adultsonly",
      "luxe"
     ],
-    "foto": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/QEBFJAVHNIRTBO18R1AN3YAE1XME597CBE4D94EL.jpg",
-    "link": "https://www.prijsvrij.nl/vakanties/kaapverdische-eilanden/ilha-do-sal/santa-maria/melia-llana-beach-resort-en-spa",
+    "foto": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/HLYRT7O82VRIEZ4L51CGFYXGXMHRCPOESX3J5BBM.jpg",
+    "link": "https://www.prijsvrij.nl/vakanties/tunesie/golf-van-hammamet/sousse/sousse-palace-hotel-en-spa",
     "aanbieder": "Prijsvrij",
-    "prijs_gecontroleerd": "2026-12-23T05:08+00:00",
-    "vanaf": true,
-    "feedfoto": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/QEBFJAVHNIRTBO18R1AN3YAE1XME597CBE4D94EL.jpg",
-    "uit": "ZGVlZnRjdWRvcnA9c3cmYXBzLW5lLXRyb3Nlci1oY2FlYi1hbmFsbC1haWxlbUYyJWFpcmFtLWF0bmFzRjIlbGFzLW9kLWFobGlGMiVuZWRuYWxpZS1laGNzaWRyZXZwYWFrRjIlc2VpdG5ha2F2PWxkJjFiYTQxODk0ODY1ZGI4NmE2ZTJmNzZlZjBjN2YwMjIyPWRpcCY4NzM2OTM9aXcmMjMwMzg0MT1pbCY2MTkyPWlzPy9jL2xuLjFzZC8vOnNwdHRo"
+    "prijs_gecontroleerd": "2026-12-24T05:06+00:00",
+    "feedfoto": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/HLYRT7O82VRIEZ4L51CGFYXGXMHRCPOESX3J5BBM.jpg",
+    "uit": "ZGVlZnRjdWRvcnA9c3cmYXBzLW5lLWxldG9oLWVjYWxhcC1lc3N1b3NGMiVlc3N1b3NGMiV0ZW1hbW1haC1uYXYtZmxvZ0YyJWVpc2VudXRGMiVzZWl0bmFrYXY9bGQmYzMzNTMyZjFkN2EwZmRmOTE5OGFmMzAwZmE3ZmIxYzI9ZGlwJjg3MzY5Mz1pdyYyMzAzODQxPWlsJjYxOTI9aXM/L2MvbG4uMXNkLy86c3B0dGg="
    },
    "teksten": {
-    "waarom": "Ook een topdeal van vandaag: 18% goedkoper dan vergelijkbare reizen!",
-    "accommodatie": "Melia Llana Beach Resort en Spa is een 5-sterrenaccommodatie in Santa Maria, Kaapverdië. Je verblijft hier 8 dagen. Je verblijft op basis van all inclusive: ontbijt, lunch, diner, snacks en lokale drankjes zijn bij de prijs inbegrepen. Zo weet je vooraf precies waar je aan toe bent.",
+    "waarom": "Ook een topdeal van vandaag: 35% goedkoper dan vergelijkbare reizen!",
+    "accommodatie": "Sousse Palace Hotel en Spa is een 5-sterrenaccommodatie in Sousse, Tunesië. Je verblijft hier 9 dagen met vertrek op 2 oktober 2027. Je verblijft op basis van all inclusive: ontbijt, lunch, diner, snacks en lokale drankjes zijn bij de prijs inbegrepen. Zo weet je vooraf precies waar je aan toe bent.",
+    "vervoer": "De vluchten zijn bij de prijs inbegrepen. Je vertrekt vanaf Brussel. Of de transfer van het vliegveld naar je accommodatie erbij zit, verschilt per reis: dat zie je bij het boeken. Anders kun je die vaak als extra bijboeken, of een taxi of het openbaar vervoer nemen.",
+    "bestemming": "Tunesië is een betaalbare zonbestemming met lange zandstranden en een rijke geschiedenis. Rond Sousse bezoek je oude medina's en souks, en geniet je van de Noord-Afrikaanse keuken.",
+    "boeken": "Wil je meer weten over deze aanbieding of ben je benieuwd naar de foto's van de accommodatie? Klik dan op de knop hieronder om naar de website van Prijsvrij te gaan. Let op: prijzen en beschikbaarheid kunnen snel veranderen."
+   }
+  },
+  {
+   "deal": {
+    "titel": "Palma Di Sharm Resort and Aqua Park",
+    "hotel": "",
+    "land": "Egypte",
+    "plaats": "Sharm El Sheikh",
+    "sterren": 4,
+    "dagen": 8,
+    "vertrek": null,
+    "verzorging": "All inclusive",
+    "vlucht": true,
+    "luchthaven": "Amsterdam",
+    "prijs": 328,
+    "oud": null,
+    "korting": null,
+    "themas": [
+     "allinclusive",
+     "zonvakantie"
+    ],
+    "foto": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/BVDO6TG1UW35VZW58T3POTVMJHAK7OVBT6OXY5FS.jpg",
+    "link": "https://www.prijsvrij.nl/vakanties/egypte/rode-zee/sharm-el-sheikh/palma-di-sharm-resort-and-aqua-park",
+    "aanbieder": "Prijsvrij",
+    "prijs_gecontroleerd": "2026-12-24T05:06+00:00",
+    "vanaf": true,
+    "feedfoto": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/BVDO6TG1UW35VZW58T3POTVMJHAK7OVBT6OXY5FS.jpg",
+    "uit": "ZGVlZnRjdWRvcnA9c3cma3JhcC1hdXFhLWRuYS10cm9zZXItbXJhaHMtaWQtYW1sYXBGMiVoa2llaHMtbGUtbXJhaHNGMiVlZXotZWRvckYyJWV0cHlnZUYyJXNlaXRuYWthdj1sZCY5YjQwYTQ4NTVjOWMyOWMxMmNiYzMzYmI0MWVhYzRiZj1kaXAmODczNjkzPWl3JjIzMDM4NDE9aWwmNjE5Mj1pcz8vYy9sbi4xc2QvLzpzcHR0aA=="
+   },
+   "teksten": {
+    "waarom": "Ook een topdeal van vandaag: 50% goedkoper dan vergelijkbare reizen!",
+    "accommodatie": "Palma Di Sharm Resort and Aqua Park is een 4-sterrenaccommodatie in Sharm El Sheikh, Egypte. Je verblijft hier 8 dagen. Je verblijft op basis van all inclusive: ontbijt, lunch, diner, snacks en lokale drankjes zijn bij de prijs inbegrepen. Zo weet je vooraf precies waar je aan toe bent.",
     "vervoer": "De vluchten zijn bij de prijs inbegrepen. Je vertrekt vanaf Amsterdam. Of de transfer van het vliegveld naar je accommodatie erbij zit, verschilt per reis: dat zie je bij het boeken. Anders kun je die vaak als extra bijboeken, of een taxi of het openbaar vervoer nemen.",
-    "bestemming": "Kaapverdië heeft het hele jaar door zon, op maar zes uur vliegen. Rond Santa Maria vind je eindeloze zandstranden en een relaxte, Afrikaanse sfeer.",
+    "bestemming": "Egypte is in de winter een topbestemming: ook dan is het lekker warm. Langs de Rode Zee vind je prachtige koraalriffen om te snorkelen en te duiken. Vanuit Sharm El Sheikh kun je ook een excursie maken naar de piramides of de tempels van Luxor.",
     "boeken": "Wil je meer weten over deze aanbieding of ben je benieuwd naar de foto's van de accommodatie? Klik dan op de knop hieronder om naar de website van Prijsvrij te gaan. Let op: prijzen en beschikbaarheid kunnen snel veranderen."
    }
   }
  ],
  "geschiedenis": [
+  {
+   "datum": "2026-12-24",
+   "titel": "Blue Aegean",
+   "land": "Griekenland",
+   "sleutel": "blueaegean",
+   "vz": "hp",
+   "plaats": "Gouves",
+   "prijs": 501,
+   "link": "https://www.prijsvrij.nl/vakanties/griekenland/kreta/gouves/blue-aegean",
+   "extra": [
+    {
+     "sleutel": "soussepalace",
+     "land": "Tunesië",
+     "plaats": "Sousse"
+    },
+    {
+     "sleutel": "palmadisharmaquapark",
+     "land": "Egypte",
+     "plaats": "Sharm El Sheikh"
+    }
+   ],
+   "uit": "ZGVlZnRjdWRvcnA9c3cmbmFlZ2VhLWV1bGJGMiVzZXZ1b2dGMiVhdGVya0YyJWRuYWxuZWtlaXJnRjIlc2VpdG5ha2F2PWxkJjQ3OTQwMmRhNDgxZmE1MTFhM2U5NjFjNjk2ZGIxZTdjPWRpcCY4NzM2OTM9aXcmMjMwMzg0MT1pbCY2MTkyPWlzPy9jL2xuLjFzZC8vOnNwdHRo"
+  },
   {
    "datum": "2026-12-23",
    "titel": "Q hotels Zahara beach",

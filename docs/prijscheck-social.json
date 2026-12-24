@@ -1,11 +1,11 @@
 {
- "datum": "2026-12-23",
- "gekozen": "Hotel Le Shalimar CLUB AQUAPARK",
+ "datum": "2026-12-24",
+ "gekozen": "Grand Viking",
  "controles": [
   {
    "status": "ok",
    "url": "https://www.prijsvrij.nl/vakanties/portugal/porto/porto/noma-living-icon-apartments",
-   "prijs_op_site": 97,
+   "prijs_op_site": 107,
    "vanaf_site": true,
    "foto_site": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/B0JQ4I0UWJFATJRGHHIUDBR5P2QPPIWRR3CPDMJK.jpg",
    "titel": "Noma Living Icon Apartments",
@@ -16,12 +16,28 @@
   },
   {
    "status": "anders",
-   "url": "https://www.sunweb.nl/vakantie/portugal/costa-de-lisboa/lissabon/hotel-mundial?Duration[0]=6&TransportType[0]=Flight&Mealplan[0]=LO&DepartureAirport[0]=CRL&DepartureDate[0]=2027-08-29&Participants[0][0]=1996-12-22&Participants[0][1]=1996-12-22",
+   "url": "https://www.sunweb.nl/vakantie/cyprus/cyprus/paphos/the-ivi-mare-adults-only?Duration[0]=6&TransportType[0]=Flight&Mealplan[0]=LO&DepartureAirport[0]=AMS&DepartureDate[0]=2027-06-21&Participants[0][0]=1996-12-23&Participants[0][1]=1996-12-23",
    "prijzen_op_site": [
-    679,
-    700,
-    674
+    844,
+    84,
+    760,
+    611,
+    560,
+    818,
+    692,
+    484
    ],
+   "titel": "The IVI Mare - adults only",
+   "aanbieder": "Sunweb",
+   "feedprijs": 929,
+   "vertrek": "2027-06-21",
+   "dagen": 6
+  },
+  {
+   "status": "anders",
+   "url": "https://www.sunweb.nl/vakantie/portugal/costa-de-lisboa/lissabon/hotel-mundial?Duration[0]=6&TransportType[0]=Flight&Mealplan[0]=LO&DepartureAirport[0]=CRL&DepartureDate[0]=2027-08-29&Participants[0][0]=1996-12-23&Participants[0][1]=1996-12-23",
+   "prijzen_op_site": [],
+   "begin_pagina": "",
    "titel": "Hotel Mundial",
    "aanbieder": "Sunweb",
    "feedprijs": 853,
@@ -30,99 +46,7 @@
   },
   {
    "status": "anders",
-   "url": "https://www.sunweb.nl/vakantie/tunesie/djerba/djerba/hotel-ulysse-djerba-thalasso-spa?Duration[0]=8&TransportType[0]=Flight&Mealplan[0]=AI&DepartureAirport[0]=BRU&DepartureDate[0]=2027-05-08&Participants[0][0]=1996-12-22&Participants[0][1]=1996-12-22",
-   "prijzen_op_site": [],
-   "begin_pagina": "",
-   "titel": "Hotel Ulysse Djerba Thalasso & Spa",
-   "aanbieder": "Sunweb",
-   "feedprijs": 681,
-   "vertrek": "2027-05-08",
-   "dagen": 8
-  },
-  {
-   "status": "anders",
-   "url": "https://www.sunweb.nl/vakantie/tunesie/djerba/midoun/iberostar-eolia-djerba?Duration[0]=8&TransportType[0]=Flight&Mealplan[0]=AI&DepartureAirport[0]=BRU&DepartureDate[0]=2027-05-08&Participants[0][0]=1996-12-22&Participants[0][1]=1996-12-22",
-   "prijzen_op_site": [],
-   "begin_pagina": "",
-   "titel": "Iberostar Selection Eolia Djerba",
-   "aanbieder": "Sunweb",
-   "feedprijs": 976,
-   "vertrek": "2027-05-08",
-   "dagen": 8
-  },
-  {
-   "status": "anders",
-   "url": "https://www.byjune.nl/portugal/madeira/santana/quinta-do-furao#13908.FNFUR.AMSFNC.290627.7.DZ-F..",
-   "prijzen_op_site": [
-    1188,
-    770,
-    603,
-    645
-   ],
-   "titel": "Quinta do Furão",
-   "aanbieder": "By June",
-   "feedprijs": 1446,
-   "vertrek": "2027-06-29",
-   "dagen": 8
-  },
-  {
-   "status": "anders",
-   "url": "https://www.sunweb.nl/vakantie/tunesie/djerba/midoun/hotel-iberostar-mehari-djerba?Duration[0]=8&TransportType[0]=Flight&Mealplan[0]=AI&DepartureAirport[0]=BRU&DepartureDate[0]=2027-05-08&Participants[0][0]=1996-12-22&Participants[0][1]=1996-12-22",
-   "prijzen_op_site": [],
-   "begin_pagina": "",
-   "titel": "Iberostar Waves Mehari Djerba",
-   "aanbieder": "Sunweb",
-   "feedprijs": 849,
-   "vertrek": "2027-05-08",
-   "dagen": 8
-  },
-  {
-   "status": "anders",
-   "url": "https://www.sunweb.nl/vakantie/tunesie/djerba/zarzis/hotel-vincci-safira?Duration[0]=8&TransportType[0]=Flight&Mealplan[0]=AI&DepartureAirport[0]=BRU&DepartureDate[0]=2027-04-10&Participants[0][0]=1996-12-22&Participants[0][1]=1996-12-22",
-   "prijzen_op_site": [],
-   "begin_pagina": "",
-   "titel": "Hotel Vincci Safira Palms",
-   "aanbieder": "Sunweb",
-   "feedprijs": 486,
-   "vertrek": "2027-04-10",
-   "dagen": 8
-  },
-  {
-   "status": "anders",
-   "url": "https://www.sunweb.nl/vakantie/tunesie/djerba/zarzis/hotel-odyssee-resort-thalasso?Duration[0]=8&TransportType[0]=Flight&Mealplan[0]=AI&DepartureAirport[0]=BRU&DepartureDate[0]=2027-04-10&Participants[0][0]=1996-12-22&Participants[0][1]=1996-12-22",
-   "prijzen_op_site": [],
-   "begin_pagina": "",
-   "titel": "Hotel Odyssée Resort & Thalasso",
-   "aanbieder": "Sunweb",
-   "feedprijs": 491,
-   "vertrek": "2027-04-10",
-   "dagen": 8
-  },
-  {
-   "status": "anders",
-   "url": "https://www.sunweb.nl/vakantie/tunesie/djerba/djerba/hotel-golf-beach-thalasso?Duration[0]=8&TransportType[0]=Flight&Mealplan[0]=AI&DepartureAirport[0]=BRU&DepartureDate[0]=2027-04-10&Participants[0][0]=1996-12-22&Participants[0][1]=1996-12-22",
-   "prijzen_op_site": [],
-   "begin_pagina": "",
-   "titel": "Hotel Golf Beach & Thalasso",
-   "aanbieder": "Sunweb",
-   "feedprijs": 505,
-   "vertrek": "2027-04-10",
-   "dagen": 8
-  },
-  {
-   "status": "anders",
-   "url": "https://www.sunweb.nl/vakantie/tunesie/djerba/midoun/hotel-el-mouradi-djerba-menzel?Duration[0]=8&TransportType[0]=Flight&Mealplan[0]=AI&DepartureAirport[0]=BRU&DepartureDate[0]=2027-04-10&Participants[0][0]=1996-12-22&Participants[0][1]=1996-12-22",
-   "prijzen_op_site": [],
-   "begin_pagina": "",
-   "titel": "Hotel El Mouradi Djerba Menzel",
-   "aanbieder": "Sunweb",
-   "feedprijs": 520,
-   "vertrek": "2027-04-10",
-   "dagen": 8
-  },
-  {
-   "status": "anders",
-   "url": "https://www.sunweb.nl/vakantie/cyprus/cyprus/protaras/hotel-vangelis-suites?Duration[0]=8&TransportType[0]=Flight&Mealplan[0]=AI&DepartureAirport[0]=AMS&DepartureDate[0]=2027-04-15&Participants[0][0]=1996-12-22&Participants[0][1]=1996-12-22",
+   "url": "https://www.sunweb.nl/vakantie/cyprus/cyprus/protaras/hotel-vangelis-suites?Duration[0]=8&TransportType[0]=Flight&Mealplan[0]=AI&DepartureAirport[0]=AMS&DepartureDate[0]=2027-04-15&Participants[0][0]=1996-12-23&Participants[0][1]=1996-12-23",
    "prijzen_op_site": [],
    "begin_pagina": "",
    "titel": "Vangelis Hotel & Suites",
@@ -133,7 +57,7 @@
   },
   {
    "status": "anders",
-   "url": "https://www.sunweb.nl/vakantie/cyprus/cyprus/protaras/hotel-grecian-park?Duration[0]=6&TransportType[0]=Flight&Mealplan[0]=LO&DepartureAirport[0]=AMS&DepartureDate[0]=2027-04-08&Participants[0][0]=1996-12-22&Participants[0][1]=1996-12-22",
+   "url": "https://www.sunweb.nl/vakantie/cyprus/cyprus/protaras/hotel-grecian-park?Duration[0]=6&TransportType[0]=Flight&Mealplan[0]=LO&DepartureAirport[0]=AMS&DepartureDate[0]=2027-04-08&Participants[0][0]=1996-12-23&Participants[0][1]=1996-12-23",
    "prijzen_op_site": [],
    "begin_pagina": "",
    "titel": "Hotel Grecian Park",
@@ -144,36 +68,25 @@
   },
   {
    "status": "anders",
-   "url": "https://www.sunweb.nl/vakantie/tunesie/golf-van-hammamet/sousse/hotel-riadh-palms?Duration[0]=8&TransportType[0]=Flight&Mealplan[0]=AI&DepartureAirport[0]=BRU&DepartureDate[0]=2027-05-16&Participants[0][0]=1996-12-22&Participants[0][1]=1996-12-22",
+   "url": "https://www.sunweb.nl/vakantie/turkije/turkse-riviera/alanya/hotel-solivia?Duration[0]=6&TransportType[0]=Flight&Mealplan[0]=AI&DepartureAirport[0]=DUS&DepartureDate[0]=2027-06-03&Participants[0][0]=1996-12-23&Participants[0][1]=1996-12-23",
    "prijzen_op_site": [],
    "begin_pagina": "",
-   "titel": "Hotel Riadh Palms",
+   "titel": "Hotel Solivia",
    "aanbieder": "Sunweb",
-   "feedprijs": 485,
-   "vertrek": "2027-05-16",
-   "dagen": 8
-  },
-  {
-   "status": "anders",
-   "url": "https://www.sunweb.nl/vakantie/tunesie/golf-van-hammamet/mahdia/hotel-thalassa-mahdia?Duration[0]=8&TransportType[0]=Flight&Mealplan[0]=AI&DepartureAirport[0]=BRU&DepartureDate[0]=2027-05-16&Participants[0][0]=1996-12-22&Participants[0][1]=1996-12-22",
-   "prijzen_op_site": [],
-   "begin_pagina": "",
-   "titel": "Hotel Thalassa Mahdia",
-   "aanbieder": "Sunweb",
-   "feedprijs": 492,
-   "vertrek": "2027-05-16",
-   "dagen": 8
+   "feedprijs": 471,
+   "vertrek": "2027-06-03",
+   "dagen": 6
   },
   {
    "status": "ok",
-   "url": "https://www.sunweb.nl/vakantie/tunesie/golf-van-hammamet/hammamet/hotel-le-shalimar-club-aquapark?Duration[0]=8&TransportType[0]=Flight&Mealplan[0]=AI&DepartureAirport[0]=BRU&DepartureDate[0]=2027-05-16&Participants[0][0]=1996-12-22&Participants[0][1]=1996-12-22",
-   "prijs_op_site": 495,
-   "foto_site": "https://static.sunweb.nl/products/Images/Original/46800000/86000/46886132-Original.jpg?width=1200&height=630&mode=crop&scale=both",
-   "titel": "Hotel Le Shalimar CLUB AQUAPARK",
-   "aanbieder": "Sunweb",
-   "feedprijs": 495,
-   "vertrek": "2027-05-16",
-   "dagen": 8
+   "url": "https://www.corendon.nl/turkije/turkse-riviera/kemer/kemer-centrum/grand-viking#40.KEGVI.AMSAYT.270627.4.DE-A..",
+   "prijs_op_site": 436,
+   "foto_site": "https://images.ctfassets.net/g8yn6gjj7q12/be5c82a7-7ca3-4213-b57e-001560774123/21f99f4a87bc141fae4c2adcef9dcca6/001.jpg?w=1600&fm=jpg&q=80",
+   "titel": "Grand Viking",
+   "aanbieder": "Corendon",
+   "feedprijs": 436,
+   "vertrek": "2027-06-27",
+   "dagen": 5
   }
  ]
 }

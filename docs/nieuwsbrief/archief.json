@@ -1,5 +1,49 @@
 [
  {
+  "datum": "2026-12-24",
+  "editie": "donderdag",
+  "bestand": "2026-12-24",
+  "onderwerp": "Last minute: Legian Beach 9 dagen vanaf €1.037 p.p. ⏰",
+  "pubdate": "Thu, 24 Dec 2026 05:12:47 +0000",
+  "hotels": [
+   "magani",
+   "startpakketmiami",
+   "corendonbeachplazasouthbeachmiami",
+   "padelreismangrovebeachcorendoncuriohilton",
+   "padelreisrifatmangrovebeachcorendoncuriohilton"
+  ],
+  "deals": [
+   {
+    "titel": "The Magani Hotel and Spa",
+    "aanbieder": "Prijsvrij",
+    "prijs": 1037
+   },
+   {
+    "titel": "Startpakket Miami",
+    "aanbieder": "Corendon",
+    "prijs": 999
+   },
+   {
+    "titel": "Corendon Beach Plaza South Beach Miami",
+    "aanbieder": "Corendon",
+    "prijs": 1099
+   },
+   {
+    "titel": "Padelreis Mangrove Beach Corendon, Curio by Hilton",
+    "aanbieder": "Corendon",
+    "prijs": 2179
+   },
+   {
+    "titel": "Padelreis The Rif at Mangrove Beach Corendon, Curio by Hilton",
+    "aanbieder": "Corendon",
+    "prijs": 2229
+   }
+  ],
+  "controles": 26,
+  "voorvertoning": "Plus 4 andere deals vanaf €999. Prijzen vandaag gecheckt.",
+  "campagne": "e2b727885a"
+ },
+ {
   "datum": "2026-12-22",
   "editie": "dinsdag",
   "bestand": "2026-12-22",

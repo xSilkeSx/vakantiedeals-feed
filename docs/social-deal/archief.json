@@ -1,6 +1,19 @@
 {
- "aantal": 7,
+ "aantal": 8,
  "dagen": [
+  {
+   "datum": "2026-12-24",
+   "titel": "Grand Viking",
+   "plaats": "Kemer-Centrum",
+   "land": "Turkije",
+   "prijs": 436,
+   "dagen": 5,
+   "sterren": 4,
+   "verzorging": "All inclusive",
+   "vertrek": "2027-06-27",
+   "vanaf": false,
+   "foto": "https://images.ctfassets.net/g8yn6gjj7q12/be5c82a7-7ca3-4213-b57e-001560774123/21f99f4a87bc141fae4c2adcef9dcca6/001.jpg?w=1600&fm=jpg&q=80"
+  },
   {
    "datum": "2026-12-23",
    "titel": "Hotel Le Shalimar CLUB AQUAPARK",
