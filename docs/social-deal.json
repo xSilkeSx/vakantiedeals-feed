@@ -1,48 +1,49 @@
 {
  "datum": "2026-12-24",
  "datum_tekst": "donderdag 24 december",
- "bijgewerkt": "2026-12-24T05:13+00:00",
+ "bijgewerkt": "2026-12-24T17:35+00:00",
  "deal": {
-  "titel": "Grand Viking",
+  "titel": "Terrace Elite Resort",
   "hotel": "",
   "land": "Turkije",
-  "plaats": "Kemer-Centrum",
-  "sterren": 4,
+  "plaats": "Colakli",
+  "sterren": 5,
   "dagen": 5,
-  "vertrek": "2027-06-27",
+  "vertrek": "2027-06-03",
   "verzorging": "All inclusive",
   "vlucht": true,
   "luchthaven": "Amsterdam",
-  "prijs": 436,
+  "prijs": 549,
   "oud": null,
   "korting": null,
   "themas": [
    "allinclusive",
-   "zonvakantie"
+   "zonvakantie",
+   "luxe"
   ],
-  "foto": "https://images.ctfassets.net/g8yn6gjj7q12/be5c82a7-7ca3-4213-b57e-001560774123/21f99f4a87bc141fae4c2adcef9dcca6/001.jpg?w=1600&fm=jpg&q=80",
-  "link": "https://www.corendon.nl/turkije/turkse-riviera/kemer/kemer-centrum/grand-viking#40.KEGVI.AMSAYT.270627.4.DE-A..",
+  "foto": "https://images.ctfassets.net/g8yn6gjj7q12/bd78a638-6907-47aa-bc0a-f184d5044115/e2c18b622b41189e0234b2197fe7676b/001.jpg?w=1600&fm=jpg&q=80",
+  "link": "https://www.corendon.nl/turkije/turkse-riviera/side/colakli/terrace-elite-resort#1974.SITEL.AMSAYT.030627.4.DZI-X..",
   "aanbieder": "Corendon",
-  "prijs_gecontroleerd": "2026-12-24T05:13+00:00",
-  "feedfoto": "https://images.corendonresources.com/L1E40A2W0H0.jpg?v=251030114850",
-  "uit": "Li5BLUVELjQuNzI2MDcyLlRZQVNNQS5JVkdFSy4wNDMyJWduaWtpdi1kbmFyZ0YyJW11cnRuZWMtcmVtZWtGMiVyZW1la0YyJWFyZWl2aXItZXNrcnV0RjIlZWppa3J1dEYyJWxuLm5vZG5lcm9jLnd3d0YyJUYyJUEzJXNwdHRoPXUmPXImOTc3NjY0PWEmOTY3NTEzMj1tJjgwMTgzPWM/Yy9sbi5ub2RuZXJvYy5sYXJyZWZlci8vOnNwdHRo"
+  "prijs_gecontroleerd": "2026-12-24T17:35+00:00",
+  "feedfoto": "https://images.corendonresources.com/L1E1974A2W0H0.jpg?v=260918152555",
+  "uit": "Li5YLUlaRC40LjcyNjAzMC5UWUFTTUEuTEVUSVMuNDc5MTMyJXRyb3Nlci1ldGlsZS1lY2FycmV0RjIlaWxrYWxvY0YyJWVkaXNGMiVhcmVpdmlyLWVza3J1dEYyJWVqaWtydXRGMiVsbi5ub2RuZXJvYy53d3dGMiVGMiVBMyVzcHR0aD11Jj1yJjk3NzY2ND1hJjk2NzUxMzI9bSY4MDE4Mz1jP2MvbG4ubm9kbmVyb2MubGFycmVmZXIvLzpzcHR0aA=="
  },
  "teksten": {
   "waarom": "Deze deal zag je op onze socials!",
-  "accommodatie": "Grand Viking is een 4-sterrenaccommodatie in Kemer-Centrum, Turkije. Je verblijft hier 5 dagen met vertrek op 27 juni 2027. Je verblijft op basis van all inclusive: ontbijt, lunch, diner, snacks en lokale drankjes zijn bij de prijs inbegrepen. Zo weet je vooraf precies waar je aan toe bent.",
+  "accommodatie": "Terrace Elite Resort is een 5-sterrenaccommodatie in Colakli, Turkije. Je verblijft hier 5 dagen met vertrek op 3 juni 2027. Je verblijft op basis van all inclusive: ontbijt, lunch, diner, snacks en lokale drankjes zijn bij de prijs inbegrepen. Zo weet je vooraf precies waar je aan toe bent.",
   "vervoer": "De vluchten zijn bij de prijs inbegrepen. Je vertrekt vanaf Amsterdam. Of de transfer van het vliegveld naar je accommodatie erbij zit, verschilt per reis: dat zie je bij het boeken. Anders kun je die vaak als extra bijboeken, of een taxi of het openbaar vervoer nemen.",
-  "bestemming": "Turkije is bekend om zijn gastvrijheid, goede hotels en uitstekende prijs-kwaliteitverhouding. In Kemer-Centrum liggen mooie stranden en is de zee heerlijk warm. Bezoek een bazaar, proef echte Turkse thee en ontdek de antieke ruïnes in de omgeving.",
+  "bestemming": "Turkije is bekend om zijn gastvrijheid, goede hotels en uitstekende prijs-kwaliteitverhouding. In Colakli liggen mooie stranden en is de zee heerlijk warm. Bezoek een bazaar, proef echte Turkse thee en ontdek de antieke ruïnes in de omgeving.",
   "boeken": "Wil je meer weten over deze aanbieding of ben je benieuwd naar de foto's van de accommodatie? Klik dan op de knop hieronder om naar de website van Corendon te gaan. Let op: prijzen en beschikbaarheid kunnen snel veranderen."
  },
  "geschiedenis": [
   {
    "datum": "2026-12-24",
-   "titel": "Grand Viking",
+   "titel": "Terrace Elite Resort",
    "land": "Turkije",
-   "sleutel": "grandviking",
+   "sleutel": "terraceelite",
    "vz": "ai",
-   "plaats": "Kemer-Centrum",
-   "prijs": 436
+   "plaats": "Colakli",
+   "prijs": 549
   },
   {
    "datum": "2026-12-23",
