@@ -23,8 +23,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from prijscheck import bestemming  # noqa: E402
 
 DOCS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
-NETWERK = re.compile(r'(^|\.)(ds1\.nl|lt45\.net|bdt9\.net|daisycon\.io|tradedoubler\.com|tradetracker\.net|awin1\.com|'
-                     r'dpbolvw\.net|anrdoezrs\.net|jdoqocy\.com|tkqlhce\.com|kqzyfj\.com)$', re.I)
+NETWERK = re.compile(r'(^|\.)(ds1\.nl|lt45\.net|bdt9\.net|daisycon\.io|tradedoubler\.com|tradetracker\.(?:net|com)|awin1\.com|'
+                     r'dpbolvw\.net|anrdoezrs\.net|jdoqocy\.com|tkqlhce\.com|kqzyfj\.com|glp8\.net|pzz\.to|pzz\.io)$', re.I)
 TRADETRACKER = {'20132': 'https://www.landal.nl', '14392': 'https://www.trivago.nl', '32870': 'https://www.belvilla.nl',
                 '35596': 'https://www.zoover.nl'}
 AFBEELDING = re.compile(r'\.(jpe?g|png|gif|webp|svg)(\?|$)', re.I)
