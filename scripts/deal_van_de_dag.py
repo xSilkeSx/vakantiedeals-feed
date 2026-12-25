@@ -257,11 +257,29 @@ VOORKEUR_AANBIEDERS = {'Prijsvrij', 'de VakantieDiscounter'}
 VOORKEUR_PUNTEN = 15
 
 
+# Silke 22-12 / 25-12: verre reizen altijd minimaal 8 dagen (Curaçao 7 dagen kwam op 25-12 nog door als deal 2)
+VER_WEG = {
+    'Curaçao', 'Bonaire', 'Aruba', 'Sint Maarten', 'Dominicaanse Republiek', 'Jamaica', 'Mexico', 'Cuba',
+    'Thailand', 'Indonesië', 'Sri Lanka', 'Malediven', 'Tanzania', 'Mauritius', 'Seychellen', 'Vietnam',
+    'Maleisië', 'Japan', 'Verenigde Staten', 'Canada', 'Zuid-Afrika', 'Kenia', 'Filipijnen', 'Brazilië',
+}
+MIN_DAGEN_VER = 8
+
+
+def ver_weg(d):
+    return land_van(d) in VER_WEG or 'verrereizen' in (d.get('themas') or [])
+
+
+def te_kort(d):
+    """Verre reis korter dan MIN_DAGEN_VER dagen?"""
+    return ver_weg(d) and (d.get('dagen') or 0) < MIN_DAGEN_VER
+
+
 def toegestaan(d, geschiedenis):
     """Mag dit land nu (nog)? False bij een uitgesloten land of een land dat nog in zijn pauze zit.
     Wordt ook gebruikt om de al gekozen deals van vandaag na een regelwijziging opnieuw te keuren."""
     land = land_van(d)
-    if land in UITGESLOTEN_LANDEN:
+    if land in UITGESLOTEN_LANDEN or te_kort(d):
         return False
     dagen = LAND_PAUZE.get(land)
     return not (dagen and any(land in [g.get('land')] + [e.get('land') for e in g.get('extra') or []]
@@ -277,7 +295,7 @@ def geschikt(d, eerste_vertrek):
     land = land_van(d)
     if len(land) < 4 or land.lower() == 'hotel':  # rare landnamen uit de feed (codes, 'hotel') overslaan
         return False
-    if land in UITGESLOTEN_LANDEN:
+    if land in UITGESLOTEN_LANDEN or te_kort(d):
         return False
     if d.get('vertrek') and d['vertrek'] < eerste_vertrek:
         return False
@@ -426,9 +444,9 @@ def kies_gecontroleerd(kandidaten, aantal=AANTAL, al_gekozen=()):
                              luchthaven=reis.get('luchthaven') or d.get('luchthaven'))
                     vandaag = datetime.now(NL).date()
                     if (reis['vertrek'] < (vandaag + timedelta(days=3)).isoformat()
-                            or (zonvakantie(d) and (temperatuur(d, vandaag) or 99) < 20)):
+                            or (zonvakantie(d) and (temperatuur(d, vandaag) or 99) < 20) or te_kort(d)):
                         r['status'] = 'anders'
-                        r['reden'] = 'reis op de site vertrekt te snel of in een te koude maand'
+                        r['reden'] = 'reis op de site vertrekt te snel, in een te koude maand of is te kort'
                         continue
                 if r.get('vanaf_site'):
                     # Prijsvrij zonder datum: "vanaf"-prijs, de vertrekdatum kiest de bezoeker zelf op de site

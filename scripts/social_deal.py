@@ -28,8 +28,8 @@ import re
 import sys
 from datetime import datetime, timedelta, timezone
 
-from deal_van_de_dag import (DAGNAMEN, MAANDEN, NL, datum_nl, euro, kies_gecontroleerd, land_van, rangorde,
-                             sleutel, teksten, temperatuur, vz_groep, zonvakantie)
+from deal_van_de_dag import (DAGNAMEN, MAANDEN, MIN_DAGEN_VER, NL, datum_nl, euro, kies_gecontroleerd, land_van,
+                             rangorde, sleutel, ver_weg, teksten, temperatuur, vz_groep, zonvakantie)
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 DOCS = os.path.join(HIER, '..', 'docs')
@@ -80,18 +80,8 @@ def kerst(d):
     return v[5:7] == '12' and v[8:10] >= '19'
 
 
-# Verre bestemmingen: daar gaat de social deal minimaal 8 dagen heen (Silke 22-12)
-VER_WEG = {
-    'Curaçao', 'Bonaire', 'Aruba', 'Sint Maarten', 'Dominicaanse Republiek', 'Jamaica', 'Mexico', 'Cuba',
-    'Thailand', 'Indonesië', 'Sri Lanka', 'Malediven', 'Tanzania', 'Mauritius', 'Seychellen', 'Vietnam',
-    'Maleisië', 'Japan', 'Verenigde Staten', 'Canada', 'Zuid-Afrika', 'Kenia', 'Filipijnen', 'Brazilië',
-}
-MIN_DAGEN_VER = 8
+# Verre bestemmingen (VER_WEG, MIN_DAGEN_VER, ver_weg) staan nu in deal_van_de_dag.py (Silke 22-12)
 LAND_PAUZE = 7  # zoveel dagen komt hetzelfde land niet terug als social deal (Silke 22-12)
-
-
-def ver_weg(d):
-    return land_van(d) in VER_WEG or 'verrereizen' in (d.get('themas') or [])
 
 
 def soort(d, vandaag):
