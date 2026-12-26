@@ -83,10 +83,14 @@ def euro(n):
     return f'€{round(n):,}'.replace(',', '.')
 
 
+# Nederlandse afkortingen (maart = mrt, niet 'maa')
+MAAND_KORT = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec']
+
+
 def datum_kort(iso):
     j, m, dg = (int(x) for x in iso[:10].split('-'))
     jaar = f' {j}' if j != datetime.now(NL).year else ''
-    return f'{dg} {MAANDEN[m - 1][:3]}{jaar}'
+    return f'{dg} {MAAND_KORT[m - 1]}{jaar}'
 
 
 def e(t):
@@ -608,7 +612,7 @@ def community_tekst(editie, vandaag, alle):
         naam = re.sub(r'^Fly & Go ', '', d['titel'].split(' | ')[0].strip())
         vertrek = d.get('vertrek') or ''
         woord = 'aankomst' if d.get('vlucht') is False else 'vertrek'
-        vertrek = f"{woord} {int(vertrek[8:10])} {MAANDEN[int(vertrek[5:7]) - 1][:3]}" if vertrek else ''
+        vertrek = f"{woord} {int(vertrek[8:10])} {MAAND_KORT[int(vertrek[5:7]) - 1]}" if vertrek else ''
         extra = [f"{d['dagen']} dagen" if d.get('dagen') else '', (d.get('verzorging') or '').lower(), vertrek]
         extra = ', '.join(x for x in extra if x)
         prijs = 'v.a. ' + euro(d['prijs']) + ('' if d.get('zonder_pp') else ' p.p.')
