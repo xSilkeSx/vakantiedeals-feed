@@ -1,6 +1,19 @@
 {
- "aantal": 8,
+ "aantal": 9,
  "dagen": [
+  {
+   "datum": "2026-12-26",
+   "titel": "Vangelis Hotel & Suites",
+   "plaats": "Protaras",
+   "land": "Cyprus",
+   "prijs": 747,
+   "dagen": 8,
+   "sterren": 4,
+   "verzorging": "All inclusive",
+   "vertrek": "2027-04-15",
+   "vanaf": false,
+   "foto": "https://static.sunweb.nl/products/Images/Original/50000000/75000/50075244-Original.jpg?width=1200&height=630&mode=crop&scale=both"
+  },
   {
    "datum": "2026-12-24",
    "titel": "Terrace Elite Resort",

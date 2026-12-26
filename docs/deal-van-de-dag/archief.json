@@ -1,6 +1,20 @@
 {
- "aantal": 17,
+ "aantal": 18,
  "dagen": [
+  {
+   "datum": "2026-12-26",
+   "titel": "Santa Marina",
+   "plaats": "Vabriga",
+   "land": "Kroatië",
+   "prijs": 237,
+   "dagen": 8,
+   "sterren": 5,
+   "verzorging": "Logies",
+   "vertrek": null,
+   "vanaf": true,
+   "foto": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/RUFDCROA02KYEI0E51WOHUKDG3I57NRRPVYHOOD4.jpg",
+   "extra": 2
+  },
   {
    "datum": "2026-12-25",
    "titel": "Resort Bonaire",

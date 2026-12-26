@@ -1,5 +1,55 @@
 [
  {
+  "datum": "2026-12-26",
+  "editie": "zaterdag",
+  "bestand": "2026-12-26",
+  "onderwerp": "Puerto De La Cruz 8 dagen vanaf €354 p.p. 🌴 plan je volgende vakantie",
+  "pubdate": "Sat, 26 Dec 2026 11:36:32 +0000",
+  "hotels": [
+   "bestsemiramis",
+   "cabogatabeach",
+   "agnadisuites",
+   "sobrado",
+   "bellagiobeach",
+   "santamarina"
+  ],
+  "deals": [
+   {
+    "titel": "Best Semiramis",
+    "aanbieder": "Prijsvrij",
+    "prijs": 354
+   },
+   {
+    "titel": "Cabogata Beach",
+    "aanbieder": "Prijsvrij",
+    "prijs": 347
+   },
+   {
+    "titel": "Agnadi Suites",
+    "aanbieder": "Prijsvrij",
+    "prijs": 438
+   },
+   {
+    "titel": "Sobrado",
+    "aanbieder": "Corendon",
+    "prijs": 627
+   },
+   {
+    "titel": "Bellagio Beach Resort and Spa",
+    "aanbieder": "Prijsvrij",
+    "prijs": 361
+   },
+   {
+    "titel": "Santa Marina",
+    "aanbieder": "Prijsvrij",
+    "prijs": 237
+   }
+  ],
+  "controles": 18,
+  "voorvertoning": "Plus 5 andere deals vanaf €237. Prijzen vandaag gecheckt.",
+  "campagne": "a31ae5beb3"
+ },
+ {
   "datum": "2026-12-24",
   "editie": "donderdag",
   "bestand": "2026-12-24",

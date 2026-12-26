@@ -1,50 +1,29 @@
 {
- "datum": "2026-12-25",
- "gekozen": "Resort Bonaire",
+ "datum": "2026-12-26",
+ "gekozen": "Santa Marina",
  "extra": [
-  "Dream Aventus Kuta",
-  "Antares Hotel"
+  "Batihan Beach Resort & Spa",
+  "Cruise Curaçao en Caribische Parels incl. verlenging 3* hotel"
  ],
  "controles": [
   {
-   "status": "anders",
-   "url": "https://www.prijsvrij.nl/vakanties/italie/sardinie/torre-del-pozzo/camping-bella-sardinia",
-   "prijzen_op_site": [],
-   "begin_pagina": "www.prijsvrij.nl Beveiliging wordt geverifieerd Deze website gebruikt een beveiligingsservice om zich te beschermen tegen schadelijke bots. Deze pagina wordt weergegeven terwijl de website controleert",
-   "titel": "Camping Bella Sardinia",
+   "status": "ok",
+   "url": "https://www.prijsvrij.nl/vakanties/kroatie/istrie/vabriga/santa-marina",
+   "prijs_op_site": 237,
+   "vanaf_site": true,
+   "foto_site": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/RUFDCROA02KYEI0E51WOHUKDG3I57NRRPVYHOOD4.jpg",
+   "titel": "Santa Marina",
    "aanbieder": "Prijsvrij",
-   "feedprijs": 271,
-   "vertrek": "2027-09-28",
+   "feedprijs": 292,
+   "vertrek": "2027-09-21",
    "dagen": 8
   },
   {
    "status": "anders",
-   "url": "https://www.prijsvrij.nl/vakanties/turkije/egeische-kust/akbuk/long-beach-club-nature",
-   "prijzen_op_site": [],
-   "begin_pagina": "www.prijsvrij.nl Beveiliging wordt geverifieerd Deze website gebruikt een beveiligingsservice om zich te beschermen tegen schadelijke bots. Deze pagina wordt weergegeven terwijl de website controleert",
-   "titel": "Long Beach Club Nature",
-   "aanbieder": "Prijsvrij",
-   "feedprijs": 488,
-   "vertrek": "2027-05-05",
-   "dagen": 8
-  },
-  {
-   "status": "anders",
-   "url": "https://www.d-reizen.nl/vakantie/italie/sardinie/aglientu/baia-blu-la-tortuga",
-   "prijzen_op_site": [
-    100,
-    350
-   ],
-   "titel": "Baia Blu La Tortuga",
-   "aanbieder": "D-reizen",
-   "feedprijs": 365,
-   "vertrek": "2027-10-05",
-   "dagen": 10
-  },
-  {
-   "status": "overgeslagen",
    "url": "https://www.prijsvrij.nl/vakanties/turkije/turkse-riviera/alanya/xoria-deluxe",
-   "reden": "botcontrole van de aanbieder",
+   "prijzen_op_site": [
+    402
+   ],
    "titel": "Xoria Deluxe",
    "aanbieder": "Prijsvrij",
    "feedprijs": 359,
@@ -53,14 +32,33 @@
   },
   {
    "status": "anders",
-   "url": "https://www.d-reizen.nl/vakantie/italie/sicilie/gioiosa/grand-avalon-sikani",
-   "prijzen_op_site": [
-    283
-   ],
-   "titel": "Grand Avalon Sikani",
-   "aanbieder": "D-reizen",
-   "feedprijs": 340,
-   "vertrek": "2027-09-22",
+   "url": "https://www.prijsvrij.nl/vakanties/tunesie/golf-van-hammamet/mahdia/el-mouradi-mahdia",
+   "prijzen_op_site": [],
+   "begin_pagina": "www.prijsvrij.nl Beveiliging wordt geverifieerd Deze website gebruikt een beveiligingsservice om zich te beschermen tegen schadelijke bots. Deze pagina wordt weergegeven terwijl de website controleert",
+   "titel": "El Mouradi Mahdia",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 393,
+   "vertrek": "2027-05-13",
+   "dagen": 10
+  },
+  {
+   "status": "anders",
+   "url": "https://www.prijsvrij.nl/vakanties/tunesie/golf-van-hammamet/port-el-kantaoui/el-mouradi-palace",
+   "prijzen_op_site": [],
+   "begin_pagina": "www.prijsvrij.nl Beveiliging wordt geverifieerd Deze website gebruikt een beveiligingsservice om zich te beschermen tegen schadelijke bots. Deze pagina wordt weergegeven terwijl de website controleert",
+   "titel": "El Mouradi Palace",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 348,
+   "vertrek": "2027-10-06",
+   "dagen": 8
+  },
+  {
+   "status": "weg",
+   "url": "https://www.vakantiediscounter.nl/bulgarije/burgas/sunny_beach/cascadas_family_resort?departuredate=2027-06-02&room=2_0_0&transporttype=VL&departureairport=LIL&boardingtype=LG&trip_duration=8",
+   "titel": "Cascadas Family Resort",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 289,
+   "vertrek": "2027-06-02",
    "dagen": 8
   },
   {
@@ -75,44 +73,14 @@
   },
   {
    "status": "anders",
-   "url": "https://www.vakantiediscounter.nl/verenigde_arabische_emiraten/abu_dhabi/abu_dhabi/royal_m_hotel_by_gewan_abu_dhabi?departuredate=2027-08-07&room=2_0_0&transporttype=VL&departureairport=DUS&boardingtype=LO&trip_duration=8",
-   "prijzen_op_site": [],
-   "begin_pagina": "www.vakantiediscounter.nl Beveiliging wordt geverifieerd Deze website gebruikt een beveiligingsservice om zich te beschermen tegen schadelijke bots. Deze pagina wordt weergegeven terwijl de website co",
-   "titel": "Royal M Hotel by Gewan Abu Dhabi",
-   "aanbieder": "de VakantieDiscounter",
-   "feedprijs": 749,
-   "vertrek": "2027-08-07",
-   "dagen": 8
-  },
-  {
-   "status": "weg",
-   "url": "https://www.vakantiediscounter.nl/italie/calabrie/villa_san_giovanni/altafiumara_resort_spa?departuredate=2027-10-05&room=2_0_0&transporttype=VL&departureairport=CRL&boardingtype=LO&trip_duration=8",
-   "titel": "Altafiumara Resort & Spa",
-   "aanbieder": "de VakantieDiscounter",
-   "feedprijs": 599,
-   "vertrek": "2027-10-05",
-   "dagen": 8
-  },
-  {
-   "status": "anders",
-   "url": "https://www.vakantiediscounter.nl/mexico/quintana_roo/cancun/krystal_urban_cancun_centro?departuredate=2027-03-02&room=2_0_0&transporttype=VL&departureairport=DUS&boardingtype=LG&trip_duration=9",
+   "url": "https://www.vakantiediscounter.nl/bulgarije/burgas/sunny_beach/hotel_ivana_palace?departuredate=2027-07-07&room=2_0_0&transporttype=VL&departureairport=LIL&boardingtype=LO&trip_duration=8",
    "prijzen_op_site": [],
    "begin_pagina": "Sorry, you have been blocked You are unable to access vakantiediscounter.nl Why have I been blocked? This website is using a security service to protect itself from online attacks. The action you just",
-   "titel": "Krystal Urban Cancun Centro",
+   "titel": "Hotel Ivana Palace",
    "aanbieder": "de VakantieDiscounter",
-   "feedprijs": 1019,
-   "vertrek": "2027-03-02",
-   "dagen": 9
-  },
-  {
-   "status": "overgeslagen",
-   "url": "https://www.prijsvrij.nl/vakanties/mexico/yucatan/puerto-morelos/iberostar-selection-riviera-cancun",
-   "reden": "botcontrole van de aanbieder",
-   "titel": "Iberostar Selection Riviera Cancun",
-   "aanbieder": "Prijsvrij",
-   "feedprijs": 1361,
-   "vertrek": "2027-09-28",
-   "dagen": 9
+   "feedprijs": 329,
+   "vertrek": "2027-07-07",
+   "dagen": 8
   },
   {
    "status": "overgeslagen",
@@ -126,43 +94,13 @@
   },
   {
    "status": "overgeslagen",
-   "url": "https://www.vakantiediscounter.nl/bulgarije/burgas/sunny_beach/galeon_residence_spa?departuredate=2027-06-02&room=2_0_0&transporttype=VL&departureairport=LIL&boardingtype=LO&trip_duration=8",
+   "url": "https://www.prijsvrij.nl/vakanties/turkije/egeische-kust/didim/garden-of-sun",
    "reden": "botcontrole van de aanbieder",
-   "titel": "Galeon Residence Spa",
-   "aanbieder": "de VakantieDiscounter",
-   "feedprijs": 319,
-   "vertrek": "2027-06-02",
-   "dagen": 8
-  },
-  {
-   "status": "overgeslagen",
-   "url": "https://www.vakantiediscounter.nl/bulgarije/burgas/sunny_beach/hotel_ivana_palace?departuredate=2027-07-07&room=2_0_0&transporttype=VL&departureairport=LIL&boardingtype=LO&trip_duration=8",
-   "reden": "botcontrole van de aanbieder",
-   "titel": "Hotel Ivana Palace",
-   "aanbieder": "de VakantieDiscounter",
-   "feedprijs": 329,
-   "vertrek": "2027-07-07",
-   "dagen": 8
-  },
-  {
-   "status": "overgeslagen",
-   "url": "https://www.prijsvrij.nl/vakanties/sri-lanka/oosten/pasikuda/amaya-beach-pasikudah",
-   "reden": "botcontrole van de aanbieder",
-   "titel": "Amaya Beach Pasikudah",
+   "titel": "Garden of Sun",
    "aanbieder": "Prijsvrij",
-   "feedprijs": 1024,
-   "vertrek": "2027-04-19",
-   "dagen": 11
-  },
-  {
-   "status": "overgeslagen",
-   "url": "https://www.prijsvrij.nl/vakanties/tanzania/zanzibar/makunduchi/nest-style-zanzibar",
-   "reden": "botcontrole van de aanbieder",
-   "titel": "Nest Style Zanzibar",
-   "aanbieder": "Prijsvrij",
-   "feedprijs": 1019,
-   "vertrek": "2027-03-18",
-   "dagen": 9
+   "feedprijs": 464,
+   "vertrek": "2027-06-01",
+   "dagen": 8
   },
   {
    "status": "overgeslagen",
@@ -186,33 +124,24 @@
   },
   {
    "status": "overgeslagen",
-   "url": "https://www.prijsvrij.nl/vakanties/italie/lombardije/bergamo/winter-garden",
+   "url": "https://www.prijsvrij.nl/vakanties/mexico/yucatan/puerto-morelos/iberostar-selection-riviera-cancun",
    "reden": "botcontrole van de aanbieder",
-   "titel": "Winter Garden",
+   "titel": "Iberostar Selection Riviera Cancun",
    "aanbieder": "Prijsvrij",
-   "feedprijs": 354,
-   "vertrek": "2027-02-11",
-   "dagen": 8
+   "feedprijs": 1361,
+   "vertrek": "2027-09-28",
+   "dagen": 9
   },
   {
-   "status": "overgeslagen",
-   "url": "https://www.prijsvrij.nl/vakanties/thailand/bangkok/bangkok/asawin-grand-convention-hotel",
-   "reden": "botcontrole van de aanbieder",
-   "titel": "Asawin Grand Convention Hotel",
-   "aanbieder": "Prijsvrij",
-   "feedprijs": 760,
-   "vertrek": "2027-01-25",
-   "dagen": 8
-  },
-  {
-   "status": "overgeslagen",
-   "url": "https://www.vakantiediscounter.nl/thailand/chon_buri/pattaya/manhattan_pattaya_hotel?departuredate=2027-09-05&room=2_0_0&transporttype=VL&departureairport=DUS&boardingtype=LG&trip_duration=10",
-   "reden": "botcontrole van de aanbieder",
-   "titel": "Manhattan Pattaya Hotel",
+   "status": "anders",
+   "url": "https://www.vakantiediscounter.nl/bulgarije/burgas/sunny_beach/galeon_residence_spa?departuredate=2027-06-02&room=2_0_0&transporttype=VL&departureairport=LIL&boardingtype=LO&trip_duration=8",
+   "prijzen_op_site": [],
+   "begin_pagina": "Sorry, you have been blocked You are unable to access vakantiediscounter.nl Why have I been blocked? This website is using a security service to protect itself from online attacks. The action you just",
+   "titel": "Galeon Residence Spa",
    "aanbieder": "de VakantieDiscounter",
-   "feedprijs": 819,
-   "vertrek": "2027-09-05",
-   "dagen": 10
+   "feedprijs": 319,
+   "vertrek": "2027-06-02",
+   "dagen": 8
   },
   {
    "status": "overgeslagen",
@@ -226,6 +155,16 @@
   },
   {
    "status": "overgeslagen",
+   "url": "https://www.vakantiediscounter.nl/thailand/bangkok/bangkok/furama_xclusive_sukhumvit_hotel?departuredate=2027-09-05&room=2_0_0&transporttype=VL&departureairport=DUS&boardingtype=LG&trip_duration=10",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Furama Xclusive Sukhumvit Hotel",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 829,
+   "vertrek": "2027-09-05",
+   "dagen": 10
+  },
+  {
+   "status": "overgeslagen",
    "url": "https://www.vakantiediscounter.nl/thailand/chon_buri/si_racha/centara_sonrisa_residences_suites_sriracha?departuredate=2027-09-05&room=2_0_0&transporttype=VL&departureairport=DUS&boardingtype=LG&trip_duration=10",
    "reden": "botcontrole van de aanbieder",
    "titel": "Centara Sonrisa Residences & Suites Sriracha",
@@ -236,13 +175,13 @@
   },
   {
    "status": "overgeslagen",
-   "url": "https://www.vakantiediscounter.nl/verenigde_arabische_emiraten/dubai/al_barshaa_third/c_central_resort_the_palm?departuredate=2027-01-10&room=2_0_0&transporttype=VL&departureairport=DUS&boardingtype=LO&trip_duration=8",
+   "url": "https://www.prijsvrij.nl/vakanties/mexico/yucatan/riviera-maya/bahia-principe-luxury-sian-ka-an",
    "reden": "botcontrole van de aanbieder",
-   "titel": "C Central Resort the Palm",
-   "aanbieder": "de VakantieDiscounter",
-   "feedprijs": 868,
-   "vertrek": "2027-01-10",
-   "dagen": 8
+   "titel": "Bahia Principe Luxury Sian Ka an",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 1395,
+   "vertrek": "2027-09-28",
+   "dagen": 9
   },
   {
    "status": "overgeslagen",
@@ -255,70 +194,35 @@
    "dagen": 9
   },
   {
-   "status": "overgeslagen",
-   "url": "https://reisknaller.nl/vakantie/turkije/istanbul-province/istanbul/ramada-plaza-by-wyndham-istanbul-tekstilkent",
-   "titel": "Ramada Plaza by Wyndham Istanbul Tekstilkent",
-   "aanbieder": "Reisknaller",
-   "feedprijs": 268,
-   "vertrek": "2027-06-01",
-   "dagen": 5
-  },
-  {
-   "status": "overgeslagen",
-   "url": "https://reisknaller.nl/vakantie/turkije/inland/bursa/euro-park-hotel-bursa",
-   "titel": "Euro Park Hotel Bursa",
-   "aanbieder": "Reisknaller",
-   "feedprijs": 298,
-   "vertrek": "2027-06-01",
-   "dagen": 5
-  },
-  {
-   "status": "overgeslagen",
-   "url": "https://reisknaller.nl/vakantie/turkije/turkse-egeische-zee/kusadasi/ladonia-hotels-adakule",
-   "titel": "Ladonia Hotels Adakule",
-   "aanbieder": "Reisknaller",
-   "feedprijs": 302,
-   "vertrek": "2027-06-11",
-   "dagen": 5
-  },
-  {
-   "status": "overgeslagen",
-   "url": "https://www.prijsvrij.nl/vakanties/mexico/yucatan/riviera-maya/grand-palladium-white-sand-resort-en-spa",
-   "reden": "botcontrole van de aanbieder",
-   "titel": "Grand Palladium White Sand Resort en Spa",
-   "aanbieder": "Prijsvrij",
-   "feedprijs": 1518,
-   "vertrek": "2027-08-28",
-   "dagen": 9
-  },
-  {
-   "status": "overgeslagen",
-   "url": "https://www.prijsvrij.nl/vakanties/italie/dolomieten/auronzo/hotel-auronzo-dolomites-affiliated-by-melia",
-   "reden": "botcontrole van de aanbieder",
-   "titel": "Hotel Auronzo Dolomites Affiliated by Meliá",
-   "aanbieder": "Prijsvrij",
+   "status": "anders",
+   "url": "https://www.d-reizen.nl/vakantie/tunesie/golf-van-hammamet/port-el-kantaoui/el-mouradi-palm-marina",
+   "prijzen_op_site": [
+    367
+   ],
+   "titel": "El Mouradi Palm Marina",
+   "aanbieder": "D-reizen",
    "feedprijs": 389,
-   "vertrek": "2027-01-30",
+   "vertrek": "2027-10-13",
    "dagen": 8
   },
   {
    "status": "overgeslagen",
-   "url": "https://www.vakantiediscounter.nl/bulgarije/burgas/sveti_vlas/garden_of_eden?departuredate=2027-08-25&room=2_0_0&transporttype=VL&departureairport=LIL&boardingtype=LO&trip_duration=8",
+   "url": "https://www.prijsvrij.nl/vakanties/turkije/turkse-riviera/alanya/holiday-garden-resort",
    "reden": "botcontrole van de aanbieder",
-   "titel": "Garden of Eden",
-   "aanbieder": "de VakantieDiscounter",
-   "feedprijs": 349,
-   "vertrek": "2027-08-25",
-   "dagen": 8
-  },
-  {
-   "status": "overgeslagen",
-   "url": "https://www.prijsvrij.nl/vakanties/thailand/phuket/karon-beach/chanalai-hillside-resort",
-   "reden": "botcontrole van de aanbieder",
-   "titel": "Chanalai Hillside Resort",
+   "titel": "Holiday Garden Resort",
    "aanbieder": "Prijsvrij",
-   "feedprijs": 762,
-   "vertrek": "2027-04-19",
+   "feedprijs": 512,
+   "vertrek": "2027-06-02",
+   "dagen": 8
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.vakantiediscounter.nl/verenigde_arabische_emiraten/abu_dhabi/abu_dhabi/royal_m_hotel_by_gewan_abu_dhabi?departuredate=2027-08-07&room=2_0_0&transporttype=VL&departureairport=DUS&boardingtype=LO&trip_duration=8",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Royal M Hotel by Gewan Abu Dhabi",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 749,
+   "vertrek": "2027-08-07",
    "dagen": 8
   },
   {
@@ -330,16 +234,6 @@
    "feedprijs": 970,
    "vertrek": "2027-05-04",
    "dagen": 9
-  },
-  {
-   "status": "overgeslagen",
-   "url": "https://www.vakantiediscounter.nl/frankrijk/languedoc_roussillon/montpellier/les_occitanes?departuredate=2027-02-03&room=2_0_0&transporttype=VL&departureairport=CRL&boardingtype=LG&trip_duration=6",
-   "reden": "botcontrole van de aanbieder",
-   "titel": "Les Occitanes",
-   "aanbieder": "de VakantieDiscounter",
-   "feedprijs": 299,
-   "vertrek": "2027-02-03",
-   "dagen": 6
   },
   {
    "status": "overgeslagen",
@@ -363,6 +257,16 @@
   },
   {
    "status": "overgeslagen",
+   "url": "https://www.vakantiediscounter.nl/frankrijk/languedoc_roussillon/montpellier/les_occitanes?departuredate=2027-02-03&room=2_0_0&transporttype=VL&departureairport=CRL&boardingtype=LG&trip_duration=6",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Les Occitanes",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 299,
+   "vertrek": "2027-02-03",
+   "dagen": 6
+  },
+  {
+   "status": "overgeslagen",
    "url": "https://www.prijsvrij.nl/vakanties/thailand/zuid-thailand/khao-lak/le-meridien-khao-lak-resort-en-spa",
    "reden": "botcontrole van de aanbieder",
    "titel": "Le Meridien Khao Lak Resort en Spa",
@@ -373,31 +277,22 @@
   },
   {
    "status": "overgeslagen",
-   "url": "https://www.vakantiediscounter.nl/turkije/mugla/oludeniz/club_belcekiz_beach?departuredate=2027-10-23&room=2_0_0&transporttype=VL&departureairport=AMS&boardingtype=AI&trip_duration=8",
+   "url": "https://www.prijsvrij.nl/vakanties/thailand/phuket/karon-beach/chanalai-hillside-resort",
    "reden": "botcontrole van de aanbieder",
-   "titel": "Club Belcekiz Beach",
-   "aanbieder": "de VakantieDiscounter",
-   "feedprijs": 579,
-   "vertrek": "2027-10-23",
+   "titel": "Chanalai Hillside Resort",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 762,
+   "vertrek": "2027-04-19",
    "dagen": 8
   },
   {
    "status": "overgeslagen",
-   "url": "https://reisknaller.nl/vakantie/italie/adriatische-kust-italie/sottomarina/bb-hotel-chioggia-airone",
-   "titel": "B&B HOTEL Chioggia Airone",
-   "aanbieder": "Reisknaller",
-   "feedprijs": 155,
-   "vertrek": "2027-09-26",
-   "dagen": 5
-  },
-  {
-   "status": "overgeslagen",
-   "url": "https://www.prijsvrij.nl/vakanties/thailand/phuket/ban-ao-po/supalai-scenic-bay-resort-spa-phuket",
+   "url": "https://www.vakantiediscounter.nl/mexico/morelos/cuernavaca/gs_hotel_cuernavaca?departuredate=2027-04-28&room=2_0_0&transporttype=VL&departureairport=AMS&boardingtype=LG&trip_duration=8",
    "reden": "botcontrole van de aanbieder",
-   "titel": "Supalai Scenic Bay Resort & Spa Phuket",
-   "aanbieder": "Prijsvrij",
-   "feedprijs": 780,
-   "vertrek": "2027-04-26",
+   "titel": "GS Hotel Cuernavaca",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 1279,
+   "vertrek": "2027-04-28",
    "dagen": 8
   },
   {
@@ -412,13 +307,13 @@
   },
   {
    "status": "overgeslagen",
-   "url": "https://www.vakantiediscounter.nl/verenigde_arabische_emiraten/ash_shariqah/sharjah/hotel_novotel_sharjah_expo_centre?departuredate=2027-01-03&room=2_0_0&transporttype=VL&departureairport=EIN&boardingtype=LG&trip_duration=9",
+   "url": "https://www.vakantiediscounter.nl/verenigde_arabische_emiraten/ras_al_khaimah/ras_al_khaimah/hampton_by_hilton_marjan_island?departuredate=2027-01-13&room=2_0_0&transporttype=VL&departureairport=DUS&boardingtype=LO&trip_duration=8",
    "reden": "botcontrole van de aanbieder",
-   "titel": "Hotel Novotel Sharjah Expo Centre",
+   "titel": "Hampton by Hilton Marjan Island",
    "aanbieder": "de VakantieDiscounter",
-   "feedprijs": 809,
-   "vertrek": "2027-01-03",
-   "dagen": 9
+   "feedprijs": 620,
+   "vertrek": "2027-01-13",
+   "dagen": 8
   },
   {
    "status": "overgeslagen",
@@ -442,6 +337,46 @@
   },
   {
    "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/thailand/phuket/ban-ao-po/supalai-scenic-bay-resort-spa-phuket",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Supalai Scenic Bay Resort & Spa Phuket",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 780,
+   "vertrek": "2027-04-26",
+   "dagen": 8
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/mexico/yucatan/riviera-maya/grand-palladium-white-sand-resort-en-spa",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Grand Palladium White Sand Resort en Spa",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 1518,
+   "vertrek": "2027-08-28",
+   "dagen": 9
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/thailand/bangkok/bangkok/the-salil-hotel-sukhumvit-57-thonglor",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "The Salil Hotel Sukhumvit 57 - Thonglor",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 847,
+   "vertrek": "2027-01-25",
+   "dagen": 8
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.vakantiediscounter.nl/thailand/bangkok/bangkok/forum_park_hotel?departuredate=2027-02-28&room=2_0_0&transporttype=VL&departureairport=DUS&boardingtype=LG&trip_duration=8",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Forum Park Hotel",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 739,
+   "vertrek": "2027-02-28",
+   "dagen": 8
+  },
+  {
+   "status": "overgeslagen",
    "url": "https://www.prijsvrij.nl/vakanties/dominicaanse-republiek/zuidkust/la-romana/bahia-principe-grand-la-romana",
    "reden": "botcontrole van de aanbieder",
    "titel": "Bahia Principe Grand La Romana",
@@ -449,6 +384,55 @@
    "feedprijs": 1045,
    "vertrek": "2027-06-17",
    "dagen": 9
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/curacao/curacao/willemstad/majestic-city-suites-hotel",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Majestic City Suites Hotel",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 928,
+   "vertrek": "2027-09-10",
+   "dagen": 9
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://reisknaller.nl/vakantie/turkije/turkse-egeische-zee/kusadasi/signature-blue-resort",
+   "titel": "Signature Blue Resort",
+   "aanbieder": "Reisknaller",
+   "feedprijs": 226,
+   "vertrek": "2027-06-04",
+   "dagen": 5
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/tanzania/zanzibar/makunduchi/nest-style-zanzibar",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Nest Style Zanzibar",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 1019,
+   "vertrek": "2027-03-18",
+   "dagen": 9
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.vakantiediscounter.nl/turkije/mugla/oludeniz/club_belcekiz_beach?departuredate=2027-10-23&room=2_0_0&transporttype=VL&departureairport=AMS&boardingtype=AI&trip_duration=8",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Club Belcekiz Beach",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 580,
+   "vertrek": "2027-10-23",
+   "dagen": 8
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.vakantiediscounter.nl/turkije/antalya/kemer/viking_garden_hotel_spa?departuredate=2027-05-05&room=2_0_0&transporttype=VL&departureairport=DUS&boardingtype=AI&trip_duration=7",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Viking Garden Hotel & Spa",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 379,
+   "vertrek": "2027-05-05",
+   "dagen": 7
   },
   {
    "status": "overgeslagen",
@@ -462,13 +446,43 @@
   },
   {
    "status": "overgeslagen",
-   "url": "https://www.prijsvrij.nl/vakanties/turkije/egeische-kust/turgutreis/club-kadikale-resort",
+   "url": "https://www.prijsvrij.nl/vakanties/thailand/phuket/kamala-beach/the-marin-phuket",
    "reden": "botcontrole van de aanbieder",
-   "titel": "Club Kadikale Resort",
+   "titel": "The Marin Phuket",
    "aanbieder": "Prijsvrij",
-   "feedprijs": 598,
-   "vertrek": "2027-10-10",
+   "feedprijs": 916,
+   "vertrek": "2027-06-07",
    "dagen": 8
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.vakantiediscounter.nl/thailand/chon_buri/pattaya/the_sanctuary_resort_pattaya_bw_signature_collection?departuredate=2027-10-20&room=2_0_0&transporttype=VL&departureairport=DUS&boardingtype=LG&trip_duration=8",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "The Sanctuary Resort Pattaya BW Signature Col",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 868,
+   "vertrek": "2027-10-20",
+   "dagen": 8
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.vakantiediscounter.nl/thailand/bangkok/bangkok/thaya_hotel_bangkok?departuredate=2027-09-05&room=2_0_0&transporttype=VL&departureairport=DUS&boardingtype=LO&trip_duration=8",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Thaya Hotel Bangkok",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 869,
+   "vertrek": "2027-09-05",
+   "dagen": 8
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/dominicaanse-republiek/oostkust/punta-cana/catalonia-bavaro",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Catalonia Bavaro",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 1066,
+   "vertrek": "2027-06-17",
+   "dagen": 9
   },
   {
    "status": "overgeslagen",
@@ -478,6 +492,16 @@
    "aanbieder": "Prijsvrij",
    "feedprijs": 804,
    "vertrek": "2027-03-23",
+   "dagen": 8
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/marokko/atlantische-kust/agadir/el-pueblo-tamlelt",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "El Pueblo Tamlelt",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 465,
+   "vertrek": "2027-08-31",
    "dagen": 8
   },
   {
@@ -492,24 +516,751 @@
   },
   {
    "status": "overgeslagen",
-   "url": "https://www.prijsvrij.nl/vakanties/dominicaanse-republiek/oostkust/punta-cana/catalonia-bavaro",
+   "url": "https://www.vakantiediscounter.nl/thailand/bangkok/bangkok/oakwood_suites_tiwanon_bangkok?departuredate=2027-09-05&room=2_0_0&transporttype=VL&departureairport=DUS&boardingtype=LG&trip_duration=8",
    "reden": "botcontrole van de aanbieder",
-   "titel": "Catalonia Bavaro",
+   "titel": "Oakwood Suites Tiwanon Bangkok",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 879,
+   "vertrek": "2027-09-05",
+   "dagen": 8
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/thailand/phuket/patong-beach/hotel-indigo-phuket-patong",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Hotel Indigo Phuket Patong",
    "aanbieder": "Prijsvrij",
-   "feedprijs": 1066,
+   "feedprijs": 936,
+   "vertrek": "2027-06-07",
+   "dagen": 8
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/turkije/egeische-kust/turgutreis/club-kadikale-resort",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Club Kadikale Resort",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 598,
+   "vertrek": "2027-10-10",
+   "dagen": 8
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/curacao/curacao/willemstad/brion-city-hotel-bw-signature-collection",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Brion City Hotel BW Signature Collection",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 838,
+   "vertrek": "2027-09-18",
+   "dagen": 9
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/thailand/bangkok/bangkok/maduzi-bangkok",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Maduzi Bangkok",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 1008,
+   "vertrek": "2027-04-27",
+   "dagen": 9
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/marokko/atlantische-kust/agadir/iberostar-waves-founty-beach",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Iberostar Waves Founty Beach",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 627,
+   "vertrek": "2027-08-31",
+   "dagen": 8
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/thailand/phuket/bangtao-beach/cassia-phuket",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Cassia Phuket",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 948,
+   "vertrek": "2027-04-26",
+   "dagen": 8
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/thailand/bangkok/bangkok/the-kasem-house-bangkok-hotel-affiliated-by-melia",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "The Kasem House Bangkok Hotel Affiliated by Meliá",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 1014,
+   "vertrek": "2027-04-19",
+   "dagen": 9
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.vakantiediscounter.nl/mexico/quintana_roo/playa_del_carmen/riu_lupita?departuredate=2027-08-31&room=2_0_0&transporttype=VL&departureairport=AMS&boardingtype=AI&trip_duration=8",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Riu Lupita",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 1526,
+   "vertrek": "2027-08-31",
+   "dagen": 8
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.vakantiediscounter.nl/verenigde_arabische_emiraten/ash_shariqah/sharjah/hotel_novotel_sharjah_expo_centre?departuredate=2027-01-03&room=2_0_0&transporttype=VL&departureairport=EIN&boardingtype=LG&trip_duration=9",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Hotel Novotel Sharjah Expo Centre",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 809,
+   "vertrek": "2027-01-03",
+   "dagen": 9
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/thailand/bangkok/bangkok/royal-orchid-sheraton-riverside-hotel-bangkok",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Royal Orchid Sheraton Riverside Hotel Bangkok",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 1248,
+   "vertrek": "2027-04-19",
+   "dagen": 11
+  },
+  {
+   "status": "anders",
+   "url": "https://www.d-reizen.nl/vakantie/thailand/zuid-thailand/khao-lak/kantary-beach",
+   "prijzen_op_site": [
+    927
+   ],
+   "titel": "Kantary Beach",
+   "aanbieder": "D-reizen",
+   "feedprijs": 922,
+   "vertrek": "2027-05-04",
+   "dagen": 9
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/turkije/egeische-kust/mugla/tiana-beach",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Tiana Beach",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 492,
+   "vertrek": "2027-09-29",
+   "dagen": 8
+  },
+  {
+   "status": "anders",
+   "url": "https://www.d-reizen.nl/vakantie/thailand/bangkok/bangkok/oakwood-studios-sukhumvit-bangkok",
+   "prijzen_op_site": [
+    944
+   ],
+   "titel": "Oakwood Studios Sukhumvit",
+   "aanbieder": "D-reizen",
+   "feedprijs": 828,
+   "vertrek": "2027-03-16",
+   "dagen": 8
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.vakantiediscounter.nl/bulgarije/burgas/sunny_beach/hotel_mena_palace?departuredate=2027-09-15&room=2_0_0&transporttype=VL&departureairport=LIL&boardingtype=AI&trip_duration=8",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Hotel Mena Palace",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 349,
+   "vertrek": "2027-09-15",
+   "dagen": 8
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/thailand/bangkok/bangkok/akara-hotel",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Akara Hotel",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 1104,
+   "vertrek": "2027-02-23",
+   "dagen": 9
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.vakantiediscounter.nl/verenigd_koninkrijk/engeland/liverpool/mercure_liverpool_atlantic_tower_hotel?departuredate=2027-02-01&room=2_0_0&transporttype=VL&departureairport=AMS&boardingtype=LO&trip_duration=6",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Mercure Liverpool Atlantic Tower Hotel",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 509,
+   "vertrek": "2027-02-01",
+   "dagen": 6
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/dominicaanse-republiek/oostkust/punta-cana/bahia-principe-grand-turquesa",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Bahia Principe Grand Turquesa",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 1142,
    "vertrek": "2027-06-17",
    "dagen": 9
   },
   {
-   "status": "ok",
-   "url": "https://www.corendon.nl/italie/sicilie/letojanni/antares-hotel#8665.SLANT.RTMCTA.211027.7.DZ-F..",
-   "prijs_op_site": 484,
-   "foto_site": "https://images.ctfassets.net/g8yn6gjj7q12/8ce75129-9c36-4a9c-a5c9-568d68925b79/02c33c270d1c01a82646f660e23746c8/001.jpg?w=1024&fm=jpg&q=80",
-   "titel": "Antares Hotel",
-   "aanbieder": "Corendon",
-   "feedprijs": 484,
-   "vertrek": "2027-10-21",
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/dominicaanse-republiek/oostkust/miches/viva-miches-by-wyndham",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Viva Miches by Wyndham",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 1142,
+   "vertrek": "2027-06-17",
+   "dagen": 9
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/oostenrijk/salzburgerland/bischofshofen/harrys-home-bischofshofen",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "harrys home Bischofshofen",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 525,
+   "vertrek": "2027-04-04",
    "dagen": 8
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/dominicaanse-republiek/oostkust/punta-cana/iberostar-waves-punta-cana",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Iberostar Waves Punta Cana",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 1151,
+   "vertrek": "2027-06-17",
+   "dagen": 9
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/dominicaanse-republiek/noordkust/las-terrenas/viva-v-samana-by-wyndham",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Viva V Samana by Wyndham",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 1152,
+   "vertrek": "2027-06-17",
+   "dagen": 9
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.vakantiediscounter.nl/turkije/antalya/agva/pine_house_hotel?departuredate=2027-05-05&room=2_0_0&transporttype=VL&departureairport=DUS&boardingtype=AI&trip_duration=7",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Pine House Hotel",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 419,
+   "vertrek": "2027-05-05",
+   "dagen": 7
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.vakantiediscounter.nl/sri_lanka/north_eastern/passikudah/amaya_beach?departuredate=2027-02-28&room=2_0_0&transporttype=VL&departureairport=DUS&boardingtype=LO&trip_duration=9",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Amaya Beach",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 1169,
+   "vertrek": "2027-02-28",
+   "dagen": 9
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/turkije/egeische-kust/torba/samara",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Samara",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 295,
+   "vertrek": "2027-04-12",
+   "dagen": 8
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/turkije/turkse-riviera/alanya/grand-kaptan",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Grand Kaptan",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 344,
+   "vertrek": "2027-04-16",
+   "dagen": 9
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/marokko/atlantische-kust/casablanca/new-hotel",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "New Hotel",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 319,
+   "vertrek": "2027-02-11",
+   "dagen": 8
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/marokko/atlantische-kust/agadir/prestige-agadir-boutique-en-spa",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Prestige Agadir Boutique en Spa",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 321,
+   "vertrek": "2027-02-12",
+   "dagen": 8
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.vakantiediscounter.nl/mexico/quintana_roo/playa_del_carmen/riu_playacar?departuredate=2027-06-01&room=2_0_0&transporttype=VL&departureairport=AMS&boardingtype=AI&trip_duration=8",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Riu Playacar",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 1600,
+   "vertrek": "2027-06-01",
+   "dagen": 8
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.vakantiediscounter.nl/bulgarije/burgas/sunny_beach/imperial_palace_hotel_spa?departuredate=2027-09-15&room=2_0_0&transporttype=VL&departureairport=LIL&boardingtype=AI&trip_duration=8",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Imperial Palace Hotel & Spa",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 359,
+   "vertrek": "2027-09-15",
+   "dagen": 8
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/turkije/egeische-kust/akbuk/long-beach-club-nature",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Long Beach Club Nature",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 488,
+   "vertrek": "2027-05-05",
+   "dagen": 8
+  },
+  {
+   "status": "anders",
+   "url": "https://www.d-reizen.nl/vakantie/thailand/phuket/patong-beach/the-nature-phuket",
+   "prijzen_op_site": [
+    974
+   ],
+   "titel": "The Nature Phuket",
+   "aanbieder": "D-reizen",
+   "feedprijs": 966,
+   "vertrek": "2027-05-04",
+   "dagen": 9
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/turkije/egeische-kust/kusadasi/infinity-by-yelken",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Infinity by Yelken",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 645,
+   "vertrek": "2027-10-10",
+   "dagen": 8
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/thailand/bangkok/bangkok/hansar-bangkok",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Hansar Bangkok",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 1013,
+   "vertrek": "2027-03-16",
+   "dagen": 8
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/thailand/zuid-thailand/khao-lak/the-leaf-on-the-sands-by-katathani",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "The Leaf on the Sands by Katathani",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 1002,
+   "vertrek": "2027-04-20",
+   "dagen": 9
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.vakantiediscounter.nl/bulgarije/varna/golden_sands/madara_park_hotel?departuredate=2027-05-07&room=2_0_0&transporttype=VL&departureairport=MST&boardingtype=LO&trip_duration=8",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Madara Park Hotel",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 289,
+   "vertrek": "2027-05-07",
+   "dagen": 8
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/marokko/atlantische-kust/casablanca/best-western-plus-casablanca-city-center",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Best Western Plus Casablanca City Center",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 354,
+   "vertrek": "2027-02-27",
+   "dagen": 8
+  },
+  {
+   "status": "anders",
+   "url": "https://www.d-reizen.nl/vakantie/thailand/phuket/phuket/island-escape-by-burasari",
+   "prijzen_op_site": [
+    980
+   ],
+   "titel": "Island Escape By Burasari",
+   "aanbieder": "D-reizen",
+   "feedprijs": 972,
+   "vertrek": "2027-05-04",
+   "dagen": 9
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/dominicaanse-republiek/oostkust/punta-cana/bakour-punta-cana-suites",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Bakour Punta Cana Suites",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 1179,
+   "vertrek": "2027-06-17",
+   "dagen": 9
+  },
+  {
+   "status": "anders",
+   "url": "https://www.d-reizen.nl/vakantie/thailand/zuid-thailand/khao-lak/accor-grand-mercure-khao-lak-bangsak",
+   "prijzen_op_site": [
+    980
+   ],
+   "titel": "Mercure Khao Lak Bangsak",
+   "aanbieder": "D-reizen",
+   "feedprijs": 975,
+   "vertrek": "2027-05-04",
+   "dagen": 9
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.vakantiediscounter.nl/bulgarije/burgas/sozopol/marina_royal_palace_hotel?departuredate=2027-09-22&room=2_0_0&transporttype=VL&departureairport=LIL&boardingtype=AI&trip_duration=8",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Marina Royal Palace Hotel",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 559,
+   "vertrek": "2027-09-22",
+   "dagen": 8
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/oostenrijk/karinthie/bad-kleinkirchheim/cooee-alpin-bad-kleinkirchheim",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "COOEE Alpin Bad Kleinkirchheim",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 434,
+   "vertrek": "2027-04-04",
+   "dagen": 8
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.vakantiediscounter.nl/tsjechie/praag/praag/aida_hotel_praag?departuredate=2027-01-11&room=2_0_0&transporttype=VL&departureairport=CRL&boardingtype=LO&trip_duration=6",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Aida Hotel Praag",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 209,
+   "vertrek": "2027-01-11",
+   "dagen": 6
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.vakantiediscounter.nl/bulgarije/burgas/sunny_beach/hotel_nobel?departuredate=2027-09-15&room=2_0_0&transporttype=VL&departureairport=LIL&boardingtype=AI&trip_duration=8",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Hotel Nobel",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 569,
+   "vertrek": "2027-09-15",
+   "dagen": 8
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/oostenrijk/tirol/telfs/harrys-home-telfs",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Harrys Home Telfs",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 564,
+   "vertrek": "2027-04-04",
+   "dagen": 8
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/frankrijk/parijs/parijs/le-quartier-bercy-square",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Le Quartier Bercy Square",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 359,
+   "vertrek": "2027-07-30",
+   "dagen": 5
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.vakantiediscounter.nl/gambia/western_division/bakau/ocean_bay_hotel?departuredate=2027-03-17&room=2_0_0&transporttype=VL&departureairport=AMS&boardingtype=LO&trip_duration=8",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Ocean Bay Hotel",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 738,
+   "vertrek": "2027-03-17",
+   "dagen": 8
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/thailand/midden-thailand/hua-hin/putahracsa-hua-hin",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Putahracsa Hua Hin",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 1120,
+   "vertrek": "2027-08-31",
+   "dagen": 9
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/curacao/curacao/willemstad/elements-hotel-en-shops",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Elements Hotel en Shops",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 940,
+   "vertrek": "2027-09-10",
+   "dagen": 9
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.vakantiediscounter.nl/mexico/quintana_roo/akumal/grand_bahia_principe_coba?departuredate=2027-03-02&room=2_0_0&transporttype=VL&departureairport=AMS&boardingtype=AI&trip_duration=8",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Grand Bahia Principe Coba",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 1675,
+   "vertrek": "2027-03-02",
+   "dagen": 8
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/oostenrijk/karinthie/millstatt/kaiser-franz-josef",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Kaiser Franz Josef",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 537,
+   "vertrek": "2027-10-01",
+   "dagen": 8
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.vakantiediscounter.nl/bulgarije/burgas/sunny_beach/hotel_kavkaz_golden_dune?departuredate=2027-06-02&room=2_0_0&transporttype=VL&departureairport=LIL&boardingtype=AI&trip_duration=8",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Hotel Kavkaz Golden Dune",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 379,
+   "vertrek": "2027-06-02",
+   "dagen": 8
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/curacao/curacao/rif-stmarie-coral-estate-beach/coral-estate-luxury-resort",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Coral Estate Luxury Resort",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 842,
+   "vertrek": "2027-09-19",
+   "dagen": 8
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.vakantiediscounter.nl/mexico/quintana_roo/cancun/riu_cancun?departuredate=2027-06-01&room=2_0_0&transporttype=VL&departureairport=AMS&boardingtype=AI&trip_duration=8",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Riu Cancun",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 1685,
+   "vertrek": "2027-06-01",
+   "dagen": 8
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/portugal/porto/porto/porto-palacio-congress-en-spa",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Porto Palacio Congress en Spa",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 189,
+   "vertrek": "2027-02-15",
+   "dagen": 4
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/turkije/turkse-riviera/alanya/ada-port-hotel-adults-only",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Ada Port Hotel Adults Only",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 595,
+   "vertrek": "2027-06-23",
+   "dagen": 8
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/turkije/egeische-kust/akyarlar/tiana-family-resort",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Tiana Family Resort",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 543,
+   "vertrek": "2027-09-29",
+   "dagen": 8
+  },
+  {
+   "status": "anders",
+   "url": "https://www.d-reizen.nl/vakantie/sri-lanka/westen/kalutara/turyaa-kalutara",
+   "prijzen_op_site": [
+    1069
+   ],
+   "titel": "Turyaa Kalutara",
+   "aanbieder": "D-reizen",
+   "feedprijs": 1064,
+   "vertrek": "2027-08-30",
+   "dagen": 9
+  },
+  {
+   "status": "ok",
+   "url": "https://www.corendon.nl/turkije/egeische-kust/kusadasi/long-beach/batihan-beach-resort-spa#221.KUBAT.AMSBJV.050527.7.DE-X..",
+   "prijs_op_site": 585,
+   "foto_site": "https://images.ctfassets.net/g8yn6gjj7q12/38ab8f9e-d441-4282-b7ec-b30e3f351475/97b86812cc0f161838b0ad773e301526/001.tif?w=1600&fm=jpg&q=80",
+   "titel": "Batihan Beach Resort & Spa",
+   "aanbieder": "Corendon",
+   "feedprijs": 585,
+   "vertrek": "2027-05-05",
+   "dagen": 8
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.vakantiediscounter.nl/bulgarije/burgas/sveti_vlas/hotel_moonlight?departuredate=2027-09-01&room=2_0_0&transporttype=VL&departureairport=LIL&boardingtype=AI&trip_duration=8",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Hotel Moonlight",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 589,
+   "vertrek": "2027-09-01",
+   "dagen": 8
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/curacao/curacao/willemstad/pietermaai-boutique",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Pietermaai Boutique",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 962,
+   "vertrek": "2027-09-18",
+   "dagen": 9
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/thailand/oost-thailand/jomtien/renaissance-pattaya-resort-spa",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Renaissance Pattaya Resort & Spa",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 1207,
+   "vertrek": "2027-01-27",
+   "dagen": 9
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/portugal/porto/porto/the-editory-artist",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "The Editory Artist",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 192,
+   "vertrek": "2027-02-15",
+   "dagen": 4
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.vakantiediscounter.nl/thailand/phang_nga/khao_lak/khaolak_wanaburee_resort?departuredate=2027-04-27&room=2_0_0&transporttype=VL&departureairport=DUS&boardingtype=LO&trip_duration=9",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Khaolak Wanaburee Resort",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 1019,
+   "vertrek": "2027-04-27",
+   "dagen": 9
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.vakantiediscounter.nl/bulgarije/burgas/obzor/sunrise_all_suites_resort?departuredate=2027-06-02&room=2_0_0&transporttype=VL&departureairport=LIL&boardingtype=AI&trip_duration=8",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Sunrise All Suites Resort",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 389,
+   "vertrek": "2027-06-02",
+   "dagen": 8
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/curacao/curacao/lagun/scuba-lodge-lagun-beach",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Scuba Lodge Lagun Beach",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 971,
+   "vertrek": "2027-09-10",
+   "dagen": 9
+  },
+  {
+   "status": "anders",
+   "url": "https://www.d-reizen.nl/vakantie/sri-lanka/zuiden/beruwela/the-eden-beruwala",
+   "prijzen_op_site": [
+    1014
+   ],
+   "titel": "The Eden Beruwala",
+   "aanbieder": "D-reizen",
+   "feedprijs": 1084,
+   "vertrek": "2027-08-30",
+   "dagen": 9
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/tsjechie/praag-en-omstreken/praag/urban-creme",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Urban Creme",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 191,
+   "vertrek": "2027-01-12",
+   "dagen": 4
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.prijsvrij.nl/vakanties/curacao/curacao/willemstad/dolphin-suites-wellness-curacao",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Dolphin Suites & Wellness Curaçao",
+   "aanbieder": "Prijsvrij",
+   "feedprijs": 973,
+   "vertrek": "2027-09-18",
+   "dagen": 9
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.vakantiediscounter.nl/thailand/chon_buri/jomtien/movenpick_siam_hotel_pattaya?departuredate=2027-05-26&room=2_0_0&transporttype=VL&departureairport=DUS&boardingtype=LG&trip_duration=8",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Mövenpick Siam Hotel Pattaya",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 1038,
+   "vertrek": "2027-05-26",
+   "dagen": 8
+  },
+  {
+   "status": "overgeslagen",
+   "url": "https://www.vakantiediscounter.nl/verenigde_arabische_emiraten/abu_dhabi/abu_dhabi/grand_millennium_al_wahda?departuredate=2027-01-03&room=2_0_0&transporttype=VL&departureairport=EIN&boardingtype=LG&trip_duration=9",
+   "reden": "botcontrole van de aanbieder",
+   "titel": "Grand Millennium Al Wahda",
+   "aanbieder": "de VakantieDiscounter",
+   "feedprijs": 1139,
+   "vertrek": "2027-01-03",
+   "dagen": 9
+  },
+  {
+   "status": "anders",
+   "url": "https://www.d-reizen.nl/vakantie/curacao/curacao/willemstad/brion-city-hotel-bw-signature-collection",
+   "prijzen_op_site": [
+    968
+   ],
+   "titel": "Brion City Hotel",
+   "aanbieder": "D-reizen",
+   "feedprijs": 838,
+   "vertrek": "2027-09-18",
+   "dagen": 9
+  },
+  {
+   "status": "ok",
+   "url": "https://www.corendon.nl/curacao/willemstad/cruise-curacao-en-caribische-parels-incl-verlenging-3-hotel#13962.CRVF3.AMSCUR.260227.12.CDO-V..",
+   "prijs_op_site": 2034,
+   "foto_site": "https://images.ctfassets.net/g8yn6gjj7q12/540c6181-6d8f-44ae-bda8-1accbdfb28fd/28a548a2f0e123a9c0e8706621a080dd/001.jpg?w=1600&fm=jpg&q=80",
+   "titel": "Cruise Curaçao en Caribische Parels incl. verlenging 3* hotel",
+   "aanbieder": "Corendon",
+   "feedprijs": 2034,
+   "vertrek": "2027-02-26",
+   "dagen": 14
   }
  ]
 }

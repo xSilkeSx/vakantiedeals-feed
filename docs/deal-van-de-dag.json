@@ -1,109 +1,136 @@
 {
- "datum": "2026-12-25",
- "datum_tekst": "vrijdag 25 december",
- "bijgewerkt": "2026-12-25T05:12+00:00",
+ "datum": "2026-12-26",
+ "datum_tekst": "zaterdag 26 december",
+ "bijgewerkt": "2026-12-26T11:31+00:00",
  "deal": {
-  "titel": "Resort Bonaire",
+  "titel": "Santa Marina",
   "hotel": "",
-  "land": "Bonaire",
-  "plaats": "Kralendijk",
-  "sterren": 4,
-  "dagen": 9,
-  "vertrek": "2027-03-16",
+  "land": "Kroatië",
+  "plaats": "Vabriga",
+  "sterren": 5,
+  "dagen": 8,
+  "vertrek": null,
   "verzorging": "Logies",
   "vlucht": true,
-  "luchthaven": "Amsterdam",
-  "prijs": 1063,
+  "luchthaven": "Charleroi",
+  "prijs": 237,
   "oud": null,
   "korting": null,
   "themas": [
    "zonvakantie",
-   "verrereizen"
+   "luxe"
   ],
-  "foto": "https://images.ctfassets.net/g8yn6gjj7q12/bc50b688-e084-48de-895e-b24825e54074/a9309606a1f02c9a63ea93d3879ba89f/001.jpg?w=1600&fm=jpg&q=80",
-  "link": "https://www.corendon.nl/bonaire/kralendijk/resort-bonaire#12415.BNRSB.AMSBON.160327.7.DZ-U..",
-  "aanbieder": "Corendon",
-  "prijs_gecontroleerd": "2026-12-25T05:11+00:00",
-  "feedfoto": "https://images.corendonresources.com/L1E12415A2W0H0.jpg?v=260706074538",
-  "uit": "Li5VLVpELjcuNzIzMDYxLk5PQlNNQS5CU1JOQi41MTQyMTMyJWVyaWFub2ItdHJvc2VyRjIla2ppZG5lbGFya0YyJWVyaWFub2JGMiVsbi5ub2RuZXJvYy53d3dGMiVGMiVBMyVzcHR0aD11Jj1yJjk3NzY2ND1hJjk2NzUxMzI9bSY4MDE4Mz1jP2MvbG4ubm9kbmVyb2MubGFycmVmZXIvLzpzcHR0aA=="
+  "foto": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/RUFDCROA02KYEI0E51WOHUKDG3I57NRRPVYHOOD4.jpg",
+  "link": "https://www.prijsvrij.nl/vakanties/kroatie/istrie/vabriga/santa-marina",
+  "aanbieder": "Prijsvrij",
+  "prijs_gecontroleerd": "2026-12-26T11:28+00:00",
+  "vanaf": true,
+  "feedfoto": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/RUFDCROA02KYEI0E51WOHUKDG3I57NRRPVYHOOD4.jpg",
+  "uit": "ZGVlZnRjdWRvcnA9c3cmYW5pcmFtLWF0bmFzRjIlYWdpcmJhdkYyJWVpcnRzaUYyJWVpdGFvcmtGMiVzZWl0bmFrYXY9bGQmNWE5NzMzNzI5M2MxZWZlNzc0ZGE4NzllOWJjZmJjOGU9ZGlwJjg3MzY5Mz1pdyYyMzAzODQxPWlsJjYxOTI9aXM/L2MvbG4uMXNkLy86c3B0dGg="
  },
  "teksten": {
-  "waarom": "Dit is de beste deal van vandaag: 21% goedkoper dan vergelijkbare reizen!",
-  "accommodatie": "Resort Bonaire is een 4-sterrenaccommodatie in Kralendijk, Bonaire. Je verblijft hier 9 dagen met vertrek op 16 maart 2027. Je verblijft op basis van logies, dus zonder maaltijden. Zo ben je helemaal vrij om te eten waar en wanneer je wilt.",
-  "vervoer": "De vluchten zijn bij de prijs inbegrepen. Je vertrekt vanaf Amsterdam. Of de transfer van het vliegveld naar je accommodatie erbij zit, verschilt per reis: dat zie je bij het boeken. Anders kun je die vaak als extra bijboeken, of een taxi of het openbaar vervoer nemen.",
-  "bestemming": "Bonaire is een duikersparadijs met het hele jaar door zon. Het eiland is rustig en ongerept, met flamingo's, zoutpannen en kristalhelder water. In Kralendijk kom je helemaal tot rust.",
-  "boeken": "Wil je meer weten over deze aanbieding of ben je benieuwd naar de foto's van de accommodatie? Klik dan op de knop hieronder om naar de website van Corendon te gaan. Let op: prijzen en beschikbaarheid kunnen snel veranderen."
+  "waarom": "Dit is de beste deal van vandaag: 59% goedkoper dan vergelijkbare reizen!",
+  "accommodatie": "Santa Marina is een 5-sterrenaccommodatie in Vabriga, Kroatië. Je verblijft hier 8 dagen. Je verblijft op basis van logies, dus zonder maaltijden. Zo ben je helemaal vrij om te eten waar en wanneer je wilt.",
+  "vervoer": "De vluchten zijn bij de prijs inbegrepen. Je vertrekt vanaf Charleroi. Of de transfer van het vliegveld naar je accommodatie erbij zit, verschilt per reis: dat zie je bij het boeken. Anders kun je die vaak als extra bijboeken, of een taxi of het openbaar vervoer nemen.",
+  "bestemming": "Kroatië heeft een prachtige kust met honderden eilanden, helder water en historische steden. Rond Vabriga geniet je van de zon, verse vis en de mooie Adriatische Zee.",
+  "boeken": "Wil je meer weten over deze aanbieding of ben je benieuwd naar de foto's van de accommodatie? Klik dan op de knop hieronder om naar de website van Prijsvrij te gaan. Let op: prijzen en beschikbaarheid kunnen snel veranderen."
  },
  "extra": [
   {
    "deal": {
-    "titel": "Dream Aventus Kuta",
+    "titel": "Batihan Beach Resort & Spa",
     "hotel": "",
-    "land": "Indonesië",
-    "plaats": "Kuta",
+    "land": "Turkije",
+    "plaats": "Long Beach",
     "sterren": 5,
-    "dagen": 9,
-    "vertrek": "2027-01-21",
-    "verzorging": "Logies",
+    "dagen": 8,
+    "vertrek": "2027-05-05",
+    "verzorging": "All inclusive",
     "vlucht": true,
     "luchthaven": "Amsterdam",
-    "prijs": 1023,
+    "prijs": 585,
     "oud": null,
     "korting": null,
     "themas": [
-     "verrereizen",
+     "allinclusive",
+     "zonvakantie",
      "luxe"
     ],
-    "foto": "https://objectstore.true.nl/prijsvrij:accommodations/1920x1080/34PS9Y0RH0VDS5FLFQBNFITA36OY04PWGQBFS0LQ.jpg",
-    "link": "https://www.d-reizen.nl/vakantie/indonesie/bali/kuta/dream-of-aventus-hotel-kuta",
-    "aanbieder": "D-reizen",
-    "prijs_gecontroleerd": "2026-12-25T05:12+00:00",
-    "feedfoto": "https://objectstore.true.nl/prijsvrij:accommodations/626x416/34PS9Y0RH0VDS5FLFQBNFITA36OY04PWGQBFS0LQ.jpg",
-    "uit": "YXR1ay1sZXRvaC1zdXRuZXZhLWZvLW1hZXJkRjIlYXR1a0YyJWlsYWJGMiVlaXNlbm9kbmlGMiVlaXRuYWthdkYyJWxuLm5lemllci1kLnd3d0YyJUYyJUEzJXNwdHRoPXImZGVlZnRjdWRvcnBfOTc3NjY0XzExOTM0MjJfMDA3NzM9dHQ/L3hwc2EueGVkbmkvZWl0bmFrYXZwby9sbi5uZXppZXItZC53d3cvLzpzcHR0aA=="
+    "foto": "https://images.ctfassets.net/g8yn6gjj7q12/38ab8f9e-d441-4282-b7ec-b30e3f351475/97b86812cc0f161838b0ad773e301526/001.tif?w=1600&fm=jpg&q=80",
+    "link": "https://www.corendon.nl/turkije/egeische-kust/kusadasi/long-beach/batihan-beach-resort-spa#221.KUBAT.AMSBJV.050527.7.DE-X..",
+    "aanbieder": "Corendon",
+    "prijs_gecontroleerd": "2026-12-26T11:31+00:00",
+    "feedfoto": "https://images.corendonresources.com/L1E221A2W0H0.jpg?v=220523135301",
+    "uit": "Li5YLUVELjcuNzI1MDUwLlZKQlNNQS5UQUJVSy4xMjIzMiVhcHMtdHJvc2VyLWhjYWViLW5haGl0YWJGMiVoY2FlYi1nbm9sRjIlaXNhZGFzdWtGMiV0c3VrLWVoY3NpZWdlRjIlZWppa3J1dEYyJWxuLm5vZG5lcm9jLnd3d0YyJUYyJUEzJXNwdHRoPXUmPXImOTc3NjY0PWEmOTY3NTEzMj1tJjgwMTgzPWM/Yy9sbi5ub2RuZXJvYy5sYXJyZWZlci8vOnNwdHRo"
    },
    "teksten": {
     "waarom": "Ook een topdeal van vandaag: 9% goedkoper dan vergelijkbare reizen!",
-    "accommodatie": "Dream Aventus Kuta is een 5-sterrenaccommodatie in Kuta, Indonesië. Je verblijft hier 9 dagen met vertrek op 21 januari 2027. Je verblijft op basis van logies, dus zonder maaltijden. Zo ben je helemaal vrij om te eten waar en wanneer je wilt.",
+    "accommodatie": "Batihan Beach Resort & Spa is een 5-sterrenaccommodatie in Long Beach, Turkije. Je verblijft hier 8 dagen met vertrek op 5 mei 2027. Je verblijft op basis van all inclusive: ontbijt, lunch, diner, snacks en lokale drankjes zijn bij de prijs inbegrepen. Zo weet je vooraf precies waar je aan toe bent.",
     "vervoer": "De vluchten zijn bij de prijs inbegrepen. Je vertrekt vanaf Amsterdam. Of de transfer van het vliegveld naar je accommodatie erbij zit, verschilt per reis: dat zie je bij het boeken. Anders kun je die vaak als extra bijboeken, of een taxi of het openbaar vervoer nemen.",
-    "bestemming": "Indonesië is een land vol afwisseling: rijstvelden, vulkanen, tempels en tropische stranden. In Kuta beleef je de warme gastvrijheid en de heerlijke Indonesische keuken.",
-    "boeken": "Wil je meer weten over deze aanbieding of ben je benieuwd naar de foto's van de accommodatie? Klik dan op de knop hieronder om naar de website van D-reizen te gaan. Let op: prijzen en beschikbaarheid kunnen snel veranderen."
+    "bestemming": "Turkije is bekend om zijn gastvrijheid, goede hotels en uitstekende prijs-kwaliteitverhouding. In Long Beach liggen mooie stranden en is de zee heerlijk warm. Bezoek een bazaar, proef echte Turkse thee en ontdek de antieke ruïnes in de omgeving.",
+    "boeken": "Wil je meer weten over deze aanbieding of ben je benieuwd naar de foto's van de accommodatie? Klik dan op de knop hieronder om naar de website van Corendon te gaan. Let op: prijzen en beschikbaarheid kunnen snel veranderen."
    }
   },
   {
    "deal": {
-    "titel": "Antares Hotel",
+    "titel": "Cruise Curaçao en Caribische Parels incl. verlenging 3* hotel",
     "hotel": "",
-    "land": "Italië",
-    "plaats": "Letojanni",
+    "land": "Curaçao",
+    "plaats": "Willemstad",
     "sterren": 4,
-    "dagen": 8,
-    "vertrek": "2027-10-21",
-    "verzorging": "Logies en ontbijt",
+    "dagen": 14,
+    "vertrek": "2027-02-26",
+    "verzorging": "Volpension",
     "vlucht": true,
-    "luchthaven": "Rotterdam",
-    "prijs": 484,
+    "luchthaven": "Amsterdam",
+    "prijs": 2034,
     "oud": null,
     "korting": null,
     "themas": [
-     "zonvakantie"
+     "zonvakantie",
+     "verrereizen",
+     "cruises"
     ],
-    "foto": "https://images.ctfassets.net/g8yn6gjj7q12/8ce75129-9c36-4a9c-a5c9-568d68925b79/02c33c270d1c01a82646f660e23746c8/001.jpg?w=1024&fm=jpg&q=80",
-    "link": "https://www.corendon.nl/italie/sicilie/letojanni/antares-hotel#8665.SLANT.RTMCTA.211027.7.DZ-F..",
+    "foto": "https://images.ctfassets.net/g8yn6gjj7q12/540c6181-6d8f-44ae-bda8-1accbdfb28fd/28a548a2f0e123a9c0e8706621a080dd/001.jpg?w=1600&fm=jpg&q=80",
+    "link": "https://www.corendon.nl/curacao/willemstad/cruise-curacao-en-caribische-parels-incl-verlenging-3-hotel#13962.CRVF3.AMSCUR.260227.12.CDO-V..",
     "aanbieder": "Corendon",
-    "prijs_gecontroleerd": "2026-12-25T11:31+00:00",
-    "feedfoto": "https://images.corendonresources.com/L1E8665A2W0H0.jpg?v=240118133937",
-    "uit": "Li5GLVpELjcuNzIwMTEyLkFUQ01UUi5UTkFMUy41NjY4MzIlbGV0b2gtc2VyYXRuYUYyJWlubmFqb3RlbEYyJWVpbGljaXNGMiVlaWxhdGlGMiVsbi5ub2RuZXJvYy53d3dGMiVGMiVBMyVzcHR0aD11Jj1yJjk3NzY2ND1hJjk2NzUxMzI9bSY4MDE4Mz1jP2MvbG4ubm9kbmVyb2MubGFycmVmZXIvLzpzcHR0aA=="
+    "prijs_gecontroleerd": "2026-12-26T11:31+00:00",
+    "feedfoto": "https://images.corendonresources.com/L1E13962A2W0H0.jpg?v=260224141545",
+    "uit": "Li5WLU9EQy4yMS43MjIwNjIuUlVDU01BLjNGVlJDLjI2OTMxMzIlbGV0b2gtMy1nbmlnbmVscmV2LWxjbmktc2xlcmFwLWVoY3NpYmlyYWMtbmUtb2FjYXJ1Yy1lc2l1cmNGMiVkYXRzbWVsbGl3RjIlb2FjYXJ1Y0YyJWxuLm5vZG5lcm9jLnd3d0YyJUYyJUEzJXNwdHRoPXUmPXImOTc3NjY0PWEmOTY3NTEzMj1tJjgwMTgzPWM/Yy9sbi5ub2RuZXJvYy5sYXJyZWZlci8vOnNwdHRo"
    },
    "teksten": {
-    "waarom": "Ook een topdeal van vandaag: 19% goedkoper dan vergelijkbare reizen!",
-    "accommodatie": "Antares Hotel is een 4-sterrenaccommodatie in Letojanni, Italië. Je verblijft hier 8 dagen met vertrek op 21 oktober 2027. Je verblijft op basis van logies en ontbijt, zodat je elke dag goed begint. Lunch en diner kies je zelf, in het hotel of in een van de restaurantjes in de buurt.",
-    "vervoer": "De vluchten zijn bij de prijs inbegrepen. Je vertrekt vanaf Rotterdam. Of de transfer van het vliegveld naar je accommodatie erbij zit, verschilt per reis: dat zie je bij het boeken. Anders kun je die vaak als extra bijboeken, of een taxi of het openbaar vervoer nemen.",
-    "bestemming": "Italië staat voor lekker eten, mooie natuur en veel cultuur. In Letojanni proef je echte pasta, pizza en gelato, en ontdek je oude stadjes en mooie uitzichten. La dolce vita in optima forma!",
+    "waarom": "Ook een topdeal van vandaag: 12% goedkoper dan vergelijkbare reizen!",
+    "accommodatie": "Cruise Curaçao en Caribische Parels incl. verlenging 3* hotel is een 4-sterrenaccommodatie in Willemstad, Curaçao. Je verblijft hier 14 dagen met vertrek op 26 februari 2027. Je verblijft op basis van volpension: ontbijt, lunch en diner zijn bij de prijs inbegrepen.",
+    "vervoer": "De vluchten zijn bij de prijs inbegrepen. Je vertrekt vanaf Amsterdam. Of de transfer van het vliegveld naar je accommodatie erbij zit, verschilt per reis: dat zie je bij het boeken. Anders kun je die vaak als extra bijboeken, of een taxi of het openbaar vervoer nemen.",
+    "bestemming": "Curaçao heeft het hele jaar door tropisch weer, kleurrijke huisjes in Willemstad en idyllische baaitjes. Rond Willemstad snorkel je tussen schildpadden en tropische vissen. En Nederlands spreken ze er ook nog!",
     "boeken": "Wil je meer weten over deze aanbieding of ben je benieuwd naar de foto's van de accommodatie? Klik dan op de knop hieronder om naar de website van Corendon te gaan. Let op: prijzen en beschikbaarheid kunnen snel veranderen."
    }
   }
  ],
  "geschiedenis": [
+  {
+   "datum": "2026-12-26",
+   "titel": "Santa Marina",
+   "land": "Kroatië",
+   "sleutel": "santamarina",
+   "vz": "lo",
+   "plaats": "Vabriga",
+   "prijs": 237,
+   "link": "https://www.prijsvrij.nl/vakanties/kroatie/istrie/vabriga/santa-marina",
+   "extra": [
+    {
+     "sleutel": "batihanbeach",
+     "land": "Turkije",
+     "plaats": "Long Beach"
+    },
+    {
+     "sleutel": "cruisecuracaocaribischeparelsinclverlenging3",
+     "land": "Curaçao",
+     "plaats": "Willemstad"
+    }
+   ],
+   "uit": "ZGVlZnRjdWRvcnA9c3cmYW5pcmFtLWF0bmFzRjIlYWdpcmJhdkYyJWVpcnRzaUYyJWVpdGFvcmtGMiVzZWl0bmFrYXY9bGQmNWE5NzMzNzI5M2MxZWZlNzc0ZGE4NzllOWJjZmJjOGU9ZGlwJjg3MzY5Mz1pdyYyMzAzODQxPWlsJjYxOTI9aXM/L2MvbG4uMXNkLy86c3B0dGg="
+  },
   {
    "datum": "2026-12-25",
    "titel": "Resort Bonaire",
