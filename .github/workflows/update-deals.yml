@@ -39,12 +39,6 @@ jobs:
         run: pip install --quiet pillow numpy onnxruntime && python scripts/maak_story.py
       - name: Facebook-post van de deal maken (afbeelding + tekst met link)
         run: python scripts/maak_facebook.py
-      - name: TikTok-video / Instagram reel van de deal maken
-        env:
-          PEXELS_KEY: ${{ secrets.PEXELS_KEY }}
-        run: |
-          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
-          python scripts/maak_reel.py
       - name: Facebook-post op de pagina zetten (of inplannen)
         continue-on-error: true    # lukt Facebook niet, dan gaat de rest gewoon door
         env:
