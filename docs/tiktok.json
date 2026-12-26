@@ -3,6 +3,11 @@
   "uitleg": "Nieuwste filmpje bovenaan. Nieuw filmpje toevoegen: zet een regel bovenaan met id (het nummer uit de TikTok-link), titel en datum, en zet de cover in docs/tiktok/<id>.jpg. Zonder cover-bestand toont het blok een blauwe kaart.",
   "videos": [
     {
+      "id": "7723608899462516001",
+      "titel": "Cyprus roept! 🤩",
+      "datum": "2026-12-26"
+    },
+    {
       "id": "7721861468706082081",
       "titel": "Dit is je teken om Kaapverdië te boeken 🤩 8 dagen voor €865,- per persoon 😱…",
       "datum": "2026-12-21"
@@ -72,11 +77,6 @@
       "id": "7548480113885711648",
       "titel": "Kerstmarkten in Nederland: alle data op een rij 🎄",
       "datum": "2025-09-10"
-    },
-    {
-      "id": "7544733452780817697",
-      "titel": "Mega deal Antwerpen: hotel met ontbijt voor €37,50 😱",
-      "datum": "2025-08-31"
     }
   ]
 }
