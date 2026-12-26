@@ -374,7 +374,11 @@ def reserve_van_vandaag(dvdd, vandaag, recente_landen):
     opties = [e for e in reversed(dvdd.get('extra') or []) if e.get('deal')]
     if dvdd.get('deal'):
         opties.append({'deal': dvdd['deal'], 'teksten': dvdd.get('teksten')})
+    nee = afgekeurd_door_silke()
+    # zelfde vaste regels: vaste datum, exact gecontroleerde prijs (geen vanaf), verre reis minimaal 8 dagen
     opties = [e for e in opties if e['deal'].get('vertrek') and not e['deal'].get('vanaf')
+              and e['deal'].get('prijs_gecontroleerd') and e['deal'].get('link') not in nee
+              and e['deal'].get('aanbieder') not in ZONDER_DATUM
               and not (ver_weg(e['deal']) and (e['deal'].get('dagen') or 0) < MIN_DAGEN_VER)]
     goed = [e for e in opties if land_van(e['deal']) not in recente_landen]
     return (goed or opties or [None])[0]
