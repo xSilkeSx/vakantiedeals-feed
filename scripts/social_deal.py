@@ -352,6 +352,38 @@ def wens_kandidaten(deals, wens, vandaag, nee):
     return [(d, (d['prijs'] / d['dagen'], 1, 0)) for d in ks]
 
 
+def ruim_genoeg(d):
+    """Ruimere ronde: een vliegvakantie van minstens 4 dagen, geen korte verre reis, geen park of dagje uit."""
+    themas = set(d.get('themas') or [])
+    if not d.get('vlucht') or (d.get('dagen') or 0) < 4:
+        return False
+    if themas & {'vakantieparken', 'dagjesuit', 'cruises', 'rondreizen'}:
+        return False
+    if ver_weg(d) and (d.get('dagen') or 0) < MIN_DAGEN_VER:
+        return False
+    if 'wintersport' in themas and schoon(d.get('plaats')) not in WINTERSPORT:
+        return False  # stadshotel dat de feed als wintersport aanmerkt
+    return int(d.get('sterren') or 0) >= 3
+
+
+def reserve_van_vandaag(dvdd, vandaag, recente_landen):
+    """Laatste redmiddel: een deal van de dag van vandaag (die is al op prijs gecontroleerd).
+    Liefst deal 3, dan 2, dan 1; een land van de afgelopen week alleen als het niet anders kan."""
+    if dvdd.get('datum') != vandaag.isoformat():
+        return None
+    opties = [e for e in reversed(dvdd.get('extra') or []) if e.get('deal')]
+    if dvdd.get('deal'):
+        opties.append({'deal': dvdd['deal'], 'teksten': dvdd.get('teksten')})
+    nee = afgekeurd_door_silke()
+    # zelfde vaste regels: vaste datum, exact gecontroleerde prijs (geen vanaf), verre reis minimaal 8 dagen
+    opties = [e for e in opties if e['deal'].get('vertrek') and not e['deal'].get('vanaf')
+              and e['deal'].get('prijs_gecontroleerd') and e['deal'].get('link') not in nee
+              and e['deal'].get('aanbieder') not in ZONDER_DATUM
+              and not (ver_weg(e['deal']) and (e['deal'].get('dagen') or 0) < MIN_DAGEN_VER)]
+    goed = [e for e in opties if land_van(e['deal']) not in recente_landen]
+    return (goed or opties or [None])[0]
+
+
 def main():
     vandaag = datetime.now(NL).date()
     wens = wens_van(vandaag)
@@ -383,34 +415,54 @@ def main():
     # de deals van vandaag zelf horen niet in de geschiedenis (anders tellen ze dubbel als 'recent land')
     geschiedenis = [g for g in samen_geschiedenis(dvdd, {'geschiedenis': social_geschiedenis})
                     if g.get('datum') != vandaag.isoformat()]
-    kandidaten = leuk(rangorde(deals, vandaag, geschiedenis), vandaag)
+    alles = rangorde(deals, vandaag, geschiedenis)
+    kandidaten = leuk(alles, vandaag)
     if wens:
         eigen = wens_kandidaten(deals, wens, vandaag, nee)
         print(f'Wens voor vandaag: {wens} -> {len(eigen)} kandidaten')
         if eigen:
-            kandidaten = eigen  # lukt geen enkele, dan blijft het bij 'geen deal' en zien we dat in het log
-    # Alleen aanbieders waarvan we de prijs met datum echt kunnen nakijken (zie ZONDER_DATUM).
-    kandidaten = [k for k in kandidaten if k[0]['link'] not in nee and k[0].get('vertrek')
-                  and k[0]['aanbieder'] not in ZONDER_DATUM]
-    # niet te vaak hetzelfde land achter elkaar (Silke 22-12): landen van de afgelopen week komen achteraan.
-    # Alleen als geen enkele andere deal door de prijscheck komt, valt hij daarop terug (22-12: alleen Prijsvrij
-    # zonder datum over, dus geen nieuwe deal en Curaçao bleef staan).
-    kandidaten = ([k for k in kandidaten if land_van(k[0]) not in recente_landen]
-                  + [k for k in kandidaten if land_van(k[0]) in recente_landen])
-    gekozen, logboek, afgekeurd, geen_datum = [], [], set(), set()
-    for _ in range(12):  # verdachte vanaf-prijs? dan de volgende kandidaat
-        gekozen, log = kies_gecontroleerd([k for k in kandidaten if k[0]['link'] not in afgekeurd
-                                           and k[0]['aanbieder'] not in geen_datum], 1, al)
-        logboek += log
-        if not gekozen or not verdacht(gekozen[0][0], feedprijs.get(gekozen[0][0]['link'])):
+            kandidaten = eigen
+
+    def bruikbaar(lijst):
+        # Alleen aanbieders waarvan we de prijs met datum echt kunnen nakijken (zie ZONDER_DATUM).
+        lijst = [k for k in lijst if k[0]['link'] not in nee and k[0].get('vertrek')
+                 and k[0]['aanbieder'] not in ZONDER_DATUM]
+        # niet te vaak hetzelfde land achter elkaar (Silke 22-12): landen van de afgelopen week komen achteraan
+        return ([k for k in lijst if land_van(k[0]) not in recente_landen]
+                + [k for k in lijst if land_van(k[0]) in recente_landen])
+
+    # Silke 26-12: "ik mis elke dag de social deal". 25-12 bleven er na de strenge selectie maar 5 deals over en
+    # kwam er geen door de prijscheck. Daarom in rondes: eerst de leuke deals, dan een ruimere lijst
+    # (elke vliegvakantie die geen korte verre reis is), en als laatste een van de deals van de dag.
+    rondes = [('leuk', bruikbaar(kandidaten)),
+              ('ruim', bruikbaar(sorted([k for k in alles if ruim_genoeg(k[0])],
+                                        key=lambda k: (not bekend(k[0]), land_van(k[0]) in recente_landen)))[:25])]  # max 25 extra controles
+    gekozen, logboek, afgekeurd, geen_datum, geprobeerd = [], [], set(), set(), set()
+    for naam_ronde, lijst in rondes:
+        lijst = [k for k in lijst if k[0]['link'] not in geprobeerd]
+        for _ in range(12):  # verdachte vanaf-prijs? dan de volgende kandidaat
+            gekozen, log = kies_gecontroleerd([k for k in lijst if k[0]['link'] not in afgekeurd
+                                               and k[0]['aanbieder'] not in geen_datum], 1, al)
+            logboek += log
+            geprobeerd |= {k[0]['link'] for k in lijst}
+            if not gekozen or not verdacht(gekozen[0][0], feedprijs.get(gekozen[0][0]['link'])):
+                break
+            print(f"Verdachte vanaf-prijs, volgende: {gekozen[0][0]['titel']}")
+            afgekeurd.add(gekozen[0][0]['link'])
+            if gekozen[0][0].get('vanaf') or not gekozen[0][0].get('vertrek'):
+                # 21-12: toont een aanbieder geen datum, dan de rest van die aanbieder vandaag overslaan
+                geen_datum.add(gekozen[0][0]['aanbieder'])
+            gekozen = []
+        if gekozen:
+            print(f'Social deal gevonden in ronde {naam_ronde}')
             break
-        print(f"Verdachte vanaf-prijs, volgende: {gekozen[0][0]['titel']}")
-        afgekeurd.add(gekozen[0][0]['link'])
-        if gekozen[0][0].get('vanaf') or not gekozen[0][0].get('vertrek'):
-            # 21-12: alle 8 pogingen gingen op aan Prijsvrij-hotels die alleen een 'vanaf'-prijs zonder datum tonen,
-            # dus geen social deal. Toont een aanbieder geen datum, dan slaan we de rest van die aanbieder vandaag over.
-            geen_datum.add(gekozen[0][0]['aanbieder'])
-        gekozen = []
+    vaste_teksten = None
+    if not gekozen:
+        reserve = reserve_van_vandaag(dvdd, vandaag, recente_landen)
+        if reserve:
+            print(f"Geen eigen social deal gevonden; reserve: deal van de dag {reserve['deal']['titel']}")
+            gekozen = [(reserve['deal'], None)]
+            vaste_teksten = dict(reserve.get('teksten') or {})
     if logboek:
         with open(os.path.join(DOCS, 'prijscheck-social.json'), 'w', encoding='utf-8') as fh:
             json.dump({'datum': vandaag.isoformat(), 'gekozen': gekozen[0][0]['titel'] if gekozen else None,
@@ -421,7 +473,8 @@ def main():
         return
     deal, vergelijking = gekozen[0]
     deal = dict(deal, land=land_van(deal), verzorging=deal.get('verzorging') or '')
-    t = teksten(deal, vergelijking)
+    t = vaste_teksten if vaste_teksten is not None else teksten(deal, vergelijking)
+    t.setdefault('waarom', '')
     t['waarom'] = t['waarom'].replace('Dit is de beste deal van vandaag', 'Deze deal zag je op onze socials')
     uit = {
         'datum': vandaag.isoformat(),
